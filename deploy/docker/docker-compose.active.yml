@@ -18,7 +18,7 @@ services:
     container_name: teacherbuddy-postgres
     restart: unless-stopped
     ports:
-      - "${TEACHER_PORT:-5432}:5432"
+      - "${TEACHER_DATABASE_PORT:-5432}:5432"
     environment:
       TEACHER_DATABASE_URL: ${TEACHER_DATABASE_URL:-}
       TEACHER_DATABASE_HOST: ${TEACHER_DATABASE_HOST:-}
