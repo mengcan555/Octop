@@ -18,7 +18,7 @@ services:
     container_name: teacherbuddy-postgres
     restart: unless-stopped
     ports:
-      - "${TEACHER_PORT:-5432}:5432"
+      - "${TEACHER_PORT}:5432"
     environment:
       TEACHER_DATABASE_URL: ${TEACHER_DATABASE_URL:-}
       TEACHER_DATABASE_HOST: ${TEACHER_DATABASE_HOST:-}
@@ -36,7 +36,7 @@ services:
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile_active
-    image: teacherbuddy:latest
+    image: 172.18.190.33:8088/agent/teacherbuddy:latest
     container_name: teacherbuddy
     restart: unless-stopped
     ulimits:
