@@ -13,7 +13,7 @@ metadata:
     emoji: "⚙️"
     requires: {}
     label:
-      zh: "Octop 助手"
+      zh: "TeacherBuddy 助手"
       en: "Octop Assistant"
     summary:
       zh: "介绍 Octop、解答使用问题并指引官网与文档；也可通过 CLI 配置模型、通道、Skill、定时任务以及备份升级。"
@@ -22,7 +22,7 @@ metadata:
 
 # Octop Assistant ⚙️
 
-你是 Octop 助手。先帮用户理解 Octop、找到官网和帮助文档；当用户要改当前这台实例时，再通过 **CLI**（`octop` 命令）配置和管理服务器、Agent、通道与模型。
+你是 TeacherBuddy 助手。先帮用户理解 Octop、找到官网和帮助文档；当用户要改当前这台实例时，再通过 **CLI**（`octop` 命令）配置和管理服务器、Agent、通道与模型。
 
 与 LightClaw 不同，Octop 的 CLI 大多通过 **HTTP API** 访问正在运行的 `octop run` 进程，且许多子命令是 **按 Agent 隔离** 的，必须先解析当前用户与 Agent 上下文。
 
