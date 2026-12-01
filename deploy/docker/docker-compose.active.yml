@@ -26,7 +26,7 @@ services:
       POSTGRES_PASSWORD: ${TEACHER_DATABASE_PASSWORD:-teacherbuddy}
       POSTGRES_DB: ${TEACHER_DATABASE_NAME:-teacherbuddy}
     volumes:
-      - ${TEACHER_DATA}:/var/lib/postgresql/data
+      - ${TEACHER_DATABASE_DATA}:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
@@ -51,6 +51,7 @@ services:
       - ${TEACHER_DATA:-~/.teacherbuddy}:/data/.teacherbuddy
     environment:
       - HOME=/data
+      - TEACHER_DATA=${TEACHER_DATA:-~/.teacherbuddy}
       - TEACHER_BIND_HOST=0.0.0.0
       - TEACHER_PORT=${TEACHER_PORT:-8088}
       - TEACHER_LOG_LEVEL=${TEACHER_LOG_LEVEL:-info}
@@ -58,6 +59,7 @@ services:
       - TEACHER_ADMIN_USERNAME=${TEACHER_ADMIN_USERNAME:-admin}
       - TEACHER_ADMIN_DISPLAY_NAME=${TEACHER_ADMIN_DISPLAY_NAME:-Admin}
       - TEACHER_DATABASE_URL=${TEACHER_DATABASE_URL:-}
+      - TEACHER_DATABASE_DATA=${TEACHER_DATABASE_DATA:-}
       - TEACHER_DATABASE_DRIVER=${TEACHER_DATABASE_DRIVER:-}
       - TEACHER_DATABASE_SQLITE_PATH=${TEACHER_DATABASE_SQLITE_PATH:-}
       - TEACHER_DATABASE_HOST=${TEACHER_DATABASE_HOST:-}
