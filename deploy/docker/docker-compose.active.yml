@@ -18,7 +18,7 @@ services:
     container_name: teacherbuddy-postgres
     restart: unless-stopped
     ports:
-      - "${TEACHER_PORT}:5432"
+      - 5432:5432
     environment:
       TEACHER_DATABASE_URL: ${TEACHER_DATABASE_URL:-}
       TEACHER_DATABASE_HOST: ${TEACHER_DATABASE_HOST:-}
@@ -46,7 +46,7 @@ services:
     # Xvnc needs more than Docker's default 64MB /dev/shm after the user enables the desktop.
     shm_size: "1gb"
     ports:
-      - "${TEACHER_PORT:-8088}:${TEACHER_PORT:-8088}"
+      - "8088:8088"
     volumes:
       - ${TEACHER_DATA:-~/.teacherbuddy}:/data/.teacherbuddy
     environment:
@@ -73,3 +73,4 @@ services:
       - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
       - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
       - LANGFUSE_BASE_URL=${LANGFUSE_BASE_URL:-}
+
