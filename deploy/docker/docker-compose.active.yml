@@ -1,6 +1,8 @@
 # =============================================================================
 # Teacherbuddy — Docker Compose（国内镜像）
 #
+# 不在本地构建。官方 GHCR（ghcr.io/tencentcloud/octop）拉取失败时用本文件，
+# 镜像来自南京大学 GHCR 源：ghcr.nju.edu.cn/tencentcloud/octop:latest
 #
 # 用法（在仓库根目录执行）:
 #   docker compose -f docker/docker-compose.cn.yml up -d
@@ -20,13 +22,13 @@ services:
     ports:
       - "5432:5432"
     environment:
-      TEACHER_DATABASE_URL: ${TEACHER_DATABASE_URL:-}
-      TEACHER_DATABASE_HOST: ${TEACHER_DATABASE_HOST:-}
-      POSTGRES_USER: ${TEACHER_DATABASE_USER:-teacherbuddy}
-      POSTGRES_PASSWORD: ${TEACHER_DATABASE_PASSWORD:-teacherbuddy}
-      POSTGRES_DB: ${TEACHER_DATABASE_NAME:-teacherbuddy}
+      OCTOP_DATABASE_URL: ${OCTOP_DATABASE_URL:-}
+      OCTOP_DATABASE_HOST: ${OCTOP_DATABASE_HOST:-}
+      POSTGRES_USER: ${OCTOP_DATABASE_USER:-octop}
+      POSTGRES_PASSWORD: ${OCTOP_DATABASE_PASSWORD:-octop}
+      POSTGRES_DB: ${OCTOP_DATABASE_NAME:-octop}
     volumes:
-      - ${TEACHER_DATABASE_DATA}:/var/lib/postgresql/data
+      - ${OCTOP_DATA}:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
@@ -48,29 +50,26 @@ services:
     ports:
       - "8088:8088"
     volumes:
-      - ${TEACHER_DATA:-~/.teacherbuddy}:/data/.teacherbuddy
+      - ${OCTOP_DATA:-~/.octop}:/data/.octop
     environment:
       - HOME=/data
-      - TEACHER_DATA=${TEACHER_DATA:-~/.teacherbuddy}
-      - TEACHER_BIND_HOST=0.0.0.0
-      - TEACHER_PORT=${TEACHER_PORT:-8088}
-      - TEACHER_LOG_LEVEL=${TEACHER_LOG_LEVEL:-info}
-      - TEACHER_DEFAULT_PASSWORD=${TEACHER_DEFAULT_PASSWORD:-}
-      - TEACHER_ADMIN_USERNAME=${TEACHER_ADMIN_USERNAME:-admin}
-      - TEACHER_ADMIN_DISPLAY_NAME=${TEACHER_ADMIN_DISPLAY_NAME:-Admin}
-      - TEACHER_DATABASE_URL=${TEACHER_DATABASE_URL:-}
-      - TEACHER_DATABASE_DATA=${TEACHER_DATABASE_DATA:-}
-      - TEACHER_DATABASE_DRIVER=${TEACHER_DATABASE_DRIVER:-}
-      - TEACHER_DATABASE_SQLITE_PATH=${TEACHER_DATABASE_SQLITE_PATH:-}
-      - TEACHER_DATABASE_HOST=${TEACHER_DATABASE_HOST:-}
-      - TEACHER_DATABASE_PORT=${TEACHER_DATABASE_PORT:-}
-      - TEACHER_DATABASE_NAME=${TEACHER_DATABASE_NAME:-}
-      - TEACHER_DATABASE_USER=${TEACHER_DATABASE_USER:-}
-      - TEACHER_DATABASE_PASSWORD=${TEACHER_DATABASE_PASSWORD:-}
+      - OCTOP_BIND_HOST=0.0.0.0
+      - OCTOP_PORT=${OCTOP_PORT:-8088}
+      - OCTOP_LOG_LEVEL=${OCTOP_LOG_LEVEL:-info}
+      - OCTOP_DEFAULT_PASSWORD=${OCTOP_DEFAULT_PASSWORD:-}
+      - OCTOP_ADMIN_USERNAME=${OCTOP_ADMIN_USERNAME:-admin}
+      - OCTOP_ADMIN_DISPLAY_NAME=${OCTOP_ADMIN_DISPLAY_NAME:-Admin}
+      - OCTOP_DATABASE_URL=${OCTOP_DATABASE_URL:-}
+      - OCTOP_DATABASE_DRIVER=${OCTOP_DATABASE_DRIVER:-}
+      - OCTOP_DATABASE_SQLITE_PATH=${OCTOP_DATABASE_SQLITE_PATH:-}
+      - OCTOP_DATABASE_HOST=${OCTOP_DATABASE_HOST:-}
+      - OCTOP_DATABASE_PORT=${OCTOP_DATABASE_PORT:-}
+      - OCTOP_DATABASE_NAME=${OCTOP_DATABASE_NAME:-}
+      - OCTOP_DATABASE_USER=${OCTOP_DATABASE_USER:-}
+      - OCTOP_DATABASE_PASSWORD=${OCTOP_DATABASE_PASSWORD:-}
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
       - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
       - LANGFUSE_TRACING_ENABLED=${LANGFUSE_TRACING_ENABLED:-true}
       - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
       - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
       - LANGFUSE_BASE_URL=${LANGFUSE_BASE_URL:-}
-
