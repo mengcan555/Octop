@@ -574,7 +574,7 @@ export default function RemoteBrowserPage({
       title: t("remoteBrowser.uninstallTitle", "卸载内置浏览器"),
       content: t(
         "remoteBrowser.uninstallConfirm",
-        "将关闭当前浏览器窗口，并卸载 Octop 自动安装的浏览器。你电脑上已有的 Chrome 等浏览器不受影响。",
+        "将关闭当前浏览器窗口，并卸载 TeacherBuddy 自动安装的浏览器。你电脑上已有的 Chrome 等浏览器不受影响。",
       ),
       okText: t("remoteBrowser.uninstall", "卸载"),
       okButtonProps: { danger: true },
@@ -979,7 +979,7 @@ export default function RemoteBrowserPage({
             >
               {t(
                 "common.askOctopHint",
-                "若安装失败，可复制下方错误信息发给 Octop 排查。",
+                "若安装失败，可复制下方错误信息发给 TeacherBuddy 排查。",
               )}
             </div>
           </div>
@@ -1045,7 +1045,7 @@ export default function RemoteBrowserPage({
             ? t("remoteBrowser.enableHint")
             : t(
                 "remoteBrowser.notInstalledHint",
-                "Octop 需要浏览器才能帮你自动打开网页、填写表单和截图。点击下方按钮即可自动安装，无需手动配置。",
+                "TeacherBuddy 需要浏览器才能帮你自动打开网页、填写表单和截图。点击下方按钮即可自动安装，无需手动配置。",
               )
         }
         style={{ padding: "8px 0" }}

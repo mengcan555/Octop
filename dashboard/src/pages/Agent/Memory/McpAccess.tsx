@@ -362,7 +362,7 @@ export default function McpAccess() {
     [
       t(
         "memory.mcp.codexPromptIntro",
-        "请帮我在本机为 Codex 接入 Octop Memory，使用 MCP 地址 {{endpoint}}。",
+        "请帮我在本机为 Codex 接入 TeacherBuddy Memory，使用 MCP 地址 {{endpoint}}。",
         { endpoint: mcpEndpoint(token.mcp_url) },
       ),
       syncWheel
