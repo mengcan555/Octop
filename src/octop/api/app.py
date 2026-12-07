@@ -145,6 +145,10 @@ def build_app(server: OctopServer) -> FastAPI:
     install_bridge_proxy(app, server)
     install_jwt_auth(app, server)
     install_setup_lockdown(app, server)
+    from octop.api.middleware.access_cookie import install as install_access_cookie
+
+    # Outermost so it sees login JSON and sliding-renew headers after auth.
+    install_access_cookie(app)
 
     if server.app_runtime is not None and server.app_runtime.bridge_manager is not None:
         from octop.api.bridge_peer import prepare_peer_dashboard_turn
