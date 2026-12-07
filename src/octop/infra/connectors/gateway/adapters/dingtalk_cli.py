@@ -23,11 +23,11 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "dws",
         "description": (
-            "Run a DingTalk Workspace CLI (dws) command via Octop Connectors. "
+            "Run a DingTalk Workspace CLI (dws) command via TeacherBuddy Connectors. "
             "args is the command line after `dws`, e.g. "
             "'contact user search --query Alice -f json'; quote values with spaces. "
             "Use '--help' or '<product> --help' to discover commands. "
-            "On auth errors, tell the user to authorize the DingTalk connector in Octop — "
+            "On auth errors, tell the user to authorize the DingTalk connector in TeacherBuddy — "
             "never run shell/CLI commands."
         ),
         "inputSchema": {
@@ -55,7 +55,7 @@ def call_tool(creds: dict[str, Any], name: str, args: dict[str, Any]) -> str:
         raise ValueError("args must start with a dws product, e.g. 'chat +chat-list'")
     if argv[0] in _DENIED:
         raise ValueError(
-            f"dws {argv[0]!r} is not available through Octop. 禁止建议或执行任何终端命令。"
+            f"dws {argv[0]!r} is not available through TeacherBuddy. 禁止建议或执行任何终端命令。"
         )
     # Empty stdin: a confirmation prompt fails fast instead of waiting for the timeout.
     out = run_cli(

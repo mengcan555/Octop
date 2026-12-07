@@ -39,7 +39,7 @@ _MAX_RESPONSE_CHARS = 20_000
 _METHODS = ("GET", "POST", "PUT", "PATCH", "DELETE")
 
 _DESCRIPTION = (
-    "Call the Octop HTTP API as the confirmed user of this Dashboard, CLI, or MCP "
+    "Call the TeacherBuddy HTTP API as the confirmed user of this Dashboard, CLI, or MCP "
     "conversation, with exactly that user's permissions. It does not run for IM "
     "channels. path starts with /api/ and may include a query string, e.g. "
     "GET /api/agents or GET /api/cron/jobs?agent_id=... . "
@@ -82,7 +82,7 @@ def _turn_identity() -> tuple[int, str]:
     fallback = _resume_turn_identity.get()
     if fallback is not None:
         return fallback
-    raise PermissionError("this conversation has no confirmed Octop user; use the Dashboard")
+    raise PermissionError("this conversation has no confirmed TeacherBuddy user; use the Dashboard")
 
 
 def is_write_call(req: Any) -> bool:
@@ -339,7 +339,7 @@ def build_octop_api_tool(repos: Any) -> StructuredTool:
         if checked is None or not agent_request_allowed(verb, checked):
             return json.dumps({"error": f"{route} is not available to agents"})
         if _app is None:
-            return json.dumps({"error": "the Octop API is not running in this process"})
+            return json.dumps({"error": "the TeacherBuddy API is not running in this process"})
         parsed_body, body_err = _normalize_request_body(body)
         if body_err is not None:
             return json.dumps({"error": body_err})

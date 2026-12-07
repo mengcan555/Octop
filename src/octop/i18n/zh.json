@@ -1,11 +1,11 @@
 {
   "cls_cli": {
-    "environment_incomplete": "请检查 Octop 服务环境中的地域、Trace Topic ID、接入类型和腾讯云凭证。",
+    "environment_incomplete": "请检查 TeacherBuddy 服务环境中的地域、Trace Topic ID、接入类型和腾讯云凭证。",
     "saved_incomplete": "请先用 octop cls configure 补全 CLS 配置，再测试连接。",
-    "token_required": "请通过 OCTOP_ACCESS_TOKEN 提供具有可观测权限的 Octop 访问令牌。",
-    "token": "Octop 访问令牌",
-    "connection": "无法连接 Octop 服务（{reason}）。",
-    "invalid_response": "Octop 服务返回了无效的 JSON 响应。",
+    "token_required": "请通过 OCTOP_ACCESS_TOKEN 提供具有可观测权限的 TeacherBuddy 访问令牌。",
+    "token": "TeacherBuddy 访问令牌",
+    "connection": "无法连接 TeacherBuddy 服务（{reason}）。",
+    "invalid_response": "TeacherBuddy 服务返回了无效的 JSON 响应。",
     "unchecked": "未验证",
     "yes": "是",
     "no": "否",
@@ -29,7 +29,7 @@
     "otlp_ok": "上报端点接受探测",
     "error": "错误",
     "pair_required": "请同时设置 TENCENTCLOUD_SECRET_ID 和 TENCENTCLOUD_SECRET_KEY，或交互输入凭证。",
-    "sts": "STS 临时凭证请配置在 Octop 服务环境中，并设置 TENCENTCLOUD_TOKEN。持久化配置需要长期密钥。",
+    "sts": "STS 临时凭证请配置在 TeacherBuddy 服务环境中，并设置 TENCENTCLOUD_TOKEN。持久化配置需要长期密钥。",
     "replace_keys": "替换已保存的腾讯云凭证（{masked}）？",
     "no_apps": "该地域没有带 Trace Topic 的应用，可通过 --topic-id 直接绑定。",
     "select_app": "选择应用序号",
@@ -719,7 +719,7 @@
     "cronjob_delete": "删除定时任务",
     "cronjob_run_now": "立即执行定时任务",
     "search_knowledge": "检索知识库",
-    "octop_api": "调用 Octop API",
+    "octop_api": "调用 TeacherBuddy API",
     "agent_list": "列出专家",
     "ask_agent": "咨询专家",
     "call_agent": "调用专家",
@@ -1087,9 +1087,9 @@
     "member_file_mounts": "以下目录只读，仍是你自己的技能和子代理目录。请按这些路径原样读取：\n{paths}"
   },
   "bridge": {
-    "inbound_display_name": "{name} 的 Octop",
+    "inbound_display_name": "{name} 的 TeacherBuddy",
     "inbound_default_notes": "由对端发起。本侧只能改显示名、图标和描述。对话记录在专家所在侧。",
-    "local_directory_relative": "本地目录必须是这台 Octop 上的绝对路径。",
+    "local_directory_relative": "本地目录必须是这台 TeacherBuddy 上的绝对路径。",
     "local_directory_missing": "本地目录不存在，或不是一个文件夹。",
     "local_file_target": "本次文件读写使用用户指定的本地目录 {directory}。这个目录在发起对话的那台 TeacherBuddy 上，不在你自己的工作区里。前面如果写了别的工作目录，本轮以这个目录为准。ls、read_file、write_file、edit_file、glob、grep、delete 和 send_file_to_user 都作用在这个目录，相对路径从这里解析。技能、记忆和连接器仍是你自己的。",
     "local_file_target_managed": "这一轮的文件和命令只用 MCP 服务器 TeacherBuddy-team-workspace，目录是 {directory}，在发起对话的那台 TeacherBuddy 上。前面如果写了别的工作目录，本轮以这个目录为准。相对路径从这里解析。运行器自带的写文件和 shell 会被拒绝；如果仍执行了，那是运行器自己的工作区，不算这个目录。技能、记忆和连接器仍是你自己的。"

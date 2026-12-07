@@ -389,10 +389,12 @@ export default function AvatarDropdown({
         <span>{t("account.settings")}</span>
       </button>
 
-      <button type="button" className={styles.menuItem} onClick={openSecurity}>
-        <ShieldCheck size={16} strokeWidth={1.8} />
-        <span>{t("account.security")}</span>
-      </button>
+      {role === "admin" ? (
+        <button type="button" className={styles.menuItem} onClick={openSecurity}>
+          <ShieldCheck size={16} strokeWidth={1.8} />
+          <span>{t("account.security")}</span>
+        </button>
+      ) : null}
 
       {userCan(user, "update") && (
         <button
@@ -408,16 +410,20 @@ export default function AvatarDropdown({
         </button>
       )}
 
-      <Divider className={styles.menuDivider} />
+      {role === "admin" ? (
+        <>
+          <Divider className={styles.menuDivider} />
 
-      <button
-        type="button"
-        className={cx(styles.menuItem, styles.menuItemDanger)}
-        onClick={() => void handleLogout()}
-      >
-        <LogOut size={16} strokeWidth={1.8} />
-        <span>{t("auth.logout")}</span>
-      </button>
+          <button
+            type="button"
+            className={cx(styles.menuItem, styles.menuItemDanger)}
+            onClick={() => void handleLogout()}
+          >
+            <LogOut size={16} strokeWidth={1.8} />
+            <span>{t("auth.logout")}</span>
+          </button>
+        </>
+      ) : null}
     </div>
   );
 

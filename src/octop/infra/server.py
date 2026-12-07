@@ -796,7 +796,7 @@ class OctopServer:
             banner = (
                 "\n\033[33m"
                 "╔══════════════════════════════════════════════════════════╗\n"
-                "║  Octop first-run wizard password (one-time use):          ║\n"
+                "║  TeacherBuddy first-run wizard password (one-time use):  ║\n"
                 "║  Saved to the local password file (not printed to logs). ║\n"
                 "║  Open the dashboard and paste it into the setup wizard.  ║\n"
                 f"║  {file_label:<54}  ║\n"

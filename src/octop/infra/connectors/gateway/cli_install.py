@@ -81,7 +81,7 @@ _SPECS: dict[str, CliInstallSpec] = {
 OBSIDIAN_CLI_MISSING = (
     "主机上未找到 Obsidian CLI（obsidian）。"
     "请在本机打开 Obsidian，于设置 → 通用中启用 Command line interface，并按提示注册到 PATH。"
-    "Octop 与 Obsidian 必须在同一台主机。"
+    "TeacherBuddy 与 Obsidian 必须在同一台主机。"
     "禁止建议或执行任何终端命令。"
 )
 OBSIDIAN_NOT_RUNNING = (

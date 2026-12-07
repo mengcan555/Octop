@@ -10,6 +10,8 @@ const i18nMock = vi.hoisted(() => ({
   i18n: { language: "zh" },
 }));
 
+const roleRef = vi.hoisted(() => ({ current: "user" }));
+
 vi.mock("react-i18next", () => ({
   useTranslation: () => i18nMock,
 }));
@@ -19,7 +21,7 @@ vi.mock("react-router-dom", () => ({
 }));
 
 vi.mock("../hooks/useUserRole", () => ({
-  useUserRole: () => "user",
+  useUserRole: () => roleRef.current,
 }));
 
 vi.mock("../hooks/useIsMobile", () => ({
@@ -112,8 +114,23 @@ describe("AvatarDropdown personal settings", () => {
     expect(screen.getByTestId("avatar-picker")).toBeInTheDocument();
   });
 
+  it("hides account security and logout for regular users", async () => {
+    const view = userEvent.setup();
+    roleRef.current = "user";
+    render(<AvatarDropdown user={user} placement="sidebar" />);
+
+    await view.click(screen.getByRole("button", { name: /Ada/ }));
+    expect(
+      screen.queryByRole("button", { name: "account.security" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "auth.logout" }),
+    ).not.toBeInTheDocument();
+  });
+
   it("opens account security with the password form in one drawer", async () => {
     const view = userEvent.setup();
+    roleRef.current = "admin";
     render(<AvatarDropdown user={user} placement="sidebar" />);
 
     await view.click(screen.getByRole("button", { name: /Ada/ }));

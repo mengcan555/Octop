@@ -28,7 +28,7 @@ def _server_version() -> str:
 TOOLS: list[dict[str, Any]] = [
     {
         "name": "list_octop_experts",
-        "description": "List Octop experts that the authenticated user can call.",
+        "description": "List TeacherBuddy experts that the authenticated user can call.",
         "inputSchema": {"type": "object", "properties": {}, "additionalProperties": False},
     },
     {

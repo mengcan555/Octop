@@ -269,7 +269,7 @@ describe("<McpAccess />", () => {
     });
     await user.click(screen.getByRole("button", { name: "刷新终端状态" }));
     expect(
-      await screen.findByText(/最近运行方式：Octop 委托复核/),
+      await screen.findByText(/最近运行方式：TeacherBuddy 委托复核/),
     ).toBeVisible();
     expect(screen.getByText("等待终端确认")).toBeVisible();
     api.getCodexStatus.mockResolvedValue({
