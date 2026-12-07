@@ -1,14 +1,6 @@
 # =============================================================================
 # Teacherbuddy — Docker Compose（国内镜像）
 #
-# 不在本地构建。官方 GHCR（ghcr.io/tencentcloud/octop）拉取失败时用本文件，
-# 镜像来自南京大学 GHCR 源：ghcr.nju.edu.cn/tencentcloud/octop:latest
-#
-# 用法（在仓库根目录执行）:
-#   docker compose -f docker/docker-compose.cn.yml up -d
-#   TEACHER_PORT=9090 docker compose -f docker/docker-compose.cn.yml up -d
-#   TEACHER_DEFAULT_PASSWORD=<your-strong-password> docker compose -f docker/docker-compose.cn.yml up -d
-#
 # 环境变量与 docker-compose.yml 相同。docker/.env 仅用于 Compose 插值；
 # 变量必须列在下方 environment 才会进入容器。
 # =============================================================================
@@ -38,7 +30,7 @@ services:
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile_active
-    image: 172.18.190.33:8000/agent/teacherbuddy:latest
+    image: 172.18.190.33:8000/agent/teacherbuddy:20261207
     container_name: teacherbuddy
     restart: unless-stopped
     ulimits:
