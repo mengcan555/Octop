@@ -14,13 +14,13 @@ services:
     ports:
       - "5432:5432"
     environment:
-      OCTOP_DATABASE_URL: ${OCTOP_DATABASE_URL:-}
-      OCTOP_DATABASE_HOST: ${OCTOP_DATABASE_HOST:-}
-      POSTGRES_USER: ${OCTOP_DATABASE_USER:-octop}
-      POSTGRES_PASSWORD: ${OCTOP_DATABASE_PASSWORD:-octop}
-      POSTGRES_DB: ${OCTOP_DATABASE_NAME:-octop}
+      OCTOP_DATABASE_URL: ${TeacherBuddy_DATABASE_URL:-}
+      OCTOP_DATABASE_HOST: ${TeacherBuddy_DATABASE_HOST:-}
+      POSTGRES_USER: ${TeacherBuddy_DATABASE_USER:-TeacherBuddy}
+      POSTGRES_PASSWORD: ${TeacherBuddy_DATABASE_PASSWORD:-TeacherBuddy}
+      POSTGRES_DB: ${TeacherBuddy_DATABASE_NAME:-TeacherBuddy}
     volumes:
-      - ${OCTOP_DATA}:/var/lib/postgresql/data
+      - ${TeacherBuddy_DATA}:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
