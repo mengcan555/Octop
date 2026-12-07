@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { clearAuthToken, getAuthToken } from "../api/request";
+import { clearAuthToken } from "../api/request";
 import { authApi, type OctopUser } from "../api/modules/auth";
 import { applyUserLocale } from "../utils/locale";
 import { isNetworkFetchError } from "../utils/networkError";
@@ -15,13 +15,14 @@ interface AuthGuardProps {
 
 /**
  * Gate every protected route on (a) the initial admin existing and
- * (b) a valid JWT in localStorage. Octop always requires auth — there is
- * no "password protection disabled" mode like finnie had.
+ * (b) a session the API accepts. The access JWT lives in the HttpOnly
+ * cookie ``octop_access_token``, so this gate always asks ``/auth/me``
+ * instead of looking in sessionStorage.
  *
- * Always wait for ``/api/setup/status`` (and ``/auth/me`` when a token
- * exists) before mounting children. Optimistic shell render with a stale
- * token would fire ``/api/agents`` / capabilities / update probes and get
- * 503'd by setup lockdown on first boot.
+ * Always wait for ``/api/setup/status`` and ``/auth/me`` before mounting
+ * children. Optimistic shell render with a stale session would fire
+ * ``/api/agents`` / capabilities / update probes and get 503'd by setup
+ * lockdown on first boot.
  *
  * When unauthenticated we must NOT render children: MainLayout / AgentProvider
  * would fire authenticated APIs, trip the 401 interceptor, and race the
@@ -67,21 +68,8 @@ export default function AuthGuard({ children }: AuthGuardProps) {
           return;
         }
 
-        // Setup done. Need a token.
-        const token = getAuthToken();
-        if (!token) {
-          if (!cancelled) {
-            setAuthed(false);
-            // Stay on the spinner until navigation away completes — do not
-            // flip ``checking`` off or children would mount and 401→/login.
-            navigateRef.current("/login", { replace: true });
-          }
-          return;
-        }
-
-        // Validate the token by hitting /auth/me. On 401 the request.ts
-        // interceptor already kicks the user back to /login, so we just
-        // need to swallow the throw here.
+        // Setup done. The access cookie is HttpOnly, so /auth/me is the check.
+        // A 401 here means there is no session; send the user to /login.
         try {
           const me = await authApi.me();
           await applyUserLocale(me.locale);

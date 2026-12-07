@@ -79,6 +79,37 @@ async def test_middleware_blocks_unauthenticated_api(client) -> None:
     assert r.json()["error"]["code"] == "MISSING_CREDENTIALS"
 
 
+async def test_dashboard_cookie_authenticates_without_bearer(client) -> None:
+    c, _srv, home = client
+    await bootstrap_admin(c, home)
+    c.cookies.clear()
+    logged_in = await c.post(
+        "/api/auth/login",
+        json={"username": "admin", "password": "TestPass12"},
+        headers={"X-Octop-Use-Cookie": "1", "X-Octop-Remember": "1"},
+    )
+    assert logged_in.status_code == 200
+    assert logged_in.cookies.get("octop_access_token")
+    me = await c.get("/api/auth/me")
+    assert me.status_code == 200
+    assert me.json()["username"] == "admin"
+    signed_out = await c.post("/api/auth/logout")
+    assert signed_out.status_code == 204
+    assert c.cookies.get("octop_access_token") in (None, "")
+
+
+async def test_login_without_cookie_header_does_not_set_cookie(client) -> None:
+    c, _srv, home = client
+    await bootstrap_admin(c, home)
+    c.cookies.clear()
+    logged_in = await c.post(
+        "/api/auth/login",
+        json={"username": "admin", "password": "TestPass12"},
+    )
+    assert logged_in.status_code == 200
+    assert logged_in.cookies.get("octop_access_token") is None
+
+
 async def test_middleware_allows_login_without_token(client) -> None:
     c, _srv, home = client
     await bootstrap_admin(c, home)
