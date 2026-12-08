@@ -11,11 +11,17 @@ def supplements_dir() -> Path:
     return Path(__file__).resolve().parent
 
 
+# 跳过安装的 skill slug 列表
+_SKIP_SUPPLEMENTS = {"octop-assistant"}
+
+
 def supplement_paths() -> list[Path]:
     """Packaged ``SKILL.md`` files, in skill-slug order."""
     skills: list[Path] = []
     for path in sorted(supplements_dir().iterdir()):
         if path.name.startswith((".", "__")) or not path.is_dir():
+            continue
+        if path.name in _SKIP_SUPPLEMENTS:
             continue
         skill = path / "SKILL.md"
         if skill.is_file():
