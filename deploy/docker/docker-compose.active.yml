@@ -30,7 +30,7 @@ services:
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile_active
-    image: 172.18.190.33:8000/agent/teacherbuddy:20261207
+    image: 172.18.190.33:8000/agent/teacherbuddy:20261208.1
     container_name: teacherbuddy
     restart: unless-stopped
     ulimits:
