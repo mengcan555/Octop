@@ -2188,7 +2188,7 @@
     "cronjob_delete": "Delete cron job",
     "cronjob_run_now": "Run cron job now",
     "search_knowledge": "Search knowledge base",
-    "octop_api": "Call Octop API",
+    "octop_api": "Call TeacherBuddy API",
     "agent_list": "List experts",
     "ask_agent": "Ask expert",
     "call_agent": "Call expert",
@@ -3426,7 +3426,7 @@
       "vsPrevPeriod": "vs previous period",
       "avgCallsPerRow": "Avg {{avg}} model calls / record",
       "exportTruncatedNotice": "Export capped at the latest {{exported}} of {{total}} rows. Narrow the date range for complete detail.",
-      "disclaimer": "Figures combine Octop usage ledger and trajectory logs; deleted experts and users retain snapshot history.",
+      "disclaimer": "Figures combine TeacherBuddy usage ledger and trajectory logs; deleted experts and users retain snapshot history.",
       "tabs": {
         "overview": "Overview",
         "requests": "Requests",
@@ -4534,7 +4534,7 @@
       "tabOutbound": "Started by me",
       "tabInbound": "Peer-initiated",
       "emptyOutboundTitle": "No outbound connections yet",
-      "emptyOutboundDesc": "Connections you open from this Octop to another instance appear here.",
+      "emptyOutboundDesc": "Connections you open from this TeacherBuddy to another instance appear here.",
       "emptyInboundTitle": "No peer-initiated connections yet",
       "emptyInboundDesc": "Connections the peer opens to this instance appear here.",
       "inboundTag": "Peer-initiated",
@@ -4563,7 +4563,7 @@
       "emptyGuideStepChat": "How to chat",
       "emptyGuideStepChatDetail": "After it connects, remote experts and teams show up under Cloud in the chat sidebar. The Experts tab also lists remote experts, and the Teams tab lists remote teams.",
       "drawerHint": "The display name is used for chat group switching and must be unique. Probe first to verify the account; Save & connect only persists after login and the cloud-collab handshake succeed — a failure will not keep the name.",
-      "directionHint": "Initiate from the side that can reach the other. Typically a LAN or laptop connects out to a public/cloud Octop. Probe only checks the account; the handshake must also succeed before the row is saved.",
+      "directionHint": "Initiate from the side that can reach the other. Typically a LAN or laptop connects out to a public/cloud TeacherBuddy. Probe only checks the account; the handshake must also succeed before the row is saved.",
       "sectionIdentity": "Display",
       "sectionRemote": "Peer account",
       "probe": "Probe",
@@ -4926,7 +4926,7 @@
     "activeHoursStart": "Care hours · start",
     "activeHoursStartRequired": "Select a start time",
     "schedule": "Hours and frequency",
-    "episodeBannerText": "Octop picks a good moment from your episodes to send a caring message. See which entries are referenced in \"Episodes\".",
+    "episodeBannerText": "TeacherBuddy picks a good moment from your episodes to send a caring message. See which entries are referenced in \"Episodes\".",
     "intervalOrderError": "Minimum interval cannot exceed maximum interval",
     "maxIntervalHours": "Max interval (hours)",
     "maxIntervalRequired": "Enter the maximum interval",
@@ -5287,7 +5287,7 @@
   },
   "memory": {
     "care": {
-      "when": "Octop reaches out during care hours, once the conversation is quiet.",
+      "when": "TeacherBuddy reaches out during care hours, once the conversation is quiet.",
       "window": "Care hours",
       "intensity": "Intensity {{count}}"
     },
@@ -5893,7 +5893,7 @@
     },
     "episodes": {
       "empty": "No journal entries yet",
-      "disclaimer": "This diary keeps the emotions and little stories from your time with Octop. It is not quoted in regular chats — it only helps Octop care for you better and feeds the weekly / monthly recaps."
+      "disclaimer": "This diary keeps the emotions and little stories from your time with TeacherBuddy. It is not quoted in regular chats — it only helps TeacherBuddy care for you better and feeds the weekly / monthly recaps."
     },
     "importance": {
       "high": "Very important",

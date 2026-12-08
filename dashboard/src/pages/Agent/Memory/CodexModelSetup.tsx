@@ -164,7 +164,7 @@ export default function CodexModelSetup({
       ? t("memory.mcp.modeCodex", "Codex 会话复核")
       : mode === "server"
       ? t("memory.mcp.modeServer", "Memory 服务端提取")
-      : t("memory.mcp.modeOctop", "Octop 委托复核");
+      : t("memory.mcp.modeOctop", "TeacherBuddy 委托复核");
   const title = t("memory.mcp.codexPromptLabel", "Codex 接入提示词");
   const text =
     view === "model" || busy || loadError ? "" : prompt(token, choice);
@@ -204,7 +204,7 @@ export default function CodexModelSetup({
               ...(models.length
                 ? [
                     {
-                      label: t("memory.mcp.octopModels", "Octop 模型"),
+                      label: t("memory.mcp.octopModels", "TeacherBuddy 模型"),
                       options: models,
                     },
                   ]

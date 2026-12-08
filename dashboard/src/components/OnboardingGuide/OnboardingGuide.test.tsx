@@ -60,7 +60,6 @@ describe("OnboardingGuide", () => {
       .map((li) => li.textContent);
     expect(concepts).toEqual([
       "onboarding.steps.chat.title",
-      "onboarding.steps.models.title",
       "onboarding.steps.knowledgeBases.title",
     ]);
   });
@@ -75,18 +74,11 @@ describe("OnboardingGuide", () => {
     expect(screen.getByText("onboarding.steps.chat.body")).toBeInTheDocument();
 
     await user.click(button("onboarding.next"));
-    expect(location()).toBe("/chat");
-    expect(
-      screen.getByText("onboarding.steps.models.bodyMember"),
-    ).toBeInTheDocument();
-    expect(kbNav).not.toHaveAttribute("data-onboarding-active");
-
-    await user.click(button("onboarding.next"));
     expect(location()).toBe("/knowledge-bases");
     expect(kbNav).toHaveAttribute("data-onboarding-active");
     expect(screen.getByRole("progressbar")).toHaveAttribute(
       "aria-valuenow",
-      "3",
+      "2",
     );
 
     await user.click(button("onboarding.back"));
@@ -99,7 +91,6 @@ describe("OnboardingGuide", () => {
     const onClose = renderGuide();
 
     await user.click(button("onboarding.start"));
-    await user.click(button("onboarding.next"));
     await user.click(button("onboarding.next"));
     await user.click(button("onboarding.finish"));
 
@@ -120,16 +111,11 @@ describe("OnboardingGuide", () => {
     act(() => {
       fireEvent.keyDown(window, { key: "ArrowRight" });
     });
-    act(() => {
-      fireEvent.keyDown(window, { key: "ArrowRight" });
-    });
     expect(location()).toBe("/knowledge-bases");
     act(() => {
       fireEvent.keyDown(window, { key: "ArrowLeft" });
     });
-    expect(
-      screen.getByText("onboarding.steps.models.bodyMember"),
-    ).toBeInTheDocument();
+    expect(screen.getByText("onboarding.steps.chat.body")).toBeInTheDocument();
 
     act(() => {
       fireEvent.keyDown(window, { key: "Escape" });

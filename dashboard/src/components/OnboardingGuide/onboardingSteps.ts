@@ -21,8 +21,8 @@ export interface OnboardingStep {
 /**
  * Tour steps, filtered to the pages this user can open.
  *
- * Model providers are admin-managed; members without the models page still get
- * the step, pointed at the chat input's model picker instead.
+ * A step is omitted when the user cannot open that page. Chat stays, because
+ * it has no separate permission gate.
  */
 export function buildOnboardingSteps(
   user: PermissionHolder | null | undefined,
@@ -38,16 +38,14 @@ export function buildOnboardingSteps(
       variant: "default",
     });
   }
-  steps.push(
-    navAllowed(user, "models")
-      ? {
-          key: "models",
-          path: "/admin/models",
-          navKey: "models",
-          variant: "default",
-        }
-      : { key: "models", path: "/chat", navKey: "chat", variant: "member" },
-  );
+  if (navAllowed(user, "models")) {
+    steps.push({
+      key: "models",
+      path: "/admin/models",
+      navKey: "models",
+      variant: "default",
+    });
+  }
   if (navAllowed(user, "channels")) {
     steps.push({
       key: "channels",

@@ -64,7 +64,7 @@ const INBOUND = {
   connection_id: "inbound-1",
   peer_base_url: "http://127.0.0.1:8088",
   peer_username: "jubaoliang",
-  display_name: "jubaoliang 的 Octop",
+  display_name: "jubaoliang 的 TeacherBuddy",
   notes: null,
   icon_name: null,
   status: "connected",
@@ -108,7 +108,7 @@ describe("<BridgeSettingsPanel /> cards", () => {
     await waitFor(() => expect(api.list).toHaveBeenCalled());
 
     expect(await screen.findByText("demo")).toBeInTheDocument();
-    expect(screen.getByText("jubaoliang 的 Octop")).toBeInTheDocument();
+    expect(screen.getByText("jubaoliang 的 TeacherBuddy")).toBeInTheDocument();
     expect(
       screen.getByText("advancedSettings.bridge.inboundHint"),
     ).toBeInTheDocument();

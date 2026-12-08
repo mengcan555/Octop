@@ -577,7 +577,7 @@ def _agent_prompt(
                 "and confirm `ACP initialize` succeeds over stdio."
             )
         return (
-            f"请在运行 Octop 的这台机器上安装 `{command or label}`（系统：{host}，{plat_name}），"
+            f"请在运行 TeacherBuddy 的这台机器上安装 `{command or label}`（系统：{host}，{plat_name}），"
             "并确认它能通过 stdio 完成 ACP initialize。"
         )
     if en:
@@ -587,7 +587,7 @@ def _agent_prompt(
             "Do not write tokens into the command."
         )
     return (
-        f"请在运行 Octop 的这台机器上安装 {label}（系统：{host}，{plat_name}）。"
+        f"请在运行 TeacherBuddy 的这台机器上安装 {label}（系统：{host}，{plat_name}）。"
         f"使用下面的命令：\n{script}\n"
         "装好后确认当前启动命令能通过 ACP initialize。不要把密钥写进命令。"
     )

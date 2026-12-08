@@ -429,7 +429,7 @@ def _credential_for_space(
             return saved
 
     created = memory_sharing.create_token_in(
-        user_id, space_id, f"Octop expert {row.agent_id}", ["read", "write"]
+        user_id, space_id, f"TeacherBuddy expert {row.agent_id}", ["read", "write"]
     )
     credential = ExpertBinding(
         space_id=space_id,

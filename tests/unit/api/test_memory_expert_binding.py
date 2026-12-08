@@ -72,7 +72,7 @@ async def test_binding_is_reusable_and_keeps_token_out_of_agent_config(setup) ->
         "has_credential": True,
         "can_manage": True,
     }
-    setup.issue.assert_called_once_with(7, "project", "Octop expert alpha", ["read", "write"])
+    setup.issue.assert_called_once_with(7, "project", "TeacherBuddy expert alpha", ["read", "write"])
     stored = setup.repo.get("memory_sharing.expert.alpha")
     assert stored is not None and b"omcp_test_secret" not in stored
     assert "omcp_test_secret" not in setup.row.config_json

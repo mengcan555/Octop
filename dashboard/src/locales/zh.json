@@ -2188,7 +2188,7 @@
     "cronjob_delete": "删除定时任务",
     "cronjob_run_now": "立即执行定时任务",
     "search_knowledge": "检索知识库",
-    "octop_api": "调用 Octop API",
+    "octop_api": "调用 TeacherBuddy API",
     "agent_list": "列出专家",
     "ask_agent": "咨询专家",
     "call_agent": "调用专家",
@@ -3141,7 +3141,7 @@
     "intro_weixin": "配置个人微信通道，用户可通过微信私聊与你的助手实时互动。",
     "intro_dashboard": "本地仪表盘通道，开箱即用；用于后台调试，无需第三方配置。",
     "intro_yuanbao": "配置腾讯元宝通讯通道，将专家能力接入元宝会话场景。",
-    "intro_octopbot": "配置 OctopBot 平台通道，对接腾讯云托管机器人与你的专家。",
+    "intro_octopbot": "配置 TeacherBuddy 平台通道，对接腾讯云托管机器人与你的专家。",
     "intro_xiaoyi": "配置华为小艺（OpenClaw）通道，经 A2A 协议与语音助手互通。",
     "intro_mqtt": "配置 MQTT 通道，将 IoT 设备或机器人消息路由到专家。",
     "intro_telegram": "配置 Telegram Bot 通道，支持私聊与群组消息经 Bot API 接入。",
@@ -3203,7 +3203,7 @@
     "dingtalkQrLoading": "生成二维码中...",
     "dingtalkQrIntro1": "点击按钮生成钉钉应用授权二维码",
     "dingtalkQrIntro2": "使用同一组织账号登录的钉钉 App 扫码并确认",
-    "dingtalkQrIntro3": "Octop 将自动创建并启用钉钉通道",
+    "dingtalkQrIntro3": "TeacherBuddy 将自动创建并启用钉钉通道",
     "dingtalkQrStep1": "打开钉钉",
     "dingtalkQrStep2": "扫描二维码",
     "dingtalkQrStep3": "确认创建应用",
@@ -3426,7 +3426,7 @@
       "vsPrevPeriod": "较上一周期",
       "avgCallsPerRow": "均值 {{avg}} 次模型调用 / 记录",
       "exportTruncatedNotice": "明细已达导出上限，仅导出最近 {{exported}} / {{total}} 条记录；请缩小时间区间以获取完整明细。",
-      "disclaimer": "数据来自 Octop 用量账本与 Trajectory 轨迹日志；删除专家或用户后仍保留历史快照。",
+      "disclaimer": "数据来自 TeacherBuddy 用量账本与 Trajectory 轨迹日志；删除专家或用户后仍保留历史快照。",
       "tabs": {
         "overview": "概览",
         "requests": "请求",
@@ -4534,7 +4534,7 @@
       "tabOutbound": "我发起的",
       "tabInbound": "对端接入",
       "emptyOutboundTitle": "还没有我发起的连接",
-      "emptyOutboundDesc": "从本机主动连到另一台 Octop 的连接会出现在这里。",
+      "emptyOutboundDesc": "从本机主动连到另一台 TeacherBuddy 的连接会出现在这里。",
       "emptyInboundTitle": "还没有对端接入",
       "emptyInboundDesc": "对端主动连到本机时，连接会出现在这里。",
       "inboundTag": "对端接入",
@@ -4926,7 +4926,7 @@
     "activeHoursStart": "关心时段 · 开始",
     "activeHoursStartRequired": "请选择开始时间",
     "schedule": "时段与频率",
-    "episodeBannerText": "Octop 会从你的情绪日记中挑选合适的时机，主动发来一句关心。你可以在「情绪日记」中查看哪些记录会被参考。",
+    "episodeBannerText": "TeacherBuddy 会从你的情绪日记中挑选合适的时机，主动发来一句关心。你可以在「情绪日记」中查看哪些记录会被参考。",
     "intervalOrderError": "最短间隔不能大于最长间隔",
     "maxIntervalHours": "最长间隔（小时）",
     "maxIntervalRequired": "请输入最大间隔",
@@ -5809,7 +5809,7 @@
     "episodeDetail": "情绪日记详情",
     "episodes": {
       "empty": "还没有情绪日记",
-      "disclaimer": "这里记录你与 Octop 相处中的情绪和小故事。它不会用于常规对话引用，只会帮 Octop 更好地关心你，并用于周 / 月小结。"
+      "disclaimer": "这里记录你与 TeacherBuddy 相处中的情绪和小故事。它不会用于常规对话引用，只会帮 TeacherBuddy 更好地关心你，并用于周 / 月小结。"
     },
     "candidates": {
       "promoteOk": "已采纳",

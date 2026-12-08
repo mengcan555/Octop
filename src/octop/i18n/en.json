@@ -1,11 +1,11 @@
 {
   "cls_cli": {
-    "environment_incomplete": "Check the region, Trace Topic ID, access type and Tencent Cloud credentials in the Octop server environment.",
+    "environment_incomplete": "Check the region, Trace Topic ID, access type and Tencent Cloud credentials in the TeacherBuddy server environment.",
     "saved_incomplete": "Complete the saved CLS settings with octop cls configure before testing.",
-    "token_required": "Set OCTOP_ACCESS_TOKEN to an Octop access token with observability permission.",
-    "token": "Octop access token",
-    "connection": "Could not reach the Octop server ({reason}).",
-    "invalid_response": "Expected a JSON object from the Octop server.",
+    "token_required": "Set OCTOP_ACCESS_TOKEN to an TeacherBuddy access token with observability permission.",
+    "token": "TeacherBuddy access token",
+    "connection": "Could not reach the TeacherBuddy server ({reason}).",
+    "invalid_response": "Expected a JSON object from the TeacherBuddy server.",
     "unchecked": "unverified",
     "yes": "yes",
     "no": "no",
@@ -29,7 +29,7 @@
     "otlp_ok": "Trace endpoint accepted probe",
     "error": "Error",
     "pair_required": "Set both TENCENTCLOUD_SECRET_ID and TENCENTCLOUD_SECRET_KEY, or enter the credentials interactively.",
-    "sts": "For STS credentials, configure the Octop server environment including TENCENTCLOUD_TOKEN. Saved CLS settings require a long-lived key pair.",
+    "sts": "For STS credentials, configure the TeacherBuddy server environment including TENCENTCLOUD_TOKEN. Saved CLS settings require a long-lived key pair.",
     "replace_keys": "Replace the saved Tencent Cloud credentials ({masked})?",
     "no_apps": "No applications with a Trace Topic in this region. You can supply --topic-id directly.",
     "select_app": "Choose an application number",
@@ -719,7 +719,7 @@
     "cronjob_delete": "Delete cron job",
     "cronjob_run_now": "Run cron job now",
     "search_knowledge": "Search knowledge base",
-    "octop_api": "Call Octop API",
+    "octop_api": "Call TeacherBuddy API",
     "agent_list": "List experts",
     "ask_agent": "Ask expert",
     "call_agent": "Call expert",
@@ -1087,9 +1087,9 @@
     "member_file_mounts": "These directories are read-only and stay on your own skill and subagent directories. Read them at these exact paths:\n{paths}"
   },
   "bridge": {
-    "inbound_display_name": "{name}'s Octop",
+    "inbound_display_name": "{name}'s TeacherBuddy",
     "inbound_default_notes": "Opened by the peer. You can only change the display name, icon, and description. Chat history stays on the expert’s side.",
-    "local_directory_relative": "The local directory must be an absolute path on this Octop machine.",
+    "local_directory_relative": "The local directory must be an absolute path on this TeacherBuddy machine.",
     "local_directory_missing": "The local directory does not exist, or is not a folder.",
     "local_file_target": "Read and write files in the local directory the user selected: {directory}. That directory is on the TeacherBuddy that started this chat, not in your private workspace. If an earlier instruction names a different working directory, use this one for this turn. ls, read_file, write_file, edit_file, glob, grep, delete, and send_file_to_user all apply there, and relative paths resolve from that directory. Your skills, memory, and connectors stay your own.",
     "local_file_target_managed": "For this turn, use only the file and shell tools on the MCP server TeacherBuddy-team-workspace. Their directory is {directory}, on the TeacherBuddy that started this chat. If an earlier instruction names a different working directory, use this one for this turn. Relative paths resolve from that directory. The runner's own write and shell tools are rejected. If one still runs, it writes the runner workspace, not this directory. Your skills, memory, and connectors stay your own."

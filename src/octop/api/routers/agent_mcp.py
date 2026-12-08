@@ -30,7 +30,7 @@ def _service(server: Any) -> AgentMcpGatewayService:
     )
 
 
-@router.post("/mcp/agents", summary="Call Octop experts through MCP")
+@router.post("/mcp/agents", summary="Call TeacherBuddy experts through MCP")
 async def agent_mcp_post(
     request: Request,
     user: Any = Depends(current_user),

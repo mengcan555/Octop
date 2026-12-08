@@ -143,7 +143,7 @@ async def test_tool_ignores_agent_owner_identity(srv) -> None:
     tool = build_octop_api_tool(srv.services.repos)
     with _turn(user=user_id, agent_id="main"):
         out = json.loads(await tool.ainvoke({"method": "GET", "path": "/api/auth/me"}))
-    assert "no confirmed Octop user" in out["error"]
+    assert "no confirmed TeacherBuddy user" in out["error"]
 
 
 @pytest.mark.asyncio
