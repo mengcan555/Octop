@@ -1,0 +1,69 @@
+# =============================================================================
+# Teacherbuddy — Docker Compose（国内镜像）
+#
+# 环境变量与 docker-compose.yml 相同。docker/.env 仅用于 Compose 插值；
+# 变量必须列在下方 environment 才会进入容器。
+# =============================================================================
+
+services:
+  
+  postgres:
+    image: 172.18.190.33:8000/infra/postgres:15-alpine
+    container_name: teacherbuddy-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      OCTOP_DATABASE_URL: ${TeacherBuddy_DATABASE_URL:-}
+      OCTOP_DATABASE_HOST: ${TeacherBuddy_DATABASE_HOST:-}
+      POSTGRES_USER: ${TeacherBuddy_DATABASE_USER:-TeacherBuddy}
+      POSTGRES_PASSWORD: ${TeacherBuddy_DATABASE_PASSWORD:-TeacherBuddy}
+      POSTGRES_DB: ${TeacherBuddy_DATABASE_NAME:-TeacherBuddy}
+    volumes:
+      - ${TeacherBuddy_DATA}:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  teacherbuddy:
+    build:
+      context: ../..
+      dockerfile: deploy/docker/Dockerfile_active
+    image: 172.18.190.33:8000/agent/teacherbuddy:20261208.1
+    container_name: teacherbuddy
+    restart: unless-stopped
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    # Xvnc needs more than Docker's default 64MB /dev/shm after the user enables the desktop.
+    shm_size: "1gb"
+    ports:
+      - "8088:8088"
+    volumes:
+      - ${TeacherBuddy_DATA:-~/.octop}:/data/.octop
+    environment:
+      - TeacherBuddyEnv=dev
+      - HOME=/data
+      - OCTOP_BIND_HOST=0.0.0.0
+      - OCTOP_PORT=${TeacherBuddy_PORT:-8088}
+      - OCTOP_LOG_LEVEL=${TeacherBuddy_LOG_LEVEL:-info}
+      - OCTOP_DEFAULT_PASSWORD=${TeacherBuddy_DEFAULT_PASSWORD:-}
+      - OCTOP_ADMIN_USERNAME=${TeacherBuddy_ADMIN_USERNAME:-admin}
+      - OCTOP_ADMIN_DISPLAY_NAME=${TeacherBuddy_ADMIN_DISPLAY_NAME:-Admin}
+      - OCTOP_DATABASE_URL=${TeacherBuddy_DATABASE_URL:-}
+      - OCTOP_DATABASE_DRIVER=${TeacherBuddy_DATABASE_DRIVER:-}
+      - OCTOP_DATABASE_SQLITE_PATH=${TeacherBuddy_DATABASE_SQLITE_PATH:-}
+      - OCTOP_DATABASE_HOST=${TeacherBuddy_DATABASE_HOST:-}
+      - OCTOP_DATABASE_PORT=${TeacherBuddy_DATABASE_PORT:-}
+      - OCTOP_DATABASE_NAME=${TeacherBuddy_DATABASE_NAME:-}
+      - OCTOP_DATABASE_USER=${TeacherBuddy_DATABASE_USER:-}
+      - OCTOP_DATABASE_PASSWORD=${TeacherBuddy_DATABASE_PASSWORD:-}
+      - OCTOP_ACCESS_TOKEN_TTL=${TeacherBuddy_ACCESS_TOKEN_TTL:-15552000}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - DASHSCOPE_API_KEY=${DASHSCOPE_API_KEY:-}
+      - LANGFUSE_TRACING_ENABLED=${LANGFUSE_TRACING_ENABLED:-true}
+      - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
+      - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
+      - LANGFUSE_BASE_URL=${LANGFUSE_BASE_URL:-}
