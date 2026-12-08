@@ -127,6 +127,7 @@ class CapabilitiesConfig:
 
 @dataclass(frozen=True)
 class OctopConfig:
+    runtime_env: str = "prd"
     bind_host: str = "127.0.0.1"
     port: int = 8088
     log_level: str = "info"
@@ -638,6 +639,8 @@ def load_config(path: Path) -> OctopConfig:
     merged_db = _apply_database_env(merged_db)
 
     env_host, env_port = env_bind_overrides()
+    if v := os.environ.get("TeacherBuddyEnv"):
+        merged["runtime_env"] = v
     if env_host is not None:
         merged["bind_host"] = env_host
     if env_port is not None:
