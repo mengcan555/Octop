@@ -32,7 +32,7 @@ from typing import Any
 
 from octop.infra.utils.paths import PathLayout
 
-DEFAULT_SYSTEM_FILES_PATH = ".octop"
+DEFAULT_SYSTEM_FILES_PATH = ".teacherbuddy"
 SCOPED_WORKSPACE_DIRNAME = "workspaces"
 
 _WINDOWS_HOST_PATH_RE = re.compile(r"^(?:[A-Za-z]:[/\\]|\\\\|//)")
