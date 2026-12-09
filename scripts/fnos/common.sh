@@ -691,7 +691,7 @@ elif [ ! -f "$APPLIED" ]; then
     octop user passwd "$USER_NAME" --password "$PASSWORD" || true
     : > "$APPLIED"
 fi
-echo "[fnos-boot] 正在启动 Octop，端口 $PORT ..."
+echo "[fnos-boot] 正在启动 TeacherBuddy，端口 $PORT ..."
 exec octop run --host 0.0.0.0 --port "$PORT"
 EOF
     chmod 755 "${data_dir}/fnos-boot.sh" 2>/dev/null || true

@@ -46,7 +46,6 @@ services:
     environment:
       - TeacherBuddyEnv=prd
       - HOME=/data
-      - OCTOP_HOME=/data/.teacherbuddy
       - OCTOP_BIND_HOST=0.0.0.0
       - OCTOP_PORT=${TeacherBuddy_PORT:-8088}
       - OCTOP_LOG_LEVEL=${TeacherBuddy_LOG_LEVEL:-info}
