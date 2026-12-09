@@ -206,7 +206,7 @@ octop_entrypoint_main() {
     octop_warn_small_shm
 
     if [ ! -f "$DB_FILE" ] && [ ! -f "$INIT_MARKER" ]; then
-        echo "[entrypoint] 首次启动，正在初始化 Octop..."
+        echo "[entrypoint] 首次启动，正在初始化 TeacherBuddy..."
         mkdir -p "$OCTOP_HOME"
 
         if [ -n "$default_password" ] && octop_validate_password "$default_password" 2>/dev/null; then
@@ -247,7 +247,7 @@ octop_entrypoint_main() {
     fi
 
     if [ $# -eq 0 ]; then
-        echo "[entrypoint] 正在启动 Octop，端口 $PORT..."
+        echo "[entrypoint] 正在启动 TeacherBuddy，端口 $PORT..."
         exec octop run --host 0.0.0.0 --port "$PORT"
     fi
 
