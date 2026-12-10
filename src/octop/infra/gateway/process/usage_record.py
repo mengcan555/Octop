@@ -328,7 +328,7 @@ def record_turn_usage(
         if agent_name or username:
             kwargs["agent_name"] = agent_name
             kwargs["username"] = username
-        usage_repo.record(**kwargs)
+        usage_log_id = usage_repo.record(**kwargs)
     except Exception:
         logger.exception(
             "failed to record usage agent=%s user=%s thread=%s source=%s model=%s",
@@ -341,3 +341,7 @@ def record_turn_usage(
         from octop.infra.metrics import METRICS
 
         METRICS.inc("usage_record_failed")
+        return
+    from octop.infra.chenming_billing.deduct import request_usage_deduct
+
+    request_usage_deduct(usage_repo, usage_log_id)
