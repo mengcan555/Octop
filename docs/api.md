@@ -636,9 +636,9 @@ the client drops the stored tokens, so the server asks for authorization again.
 |--------|------|------|-------|
 | `POST`/`GET`/… | `/internal/mcp/*` | public (mTLS / network-isolated) | MCP gateway used by octop-harness agents (not the dashboard) |
 
-## Octop Agent MCP Gateway
+## Teacherbuddy Agent MCP Gateway
 
-External agents call installed Octop experts through the authenticated
+External agents call installed Teacherbuddy experts through the authenticated
 Streamable HTTP endpoint:
 
 `POST/GET/DELETE /mcp/agents`
