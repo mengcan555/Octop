@@ -13,6 +13,7 @@ import {
   tryReloadOnStaleChunk,
 } from "./utils/reloadOnStaleChunk";
 import { bootNativeWindowChrome } from "./utils/nativeWindowChrome";
+import { captureChenmingPortalFromArrival } from "./utils/chenmingPortal";
 
 if (typeof window !== "undefined") {
   // Recover from post-deploy stale hashed chunks (white screen → soft reload).
@@ -61,6 +62,7 @@ if (typeof window !== "undefined") {
   // Native window buttons are drawn by the OS, so paint them in the stored
   // theme before React mounts (an effect would be one frame too late).
   bootNativeWindowChrome();
+  captureChenmingPortalFromArrival();
 }
 
 void initI18n()

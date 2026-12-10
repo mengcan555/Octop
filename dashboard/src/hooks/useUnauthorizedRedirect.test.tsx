@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { act, render, screen } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { UNAUTHORIZED_EVENT } from "../api/request";
@@ -24,6 +24,7 @@ function dispatchUnauthorized(): Event {
 
 describe("useUnauthorizedRedirect", () => {
   it("routes to /login inside the SPA and cancels the hard navigation", () => {
+    vi.stubEnv("VITE_DEFAULT_PORTAL_ORIGIN", "");
     render(
       <MemoryRouter initialEntries={["/chat"]}>
         <Harness />
