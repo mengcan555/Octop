@@ -14,8 +14,8 @@ from octop.infra.db.repos._base import now_ts
 
 logger = logging.getLogger(__name__)
 
-_URL_ENV = "OCTOP_CHENMING_USAGE_DEDUCT_URL"
-_PUBLIC_KEY_ENV = "OCTOP_CHENMING_USAGE_DEDUCT_PUBLIC_KEY"
+_URL_ENV = "TeacherBuddy_CHENMING_USAGE_DEDUCT_URL"
+_PUBLIC_KEY_ENV = "TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY"
 _TIMEOUT_S = 10
 
 _CREATE_PENDING = """
