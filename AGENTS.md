@@ -35,23 +35,23 @@ Navigation guide for AI coding agents working in this repository.
 
 ## 2. What this is
 
-**Octop** — self-hosted AI assistant platform (multi-user, multi-agent).
+**TeacherBuddy** — self-hosted AI assistant platform (multi-user, multi-agent).
 One Python wheel: FastAPI backend + React dashboard + Click CLI.
 No external queue. No required services beyond an LLM provider.
 
 ### Runtime libraries
 
-Octop hosts four libraries. Put the change in the library that owns the behavior. This repo only wires users, the control-plane database, HTTP, CLI, dashboard, and cron.
+TeacherBuddy hosts four libraries. Put the change in the library that owns the behavior. This repo only wires users, the control-plane database, HTTP, CLI, dashboard, and cron.
 
 | Change | Repository |
 |--------|------------|
-| Agent loop, tools, skills, backends, middleware; turn wiring for memory and `browser_use` | [octop-harness](https://github.com/TencentCloud/octop-harness) |
-| IM platform protocol, media upload, group activation | [octop-gateway](https://github.com/TencentCloud/octop-gateway) |
-| Memory capture, recall, ranking, schema, storage | [octop-memory](https://github.com/TencentCloud/octop-memory) |
-| Chrome CDP, profiles, DOM, `browser_tool` | [octop-browser](https://github.com/TencentCloud/octop-browser) |
+| Agent loop, tools, skills, backends, middleware; turn wiring for memory and `browser_use` | [TeacherBuddy-harness](https://github.com/TencentCloud/TeacherBuddy-harness) |
+| IM platform protocol, media upload, group activation | [TeacherBuddy-gateway](https://github.com/TencentCloud/TeacherBuddy-gateway) |
+| Memory capture, recall, ranking, schema, storage | [TeacherBuddy-memory](https://github.com/TencentCloud/TeacherBuddy-memory) |
+| Chrome CDP, profiles, DOM, `browser_tool` | [TeacherBuddy-browser](https://github.com/TencentCloud/TeacherBuddy-browser) |
 | Users, auth, threads, cron, experts, dashboard | this repo |
 
-Do not copy that behavior into `src/octop/`. Follow the library's `AGENTS.md`. When the library releases, bump its pin in `pyproject.toml`.
+Do not copy that behavior into `src/TeacherBuddy/`. Follow the library's `AGENTS.md`. When the library releases, bump its pin in `pyproject.toml`.
 
 ## 3. Tech stack
 
@@ -61,10 +61,10 @@ Do not copy that behavior into `src/octop/`. Follow the library's `AGENTS.md`. W
 | Web framework | FastAPI + uvicorn |
 | Async runtime | asyncio (no threads except `run_in_executor`) |
 | Database | SQLite via sync `sqlite3` (WAL) **or** PostgreSQL via `psycopg` / `psycopg_pool` |
-| Agent runtime | `octop-harness` |
-| IM channels | `octop-gateway` |
-| Memory | `octop-memory` |
-| Browser | `octop-browser` |
+| Agent runtime | `TeacherBuddy-harness` |
+| IM channels | `TeacherBuddy-gateway` |
+| Memory | `TeacherBuddy-memory` |
+| Browser | `TeacherBuddy-browser` |
 | Frontend | React 18 + TypeScript + Vite |
 | Package manager | uv — always `uv run pytest`, never bare `pytest` |
 | API docs UI | Scalar (`scalar-fastapi`) at `/api/docs` |
@@ -74,9 +74,9 @@ Do not copy that behavior into `src/octop/`. Follow the library's `AGENTS.md`. W
 High-level tree — see [§5 Module boundaries](#5-module-boundaries) for what each folder owns and what it may import.
 
 ```
-Octop (`octop/` workspace directory)     Python package root (`src/octop/`)
+TeacherBuddy (`TeacherBuddy/` workspace directory)     Python package root (`src/TeacherBuddy/`)
   config.py
-  launch.py                   composition root: OctopServer + FastAPI + uvicorn
+  launch.py                   composition root: TeacherBuddyServer + FastAPI + uvicorn
   i18n/                       locale JSON bundles + tr() + domain helpers
   infra/                      domain core (agents, DB, gateway, …)
   api/                        HTTP adapters (FastAPI)
@@ -95,27 +95,27 @@ tests/                        pytest (`unit/`, `integration/`)
 ### Layer overview
 
 ```
-dashboard/ ──HTTP──► api/ ──► infra/ ──► infra/utils/, octop.config
+dashboard/ ──HTTP──► api/ ──► infra/ ──► infra/utils/, TeacherBuddy.config
 cli/ ──► launch.py ──► api/ + infra/
 ```
 
 | Layer | Role | May import | Must NOT import |
 |-------|------|------------|-----------------|
-| `octop.config` | Env-based `OctopConfig` | stdlib, pydantic | `infra/`, `api/`, `cli/`, `launch.py` |
-| `octop.i18n` | Locale JSON + `tr()` + per-namespace helpers | `infra/utils/locale`, stdlib | `api/`, `cli/`, `dashboard/` |
-| `octop.launch` | Wire `OctopServer`, `build_app`, uvicorn for `octop run` | `infra/`, `api/` | business logic; must not be imported by `infra/` |
+| `TeacherBuddy.config` | Env-based `TeacherBuddyConfig` | stdlib, pydantic | `infra/`, `api/`, `cli/`, `launch.py` |
+| `TeacherBuddy.i18n` | Locale JSON + `tr()` + per-namespace helpers | `infra/utils/locale`, stdlib | `api/`, `cli/`, `dashboard/` |
+| `TeacherBuddy.launch` | Wire `TeacherBuddyServer`, `build_app`, uvicorn for `TeacherBuddy run` | `infra/`, `api/` | business logic; must not be imported by `infra/` |
 | `infra/utils/` | Pure helpers (paths, ulid, env files, Ollama) | stdlib, third-party | any other `infra/*` domain code |
 | `infra/db/repos/` | One repo per table — SQL only | `infra/db/_base`, `infra/utils/` | `agents/`, `gateway/`, `api/`, orchestration |
-| `infra/` (domain) | Business logic & orchestration | `infra/utils/`, `infra/db/`, `octop.config`, peer `infra/*` subpackages, `infra/errors`, `infra/metrics` | `api/`, `cli/`, `launch.py`, `dashboard/` |
-| `api/` | HTTP: routing, auth, SSE, OpenAPI | `infra/`, `octop.config`, sibling `api/*` | `cli/`, `launch.py`; no business rules that belong in `infra/` |
-| `cli/` | Terminal UX | `infra/`, `octop.config`, `launch.py`, sibling `cli/*` | `api/`; domain logic duplicated from `infra/` |
+| `infra/` (domain) | Business logic & orchestration | `infra/utils/`, `infra/db/`, `TeacherBuddy.config`, peer `infra/*` subpackages, `infra/errors`, `infra/metrics` | `api/`, `cli/`, `launch.py`, `dashboard/` |
+| `api/` | HTTP: routing, auth, SSE, OpenAPI | `infra/`, `TeacherBuddy.config`, sibling `api/*` | `cli/`, `launch.py`; no business rules that belong in `infra/` |
+| `cli/` | Terminal UX | `infra/`, `TeacherBuddy.config`, `launch.py`, sibling `cli/*` | `api/`; domain logic duplicated from `infra/` |
 | `dashboard/` | React UI | `dashboard/src/api` → backend over HTTP | Python packages; no direct DB or `infra/` access |
 
 **Hard bans**
 
 - `infra/` → `api/`, `cli/`, or `launch.py`.
 - `api/` → `cli/` or `launch.py`.
-- `cli/` → `api/` (use `launch.py` for `octop run` instead).
+- `cli/` → `api/` (use `launch.py` for `TeacherBuddy run` instead).
 - `infra/db/repos/` → any non-DB `infra` package.
 - `infra/utils/` → any non-utils `infra` package.
 - Routers/helpers in `api/routers/` must stay thin: validate HTTP, call `infra/`, map errors — not new domain rules.
@@ -135,15 +135,15 @@ cli/ ──► launch.py ──► api/ + infra/
 | `infra/setup/` | First-run wizard, system service install, TLS / Let's Encrypt | `server.py`, `launch.py`, `api/routers/setup.py`, `api/routers/tls.py` |
 | `infra/skills/` | Skill packages, SkillHub HTTP client (`skillhub_market`, `skillhub_common`) | `api/routers/skills.py`, `agents/experts` |
 | `infra/users/` | Users, roles, password hashing, `UserManager` | `server.py`, `api/routers/auth.py`, `users.py` |
-| `infra/errors.py` | `OctopError`, `ErrorCode` — shared exception types | everywhere in `infra/` and `api/` |
+| `infra/errors.py` | `TeacherBuddyError`, `ErrorCode` — shared exception types | everywhere in `infra/` and `api/` |
 | `infra/metrics.py` | In-process counters (`METRICS`) | lazy-import inside hot paths |
-| `infra/server.py` | `OctopServer.start()` — wires infra singletons | `launch.py`, `api/app.py` |
+| `infra/server.py` | `TeacherBuddyServer.start()` — wires infra singletons | `launch.py`, `api/app.py` |
 
 ### `launch.py`
 
 | Path | Owns | Must NOT |
 |------|------|----------|
-| `launch.py` | `run_foreground` / `run_foreground_blocking` — boot `OctopServer`, serve via uvicorn + `build_app`, clean shutdown | HTTP routes, SQL, CLI argument parsing |
+| `launch.py` | `run_foreground` / `run_foreground_blocking` — boot `TeacherBuddyServer`, serve via uvicorn + `build_app`, clean shutdown | HTTP routes, SQL, CLI argument parsing |
 
 Only `launch.py` may import both `infra/server` and `api/app` in the same module.
 
@@ -155,9 +155,9 @@ Only `launch.py` may import both `infra/server` and `api/app` in the same module
 | `api/deps.py` | JWT extraction, `current_user`, `get_server` | agent lifecycle, cron logic |
 | `api/middleware/` | JWT gate, setup lockdown | business validation beyond auth/setup |
 | `api/openapi_meta.py` | Scalar tags, API intro text | route handlers |
-| `api/errors.py` | Map `OctopError` → HTTP status + JSON | new error semantics (add to `infra/errors.py`) |
+| `api/errors.py` | Map `TeacherBuddyError` → HTTP status + JSON | new error semantics (add to `infra/errors.py`) |
 | `api/routers/` | One resource per module; Pydantic request/response models | persistence, harness calls — delegate to `infra/` |
-| `api/routers/browser/` | Browser session/stream HTTP surface | CDP, profiles, and DOM stay in `octop-browser`; this router is glue |
+| `api/routers/browser/` | Browser session/stream HTTP surface | CDP, profiles, and DOM stay in `TeacherBuddy-browser`; this router is glue |
 
 ### `cli/` layout
 
@@ -167,23 +167,23 @@ Only `launch.py` may import both `infra/server` and `api/app` in the same module
 | `cli/*_cmd.py` | User-facing subcommands |
 | `cli/support/db.py` | Offline DB (`open_cli_services`) |
 | `cli/support/offline_ops.py` | Local CRUD via repos (thin wrappers) |
-| `cli/support/embedded_ops.py` | Short-lived `OctopServer` for runtime ops |
+| `cli/support/embedded_ops.py` | Short-lived `TeacherBuddyServer` for runtime ops |
 | `cli/support/acting.py` | Resolve `--user` / pinned defaults / agent owner |
 | `cli/support/ctx.py` | Root `--user` / `--agent` / `--json` resolution |
 | `cli/support/state.py` | Pinned `default_user` / `default_agent` in `cli_state.json` |
-| `cli/run_cmd.py` | `octop run` — delegates to `launch.run_foreground_blocking` |
+| `cli/run_cmd.py` | `TeacherBuddy run` — delegates to `launch.run_foreground_blocking` |
 | `cli/init_cmd.py`, `cli/backup_cmd.py` | Local DB bootstrap / backup via `infra/db` |
 
 **CLI transport layers** (pick one per command; domain rules live in `infra/`, not duplicated in `cli/`):
 
 | Layer | When | Examples |
 |-------|------|----------|
-| **Offline** | Read/write local `~/.octop` SQLite only | `user *`, `provider *`, `cron` list/create/delete, `agent list/delete`, `chats` CRUD, `models` presets/list/active, `channel` CRUD, `admin`, `skills` enable/disable, `bridge` list/get |
-| **Embedded** | Needs harness/gateway runtime; boots in-process `OctopServer` | `chats send/repl`, `chats get` (history), `cron run-now`, `agent` create/start/stop/reload, `provider test`, `channel test`, `skills list`, `acp` |
+| **Offline** | Read/write local `~/.TeacherBuddy` SQLite only | `user *`, `provider *`, `cron` list/create/delete, `agent list/delete`, `chats` CRUD, `models` presets/list/active, `channel` CRUD, `admin`, `skills` enable/disable, `bridge` list/get |
+| **Embedded** | Needs harness/gateway runtime; boots in-process `TeacherBuddyServer` | `chats send/repl`, `chats get` (history), `cron run-now`, `agent` create/start/stop/reload, `provider test`, `channel test`, `skills list`, `acp` |
 | **Embedded (bridge)** | In-process `BridgeManager` (no full server); CLI cannot keep Bridge WS after exit | `bridge` probe/create/patch/delete/connect/disconnect/agents |
-| **External** | Talks to OS/daemon directly, no Octop HTTP | `models ollama-*`, channel QR bind (WeCom/WeChat), Feishu bot-creator subprocess |
+| **External** | Talks to OS/daemon directly, no TeacherBuddy HTTP | `models ollama-*`, channel QR bind (WeCom/WeChat), Feishu bot-creator subprocess |
 
-No `octop user login` — CLI trusts local filesystem access to `~/.octop`. Pin acting user with `octop config set-user` or root `--user`; pin agent with `octop agent use` or root `--agent`. If `octop run` is already running, config CLI writes take effect after server restart (cron, channels loaded at boot).
+No `TeacherBuddy user login` — CLI trusts local filesystem access to `~/.TeacherBuddy`. Pin acting user with `TeacherBuddy config set-user` or root `--user`; pin agent with `TeacherBuddy agent use` or root `--agent`. If `TeacherBuddy run` is already running, config CLI writes take effect after server restart (cron, channels loaded at boot).
 
 ### `dashboard/src/` layout
 
@@ -198,21 +198,21 @@ No `octop user login` — CLI trusts local filesystem access to `~/.octop`. Pin 
 | `locales/` | i18n strings | — |
 | `utils/` | Frontend pure helpers | API or server knowledge |
 
-Frontend talks to Octop **only** via `/api` HTTP — never import or assume Python module layout.
+Frontend talks to TeacherBuddy **only** via `/api` HTTP — never import or assume Python module layout.
 
-### Dashboard catalog cards (`OctopCard`)
+### Dashboard catalog cards (`TeacherBuddyCard`)
 
-Resource / catalog cards (Experts, Skills, Channels, ACP, Plugins, Storage, Users/Roles, Skill Packages, Subagents, …) follow the Experts `agentCard2` language via `dashboard/src/components/OctopCard/`:
+Resource / catalog cards (Experts, Skills, Channels, ACP, Plugins, Storage, Users/Roles, Skill Packages, Subagents, …) follow the Experts `agentCard2` language via `dashboard/src/components/TeacherBuddyCard/`:
 
-1. **Header** — 44×44 icon on the left; title (+ optional status pill) and copyable ID on the right, two rows. If there is no ID, keep a single title row and vertically center it with the icon (`OctopCardHeader centered`).
+1. **Header** — 44×44 icon on the left; title (+ optional status pill) and copyable ID on the right, two rows. If there is no ID, keep a single title row and vertically center it with the icon (`TeacherBuddyCardHeader centered`).
 2. **Status** — runtime / enabled / installed / configured pills sit **beside the name** (same footprint as Experts「运行中」), not in a separate meta chip row under the title.
-3. **Enable switch** — when a card has an on/off switch, put it in **`OctopCardHeaderActions`** (header top-right), same as Experts / Channels / ACP — not in the footer.
-4. **Footer actions** — left side is for secondary chips / hints; **destructive or multi-action controls** (delete, uninstall, start chat, install/update, …) go in **`OctopCardFooterRight`** and must stay right-aligned (`margin-left: auto` on the primitive). Do not leave edit/delete only in `OctopCardFooterStart`, and do not rely on `justify-content: space-between` alone when the left slot is empty.
-5. **Single soft CTA** — when the footer’s only call-to-action is a soft prompt like「点击配置 / 点击连接 / 点击编辑」(card itself is clickable), render **`OctopCardHint`** on the left — same style as Admin Storage「点击配置此后端」. Do **not** use `OctopCardOutlineBtn` / chip / bordered button for that solitary prompt; prefer a slightly longer phrase so the footer does not look empty.
-6. **Dense body** — cards with extra mid-body rows (Users / Bridge / Groups) should use **`OctopCardDesc compact`** (no reserved 44px blank line) and keep body section gaps tight (`~4–6px`, margins `8px 20px 12px`). Do not leave a full two-line desc spacer above a one-line facts/meta block.
+3. **Enable switch** — when a card has an on/off switch, put it in **`TeacherBuddyCardHeaderActions`** (header top-right), same as Experts / Channels / ACP — not in the footer.
+4. **Footer actions** — left side is for secondary chips / hints; **destructive or multi-action controls** (delete, uninstall, start chat, install/update, …) go in **`TeacherBuddyCardFooterRight`** and must stay right-aligned (`margin-left: auto` on the primitive). Do not leave edit/delete only in `TeacherBuddyCardFooterStart`, and do not rely on `justify-content: space-between` alone when the left slot is empty.
+5. **Single soft CTA** — when the footer’s only call-to-action is a soft prompt like「点击配置 / 点击连接 / 点击编辑」(card itself is clickable), render **`TeacherBuddyCardHint`** on the left — same style as Admin Storage「点击配置此后端」. Do **not** use `TeacherBuddyCardOutlineBtn` / chip / bordered button for that solitary prompt; prefer a slightly longer phrase so the footer does not look empty.
+6. **Dense body** — cards with extra mid-body rows (Users / Bridge / Groups) should use **`TeacherBuddyCardDesc compact`** (no reserved 44px blank line) and keep body section gaps tight (`~4–6px`, margins `8px 20px 12px`). Do not leave a full two-line desc spacer above a one-line facts/meta block.
 7. **Width / grid** — `minmax(320px, 1fr)` grids, card `min-width: 320px` (collapse on mobile), header padding `19px 20px 0`, desc `16px 20px 0` with 2-line clamp, footer height `48px` with secondary background + top border.
 8. **Icons** — container 44px / portrait 42px / glyph 22px.
-9. **Reuse** — prefer `OctopCard*` primitives (including `OctopCardId`, `OctopCardState`, `OctopCardGrid`) over one-off card LESS; page-local styles may mirror the same tokens when a full migration is not practical.
+9. **Reuse** — prefer `TeacherBuddyCard*` primitives (including `TeacherBuddyCardId`, `TeacherBuddyCardState`, `TeacherBuddyCardGrid`) over one-off card LESS; page-local styles may mirror the same tokens when a full migration is not practical.
 
 ### Dashboard page tabs
 
@@ -225,27 +225,27 @@ make install-hooks                      # once per clone: enable .githooks pre-c
 make all                                # format-all + lint + typecheck + test (ship bar)
 make format-all                         # backend Ruff + dashboard Prettier write
 make lint                               # ruff check + format check
-make typecheck                          # mypy --strict src/octop
+make typecheck                          # mypy --strict src/TeacherBuddy
 make format                             # ruff auto-fix + format (backend only)
 make format-frontend                    # prettier write (dashboard only)
 uv run pytest -m "not live"            # full test suite (no LLM calls)
 uv run pytest tests/unit -x -q        # unit tests only, stop on first fail
 uv run pytest tests/integration -x -q # integration tests only
 cd dashboard && npx tsc -b             # frontend typecheck (after UI changes)
-make build-frontend                     # dashboard/ → src/octop/dashboard/
+make build-frontend                     # dashboard/ → src/TeacherBuddy/dashboard/
 ```
 
 **Git hooks (required for local commits):** after cloning, run **`make install-hooks`** once. That sets `core.hooksPath=.githooks` so every `git commit` runs **`make all`** (which first runs **`format-all`**: backend Ruff + dashboard Prettier write, then lint / typecheck / test) and dashboard **`npm run build`**. Formatted files that were already staged are re-added so the commit includes the formatted content. Bypass only in emergencies: `SKIP_PRECOMMIT=1 git commit …` or `git commit --no-verify`. Do **not** skip hooks to land red tests — fix the suite first (CI runs on Linux **and** Windows).
 
 ## 7. Key patterns
 
-**DI:** Routers receive `server: OctopServer = Depends(get_server)`; core services live on `server.services` (`SharedServices` from `infra/db/services.py`). Never import repos at module level outside `SharedServices` / `RepoBundle`.
+**DI:** Routers receive `server: TeacherBuddyServer = Depends(get_server)`; core services live on `server.services` (`SharedServices` from `infra/db/services.py`). Never import repos at module level outside `SharedServices` / `RepoBundle`.
 
-**Agent scope:** Most agent routes use `/api/agents/{agent_id}/…` in the URL. A few legacy endpoints (e.g. MBTI) still take `X-Octop-Agent-Id`. Always validate ownership: load the agent row → `_assert_agent_owner(row, user)` (or admin bypass).
+**Agent scope:** Most agent routes use `/api/agents/{agent_id}/…` in the URL. A few legacy endpoints (e.g. MBTI) still take `X-TeacherBuddy-Agent-Id`. Always validate ownership: load the agent row → `_assert_agent_owner(row, user)` (or admin bypass).
 
-**Agent workspace I/O:** All reads/writes of agent workspace **content files** go through `HarnessAgent.workspace` (`BackendWorkspace` from `octop-harness`). Do **not** use `agent.backend` directly, `resolve_harness_backend`, or `Path.write_text` / `read_text` on `~/.octop/agents/<id>/` for workspace content. Do **not** branch on backend type or `virtual_mode` in Octop — path rules live in `BackendWorkspace`.
+**Agent workspace I/O:** All reads/writes of agent workspace **content files** go through `HarnessAgent.workspace` (`BackendWorkspace` from `TeacherBuddy-harness`). Do **not** use `agent.backend` directly, `resolve_harness_backend`, or `Path.write_text` / `read_text` on `~/.TeacherBuddy/agents/<id>/` for workspace content. Do **not** branch on backend type or `virtual_mode` in TeacherBuddy — path rules live in `BackendWorkspace`.
 
-New agents additionally keep system-scoped files under `{workspace}/.octop/` (e.g. sessions/sqlite, skills/agents system trees, auth tokens under `.octop/auth`). `system_files_path` is internal and not user-configurable; the `.octop` directory is created on first harness workspace init. Legacy agents keep auth at `{workspace}/.octop-auth`.
+New agents additionally keep system-scoped files under `{workspace}/.TeacherBuddy/` (e.g. sessions/sqlite, skills/agents system trees, auth tokens under `.TeacherBuddy/auth`). `system_files_path` is internal and not user-configurable; the `.TeacherBuddy` directory is created on first harness workspace init. Legacy agents keep auth at `{workspace}/.TeacherBuddy-auth`.
 
 | Context | Entry |
 |---------|--------|
@@ -255,7 +255,7 @@ New agents additionally keep system-scoped files under `{workspace}/.octop/` (e.
 
 **Path conventions:** Pass workspace-relative paths to `BackendWorkspace` (`SOUL.md`, `skills/foo/SKILL.md`). Directory listing defaults to `"."` (current workspace directory). `"/"` is a distinct backend-root path inside `BackendWorkspace` — do **not** conflate it with `"."` there. The dashboard may send leading-`/` paths; HTTP adapters normalize those in `workspace_api_path()` before calling `BackendWorkspace`.
 
-**Chat attachments:** Dashboard uploads go to `{workspace}/inbound/` via `api/common/attachments.py` + `api/routers/uploads.py`, not a separate `~/.octop/uploads/` store.
+**Chat attachments:** Dashboard uploads go to `{workspace}/inbound/` via `api/common/attachments.py` + `api/routers/uploads.py`, not a separate `~/.TeacherBuddy/uploads/` store.
 
 **Database:** SQLite and PostgreSQL share one schema. Add or change tables via a numbered pair
 `infra/db/migrations/00N_description.sql` **and** `00N_description.pg.sql`, then bump the
@@ -291,7 +291,7 @@ name-keyed config (`providers`, `voice_providers`, `storage_backends`); append-o
 
 **Internationalization (i18n):** Supported locales are **`zh`** and **`en`** (`en` is the fallback). User-facing text produced by the **server** (slash replies, IM/channel status, API error messages, tool display names, CLI output) must come from backend bundles — not hard-coded English in `infra/` when the string is shown to end users.
 
-Backend layout (`src/octop/i18n/`):
+Backend layout (`src/TeacherBuddy/i18n/`):
 
 ```
 i18n/
@@ -306,21 +306,21 @@ i18n/
 
 **Lookup rules**
 
-- Use full paths with `from octop.i18n import tr`, e.g. `tr("slash.catalog.help.label", locale)`.
-- Prefer `octop.i18n.domains.<ns>` (or re-exports on `octop.i18n`) for repeated namespaces — e.g. `tool_display_name()`, `error_message()`.
-- Slash handlers use `from octop.i18n.domains.slash import tr` (short keys like `"help.title"`).
+- Use full paths with `from TeacherBuddy.i18n import tr`, e.g. `tr("slash.catalog.help.label", locale)`.
+- Prefer `TeacherBuddy.i18n.domains.<ns>` (or re-exports on `TeacherBuddy.i18n`) for repeated namespaces — e.g. `tool_display_name()`, `error_message()`.
+- Slash handlers use `from TeacherBuddy.i18n.domains.slash import tr` (short keys like `"help.title"`).
 - Interpolation uses Python `str.format` placeholders (`{name}`, `{tool_name}`).
 
 **Locale resolution** (`infra/utils/locale.py`): stored user preference wins, then `Accept-Language` (dashboard sends this on API calls), then channel-type hints (IM platforms default `zh`, `telegram` → `en`). Use `resolve_user_locale()` in gateway/IM paths; `resolve_request_locale()` in HTTP handlers.
 
-**API errors:** `ErrorCode` values map to `errors.<CODE>` in JSON. `OctopError.to_envelope(locale=…)` and the global exception handler localize `message`. Dashboard mirrors codes under `apiErrors.*` in `dashboard/src/locales/{en,zh}.json` — tests require backend and frontend keys to match.
+**API errors:** `ErrorCode` values map to `errors.<CODE>` in JSON. `TeacherBuddyError.to_envelope(locale=…)` and the global exception handler localize `message`. Dashboard mirrors codes under `apiErrors.*` in `dashboard/src/locales/{en,zh}.json` — tests require backend and frontend keys to match.
 
-**IM channels:** Tool names and hint lines must be localized in `stream_project.py` — pass localized `tool_name` and pre-formatted `tool_hint_text` on `MessageEvent.tool_start/end` (octop-gateway reads `tool_hint_text` when present). Do not rely on English `ChannelConstraints.tool_hint_template` alone.
+**IM channels:** Tool names and hint lines must be localized in `stream_project.py` — pass localized `tool_name` and pre-formatted `tool_hint_text` on `MessageEvent.tool_start/end` (TeacherBuddy-gateway reads `tool_hint_text` when present). Do not rely on English `ChannelConstraints.tool_hint_template` alone.
 
 **Frontend split**
 
 - **Dashboard chrome** (nav, forms, buttons): `dashboard/src/locales/{en,zh}.json` via i18next.
-- **Server-owned copy** (tools, apiErrors): canonical in `src/octop/i18n/*.json`; dashboard keeps copies synced (see `tests/unit/i18n/`) and may hydrate tools from `GET /api/i18n/tools`.
+- **Server-owned copy** (tools, apiErrors): canonical in `src/TeacherBuddy/i18n/*.json`; dashboard keeps copies synced (see `tests/unit/i18n/`) and may hydrate tools from `GET /api/i18n/tools`.
 
 **Adding strings (checklist)**
 
@@ -337,7 +337,7 @@ User-facing datetime display and cron/scheduling defaults MUST use the server ti
 
 | Layer | Entry |
 |-------|--------|
-| Config | `OctopConfig.default_timezone` in `config.py` |
+| Config | `TeacherBuddyConfig.default_timezone` in `config.py` |
 | API | `GET /api/settings/timezone` → `{ "timezone": "…" }` (`GET /api/cron/settings` remains a compat alias) |
 | Dashboard | `useServerTimezone()`; format with `formatServerDateTime` / `formatServerIsoDateTime` / `formatMessageTime(..., timeZone)` in `dashboard/src/utils/formatMessageTime.ts` |
 
@@ -345,7 +345,7 @@ User-facing datetime display and cron/scheduling defaults MUST use the server ti
 
 **Language:** Keep the existing locale resolution (user preference → `Accept-Language` / dashboard i18n → channel hints → `DEFAULT_LOCALE`). Language is **not** a `config.json` key — do not add one unless explicitly requested.
 
-**Workspace storage:** `infra/backend/resolver.py` resolves harness `BackendProtocol` from agent config; remote backends use `probe.py` for fast tree listing. Docker sandbox (`type: "docker"` / storage `kind=docker`) uses `sandbox_scope` + `sandbox_prefix` (Octop default `octop_sandbox`) — see `docs/agent-backend-file-io.md` §13.
+**Workspace storage:** `infra/backend/resolver.py` resolves harness `BackendProtocol` from agent config; remote backends use `probe.py` for fast tree listing. Docker sandbox (`type: "docker"` / storage `kind=docker`) uses `sandbox_scope` + `sandbox_prefix` (TeacherBuddy default `teacherbuddy_sandbox`) — see `docs/agent-backend-file-io.md` §13.
 
 **Connectors:** `infra/connectors/catalog.json` is the only catalog source; `docs/connectors.md` must match it. Credentials are Fernet-encrypted with `secrets.connector_fernet` into `credential_blob`. Remote connectors and blob-only gateway connectors do not touch local files. CLI kinds (`feishu-cli`, `wecom-cli`, `dingtalk-cli`, `agently-cli`) keep login state under `OCTOP_HOME/connector-cli/<kind>/<cli_config_key|instance_id>/`. That directory is node-local: do not NFS-share `OCTOP_HOME` across writers. Feishu user-device tokens and Agently login sessions stay on the node that logged in until they are copied into `credential_blob`. WeCom can rebuild `bot.enc` from the bot id and secret already stored in the blob. In-process asyncio locks and login sessions are not cluster locks. OAuth `state` rows live in `connector_oauth_states`. An internal MCP URL is loopback on the process running the turn, which matches cookie affinity.
 
@@ -353,14 +353,14 @@ User-facing datetime display and cron/scheduling defaults MUST use the server ti
 
 **HITL approval & session policy:**
 
-- IM channels and managed experts (ACP) share one four-choice `ApprovalPrompt` (`approve`, `allow_tools`, `allow_all`, `reject`) built in `infra/gateway/hitl/approval_prompt.py` and rendered natively by `octop-gateway` (`request_approval`). Text fallbacks show numbered options `1..4` without `/approve` or `/reject` command lines; slash commands remain accepted on ingress.
+- IM channels and managed experts (ACP) share one four-choice `ApprovalPrompt` (`approve`, `allow_tools`, `allow_all`, `reject`) built in `infra/gateway/hitl/approval_prompt.py` and rendered natively by `TeacherBuddy-gateway` (`request_approval`). Text fallbacks show numbered options `1..4` without `/approve` or `/reject` command lines; slash commands remain accepted on ingress.
 - `ask_user_question` and security-guard interrupts are **never** bypassed by `allow_tools` or `allow_all`. Session-level `allow_all` lives in `HitlSessionPolicyStore` (`threads.hitl_policy`), not by mutating persistent ACP runner modes.
 - A team member thread (`{room}~{agent}`) with no saved choice inherits the room thread's policy at read time. Do not copy that policy onto the member row. An explicit choice on the member thread wins; clearing the room applies on the next member tool.
 - Background / scheduled runs (`infra/cron/delivery.py`, `infra/cron/live_run.py`, `infra/gateway/install_welcome.py`) must scope their approval mode explicitly via `ephemeral_hitl_policy(store, thread_id, ...)` (`allow_all` when the job flag is on, `ask` otherwise) so they neither inherit nor overwrite the conversation's saved policy.
 
 **Channel lifecycle & thread titles:**
 
-- Product-level channel flows (first-DM self-introduction in `infra/gateway/install_welcome.py`, QR scan watchers, DM binding) belong in `Octop` (`infra/gateway/`), never in `octop-gateway`.
+- Product-level channel flows (first-DM self-introduction in `infra/gateway/install_welcome.py`, QR scan watchers, DM binding) belong in `TeacherBuddy` (`infra/gateway/`), never in `TeacherBuddy-gateway`.
 - Reuse the single first-message auto-title pipeline (`_schedule_auto_thread_title` in `infra/gateway/process/processor.py`) for initial greetings and user turns alike — do not stamp channel names or build a parallel title path.
 - Never call `gateway.run_in_session` from inside an inbound `MessageProcessor` turn that already holds the session worker lock; yield events on the active turn instead.
 
@@ -372,7 +372,7 @@ User-facing datetime display and cron/scheduling defaults MUST use the server ti
 - Pending approval cards live in `hitl_pending` (`HitlPendingStore` with `HitlPendingRepo`). A restart or another replica can read the card. The paused agent graph and its waiter stay on the process that created the pause.
 - Live channel sockets, `SessionExecutionRegistry`, and QR registration sessions are process-local to the replica holding the channel/turn; multi-replica deployments either route sticky sessions / single active gateway worker or forward cross-replica actions through the lease owner.
 
-**Metrics:** `from octop.infra.metrics import METRICS` — lazy-import inside functions to avoid circular imports.
+**Metrics:** `from TeacherBuddy.infra.metrics import METRICS` — lazy-import inside functions to avoid circular imports.
 
 **API docs:** Interactive docs live at `/api/docs` (Scalar, backed by `/api/openapi.json`). When adding or changing API routes, keep the generated docs readable for humans:
 
@@ -382,32 +382,32 @@ User-facing datetime display and cron/scheduling defaults MUST use the server ti
 - Document non-obvious fields with `Field(..., description="…")`; name models clearly.
 - Spot-check `/api/docs` after API changes — a route that renders as an empty card or untyped blob is unfinished.
 
-**Cross-platform tests:** Octop CI runs on both Linux and Windows, so tests must not assume a single platform:
+**Cross-platform tests:** TeacherBuddy CI runs on both Linux and Windows, so tests must not assume a single platform:
 
 - Guard POSIX-only behavior with the repo convention `@pytest.mark.skipif(os.name != "posix", reason="…")`; prefer a module-level `posix_only = pytest.mark.skipif(os.name != "posix", reason="…")` alias. Use `pytest.mark.skipif(os.name == "nt", reason="…")` when a case is Linux/macOS-only for a different reason (e.g. forbidden path characters).
 - Do not hard-code POSIX paths (`/`, `/proc`, `/etc`, `/root`, `/usr/bin/…`, `~` → HOME) in assertions that run on every platform — they resolve differently on Windows (e.g. `/` → `D:\`). Prefer opaque mock tokens via `tests.support.fakes.fake_bin_path("tool")` (uses `pathlib` / `os.sep`) when stubbing `shutil.which` / `resolve_binary`.
 - Prefer `tmp_path` / `tmp_path_factory` and `pathlib.Path` over OS-specific literals; compare paths with `Path` equality (`tmp_path / "a" / "b"`), not string prefixes with `/`. Use `Path.as_posix()` / `os.sep` only when a serialized path string is part of the contract under test.
 - Do not assert `chmod` mode bits, symlink semantics, or Unix-only subprocess shells unless the test is marked `posix_only` (and production code short-circuits on non-POSIX the same way).
 - When a feature's semantics are inherently POSIX-only (e.g. the host root_dir denied prefixes in `infra/utils/host_dirs.py`), keep the source guards (`os.name != "posix"` short-circuit) and mirror them in the tests.
-- New connector/CLI/gateway tests that materialize files under `OCTOP_HOME` must set `monkeypatch.setenv("OCTOP_HOME", str(tmp_path))` and assert dirs with `Path` joins — never assume `~/.octop/...` string shape.
+- New connector/CLI/gateway tests that materialize files under `OCTOP_HOME` must set `monkeypatch.setenv("OCTOP_HOME", str(tmp_path))` and assert dirs with `Path` joins — never assume `~/.TeacherBuddy/...` string shape.
 
 ## 8. Do not
 
 Boundary rules are in [§5](#5-module-boundaries). Additionally:
 
-- Do not reimplement `octop-harness`, `octop-gateway`, `octop-memory`, or `octop-browser` under `src/octop/` (see [Runtime libraries](#runtime-libraries)).
+- Do not reimplement `TeacherBuddy-harness`, `TeacherBuddy-gateway`, `TeacherBuddy-memory`, or `TeacherBuddy-browser` under `src/TeacherBuddy/` (see [Runtime libraries](#runtime-libraries)).
 - Do not import legacy top-level modules — use current paths:
-  - `octop.agents.*` → `octop.infra.agents.*`
-  - `octop.channels.*` → `octop.infra.gateway.*`
-  - `octop.db.*` → `octop.infra.db.*`
-  - `octop.users.*` → `octop.infra.users.*`
-  - `octop.utils.*` → `octop.infra.utils.*` (or `octop.infra.metrics` for metrics)
-  - `octop.errors` / `octop.server` / `octop.shared` → `octop.infra.errors` / `octop.infra.server` / `octop.infra.db.services`
+  - `TeacherBuddy.agents.*` → `TeacherBuddy.infra.agents.*`
+  - `TeacherBuddy.channels.*` → `TeacherBuddy.infra.gateway.*`
+  - `TeacherBuddy.db.*` → `TeacherBuddy.infra.db.*`
+  - `TeacherBuddy.users.*` → `TeacherBuddy.infra.users.*`
+  - `TeacherBuddy.utils.*` → `TeacherBuddy.infra.utils.*` (or `TeacherBuddy.infra.metrics` for metrics)
+  - `TeacherBuddy.errors` / `TeacherBuddy.server` / `TeacherBuddy.shared` → `TeacherBuddy.infra.errors` / `TeacherBuddy.infra.server` / `TeacherBuddy.infra.db.services`
 - Do not import `api/` from `infra/` or `cli/` — use `launch.py` to wire HTTP serving.
 - Do not put domain logic in `api/routers/` or `cli/*_cmd.py` when it belongs in `infra/`.
 - Do not import `infra/db/repos/*` from routers — use `server.services.*_repo` via `infra/` services or managers.
 - Do not write bare `pytest` — always `uv run pytest`.
-- Do not edit `src/octop/dashboard/` directly — build artifact; source is `dashboard/`.
+- Do not edit `src/TeacherBuddy/dashboard/` directly — build artifact; source is `dashboard/`.
 - Do not add blocking I/O in async functions — use `run_in_executor`.
 
 ## 9. Where to look
@@ -418,7 +418,7 @@ Boundary rules are in [§5](#5-module-boundaries). Additionally:
 | LDAP (directory) login | `infra/auth/ldap/`, `api/routers/auth_ldap.py`; config row is `sso_providers.kind='ldap'`; guide: `docs/ldap.md` |
 | Setup wizard (password file, tokens) | `infra/setup/`, `api/routers/setup.py` |
 | TLS / Let's Encrypt | `infra/setup/tls/`, `api/routers/tls.py` |
-| `octop run` boot sequence | `launch.py`, `cli/run_cmd.py` |
+| `TeacherBuddy run` boot sequence | `launch.py`, `cli/run_cmd.py` |
 | How is a message processed? | `infra/gateway/process/processor.py` → harness agent |
 | How are agents started/stopped? | `infra/agents/manager.py` |
 | How does cron work? | `infra/cron/manager.py`, `infra/cron/job.py`, `infra/cron/delivery.py`, `infra/cron/live_run.py` |
@@ -427,7 +427,7 @@ Boundary rules are in [§5](#5-module-boundaries). Additionally:
 | What DB tables exist? | `infra/db/migrations/` + `infra/db/repos/` |
 | What env vars are supported? | `config.py` |
 | How does the frontend call the API? | `dashboard/src/api/request.ts` |
-| Internationalization (backend) | `src/octop/i18n/`, `infra/utils/locale.py`, `api/routers/i18n.py` |
+| Internationalization (backend) | `src/TeacherBuddy/i18n/`, `infra/utils/locale.py`, `api/routers/i18n.py` |
 | Internationalization (dashboard) | `dashboard/src/locales/`, `dashboard/src/i18n.ts`, `dashboard/src/utils/apiError.ts` |
 | Server timezone (config.json) | `default_timezone` in `config.py`; `GET /api/settings/timezone`; `dashboard/src/hooks/useServerTimezone.ts`; `dashboard/src/utils/formatMessageTime.ts` |
 | Test layout & shared helpers | `tests/support/` (`fakes`, `auth`, `http`, `scenarios`, `app`), `tests/integration/conftest.py`, `tests/unit/{db,cron,gateway,agents,api,cli}/` |
@@ -444,7 +444,7 @@ Boundary rules are in [§5](#5-module-boundaries). Additionally:
 
 1. **Clarify scope** — read relevant code/docs; confirm assumptions and ambiguities with the user (see [§1](#1-collaboration-principles)). If the behavior belongs to a runtime library, change that repo (see [Runtime libraries](#runtime-libraries)).
 2. **Hooks** — if this clone has not run `make install-hooks` yet, do it before committing (see [§6](#6-run-commands)). Pre-commit must stay green (`make all` + dashboard build).
-3. **Minimal implementation** — change only task-related files; dashboard source is in `dashboard/`, build output in `src/octop/dashboard/` (run `make build-frontend` after UI changes).
+3. **Minimal implementation** — change only task-related files; dashboard source is in `dashboard/`, build output in `src/TeacherBuddy/dashboard/` (run `make build-frontend` after UI changes).
 4. **Verify** — backend/ship bar: `make all` (`format-all` + `lint` + `typecheck` + `test`). After `dashboard/` changes, also run `cd dashboard && npx tsc -b` (and `npm run lint` when appropriate). After API route changes, glance at `/api/docs` for readable summaries and schemas. After i18n JSON changes, run `uv run pytest tests/unit/i18n -q`. Treat Windows CI as part of the bar: follow [§7 Cross-platform tests](#7-key-patterns).
 5. **Wrap up** — remove orphan symbols introduced in this change; do not commit or push unless asked.
 
