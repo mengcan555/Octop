@@ -30,7 +30,7 @@ services:
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile_active
-    image: 172.18.190.33:8000/agent/teacherbuddy:20261208.1
+    image: 172.18.190.33:8000/agent/teacherbuddy:20261210
     container_name: teacherbuddy
     restart: unless-stopped
     ulimits:
@@ -42,10 +42,11 @@ services:
     ports:
       - "8088:8088"
     volumes:
-      - ${TeacherBuddy_DATA:-~/.octop}:/data/.octop
+      - ${TeacherBuddy_DATA:-}:/data/.teacherbuddy
     environment:
       - TeacherBuddyEnv=dev
       - HOME=/data
+      - OCTOP_HOME=/data/.teacherbuddy
       - OCTOP_BIND_HOST=0.0.0.0
       - OCTOP_PORT=${TeacherBuddy_PORT:-8088}
       - OCTOP_LOG_LEVEL=${TeacherBuddy_LOG_LEVEL:-info}
