@@ -15,6 +15,7 @@ import {
 import { applyDayjsLocale, loadAntdLocale } from "./antdLocale";
 import { resolveInitialLocale } from "./utils/localePrefs";
 import { bootNativeWindowChrome } from "./utils/nativeWindowChrome";
+import { captureChenmingPortalFromArrival } from "./utils/chenmingPortal";
 
 if (typeof window !== "undefined") {
   // Recover from post-deploy stale hashed chunks (white screen → soft reload).
@@ -63,6 +64,7 @@ if (typeof window !== "undefined") {
   // Native window buttons are drawn by the OS, so paint them in the stored
   // theme before React mounts (an effect would be one frame too late).
   bootNativeWindowChrome();
+  captureChenmingPortalFromArrival();
 }
 
 const bootInChinese = resolveInitialLocale() === "zh";

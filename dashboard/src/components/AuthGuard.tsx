@@ -8,6 +8,7 @@ import { CurrentUserProvider } from "../hooks/useCurrentUser";
 import { useTheme } from "../context/ThemeContext";
 import BootOfflinePanel from "./BootOfflinePanel";
 import BrandLoading from "./BrandLoading";
+import { redirectToChenmingPortalIfKnown } from "../utils/chenmingPortal";
 
 interface AuthGuardProps {
   children: React.ReactNode;
@@ -69,7 +70,8 @@ export default function AuthGuard({ children }: AuthGuardProps) {
         }
 
         // Setup done. The access cookie is HttpOnly, so /auth/me is the check.
-        // A 401 here means there is no session; send the user to /login.
+        // A 401 here means there is no session; send the user back to the
+        // Chenming portal they came from, or Octop /login if none was stored.
         try {
           const me = await authApi.me();
           await applyUserLocale(me.locale);
@@ -87,6 +89,7 @@ export default function AuthGuard({ children }: AuthGuardProps) {
             return;
           }
           setAuthed(false);
+          if (redirectToChenmingPortalIfKnown()) return;
           navigateRef.current("/login", { replace: true });
         }
       } catch (err) {

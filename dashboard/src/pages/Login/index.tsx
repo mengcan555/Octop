@@ -58,6 +58,7 @@ import {
   renewDesktopSession,
 } from "../../api/desktopSession";
 import { isDesktopShell } from "../../utils/desktopBridge";
+import { redirectToChenmingPortalIfKnown } from "../../utils/chenmingPortal";
 
 // Per page load, not per mount: the point is to stop a renew/refuse cycle from
 // ping-ponging between /login and /chat.
@@ -125,6 +126,10 @@ export default function LoginPage() {
   const { t } = useTranslation();
   const { isDark } = useTheme();
   const navigate = useNavigate();
+
+  useEffect(() => {
+    redirectToChenmingPortalIfKnown();
+  }, []);
   const [searchParams] = useSearchParams();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");

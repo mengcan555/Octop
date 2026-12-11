@@ -11,6 +11,7 @@ import {
 } from "./desktopSession";
 import i18n from "../i18n";
 import { markNavigatingAway } from "../utils/reloadOnStaleChunk";
+import { redirectToChenmingPortalIfKnown } from "../utils/chenmingPortal";
 
 const AUTH_TOKEN_KEY = "auth_token";
 /** sessionStorage handoff for SSO redirects / popups (default = remember). */
@@ -339,6 +340,7 @@ function handleUnauthorized(): void {
   if (takenOver) return;
 
   markNavigatingAway();
+  if (redirectToChenmingPortalIfKnown()) return;
   window.location.replace("/login");
 }
 

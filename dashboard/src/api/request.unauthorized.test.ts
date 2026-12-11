@@ -21,12 +21,19 @@ describe("401 handling", () => {
 
   beforeEach(async () => {
     vi.resetModules();
+    vi.stubEnv("VITE_DEFAULT_PORTAL_ORIGIN", "");
     localStorage.clear();
     sessionStorage.clear();
     replace.mockClear();
     Object.defineProperty(window, "location", {
       configurable: true,
-      value: { pathname: "/chat", replace },
+      value: {
+        pathname: "/chat",
+        hostname: "example.com",
+        href: "https://example.com/chat",
+        search: "",
+        replace,
+      },
     });
     vi.stubGlobal(
       "fetch",
@@ -64,6 +71,51 @@ describe("401 handling", () => {
     await expect(mod.request("/agents")).rejects.toThrow();
 
     expect(replace).toHaveBeenCalledWith("/login");
+  });
+
+  it("falls back to VITE_DEFAULT_PORTAL_ORIGIN when the portal cache is empty", async () => {
+    vi.stubEnv(
+      "VITE_DEFAULT_PORTAL_ORIGIN",
+      "https://qsa.chenmingedu.com",
+    );
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: {
+        pathname: "/chat",
+        hostname: "ai.chenmingedu.com",
+        href: "https://ai.chenmingedu.com/chat",
+        search: "",
+        replace,
+      },
+    });
+
+    await expect(mod.request("/agents")).rejects.toThrow();
+
+    expect(replace).toHaveBeenCalledWith(
+      "https://qsa.chenmingedu.com/?redirect=" +
+        encodeURIComponent("https://ai.chenmingedu.com/chat"),
+    );
+  });
+
+  it("returns to the stored Chenming portal when the session expires", async () => {
+    sessionStorage.setItem("chenming_portal_host", "bnufe.chenmingedu.com");
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: {
+        pathname: "/chat",
+        hostname: "ai.chenmingedu.com",
+        href: "https://ai.chenmingedu.com/chat",
+        search: "",
+        replace,
+      },
+    });
+
+    await expect(mod.request("/agents")).rejects.toThrow();
+
+    expect(replace).toHaveBeenCalledWith(
+      "https://bnufe.chenmingedu.com/?redirect=" +
+        encodeURIComponent("https://ai.chenmingedu.com/chat"),
+    );
   });
 
   it("clears the session when the server reports missing credentials", async () => {
