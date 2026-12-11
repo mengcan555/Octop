@@ -68,5 +68,5 @@ services:
       - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
       - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
       - LANGFUSE_BASE_URL=${LANGFUSE_BASE_URL:-}
-      - TeacherBuddy_CHENMING_USAGE_DEDUCT_URL=${TeacherBuddy_CHENMING_USAGE_DEDUCT_URL:-}
+      - TeacherBuddy_CHENMING_USAGE_DEDUCT_URL=https://teacher-dev.chenmingedu.com/serverapi/businessService/priceProvider/usage-deduct
       - TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY=${TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY:-}
