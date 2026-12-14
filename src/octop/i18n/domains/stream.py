@@ -11,10 +11,10 @@ from octop.i18n.loader import lookup, tr
 from octop.infra.utils.locale import Locale
 
 # Keep in sync with octop_harness.messages.MODEL_RETRY_FAILURE_MARK.
-# Defined locally so Octop still imports on older harness wheels.
+# Defined locally so TeacherBuddy still imports on older harness wheels.
 MODEL_RETRY_FAILURE_MARK = "[model_call_failed]"
 
-_PREFIX = "octop:"
+_PREFIX = "teacherbuddy:"
 
 STREAM_STALL = f"{_PREFIX}stream_errors.stream_stall"
 RATE_LIMIT = f"{_PREFIX}stream_errors.rate_limit"
@@ -156,7 +156,7 @@ def _looks_like_sqlite_corruption(text: str) -> bool:
 
 
 def classify_stream_error_message(message: str) -> str | None:
-    """Return a stable ``octop:stream_errors.*`` key for known model failures."""
+    """Return a stable ``TeacherBuddy:stream_errors.*`` key for known model failures."""
     if tool_call_repeat_vars(message) is not None:
         return TOOL_CALL_REPEAT
     if tool_call_run_limit_vars(message) is not None:
