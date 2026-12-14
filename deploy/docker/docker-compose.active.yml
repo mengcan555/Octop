@@ -8,7 +8,7 @@
 services:
   
   postgres:
-    image: 172.18.190.33:8000/infra/postgres:15-alpine
+    image: 172.18.190.33:8000/infra/postgres:16
     container_name: teacherbuddy-postgres
     restart: unless-stopped
     ports:
