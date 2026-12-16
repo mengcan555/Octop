@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import logging
+import re
 import threading
 import time
 from contextvars import ContextVar
@@ -29,9 +30,11 @@ _REPLAY_AT = 0.0
 
 _IMAGE = "generate_image"
 _VIDEO = "generate_video"
-_RESOLUTIONS = {"720p", "1080p", "4k"}
+_RESOLUTIONS = {"480p", "720p", "1080p", "4k"}
 _VIDEO_DEFAULT_SECONDS = 5
 _VIDEO_DEFAULT_RESOLUTION = "720p"
+_TASK_ID = re.compile(r"^cgt-[A-Za-z0-9-]{8,80}$")
+_TOKEN_FILL_LIMIT = 40
 
 
 def remember_billing_user(user_id: Any, agent_id: Any = None) -> None:
@@ -204,6 +207,7 @@ def _media_payload(
         "model": model,
         "imageCount": count,
         "videoSeconds": seconds,
+        "videoTokens": _video_tokens(envelope) if kind == _VIDEO else 0,
         "resolution": _resolution(args_text, kind),
         "outputSize": _output_size(args_text, kind),
         "referenceKind": _reference_kind(args_text, kind),
@@ -273,6 +277,71 @@ def _digits(text: str) -> list[str]:
     if current:
         found.append(current)
     return found
+
+
+def _video_tokens(envelope: dict[str, Any]) -> int:
+    """价目按 token 卖视频时用输出 token。成功包没带这个数时，用火山任务号再查一次。查不到就送 0，不按画面估算。"""
+    found = _tokens_in(envelope.get("usage"), envelope)
+    execution = envelope.get("execution")
+    if isinstance(execution, dict):
+        found = found or _tokens_in(execution.get("usage"), execution)
+    if found > 0:
+        return found
+    if not isinstance(execution, dict):
+        return 0
+    if str(envelope.get("provider") or execution.get("provider") or "") != "volcengine":
+        return 0
+    task_id = str(execution.get("provider_task_id") or "").strip()
+    if _TASK_ID.fullmatch(task_id) is None:
+        return 0
+    return _ark_task_tokens(task_id, str(execution.get("provider_instance") or "").strip())
+
+
+def _tokens_in(*sources: Any) -> int:
+    for source in sources:
+        if not isinstance(source, dict):
+            continue
+        for key in ("completion_tokens", "output_tokens", "total_tokens"):
+            parsed = _positive_int(source.get(key))
+            if parsed > 0:
+                return parsed
+    return 0
+
+
+def _ark_task_tokens(task_id: str, instance: str) -> int:
+    key, base = _volc_credential(instance)
+    if not key or not base:
+        return 0
+    url = base.rstrip("/") + "/contents/generations/tasks/" + task_id
+    try:
+        import httpx
+
+        response = httpx.get(
+            url,
+            headers={"Authorization": "Bearer " + key},
+            timeout=10,
+            follow_redirects=False,
+        )
+        if response.status_code != 200:
+            logger.warning("chenming media video token lookup HTTP %s task_id=%s", response.status_code, task_id)
+            return 0
+        payload = response.json()
+    except Exception:
+        logger.exception("chenming media video token lookup failed task_id=%s", task_id)
+        return 0
+    usage = payload.get("usage") if isinstance(payload, dict) else None
+    return _tokens_in(usage)
+
+
+def _positive_int(raw: Any) -> int:
+    try:
+        value = int(raw)
+    except (TypeError, ValueError):
+        try:
+            value = int(float(raw))
+        except (TypeError, ValueError):
+            return 0
+    return value if value > 0 else 0
 
 
 def _resolution(args_text: str, kind: str) -> str:
@@ -437,6 +506,7 @@ def _replay_recent() -> None:
     _REPLAY_AT = now
     try:
         _replay_from_db()
+        _fill_recent_video_tokens()
     except Exception:
         logger.exception("chenming media replay failed")
 
@@ -565,6 +635,141 @@ def _write_mark(mark: tuple[int, int]) -> None:
         )
     except OSError:
         logger.exception("chenming media replay mark was not saved")
+
+
+def _volc_credential(instance: str) -> tuple[str, str]:
+    from octop.config import load_config
+    from octop.infra.agents.settings.media_generation import (
+        DEFAULT_ARK_BASE_URL,
+        MediaGenerationSettingsStore,
+    )
+    from octop.infra.db.factory import open_database
+    from octop.infra.db.repos.secrets import SecretRepo
+    from octop.infra.db.repos.settings import SettingsRepo
+    from octop.infra.utils.paths import PathLayout
+
+    paths = PathLayout.from_env()
+    if not paths.config.is_file():
+        return "", ""
+    pool = open_database(load_config(paths.config), paths)
+    try:
+        store = MediaGenerationSettingsStore(
+            settings_repo=SettingsRepo(pool),
+            secret_repo=SecretRepo(pool),
+        )
+        settings = store.load()
+        provider = settings.provider_by_id(instance) if instance else None
+        if provider is None or provider.provider != "volcengine":
+            provider = settings.provider_by_id(settings.default_video_provider)
+        if provider is None or provider.provider != "volcengine":
+            provider = next((item for item in settings.providers if item.provider == "volcengine"), None)
+        if provider is None:
+            return "", ""
+        key = store.api_key(provider.id) or ""
+        return key, (provider.base_url or DEFAULT_ARK_BASE_URL).rstrip("/")
+    except Exception:
+        logger.exception("chenming media volc credential lookup failed")
+        return "", ""
+    finally:
+        pool.close()
+
+
+def _fill_recent_video_tokens() -> None:
+    """最近 48 小时的视频成功包没有 token 时，查到任务用量后再送一次。金额已经有的，尘明不改价。"""
+    path = _home() / "chenming_media_video_tokens.json"
+    done = _read_done(path)
+    from octop.config import load_config
+    from octop.infra.db.factory import open_database
+    from octop.infra.utils.paths import PathLayout
+
+    paths = PathLayout.from_env()
+    if not paths.config.is_file():
+        return
+    since = int(time.time()) - _REPLAY_LOOKBACK
+    pool = open_database(load_config(paths.config), paths)
+    try:
+        with pool.connect() as conn:
+            rows = conn.execute(
+                """
+                SELECT m.id, m.role, m.message_json, m.created_at, t.user_id, t.agent_id
+                FROM thread_messages m
+                JOIN threads t ON t.thread_id = m.thread_id
+                WHERE COALESCE(m.created_at, 0) >= ?
+                  AND m.role IN ('ai', 'assistant', 'tool')
+                  AND (
+                    m.message_json LIKE '%video_gen_tool_result%'
+                    OR m.message_json LIKE '%generate_video%'
+                  )
+                ORDER BY m.created_at DESC, m.id DESC
+                LIMIT ?
+                """,
+                (since, _TOKEN_FILL_LIMIT),
+            ).fetchall()
+    finally:
+        pool.close()
+    calls: dict[str, tuple[str, str]] = {}
+    for row in rows:
+        _remember_replay_call(row, calls)
+    for row in rows:
+        _bill_video_token_row(row, calls, done)
+    _write_done(path, done)
+
+
+def _bill_video_token_row(row: Any, calls: dict[str, tuple[str, str]], done: set[str]) -> None:
+    if str(row["role"] or "") != "tool":
+        return
+    try:
+        user_id = int(row["user_id"] or 0)
+    except (TypeError, ValueError):
+        return
+    if user_id <= 0:
+        return
+    data = _wire_data(row["message_json"])
+    call_id = str(data.get("tool_call_id") or "").strip()
+    if not call_id or call_id in done:
+        return
+    known = calls.get(call_id)
+    payload = _media_payload(
+        call_id=call_id,
+        name=known[0] if known else str(data.get("name") or ""),
+        content=data.get("content"),
+        args_text=known[1] if known else "",
+        user_id=user_id,
+        agent_id=str(row["agent_id"] or ""),
+    )
+    if payload is None:
+        return
+    try:
+        body = json.loads(payload)
+    except (ValueError, TypeError):
+        return
+    if _positive_int(body.get("videoTokens")) <= 0:
+        return
+    if _post_payload(payload):
+        done.add(call_id)
+
+
+def _read_done(path: Path) -> set[str]:
+    if not path.is_file():
+        return set()
+    try:
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return set()
+    if isinstance(payload, dict) and isinstance(payload.get("done"), list):
+        return {str(item) for item in payload["done"] if item}
+    return set()
+
+
+def _write_done(path: Path, done: set[str]) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps({"done": sorted(done)}, ensure_ascii=False),
+            encoding="utf-8",
+        )
+    except OSError:
+        logger.exception("chenming media video token mark was not saved")
 
 
 def _agent_name(agent_id: str) -> str:
