@@ -37,6 +37,7 @@ import {
   InputNumber,
 } from "antd";
 import { message } from "@/utils/antdMessage";
+import { showConfirmModal } from "@/utils/confirmModal";
 import { ResizableTable } from "@/components/ResizableTable";
 
 import {
@@ -473,7 +474,7 @@ function UserRoleField({
               applyRole(role);
               return;
             }
-            Modal.confirm({
+            showConfirmModal({
               title: t("adminUsers.roleApplyConfirm"),
               content: t("adminUsers.roleApplyConfirmHint"),
               okText: t("common.confirm"),
@@ -827,7 +828,7 @@ const BACKEND_POLICY_GROUPS: { labelKey: string; types: readonly string[] }[] =
     },
     {
       labelKey: "storage.groupSandbox",
-      types: ["docker", "opensandbox", "cubesandbox"],
+      types: ["docker", "opensandbox", "cubesandbox", "e2b_compat"],
     },
     {
       labelKey: "storage.groupDatabase",
@@ -2025,7 +2026,7 @@ export default function UsersListPanel() {
       disable: t("adminUsers.batchDisable"),
       delete: t("common.delete"),
     } as const;
-    Modal.confirm({
+    showConfirmModal({
       title: t(titles[action], { count: selectedIds.length }),
       content: t(hints[action]),
       okType: action === "delete" ? "danger" : "primary",

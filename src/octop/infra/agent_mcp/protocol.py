@@ -1,4 +1,4 @@
-"""MCP JSON-RPC protocol for the external Octop Agent Gateway."""
+"""MCP JSON-RPC protocol for the external Teacherbuddy Agent Gateway."""
 
 from __future__ import annotations
 

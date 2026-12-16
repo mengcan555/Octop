@@ -8,7 +8,7 @@
 services:
   
   postgres:
-    image: 172.18.190.33:8000/infra/postgres:15-alpine
+    image: 172.18.190.33:8000/infra/postgres:16
     container_name: teacherbuddy-postgres
     restart: unless-stopped
     ports:
@@ -20,7 +20,7 @@ services:
       POSTGRES_PASSWORD: ${TeacherBuddy_DATABASE_PASSWORD:-TeacherBuddy}
       POSTGRES_DB: ${TeacherBuddy_DATABASE_NAME:-TeacherBuddy}
     volumes:
-      - ${TeacherBuddy_DATA}:/var/lib/postgresql/data
+      - ${TeacherBuddy_DATA}/postgre:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
@@ -30,7 +30,7 @@ services:
     build:
       context: ../..
       dockerfile: deploy/docker/Dockerfile_active
-    image: 172.18.190.33:8000/agent/teacherbuddy:20261208.1
+    image: 172.18.190.33:8000/agent/teacherbuddy:20261210
     container_name: teacherbuddy
     restart: unless-stopped
     ulimits:
@@ -42,10 +42,11 @@ services:
     ports:
       - "8088:8088"
     volumes:
-      - ${TeacherBuddy_DATA:-~/.octop}:/data/.octop
+      - ${TeacherBuddy_DATA:-}:/data/.teacherbuddy
     environment:
       - TeacherBuddyEnv=prd
       - HOME=/data
+      - OCTOP_HOME=/data/.teacherbuddy
       - OCTOP_BIND_HOST=0.0.0.0
       - OCTOP_PORT=${TeacherBuddy_PORT:-8088}
       - OCTOP_LOG_LEVEL=${TeacherBuddy_LOG_LEVEL:-info}
@@ -67,3 +68,5 @@ services:
       - LANGFUSE_PUBLIC_KEY=${LANGFUSE_PUBLIC_KEY:-}
       - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
       - LANGFUSE_BASE_URL=${LANGFUSE_BASE_URL:-}
+      - TeacherBuddy_CHENMING_USAGE_DEDUCT_URL=https://teacher.chenmingedu.com/serverapi/businessService/priceProvider/usage-deduct
+      - TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY=${TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY:-}

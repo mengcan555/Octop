@@ -1,40 +1,40 @@
 #!/usr/bin/env bash
 # =============================================================================
-# Octop 容器入口脚本
+# TeacherBuddy 容器入口脚本
 #
 # 环境变量:
-#   HOME                      — 必须为 /data，使 ~/.octop 映射到数据卷
-#   OCTOP_DEFAULT_PASSWORD    — 首次管理员密码（须 ≥8 位且含字母和数字）。
-#                               合格则 octop init 建账号；未设置或未通过
+#   HOME                      — 必须为 /data，使 ~/.TeacherBuddy 映射到数据卷
+#   teacherbuddy_DEFAULT_PASSWORD    — 首次管理员密码（须 ≥8 位且含字母和数字）。
+#                               合格则 TeacherBuddy init 建账号；未设置或未通过
 #                               策略则不建管理员，启动后走 Web 设置向导。
-#   OCTOP_ADMIN_USERNAME      — 首次管理员用户名（默认: admin）
-#   OCTOP_ADMIN_DISPLAY_NAME  — 可选显示名
-#   OCTOP_PORT                — 服务端口（默认: 8088）
+#   teacherbuddy_ADMIN_USERNAME      — 首次管理员用户名（默认: admin）
+#   teacherbuddy_ADMIN_DISPLAY_NAME  — 可选显示名
+#   teacherbuddy_PORT                — 服务端口（默认: 8088）
 #
 # 首次引导（issue #502）：容器不得因弱默认密码重启循环。未设置或不合格
-# 的 OCTOP_DEFAULT_PASSWORD 不再静默换成随机管理员密码，而是把向导口令
-# 写到数据卷（/data/.octop/octop-login.txt），打开页面走设置向导。
+# 的 teacherbuddy_DEFAULT_PASSWORD 不再静默换成随机管理员密码，而是把向导口令
+# 写到数据卷（/data/.TeacherBuddy/TeacherBuddy-login.txt），打开页面走设置向导。
 #
 # 初始化标记（issue #1866）：PostgreSQL 等外部数据库不会在数据卷生成
-# octop.db，仅凭 DB_FILE 判断会在每次重启重复执行 octop init（管理员
-# INSERT 撞 UNIQUE 约束直接崩溃）。octop init 成功后写入
-# /data/.octop/.initialized，重启命中该标记即跳过引导直接启动。
+# TeacherBuddy.db，仅凭 DB_FILE 判断会在每次重启重复执行 TeacherBuddy init（管理员
+# INSERT 撞 UNIQUE 约束直接崩溃）。TeacherBuddy init 成功后写入
+# /data/.TeacherBuddy/.initialized，重启命中该标记即跳过引导直接启动。
 # =============================================================================
 set -euo pipefail
 
 export HOME="${HOME:-/data}"
-OCTOP_HOME="${OCTOP_HOME:-${HOME}/.octop}"
+OCTOP_HOME="${OCTOP_HOME:-${HOME}/.teacherbuddy}"
 export OCTOP_HOME
-DB_FILE="${OCTOP_HOME}/octop.db"
+DB_FILE="${OCTOP_HOME}/teacherbuddy.db"
 INIT_MARKER="${OCTOP_HOME}/.initialized"
 CREDENTIAL_FILE="${OCTOP_HOME}/credential.txt"
-WIZARD_FILE="${OCTOP_HOME}/octop-login.txt"
+WIZARD_FILE="${OCTOP_HOME}/teacherbuddy-login.txt"
 ADMIN_USERNAME="${OCTOP_ADMIN_USERNAME:-admin}"
 ADMIN_DISPLAY_NAME="${OCTOP_ADMIN_DISPLAY_NAME:-Admin}"
 PORT="${OCTOP_PORT:-8088}"
 
-# 与 src/octop/infra/users/password.py 的 _COMMON_PASSWORDS 保持一致。
-_OCTOP_COMMON_PASSWORDS="password password1 password12 password123 12345678 123456789 qwerty123 admin123 welcome1 letmein1 changeme1 octop123 abc12345 iloveyou1"
+# 与 src/teacherbuddy/infra/users/password.py 的 _COMMON_PASSWORDS 保持一致。
+_OCTOP_COMMON_PASSWORDS="password password1 password12 password123 12345678 123456789 qwerty123 admin123 welcome1 letmein1 changeme1 teacherbuddy123 abc12345 iloveyou1"
 
 # 生成随机口令（首字符字母、末字符数字，避开易混淆字符）。
 octop_random_password() {
@@ -81,14 +81,14 @@ octop_validate_password() {
     return 0
 }
 
-# 向导口令写到数据卷，并让 $HOME/octop-login.txt 指向同一文件（服务端读 HOME）。
+# 向导口令写到数据卷，并让 $HOME/teacherbuddy-login.txt 指向同一文件（服务端读 HOME）。
 octop_seed_wizard_password() {
     mkdir -p "$OCTOP_HOME" "$HOME"
     if [ ! -s "$WIZARD_FILE" ]; then
         octop_random_password > "$WIZARD_FILE"
         chmod 600 "$WIZARD_FILE"
     fi
-    local home_file="${HOME}/octop-login.txt"
+    local home_file="${HOME}/teacherbuddy-login.txt"
     if [ "$home_file" = "$WIZARD_FILE" ]; then
         return 0
     fi
@@ -104,7 +104,7 @@ octop_write_setup_hint() {
     local pw
     pw="$(tr -d '\n\r' < "$WIZARD_FILE")"
     cat > "$CREDENTIAL_FILE" << EOF
-Octop Setup Required
+TeacherBuddy Setup Required
 ====================
 URL:      http://<host>:${PORT}
 
@@ -113,7 +113,7 @@ Open the dashboard and complete the setup wizard.
 
 Wizard password: ${pw}
 
-This password only unlocks the wizard (same value as octop-login.txt).
+This password only unlocks the wizard (same value as teacherbuddy-login.txt).
 Choose the admin username and password in the browser.
 EOF
     chmod 600 "$CREDENTIAL_FILE"
@@ -122,7 +122,7 @@ EOF
 octop_write_admin_credential() {
     local password="$1"
     cat > "$CREDENTIAL_FILE" << EOF
-Octop Login Credential
+TeacherBuddy Login Credential
 ======================
 URL:      http://<host>:${PORT}
 Username: ${ADMIN_USERNAME}
@@ -130,7 +130,7 @@ Password: ${password}
 
 Please change this password after first login!
   - Via Web: avatar menu → Change password
-  - Via CLI: docker exec -it <container> octop user passwd --username $ADMIN_USERNAME
+  - Via CLI: docker exec -it <container> teacherbuddy user passwd --username $ADMIN_USERNAME
 
 This file is rewritten whenever the initial password is (re)generated here.
 If you changed the password inside the Web console, that password wins.
@@ -156,12 +156,12 @@ octop_run_init() {
 }
 
 # Docker 默认 /dev/shm 为 64MB。桌面已打进镜像时，太小的话用户一点启用，Xvnc 就会失败。
-# 只提示，不阻止 Octop 本身启动。conf_dir 默认 /etc/octop-desktop，测试可传入临时目录。
+# 只提示，不阻止 TeacherBuddy 本身启动。conf_dir 默认 /etc/teacherbuddy-desktop，测试可传入临时目录。
 octop_warn_small_shm() {
     local conf_dir="${1:-/etc/octop-desktop}"
     local bytes="${OCTOP_SHM_BYTES:-}"
     [ -d "$conf_dir" ] || return 0
-    # Tests pass OCTOP_SHM_BYTES. A shell-function df piped into awk deadlocks
+    # Tests pass teacherbuddy_SHM_BYTES. A shell-function df piped into awk deadlocks
     # under Git Bash on Windows, so the probe must be skippable.
     if [ -z "$bytes" ]; then
         bytes="$(df -B1 --output=size /dev/shm 2>/dev/null | awk 'NR==2 {print $1}')" || true
@@ -193,7 +193,7 @@ octop_prepare_arm_runtime() {
     code=$?
     set -e
     if [ "$code" -eq 132 ] || grep -qi 'illegal instruction' "$log"; then
-        echo "[entrypoint] cv2/onnxruntime 在这台 CPU 上出现非法指令（退出码 ${code}）。知识库 OCR 和本地向量不可用。ARM 虚拟机上常见（issues #2190、#2301）。Octop 仍会启动。" >&2
+        echo "[entrypoint] cv2/onnxruntime 在这台 CPU 上出现非法指令（退出码 ${code}）。知识库 OCR 和本地向量不可用。ARM 虚拟机上常见（issues #2190、#2301）。teacherbuddy 仍会启动。" >&2
     fi
     rm -f "$log"
 }
@@ -206,7 +206,7 @@ octop_entrypoint_main() {
     octop_warn_small_shm
 
     if [ ! -f "$DB_FILE" ] && [ ! -f "$INIT_MARKER" ]; then
-        echo "[entrypoint] 首次启动，正在初始化 Octop..."
+        echo "[entrypoint] 首次启动，正在初始化 TeacherBuddy..."
         mkdir -p "$OCTOP_HOME"
 
         if [ -n "$default_password" ] && octop_validate_password "$default_password" 2>/dev/null; then
@@ -223,7 +223,7 @@ octop_entrypoint_main() {
                 fi
                 rm -f "$init_log"
                 touch "$INIT_MARKER"
-                echo "[entrypoint] 已写入初始化标记 ${INIT_MARKER}，重启将跳过 octop init。"
+                echo "[entrypoint] 已写入初始化标记 ${INIT_MARKER}，重启将跳过 teacherbuddy init。"
             elif grep -qiE 'password is too common|password too short|password must include' "$init_log"; then
                 cat "$init_log" >&2 || true
                 rm -f "$init_log"
@@ -232,22 +232,22 @@ octop_entrypoint_main() {
             else
                 cat "$init_log" >&2 || true
                 rm -f "$init_log"
-                echo "[entrypoint] 初始化失败（不是密码策略问题）。若数据目录已有文件但没有 octop.db（或使用外部数据库后端），请检查卷挂载与数据库连接。" >&2
+                echo "[entrypoint] 初始化失败（不是密码策略问题）。若数据目录已有文件但没有 teacherbuddy.db（或使用外部数据库后端），请检查卷挂载与数据库连接。" >&2
                 exit 1
             fi
         else
             if [ -z "$default_password" ]; then
-                echo "[entrypoint] 未设置 OCTOP_DEFAULT_PASSWORD，不自动创建管理员。"
+                echo "[entrypoint] 未设置 teacherbuddy_DEFAULT_PASSWORD，不自动创建管理员。"
             else
                 reason="$(octop_validate_password "$default_password" 2>&1 || true)"
-                echo "[entrypoint] OCTOP_DEFAULT_PASSWORD 未通过密码策略（${reason:-过弱或过于常见}），不自动创建管理员。"
+                echo "[entrypoint] teacherbuddy_DEFAULT_PASSWORD 未通过密码策略（${reason:-过弱或过于常见}），不自动创建管理员。"
             fi
             octop_start_setup_wizard
         fi
     fi
 
     if [ $# -eq 0 ]; then
-        echo "[entrypoint] 正在启动 Octop，端口 $PORT..."
+        echo "[entrypoint] 正在启动 TeacherBuddy，端口 $PORT..."
         exec octop run --host 0.0.0.0 --port "$PORT"
     fi
 

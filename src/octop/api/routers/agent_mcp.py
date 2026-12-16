@@ -65,7 +65,7 @@ async def agent_mcp_post(
     return JSONResponse(content=response, headers=headers)
 
 
-@router.get("/mcp/agents", summary="Open the Octop Agent MCP event stream")
+@router.get("/mcp/agents", summary="Open the TeacherBuddy Agent MCP event stream")
 async def agent_mcp_get(
     request: Request,
     _user: Any = Depends(current_user),
@@ -86,7 +86,7 @@ async def agent_mcp_get(
     )
 
 
-@router.delete("/mcp/agents", status_code=204, summary="Close an Octop Agent MCP session")
+@router.delete("/mcp/agents", status_code=204, summary="Close an TeacherBuddy Agent MCP session")
 async def agent_mcp_delete(_user: Any = Depends(current_user)) -> Response:
     """Acknowledge Streamable HTTP session cleanup."""
     return Response(status_code=204)

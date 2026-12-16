@@ -1,4 +1,4 @@
-# Makefile for Octop
+# Makefile for TeacherBuddy
 # Usage:
 #   make              - Show this help
 #   make all          - format (BE+FE) + backend lint + typecheck + test (ship bar)

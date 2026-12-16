@@ -1,4 +1,4 @@
-"""Service validation tests for the Octop Agent MCP Gateway."""
+"""Service validation tests for the TeacherBuddy Agent MCP Gateway."""
 
 from __future__ import annotations
 
