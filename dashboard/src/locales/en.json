@@ -1750,6 +1750,9 @@
     "processRunningTool": "Calling {{name}}",
     "processRunningTools": "Calling tools",
     "processThinkingLive": "Thinking",
+    "points": {
+      "blocked": "Not enough points"
+    },
     "send": "Send",
     "sharedTurnBusy": "The previous reply has not finished yet.",
     "stop": "Stop",

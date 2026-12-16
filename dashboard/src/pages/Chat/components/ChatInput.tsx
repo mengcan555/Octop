@@ -20,6 +20,7 @@ import {
 import { useKeepInVisualViewport } from "../../../hooks/useKeepInVisualViewport";
 import { useSlashCommands } from "../../../hooks/useSlashCommands";
 import SlashCommandMenu from "./SlashCommandMenu";
+import { chenmingPointsAllowSend } from "../../../api/modules/chenmingPoints";
 import { textAssistApi } from "../../../api/modules/textAssist";
 import type { ChatAttachment } from "../hooks/useChat";
 import type { AcpSessionMode } from "../../../api/modules/acp";
@@ -485,6 +486,7 @@ const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(
       return () => window.clearTimeout(timer);
     }, [text, agentId, threadId]);
     const submitRef = useRef<() => void>(() => {});
+    const pointsCheckRef = useRef(false);
 
     // One text line is 14px * 1.6. Desktop floor is two lines under the old
     // 78px box (34px still fits one line plus the 4px vertical padding).
@@ -648,32 +650,44 @@ const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(
       const ta = textareaRef.current;
       const prevHeight = ta ? ta.getBoundingClientRect().height : 0;
 
-      if ((isStreaming && !isTeam) || holdSend) {
-        if (!onQueue) return;
-        const result = onQueue({
-          text: wireText,
-          attachments: attachments.length > 0 ? attachments : undefined,
-          composerContext: buildComposerContext({
-            skills: selectedSkillSlugs,
-            connectors: selectedConnectors,
-            knowledgeBaseIds: selectedKnowledgeBaseIds,
-            selectedModel,
-            reasoningMode,
-            reasoningEffort,
-          }),
-          modelRef: resolveTurnModelRef(selectedModel, defaultModel),
-        });
-        if (result === "full") {
-          antMessage.warning(t("chat.queue.full"));
-          return;
-        }
-        if (result === "empty") return;
-        resetComposerAfterSubmit(prevHeight, trimmed);
-        return;
-      }
+      if (pointsCheckRef.current) return;
+      pointsCheckRef.current = true;
+      void chenmingPointsAllowSend()
+        .then((points) => {
+          if (!points.allow) {
+            window.alert(t("chat.points.blocked", "积分不足"));
+            return;
+          }
+          if ((isStreaming && !isTeam) || holdSend) {
+            if (!onQueue) return;
+            const result = onQueue({
+              text: wireText,
+              attachments: attachments.length > 0 ? attachments : undefined,
+              composerContext: buildComposerContext({
+                skills: selectedSkillSlugs,
+                connectors: selectedConnectors,
+                knowledgeBaseIds: selectedKnowledgeBaseIds,
+                selectedModel,
+                reasoningMode,
+                reasoningEffort,
+              }),
+              modelRef: resolveTurnModelRef(selectedModel, defaultModel),
+            });
+            if (result === "full") {
+              antMessage.warning(t("chat.queue.full"));
+              return;
+            }
+            if (result === "empty") return;
+            resetComposerAfterSubmit(prevHeight, trimmed);
+            return;
+          }
 
-      onSend(wireText, attachments.length > 0 ? attachments : undefined);
-      resetComposerAfterSubmit(prevHeight, trimmed);
+          onSend(wireText, attachments.length > 0 ? attachments : undefined);
+          resetComposerAfterSubmit(prevHeight, trimmed);
+        })
+        .finally(() => {
+          pointsCheckRef.current = false;
+        });
     }, [
       text,
       attachments,
