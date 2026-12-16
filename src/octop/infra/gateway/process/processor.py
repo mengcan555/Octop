@@ -1967,6 +1967,9 @@ class GlobalProcessor:
         decisions: list[dict[str, Any]],
     ) -> AsyncIterator[dict[str, Any]]:
         """Resume a dashboard HITL turn with the normal history bookkeeping."""
+        from octop.infra.chenming_billing.media import remember_billing_user
+
+        remember_billing_user(user_id, agent_id)
         usage_tracker = UsageTracker()
         history_tracker = TurnHistoryTracker.from_request({})
         turn_started = time.perf_counter()

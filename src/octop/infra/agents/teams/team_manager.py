@@ -509,6 +509,9 @@ class TeamManager:
             if str(chunk.get("type") or "") == "hitl_required":
                 await self._announce_member_hitl(chunk, room_thread_id, speaker_id)
 
+        from octop.infra.chenming_billing.media import remember_billing_user
+
+        remember_billing_user(payload.get("user_id"), speaker_id)
         try:
             # Capture the host turn before waiting it out. ``end_turn`` drops
             # steer state as soon as the host goes idle, which is when members
