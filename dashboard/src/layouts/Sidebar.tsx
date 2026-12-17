@@ -529,7 +529,7 @@ export default function Sidebar({
   const brandInner = (
     <>
       <img
-        src={isRailCollapsed ? publicUrl("logo_mark.svg") : wordmarkSrc}
+        src={isRailCollapsed ? publicUrl("logo_horizontal_white.png") : wordmarkSrc}
         alt="TeacherBuddy"
         className={isRailCollapsed ? styles.brandMarkCollapsed : undefined}
         style={{
