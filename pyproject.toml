@@ -9,13 +9,13 @@ url = "https://mirrors.cloud.tencent.com/pypi/simple"
 default = true
 
 [project]
-name = "octop"
+name = "teacherbuddy"
 version = "1.0.3b12"
-description = "Smarter self-hosted AI assistant for multiple users and agents, built on octop-harness"
+description = "Smarter self-hosted AI assistant for multiple users and agents, built on teacherbuddy-harness"
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.12"
-authors = [{name = "octop contributors"}]
+authors = [{name = "teacherbuddy contributors"}]
 dependencies = [
     "fastapi>=0.110",
     "uvicorn[standard]>=0.27",
