@@ -15,6 +15,7 @@ import {
   PanelRight,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useChenmingSpendValue } from "../hooks/useChenmingSpend";
 import { useNavigate } from "react-router-dom";
 import cx from "classnames";
 import type { ChatAttachment, ChatMessage } from "../hooks/useChat";
@@ -412,6 +413,7 @@ export function ToolDetailsInline({
   forceInline?: boolean;
 }) {
   const { t } = useTranslation();
+  const { mediaPoints } = useChenmingSpendValue();
   const toolDock = useChatToolDock();
   // Plugin UIs load async after mount — bump forces resolve() to re-run.
   const rendererVersion = useToolRendererVersion();
@@ -501,6 +503,18 @@ export function ToolDetailsInline({
     });
   }, [callId, toolData, toolDock]);
 
+  const mediaPointsLabel = (() => {
+    const callId = toolData.callId?.trim() ?? "";
+    const name = toolData.name;
+    if (name !== "generate_image" && name !== "generate_video") return "";
+    const points = callId ? mediaPoints.get(callId) : undefined;
+    if (typeof points !== "number" || points <= 0) return "";
+    return t("chatUsage.points", { count: points });
+  })();
+  const mediaPointsNode = mediaPointsLabel ? (
+    <div className={styles.msgUsage}>{mediaPointsLabel}</div>
+  ) : null;
+
   const dockActions = showDockButton ? (
     <div className={styles.toolUiDockActions} style={buttonStyle}>
       <Tooltip title={t("chat.openToolUiInDock", "Open in side panel")}>
@@ -518,20 +532,23 @@ export function ToolDetailsInline({
 
   if (isDocked) {
     return (
-      <button
-        type="button"
-        className={styles.toolUiDockPlaceholder}
-        onClick={() => toolDock?.focusToolUiPanel(callId!)}
-        title={t("chat.toolUiDockedOpen", "Open side panel")}
-      >
-        <PanelRight size={16} strokeWidth={2} aria-hidden />
-        <span className={styles.toolUiDockPlaceholderTitle}>
-          {toolUiDockLabel(toolData)}
-        </span>
-        <span className={styles.toolUiDockPlaceholderHint}>
-          {t("chat.toolUiDockedHint", "Moved to side panel")}
-        </span>
-      </button>
+      <>
+        <button
+          type="button"
+          className={styles.toolUiDockPlaceholder}
+          onClick={() => toolDock?.focusToolUiPanel(callId!)}
+          title={t("chat.toolUiDockedOpen", "Open side panel")}
+        >
+          <PanelRight size={16} strokeWidth={2} aria-hidden />
+          <span className={styles.toolUiDockPlaceholderTitle}>
+            {toolUiDockLabel(toolData)}
+          </span>
+          <span className={styles.toolUiDockPlaceholderHint}>
+            {t("chat.toolUiDockedHint", "Moved to side panel")}
+          </span>
+        </button>
+        {mediaPointsNode}
+      </>
     );
   }
 
@@ -547,6 +564,7 @@ export function ToolDetailsInline({
           <Comp {...props} />
         </ToolUiErrorBoundary>
         {dockActions}
+        {mediaPointsNode}
       </div>
     );
   }
@@ -569,6 +587,7 @@ export function ToolDetailsInline({
           annotateMissingPlugin={annotateMissingPlugin}
         />
         {dockActions}
+        {mediaPointsNode}
       </div>
     );
   }
@@ -576,6 +595,7 @@ export function ToolDetailsInline({
   return (
     <div data-octop-tool-renderer="">
       <DefaultToolRenderer {...props} />
+      {mediaPointsNode}
     </div>
   );
 }
@@ -601,6 +621,7 @@ function MessageBubble({
   readAloud = true,
 }: MessageBubbleProps) {
   const { t } = useTranslation();
+  const { chatPoints } = useChenmingSpendValue();
   const navigate = useNavigate();
   const serverTimezone = useServerTimezone();
   const user = useCurrentUser();
@@ -694,9 +715,16 @@ function MessageBubble({
     [message.usage, t],
   );
   const elapsedText = formatElapsedSeconds(message.durationMs);
+  const chatPointCount =
+    !message.toolData && message.role === "assistant"
+      ? chatPoints.get(message.id)
+      : undefined;
   const usageLine = [
     elapsedText ? t("chatUsage.elapsed", { seconds: elapsedText }) : "",
     ...usageParts,
+    typeof chatPointCount === "number" && chatPointCount > 0
+      ? t("chatUsage.points", { count: chatPointCount })
+      : "",
   ].filter(Boolean);
   const errorDebugTags = useMemo(
     () => formatErrorDebugTags(message.errorInfo),

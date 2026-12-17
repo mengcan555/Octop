@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 from octop.api.deps import current_user, get_server
 from octop.infra.chenming_billing.point_query import query_points
 from octop.infra.chenming_billing.point_spend import query_spend
+from octop.infra.chenming_billing.thread_media_ids import media_call_ids
 from octop.infra.users.identity import User
 
 router = APIRouter()
@@ -66,7 +67,7 @@ class PointSpendResponse(BaseModel):
     "/chenming/point-spend",
     response_model=PointSpendResponse,
     summary="回读当前对话已经扣掉的积分",
-    description="按这条对话的 usage_log 和工具调用 id 向尘明回读。不扣分，不把积分写入 TeacherBuddy。",
+    description="按这条对话的 usage_log，以及服务端查出的生图生视频调用，向尘明回读。不扣分，不把积分写入 TeacherBuddy。",
 )
 async def chenming_point_spend(
     body: PointSpendRequest,
@@ -78,11 +79,12 @@ async def chenming_point_spend(
     if row is None or row.agent_id != body.agent_id.strip() or row.user_id != user.id:
         return PointSpendResponse()
     usage_rows = server.services.usage_repo.ids_for_thread(int(user.id), thread_id)
+    tool_call_ids = media_call_ids(server.services.repos.db, thread_id)
     result = await asyncio.to_thread(
         query_spend,
         int(user.id),
         user.username,
         usage_rows,
-        body.tool_call_ids,
+        tool_call_ids,
     )
     return PointSpendResponse(**result)
