@@ -29,7 +29,7 @@ services:
   teacherbuddy:
     build:
       context: ../..
-      dockerfile: deploy/docker/Dockerfile_active
+      dockerfile: deploy/docker/Dockerfile_active_dev
     image: 172.18.190.33:8000/agent/teacherbuddy:20261210
     container_name: teacherbuddy
     restart: unless-stopped
