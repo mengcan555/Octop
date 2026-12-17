@@ -1,5 +1,5 @@
 import { App } from "antd";
-import { Bell } from "lucide-react";
+import { BellRing } from "lucide-react";
 import { useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -78,7 +78,7 @@ function PushToastIcon({ agent }: { agent?: OctopAgent }) {
         size={16}
       />
     ) : (
-      <Bell size={16} />
+      <BellRing size={16} />
     );
   return (
     <span className={styles.icon}>

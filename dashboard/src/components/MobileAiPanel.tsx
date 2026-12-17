@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { Button, Spin, Tooltip } from "antd";
-import { Bot, Send, Square, X } from "lucide-react";
+import { BotMessageSquare, SendHorizontal, SquareCheck, XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import type { OctopAgent } from "../context/AgentContext";
@@ -89,20 +89,20 @@ export default function MobileAiPanel({
       <div className={panelClassName}>
         <div className={styles.header}>
           <div className={styles.headerTitle}>
-            <Bot size={14} />
+            <BotMessageSquare size={14} />
             <span>{t("remoteAndroid.ai.title", "AI 助手")}</span>
           </div>
           <Tooltip title={t("common.close", "关闭")}>
             <Button
               type="text"
               size="small"
-              icon={<X size={14} />}
+              icon={<XCircle size={14} />}
               onClick={onClose}
             />
           </Tooltip>
         </div>
         <div className={styles.emptyState}>
-          <Bot size={30} color="var(--fn-text-quaternary, #9ca3af)" />
+          <BotMessageSquare size={30} color="var(--fn-text-quaternary, #9ca3af)" />
           <div className={styles.emptyTitle}>
             {t("remoteAndroid.ai.noAgentTitle", "请选择一个 Agent")}
           </div>
@@ -126,7 +126,7 @@ export default function MobileAiPanel({
     <div className={panelClassName}>
       <div className={styles.header}>
         <div className={styles.headerTitle}>
-          <Bot size={14} />
+          <BotMessageSquare size={14} />
           <span>{t("remoteAndroid.ai.title", "AI 助手")}</span>
         </div>
         <div className={styles.headerActions}>
@@ -134,7 +134,7 @@ export default function MobileAiPanel({
             <Button
               type="text"
               size="small"
-              icon={<X size={14} />}
+              icon={<XCircle size={14} />}
               onClick={onClose}
             />
           </Tooltip>
@@ -221,7 +221,7 @@ export default function MobileAiPanel({
                 : t("terminal.ai.send", "发送")
             }
           >
-            {isStreaming ? <Square size={16} /> : <Send size={16} />}
+            {isStreaming ? <SquareCheck size={16} /> : <SendHorizontal size={16} />}
           </button>
         </div>
       </div>

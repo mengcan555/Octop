@@ -10,13 +10,13 @@ import { Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
 
 import {
-  Pencil,
-  Save,
-  ArrowDownToLine,
-  RefreshCw,
-  FileX,
-  Eye,
-  Code2,
+  PenLine,
+  SaveAll,
+  Download,
+  RefreshCcw,
+  FileX2,
+  EyeOff,
+  Code,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -244,9 +244,9 @@ export default function FilePanelContent({
               }
             >
               {previewMode ? (
-                <Code2 size={16} strokeWidth={2} />
+                <Code size={16} strokeWidth={2} />
               ) : (
-                <Eye size={16} strokeWidth={2} />
+                <EyeOff size={16} strokeWidth={2} />
               )}
             </button>
           </Tooltip>
@@ -259,7 +259,7 @@ export default function FilePanelContent({
             disabled={!resolvedPath || fileLoading}
             aria-label={t("common.refresh")}
           >
-            <RefreshCw size={16} strokeWidth={2} />
+            <RefreshCcw size={16} strokeWidth={2} />
           </button>
         </Tooltip>
         <Tooltip title={t("common.download")}>
@@ -270,7 +270,7 @@ export default function FilePanelContent({
             disabled={fileMissing}
             aria-label={t("common.download")}
           >
-            <ArrowDownToLine size={16} strokeWidth={2} />
+            <Download size={16} strokeWidth={2} />
           </button>
         </Tooltip>
         {showEditButton &&
@@ -286,7 +286,7 @@ export default function FilePanelContent({
                 disabled={saving}
                 aria-label={t("common.save")}
               >
-                <Save size={16} strokeWidth={2} />
+                <SaveAll size={16} strokeWidth={2} />
               </button>
             </Tooltip>
           ) : (
@@ -300,7 +300,7 @@ export default function FilePanelContent({
                 }}
                 aria-label={t("common.edit")}
               >
-                <Pencil size={16} strokeWidth={2} />
+                <PenLine size={16} strokeWidth={2} />
               </button>
             </Tooltip>
           ))}
@@ -348,7 +348,7 @@ export default function FilePanelContent({
       >
         {fileMissing ? (
           <div className={styles.fileMissingState} role="status">
-            <FileX
+            <FileX2
               size={40}
               strokeWidth={1.5}
               className={styles.fileMissingIcon}

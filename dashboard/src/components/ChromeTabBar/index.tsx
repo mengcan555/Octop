@@ -1,6 +1,6 @@
 import type { MouseEvent, ReactNode } from "react";
 import { Tooltip } from "antd";
-import { Plus, X } from "lucide-react";
+import { PlusCircle, XCircle } from "lucide-react";
 import cx from "classnames";
 import styles from "./index.module.less";
 
@@ -72,7 +72,7 @@ export function ChromeTabBar({
                     }
                   }}
                 >
-                  <X size={10} />
+                  <XCircle size={10} />
                 </span>
               ) : null}
             </div>
@@ -96,7 +96,7 @@ export function ChromeTabBar({
               title={newTabTitle}
               aria-label={newTabTitle}
             >
-              <Plus size={12} />
+              <PlusCircle size={12} />
             </button>
           </Tooltip>
         ) : null}

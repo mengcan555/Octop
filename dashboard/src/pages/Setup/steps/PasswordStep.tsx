@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Form, Input, Button, Alert, Typography } from "antd";
-import { Lock, Terminal } from "lucide-react";
+import { LockKeyhole, TerminalSquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { authApi } from "../../../api/modules/auth";
@@ -66,7 +66,7 @@ export default function PasswordStep({ onVerified }: Props) {
       <Alert
         type="info"
         showIcon
-        icon={<Terminal size={16} />}
+        icon={<TerminalSquare size={16} />}
         style={{ marginBottom: 16 }}
         message={t("wizard.password.whereTitle")}
         description={
@@ -101,7 +101,7 @@ export default function PasswordStep({ onVerified }: Props) {
           ]}
         >
           <Input.Password
-            prefix={<Lock size={16} />}
+            prefix={<LockKeyhole size={16} />}
             autoFocus
             autoComplete="off"
           />

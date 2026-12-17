@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ListTodo } from "lucide-react";
+import { List } from "lucide-react";
 import styles from "./PlanReadyCard.module.less";
 
 export interface PlanReadyCardProps {
@@ -18,7 +18,7 @@ export default function PlanReadyCard({
     <div className={styles.card} data-testid="plan-ready-card">
       <div className={styles.titleRow}>
         <span className={styles.iconWrap}>
-          <ListTodo size={16} />
+          <List size={16} />
         </span>
         <div className={styles.title}>
           {t("chat.conversationMode.planReadyTitle")}

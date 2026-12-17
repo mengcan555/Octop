@@ -10,7 +10,7 @@ import {
 import { useTranslation } from "react-i18next";
 import { Alert, Button, Form, Input, Typography, type InputRef } from "antd";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Check, ChevronDown, Plus, Trash2 } from "lucide-react";
+import { CheckCheck, ChevronsDown, PlusCircle, Trash } from "lucide-react";
 import { agentChatApi } from "@/api/modules/agentChat";
 import { pickLocale } from "@/utils/localizedText";
 import { pastelIconBackground } from "@/utils/pastelIconBackground";
@@ -190,7 +190,7 @@ function WelcomeEditor({
           <div className={styles.quickPromptsHeader}>
             <h4>{t("experts.quickPromptsTitle")}</h4>
             <Button
-              icon={<Plus size={14} />}
+              icon={<PlusCircle size={14} />}
               disabled={status !== "ready"}
               onClick={addQuickPrompt}
             >
@@ -255,7 +255,7 @@ function WelcomeEditor({
                             </span>
                           )}
                         </span>
-                        <ChevronDown
+                        <ChevronsDown
                           size={14}
                           aria-hidden
                           className={styles.quickPromptChevron}
@@ -264,7 +264,7 @@ function WelcomeEditor({
                       <Button
                         type="text"
                         className={styles.quickPromptDelete}
-                        icon={<Trash2 size={14} />}
+                        icon={<Trash size={14} />}
                         aria-label={t("experts.deleteQuickPrompt", { title })}
                         onClick={() => removeQuickPrompt(index)}
                       />
@@ -383,7 +383,7 @@ function WelcomeEditor({
                                         }
                                       >
                                         {prompt.color === color && (
-                                          <Check size={15} aria-hidden />
+                                          <CheckCheck size={15} aria-hidden />
                                         )}
                                       </button>
                                     ))}

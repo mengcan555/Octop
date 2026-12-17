@@ -11,7 +11,7 @@ import {
   Switch,
   TimePicker,
 } from "antd";
-import { Heart, ChevronDown, ChevronUp, NotebookPen } from "lucide-react";
+import { HeartPulse, ChevronsDown, ChevronsUp, Notebook } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import dayjs, { type Dayjs } from "dayjs";
 import api from "../../../api";
@@ -206,7 +206,7 @@ export default function ProactiveConfig({
     <Card className={settings.settingCard}>
       <div className={styles.careHeader}>
         <div className={settings.settingIdentity}>
-          <SectionIcon icon={Heart} />
+          <SectionIcon icon={HeartPulse} />
           <div>
             <h3 className={settings.settingTitle}>
               {t("memory.tabs.proactive")}
@@ -220,7 +220,7 @@ export default function ProactiveConfig({
           <Button
             size="small"
             className={styles.diaryButton}
-            icon={<NotebookPen size={14} aria-hidden />}
+            icon={<Notebook size={14} aria-hidden />}
             aria-haspopup="dialog"
             onClick={onOpenDiary}
           >
@@ -280,7 +280,7 @@ export default function ProactiveConfig({
           onClick={() => setExpanded(!expanded)}
         >
           {t("proactiveConfig.schedule")}
-          {expanded ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          {expanded ? <ChevronsUp size={14} /> : <ChevronsDown size={14} />}
         </Button>
       </div>
       {error !== null && (

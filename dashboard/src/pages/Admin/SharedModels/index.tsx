@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button, Empty, Space, Spin } from "antd";
-import { Plus, RefreshCw } from "lucide-react";
+import { PlusCircle, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import PageShell from "../../../layouts/PageShell";
 import { request } from "../../../api/request";
@@ -43,14 +43,14 @@ export default function AdminSharedModelsPage() {
       actions={
         <Space>
           <Button
-            icon={<RefreshCw size={14} />}
+            icon={<RefreshCcw size={14} />}
             onClick={() => void fetchAll()}
           >
             {t("common.refresh")}
           </Button>
           <Button
             type="primary"
-            icon={<Plus size={14} />}
+            icon={<PlusCircle size={14} />}
             onClick={() => setAddOpen(true)}
           >
             {t("admin.sharedModels.addProvider")}

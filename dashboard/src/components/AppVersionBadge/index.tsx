@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Tooltip } from "antd";
-import { ArrowUpCircle } from "lucide-react";
+import { CircleArrowUp } from "lucide-react";
 import cx from "classnames";
 import { useUpdateStatus } from "../../hooks/useUpdateStatus";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
@@ -44,7 +44,7 @@ export default function AppVersionBadge({ isMobile }: AppVersionBadgeProps) {
         onClick={handleClick}
         aria-label={tooltip}
       >
-        <ArrowUpCircle size={isMobile ? 14 : 15} strokeWidth={2} />
+        <CircleArrowUp size={isMobile ? 14 : 15} strokeWidth={2} />
       </button>
     </Tooltip>
   );

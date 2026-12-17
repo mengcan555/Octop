@@ -4,7 +4,7 @@ import { message } from "@/utils/antdMessage";
 
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { FlaskConical, Sparkles, Check } from "lucide-react";
+import { FlaskConicalOff, Circle, CheckCheck } from "lucide-react";
 import cx from "classnames";
 import api from "../../../../api";
 import type { MBTIType } from "../../../../api/types";
@@ -240,7 +240,7 @@ function TypeDetail({
             <>{t("personalization.mbti.applying")}</>
           ) : (
             <>
-              <Sparkles size={15} /> {t("personalization.mbti.applyType")}
+              <Circle size={15} /> {t("personalization.mbti.applyType")}
             </>
           )}
         </button>
@@ -399,7 +399,7 @@ export default function MBTISelector({
             className={styles.testButton}
             onClick={() => setTestOpen(true)}
           >
-            <FlaskConical size={14} />
+            <FlaskConicalOff size={14} />
             {t("personalization.mbti.takeTest")}
           </button>
         </div>
@@ -424,7 +424,7 @@ export default function MBTISelector({
             className={styles.testButton}
             onClick={() => setTestOpen(true)}
           >
-            <FlaskConical size={14} />
+            <FlaskConicalOff size={14} />
             {t("personalization.mbti.takeTest")}
           </button>
         )}
@@ -539,7 +539,7 @@ export default function MBTISelector({
                                   } as React.CSSProperties
                                 }
                               >
-                                <Check size={11} />{" "}
+                                <CheckCheck size={11} />{" "}
                                 {lang === "zh" ? "当前" : "Active"}
                               </span>
                             )}

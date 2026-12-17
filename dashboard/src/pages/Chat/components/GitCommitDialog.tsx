@@ -6,11 +6,11 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { App, Button, Checkbox, Input, Modal, Tooltip } from "antd";
 import {
-  CloudUpload,
-  GitBranch,
-  GitCommitHorizontal,
-  LoaderCircle,
-  Sparkles,
+  Cloud,
+  GitBranchPlus,
+  GitFork,
+  Loader,
+  Circle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { gitApi, type GitStatus } from "../../../api/modules/git";
@@ -162,7 +162,7 @@ export default function GitCommitDialog({
     >
       <div className={styles.gitCommitDialogHead}>
         <span className={styles.gitCommitBranch}>
-          <GitBranch size={13} aria-hidden /> {status.branch ?? "—"}
+          <GitBranchPlus size={13} aria-hidden /> {status.branch ?? "—"}
         </span>
         <span className={styles.gitCommitTotals}>
           <span className={styles.gitRowAdded}>+{status.added}</span>{" "}
@@ -204,7 +204,7 @@ export default function GitCommitDialog({
             onClick={() => void generate()}
             aria-label={t("git.commitDialog.generate", "生成提交信息")}
             data-testid="git-commit-generate"
-            icon={<Sparkles size={14} />}
+            icon={<Circle size={14} />}
           />
         </Tooltip>
       </div>
@@ -241,9 +241,9 @@ export default function GitCommitDialog({
         >
           <span className={styles.gitCommitActionIcon}>
             {busy === "commit" ? (
-              <LoaderCircle size={15} className={styles.gitSpin} />
+              <Loader size={15} className={styles.gitSpin} />
             ) : (
-              <GitCommitHorizontal size={15} />
+              <GitFork size={15} />
             )}
           </span>
           <span>{t("git.commitDialog.commit", "提交")}</span>
@@ -258,9 +258,9 @@ export default function GitCommitDialog({
         >
           <span className={styles.gitCommitActionIcon}>
             {busy === "commitAndPush" ? (
-              <LoaderCircle size={15} className={styles.gitSpin} />
+              <Loader size={15} className={styles.gitSpin} />
             ) : (
-              <CloudUpload size={15} />
+              <Cloud size={15} />
             )}
           </span>
           <span>{t("git.commitDialog.commitAndPush", "提交并推送")}</span>
@@ -274,9 +274,9 @@ export default function GitCommitDialog({
         >
           <span className={styles.gitCommitActionIcon}>
             {busy === "push" ? (
-              <LoaderCircle size={15} className={styles.gitSpin} />
+              <Loader size={15} className={styles.gitSpin} />
             ) : (
-              <CloudUpload size={15} />
+              <Cloud size={15} />
             )}
           </span>
           <span>{t("git.commitDialog.push", "推送")}</span>

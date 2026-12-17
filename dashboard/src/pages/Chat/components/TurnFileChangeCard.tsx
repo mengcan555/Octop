@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronRight, FilePen, Undo2 } from "lucide-react";
+import { ChevronsRight, File, Undo } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { App, Button, Modal, Spin } from "antd";
 import cx from "classnames";
@@ -461,7 +461,7 @@ export default function TurnFileChangeCard({
           count: Math.max(fallbackCount, 1),
         })}
       >
-        <FilePen
+        <File
           size={16}
           strokeWidth={2}
           className={styles.openBrowserPromptIcon}
@@ -470,7 +470,7 @@ export default function TurnFileChangeCard({
         <span>
           {t("chat.editFileCard", { count: Math.max(fallbackCount, 1) })}
         </span>
-        <ChevronRight
+        <ChevronsRight
           size={14}
           className={styles.openBrowserPromptArrow}
           aria-hidden="true"
@@ -502,7 +502,7 @@ export default function TurnFileChangeCard({
         }}
         aria-expanded={expanded}
       >
-        <ChevronRight
+        <ChevronsRight
           size={14}
           className={cx(
             styles.openBrowserPromptArrow,
@@ -535,7 +535,7 @@ export default function TurnFileChangeCard({
               void openRewind();
             }}
           >
-            <Undo2 size={13} aria-hidden="true" />
+            <Undo size={13} aria-hidden="true" />
             {t("git.rewindAction", "撤销本轮修改")}
           </button>
         )}
@@ -562,7 +562,7 @@ export default function TurnFileChangeCard({
                     title={file.displayPath}
                     onClick={() => void openTurnDiff(file)}
                   >
-                    <FilePen
+                    <File
                       size={16}
                       strokeWidth={2}
                       className={styles.openBrowserPromptIcon}

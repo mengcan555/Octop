@@ -1,4 +1,4 @@
-import { Inbox } from "lucide-react";
+import { Circle } from "lucide-react";
 import ui from "./LibraryPage.module.less";
 /**
  * RawEventsList.tsx — paginated view of L0 raw events (captured conversation
@@ -182,7 +182,7 @@ export default function RawEventsList({
 
   return (
     <MemoryLayerView<RawEventItem>
-      icon={Inbox}
+      icon={Circle}
       embedded={embedded}
       title={t("memory.library.viewRaw", "原始素材")}
       toolbar={toolbar}

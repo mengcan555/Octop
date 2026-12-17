@@ -21,13 +21,13 @@ import {
   Typography,
 } from "antd";
 import {
-  IdCard,
-  LayoutGrid,
-  List,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Trash2,
+  IdCardLanyard,
+  Layout,
+  ListTree,
+  PenLine,
+  PlusCircle,
+  RefreshCcw,
+  Trash,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -447,7 +447,7 @@ export default function RolesPanel() {
                 value: "card",
                 label: (
                   <span className={styles.roleViewModeLabel}>
-                    <LayoutGrid size={14} />
+                    <Layout size={14} />
                     {t("adminUsers.viewCard")}
                   </span>
                 ),
@@ -456,17 +456,17 @@ export default function RolesPanel() {
                 value: "table",
                 label: (
                   <span className={styles.roleViewModeLabel}>
-                    <List size={14} />
+                    <ListTree size={14} />
                     {t("adminUsers.viewTable")}
                   </span>
                 ),
               },
             ]}
           />
-          <Button icon={<RefreshCw size={14} />} onClick={() => void refresh()}>
+          <Button icon={<RefreshCcw size={14} />} onClick={() => void refresh()}>
             {t("common.refresh")}
           </Button>
-          <Button type="primary" icon={<Plus size={14} />} onClick={openCreate}>
+          <Button type="primary" icon={<PlusCircle size={14} />} onClick={openCreate}>
             {t("adminUsers.roleCreate")}
           </Button>
         </div>
@@ -548,7 +548,7 @@ export default function RolesPanel() {
                           onClick={() => openEdit(row)}
                           aria-label={t("common.edit")}
                         >
-                          <Pencil size={14} />
+                          <PenLine size={14} />
                         </OctopCardIconBtn>
                       </Tooltip>
                       <Popconfirm
@@ -566,7 +566,7 @@ export default function RolesPanel() {
                             disabled={!row.deletable}
                             aria-label={t("common.delete")}
                           >
-                            <Trash2 size={14} />
+                            <Trash size={14} />
                           </OctopCardIconBtn>
                         </Tooltip>
                       </Popconfirm>
@@ -676,7 +676,7 @@ export default function RolesPanel() {
                       onClick={() => openEdit(row)}
                       aria-label={t("common.edit")}
                     >
-                      <Pencil size={14} />
+                      <PenLine size={14} />
                     </button>
                   </Tooltip>
                   <Popconfirm
@@ -702,7 +702,7 @@ export default function RolesPanel() {
                         disabled={!row.deletable}
                         aria-label={t("common.delete")}
                       >
-                        <Trash2 size={14} />
+                        <Trash size={14} />
                       </button>
                     </Tooltip>
                   </Popconfirm>
@@ -872,7 +872,7 @@ export default function RolesPanel() {
               { required: true, message: t("adminUsers.roleNameRequired") },
             ]}
           >
-            <Input maxLength={64} autoFocus prefix={<IdCard size={16} />} />
+            <Input maxLength={64} autoFocus prefix={<IdCardLanyard size={16} />} />
           </Form.Item>
           <Form.Item
             label={t("adminUsers.roleDescription")}

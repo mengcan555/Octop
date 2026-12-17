@@ -1,5 +1,5 @@
 import { Switch, Tooltip } from "antd";
-import { CheckCircle, Loader2, Plug } from "lucide-react";
+import { CircleCheck, LoaderCircle, Plug2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useServerTimezone } from "@/hooks/useServerTimezone";
 import { formatServerDateTime } from "@/utils/formatMessageTime";
@@ -68,7 +68,7 @@ export function ChannelCard({
     if (testLoading) {
       return (
         <OctopCardState>
-          <Loader2 size={12} style={{ marginRight: 4 }} />
+          <LoaderCircle size={12} style={{ marginRight: 4 }} />
           {t("channels.checking")}
         </OctopCardState>
       );
@@ -84,7 +84,7 @@ export function ChannelCard({
       return (
         <Tooltip title={testResult.error ?? t("common.unknownError")}>
           <OctopCardState tone="danger">
-            <Plug size={12} style={{ marginRight: 4 }} />
+            <Plug2 size={12} style={{ marginRight: 4 }} />
             {t("channels.disconnected")}
           </OctopCardState>
         </Tooltip>
@@ -94,7 +94,7 @@ export function ChannelCard({
       return (
         <Tooltip title={runtime.error ?? t("channels.unknownReason")}>
           <OctopCardState tone="danger">
-            <Plug size={12} style={{ marginRight: 4 }} />
+            <Plug2 size={12} style={{ marginRight: 4 }} />
             {t("channels.disconnected")}
           </OctopCardState>
         </Tooltip>
@@ -149,7 +149,7 @@ export function ChannelCard({
               }}
             />
           ) : (
-            <CheckCircle size={26} />
+            <CircleCheck size={26} />
           )}
         </OctopCardIcon>
         <OctopCardTitleBlock>

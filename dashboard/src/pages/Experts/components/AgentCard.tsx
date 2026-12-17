@@ -8,14 +8,14 @@ import { showConfirmModal } from "@/utils/confirmModal";
 import { copyText } from "@/utils/copyText";
 
 import {
-  Copy,
-  Pencil,
-  Trash2,
-  AlertCircle,
-  FolderOpen,
-  RefreshCw,
-  Bot,
-  Sparkles,
+  CopyPlus,
+  PenLine,
+  Trash,
+  CircleAlert,
+  FolderOpenDot,
+  RefreshCcw,
+  BotMessageSquare,
+  Circle,
 } from "lucide-react";
 import WorkspaceDrawer from "../../Agent/Workspace/components/WorkspaceDrawer";
 import SubagentCatalogDrawer from "./SubagentCatalogDrawer";
@@ -367,7 +367,7 @@ export const AgentCard = memo(function AgentCard({
                   <span className={styles.agentCardIdValue}>
                     {agent.agent_id}
                   </span>
-                  <Copy size={11} className={styles.agentCardIdIcon} />
+                  <CopyPlus size={11} className={styles.agentCardIdIcon} />
                 </button>
               </Tooltip>
             </div>
@@ -393,20 +393,20 @@ export const AgentCard = memo(function AgentCard({
                 extraItems={[
                   {
                     key: "reload",
-                    icon: <RefreshCw size={14} />,
+                    icon: <RefreshCcw size={14} />,
                     label: t("experts.reloadAgent"),
                     disabled: isTransient || actionLoading,
                     onClick: () => void handleReload(),
                   },
                   {
                     key: "edit",
-                    icon: <Pencil size={14} />,
+                    icon: <PenLine size={14} />,
                     label: t("common.edit", "Edit"),
                     onClick: () => onEdit(agent.agent_id),
                   },
                   {
                     key: "delete",
-                    icon: <Trash2 size={14} />,
+                    icon: <Trash size={14} />,
                     label: t("common.delete", "Delete"),
                     danger: true,
                     onClick: () => void handleDelete(),
@@ -439,7 +439,7 @@ export const AgentCard = memo(function AgentCard({
               overlayStyle={{ maxWidth: 360 }}
             >
               <div className={styles.agentCardError}>
-                <AlertCircle size={13} className={styles.agentCardErrorIcon} />
+                <CircleAlert size={13} className={styles.agentCardErrorIcon} />
                 <span className={styles.agentCardErrorText}>{cardError}</span>
               </div>
             </Tooltip>
@@ -472,7 +472,7 @@ export const AgentCard = memo(function AgentCard({
                 disabled={!chatReady}
                 onClick={() => setWorkspaceDrawerOpen(true)}
               >
-                <FolderOpen size={12} />
+                <FolderOpenDot size={12} />
                 {t("experts.chips.workspace", "工作区")}
               </button>
             </Tooltip>
@@ -481,7 +481,7 @@ export const AgentCard = memo(function AgentCard({
               className={styles.agentCard2Chip}
               onClick={() => setSubagentCatalogOpen(true)}
             >
-              <Bot size={12} />
+              <BotMessageSquare size={12} />
               {t("experts.chips.subagents", "子智能体")}
             </button>
             <button
@@ -489,7 +489,7 @@ export const AgentCard = memo(function AgentCard({
               className={styles.agentCard2Chip}
               onClick={() => setSkillCatalogOpen(true)}
             >
-              <Sparkles size={12} />
+              <Circle size={12} />
               {t("experts.chips.skills", "技能")}
             </button>
           </div>

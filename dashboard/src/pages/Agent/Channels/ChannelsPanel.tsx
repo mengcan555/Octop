@@ -6,7 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Form, Button, Empty } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { RefreshCw } from "lucide-react";
+import { RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { CardSkeleton } from "../../../components/Skeleton";
@@ -493,7 +493,7 @@ export default function ChannelsPanel({ agentId }: ChannelsPanelProps) {
           })}
         </span>
         <Button
-          icon={<RefreshCw size={14} />}
+          icon={<RefreshCcw size={14} />}
           onClick={() => {
             void fetchChannels();
             void refreshPluginKinds();

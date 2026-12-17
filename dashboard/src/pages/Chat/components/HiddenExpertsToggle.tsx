@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ChevronDown } from "lucide-react";
+import { ChevronsDown } from "lucide-react";
 import cx from "classnames";
 import styles from "../index.module.less";
 
@@ -28,7 +28,7 @@ export default function HiddenExpertsToggle({
           : t("chat.expertListHidden", { count })}
       </span>
       <span className={styles.hiddenExpertsToggleSide}>
-        <ChevronDown
+        <ChevronsDown
           size={14}
           strokeWidth={2}
           aria-hidden

@@ -25,20 +25,20 @@ import {
 
 import type { TreeDataNode, TreeProps } from "antd";
 import {
-  Folder,
-  RefreshCw,
-  Save,
-  Upload as UploadIcon,
-  ArrowDownToLine,
-  Pencil,
-  Archive,
+  FolderOpen,
+  RefreshCcw,
+  SaveAll,
+  UploadCloud as UploadIcon,
   Download,
-  Trash2,
-  MoreHorizontal,
-  ChevronLeft,
-  ChevronRight,
-  FolderPlus,
-  FilePlus,
+  PenLine,
+  ArchiveRestore,
+  DownloadCloud,
+  Trash,
+  Ellipsis,
+  ChevronsLeft,
+  ChevronsRight,
+  Folder,
+  FilePlus2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -216,7 +216,7 @@ function toTreeNodes(infos: FileInfo[], listedPath?: string): TreeDataNode[] {
       title: (
         <span className={styles.treeNodeTitle}>
           {info.is_dir ? (
-            <Folder size={13} className={styles.treeFileIcon} aria-hidden />
+            <FolderOpen size={13} className={styles.treeFileIcon} aria-hidden />
           ) : (
             <span className={styles.treeFileIcon}>
               {fileTreeIcon(fullPath)}
@@ -351,7 +351,7 @@ export default function WorkspaceDrawer({
       key: workspaceRootKey(),
       title: (
         <span className={styles.treeNodeTitle}>
-          <Folder size={13} className={styles.treeFileIcon} aria-hidden />
+          <FolderOpen size={13} className={styles.treeFileIcon} aria-hidden />
           <span className={styles.treeNodeName}>{rootLabel}</span>
         </span>
       ),
@@ -753,7 +753,7 @@ export default function WorkspaceDrawer({
     return (
       <span className={styles.treeNodeTitle}>
         {target.is_dir ? (
-          <Folder size={13} className={styles.treeFileIcon} aria-hidden />
+          <FolderOpen size={13} className={styles.treeFileIcon} aria-hidden />
         ) : (
           <span className={styles.treeFileIcon}>
             {fileTreeIcon(target.path)}
@@ -773,7 +773,7 @@ export default function WorkspaceDrawer({
               aria-label={t("common.more")}
               onClick={(e) => e.stopPropagation()}
             >
-              <MoreHorizontal size={14} />
+              <Ellipsis size={14} />
             </button>
           </Dropdown>
         )}
@@ -914,9 +914,9 @@ export default function WorkspaceDrawer({
           }
         >
           {treeCollapsed ? (
-            <ChevronRight size={14} strokeWidth={2} />
+            <ChevronsRight size={14} strokeWidth={2} />
           ) : (
-            <ChevronLeft size={14} strokeWidth={2} />
+            <ChevronsLeft size={14} strokeWidth={2} />
           )}
         </button>
       </Tooltip>
@@ -1119,7 +1119,7 @@ export default function WorkspaceDrawer({
         >
           <Button
             size="small"
-            icon={<RefreshCw size={13} />}
+            icon={<RefreshCcw size={13} />}
             onClick={() => void refreshRoot()}
             aria-label={t("common.refresh")}
           >
@@ -1129,7 +1129,7 @@ export default function WorkspaceDrawer({
         <Tooltip title={t("workspace.exportArchive")}>
           <Button
             size="small"
-            icon={<Download size={13} />}
+            icon={<DownloadCloud size={13} />}
             loading={archiveExporting}
             onClick={() => void exportArchive()}
             aria-label={t("workspace.exportArchive")}
@@ -1149,7 +1149,7 @@ export default function WorkspaceDrawer({
           <Tooltip title={t("workspace.importArchive")}>
             <Button
               size="small"
-              icon={<Archive size={13} />}
+              icon={<ArchiveRestore size={13} />}
               aria-label={t("workspace.importArchive")}
             >
               {isMobile ? null : t("workspace.importArchive")}
@@ -1327,7 +1327,7 @@ export default function WorkspaceDrawer({
                         onClick={() => setMobilePane("tree")}
                         aria-label={t("common.back", "返回")}
                       >
-                        <ChevronLeft size={18} />
+                        <ChevronsLeft size={18} />
                       </button>
                     )}
                     <div className={styles.viewerPathRow}>
@@ -1343,7 +1343,7 @@ export default function WorkspaceDrawer({
                               onClick={() => openCreate("file", selected.path)}
                               aria-label={t("workspace.createFile")}
                             >
-                              <FilePlus size={16} strokeWidth={2} />
+                              <FilePlus2 size={16} strokeWidth={2} />
                             </button>
                           </Tooltip>
                           <Tooltip title={t("workspace.createFolder")}>
@@ -1355,7 +1355,7 @@ export default function WorkspaceDrawer({
                               }
                               aria-label={t("workspace.createFolder")}
                             >
-                              <FolderPlus size={16} strokeWidth={2} />
+                              <Folder size={16} strokeWidth={2} />
                             </button>
                           </Tooltip>
                           <Tooltip title={t("common.refresh")}>
@@ -1365,7 +1365,7 @@ export default function WorkspaceDrawer({
                               onClick={() => void loadDirEntries(selected.path)}
                               aria-label={t("common.refresh")}
                             >
-                              <RefreshCw size={16} strokeWidth={2} />
+                              <RefreshCcw size={16} strokeWidth={2} />
                             </button>
                           </Tooltip>
                           {canDeletePath(selected.path) && (
@@ -1381,7 +1381,7 @@ export default function WorkspaceDrawer({
                                 title={t("common.delete")}
                                 aria-label={t("common.delete")}
                               >
-                                <Trash2 size={16} strokeWidth={2} />
+                                <Trash size={16} strokeWidth={2} />
                               </button>
                             </Popconfirm>
                           )}
@@ -1420,7 +1420,7 @@ export default function WorkspaceDrawer({
                             >
                               <span className={styles.dirListingName}>
                                 {entry.is_dir ? (
-                                  <Folder
+                                  <FolderOpen
                                     size={14}
                                     className={styles.dirListingIcon}
                                   />
@@ -1465,7 +1465,7 @@ export default function WorkspaceDrawer({
                         onClick={() => setMobilePane("tree")}
                         aria-label={t("common.back", "返回")}
                       >
-                        <ChevronLeft size={18} />
+                        <ChevronsLeft size={18} />
                       </button>
                     )}
                     <div className={styles.viewerPathRow}>
@@ -1493,7 +1493,7 @@ export default function WorkspaceDrawer({
                         title={t("common.download")}
                         aria-label={t("common.download")}
                       >
-                        <ArrowDownToLine size={16} strokeWidth={2} />
+                        <Download size={16} strokeWidth={2} />
                       </button>
                       {selected && canDeletePath(selected.path) && (
                         <Popconfirm
@@ -1512,7 +1512,7 @@ export default function WorkspaceDrawer({
                             title={t("common.delete")}
                             aria-label={t("common.delete")}
                           >
-                            <Trash2 size={16} strokeWidth={2} />
+                            <Trash size={16} strokeWidth={2} />
                           </button>
                         </Popconfirm>
                       )}
@@ -1524,7 +1524,7 @@ export default function WorkspaceDrawer({
                             onClick={() => void save()}
                             disabled={saving}
                           >
-                            <Save size={14} />
+                            <SaveAll size={14} />
                             {saving
                               ? t("workspace.saving", "保存中…")
                               : t("common.save")}
@@ -1535,7 +1535,7 @@ export default function WorkspaceDrawer({
                             className={styles.toolBtn}
                             onClick={() => void handleEdit()}
                           >
-                            <Pencil size={14} />
+                            <PenLine size={14} />
                             {t("common.edit")}
                           </button>
                         ))}

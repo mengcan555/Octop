@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo } from "react";
 import { Button, Switch, Input } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { Copy } from "lucide-react";
+import { CopyPlus } from "lucide-react";
 import Markdown from "../Markdown/LazyMarkdown";
 import { useTranslation } from "react-i18next";
 import type { CSSProperties } from "react";
@@ -144,7 +144,7 @@ export function MarkdownCopy({
               />
             </div>
             <Button
-              icon={<Copy size={16} />}
+              icon={<CopyPlus size={16} />}
               {...defaultCopyButtonProps}
               onClick={copyToClipboard}
               loading={isCopying}

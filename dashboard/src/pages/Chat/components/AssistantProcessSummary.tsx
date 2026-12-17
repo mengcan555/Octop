@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { ChevronRight, Scale } from "lucide-react";
+import { ChevronsRight, Scale3d } from "lucide-react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -106,7 +106,7 @@ export function DecisionToolRow({ notice }: { notice: DecisionNotice }) {
             defaultValue: "决策模型已介入",
           })}
         >
-          <Scale size={14} strokeWidth={2.2} aria-hidden />
+          <Scale3d size={14} strokeWidth={2.2} aria-hidden />
         </span>
         <span className={styles.inlineToolName}>{title}</span>
         <span className={styles.inlineToolStatus}>
@@ -114,7 +114,7 @@ export function DecisionToolRow({ notice }: { notice: DecisionNotice }) {
             ? t("chat.decisionRequestFailedStatus", { defaultValue: "失败" })
             : t("common.done", { defaultValue: "完成" })}
         </span>
-        <ChevronRight
+        <ChevronsRight
           size={14}
           className={cx(
             styles.inlineToolChevron,
@@ -315,7 +315,7 @@ function AssistantProcessSummary({
             summaryText
           )}
         </span>
-        <ChevronRight
+        <ChevronsRight
           size={14}
           className={cx(
             styles.processSummaryChevron,

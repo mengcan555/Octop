@@ -11,18 +11,18 @@ import React, {
 import { Dropdown, Spin, Tooltip } from "antd";
 import type { MenuProps } from "antd";
 import {
-  Activity,
-  BookOpen,
-  Check,
-  FilePen,
-  FolderOpen,
-  GitBranch,
-  Globe,
-  Plus,
-  Puzzle,
-  RefreshCw,
-  Terminal,
-  X,
+  ActivitySquare,
+  BookOpenText,
+  CheckCheck,
+  File,
+  FolderOpenDot,
+  GitBranchPlus,
+  Globe2,
+  PlusCircle,
+  Blocks,
+  RefreshCcw,
+  TerminalSquare,
+  XCircle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -117,13 +117,13 @@ const DockAddTabButton: React.FC<{
 
   const items: MenuProps["items"] = useMemo(() => {
     const check = (kind: DockTab["kind"]) =>
-      hasOpenKind(openTabs, kind) ? <Check size={14} /> : undefined;
+      hasOpenKind(openTabs, kind) ? <CheckCheck size={14} /> : undefined;
     const next: NonNullable<MenuProps["items"]> = [];
     if (addTab.onOpenWorkspace) {
       next.push({
         key: "workspace",
         label: t("chat.openWorkspace", "工作区"),
-        icon: <FolderOpen size={14} />,
+        icon: <FolderOpenDot size={14} />,
         disabled: addTab.workspaceDisabled,
         title: addTab.workspaceDisabled
           ? addTab.workspaceDisabledHint
@@ -135,7 +135,7 @@ const DockAddTabButton: React.FC<{
       next.push({
         key: "files",
         label: t("chat.dockFileList", "制品"),
-        icon: <FilePen size={14} />,
+        icon: <File size={14} />,
         extra: check("files"),
       });
     }
@@ -143,7 +143,7 @@ const DockAddTabButton: React.FC<{
       next.push({
         key: "trajectory",
         label: t("chat.openTrajectory", "运行轨迹"),
-        icon: <Activity size={14} />,
+        icon: <ActivitySquare size={14} />,
         disabled: addTab.trajectoryDisabled,
         title: addTab.trajectoryDisabled
           ? addTab.trajectoryDisabledHint
@@ -155,7 +155,7 @@ const DockAddTabButton: React.FC<{
       next.push({
         key: "browser",
         label: t("chat.remoteBrowserTitle", "远程浏览器"),
-        icon: <Globe size={14} />,
+        icon: <Globe2 size={14} />,
         extra: check("browser"),
       });
     }
@@ -163,7 +163,7 @@ const DockAddTabButton: React.FC<{
       next.push({
         key: "terminal",
         label: t("chat.dockTerminalTitle", "终端"),
-        icon: <Terminal size={14} />,
+        icon: <TerminalSquare size={14} />,
         extra: check("terminal"),
       });
     }
@@ -171,7 +171,7 @@ const DockAddTabButton: React.FC<{
       next.push({
         key: "git",
         label: t("git.title", "Git 变更"),
-        icon: <GitBranch size={14} />,
+        icon: <GitBranchPlus size={14} />,
         extra: check("git"),
       });
     }
@@ -218,7 +218,7 @@ const DockAddTabButton: React.FC<{
           aria-haspopup="menu"
           aria-expanded={menuOpen}
         >
-          <Plus size={14} strokeWidth={2} />
+          <PlusCircle size={14} strokeWidth={2} />
         </button>
       </Tooltip>
     </Dropdown>
@@ -444,42 +444,42 @@ const ChatDockPanel: React.FC<ChatDockPanelProps> = ({
           const label =
             tab.kind === "files" ? (
               <>
-                <FilePen size={16} strokeWidth={2} aria-hidden />
+                <File size={16} strokeWidth={2} aria-hidden />
                 <span>{t("chat.dockFileList", "制品")}</span>
               </>
             ) : tab.kind === "workspace" ? (
               <>
-                <FolderOpen size={16} strokeWidth={2} aria-hidden />
+                <FolderOpenDot size={16} strokeWidth={2} aria-hidden />
                 <span>{t("chat.openWorkspace", "工作区")}</span>
               </>
             ) : tab.kind === "trajectory" ? (
               <>
-                <Activity size={16} strokeWidth={2} aria-hidden />
+                <ActivitySquare size={16} strokeWidth={2} aria-hidden />
                 <span>{t("chat.openTrajectory", "运行轨迹")}</span>
               </>
             ) : tab.kind === "browser" ? (
               <>
-                <Globe size={16} strokeWidth={2} aria-hidden />
+                <Globe2 size={16} strokeWidth={2} aria-hidden />
                 <span>{t("chat.remoteBrowserTitle", "远程浏览器")}</span>
               </>
             ) : tab.kind === "terminal" ? (
               <>
-                <Terminal size={16} strokeWidth={2} aria-hidden />
+                <TerminalSquare size={16} strokeWidth={2} aria-hidden />
                 <span>{t("chat.dockTerminalTitle", "终端")}</span>
               </>
             ) : tab.kind === "git" ? (
               <>
-                <GitBranch size={16} strokeWidth={2} aria-hidden />
+                <GitBranchPlus size={16} strokeWidth={2} aria-hidden />
                 <span>{t("git.title", "Git 变更")}</span>
               </>
             ) : tab.kind === "gitHistory" ? (
               <>
-                <GitBranch size={16} strokeWidth={2} aria-hidden />
+                <GitBranchPlus size={16} strokeWidth={2} aria-hidden />
                 <span>{t("git.history.title", "提交历史")}</span>
               </>
             ) : tab.kind === "toolUi" ? (
               <>
-                <Puzzle size={16} strokeWidth={2} aria-hidden />
+                <Blocks size={16} strokeWidth={2} aria-hidden />
                 <span title={tab.title ?? tab.toolName}>
                   {tab.title ??
                     tab.toolName ??
@@ -488,21 +488,21 @@ const ChatDockPanel: React.FC<ChatDockPanelProps> = ({
               </>
             ) : tab.kind === "knowledge" ? (
               <>
-                <BookOpen size={16} strokeWidth={2} aria-hidden />
+                <BookOpenText size={16} strokeWidth={2} aria-hidden />
                 <span title={tab.citation.filename}>
                   {tab.citation.filename || t("chat.citationPreview")}
                 </span>
               </>
             ) : tab.kind === "turnDiff" ? (
               <>
-                <GitBranch size={16} strokeWidth={2} aria-hidden />
+                <GitBranchPlus size={16} strokeWidth={2} aria-hidden />
                 <span title={tab.displayPath}>
                   {dockFileBasename(tab.displayPath)}
                 </span>
               </>
             ) : (
               <>
-                <FilePen size={16} strokeWidth={2} aria-hidden />
+                <File size={16} strokeWidth={2} aria-hidden />
                 <span
                   title={
                     tab.agentId && tab.agentId !== agentId
@@ -544,7 +544,7 @@ const ChatDockPanel: React.FC<ChatDockPanelProps> = ({
                 }}
                 aria-label={t("common.close", "关闭")}
               >
-                <X size={12} strokeWidth={2} />
+                <XCircle size={12} strokeWidth={2} />
               </button>
             </div>
           );
@@ -572,7 +572,7 @@ const ChatDockPanel: React.FC<ChatDockPanelProps> = ({
             onClick={() => browserRefreshRef.current?.()}
             aria-label={t("browserWorkspace.reconnect")}
           >
-            <RefreshCw size={16} strokeWidth={2} />
+            <RefreshCcw size={16} strokeWidth={2} />
           </button>
         </Tooltip>
       );

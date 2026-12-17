@@ -7,11 +7,11 @@ import { useCallback, useEffect, useState } from "react";
 import { Button, Spin, Typography } from "antd";
 import { message } from "@/utils/antdMessage";
 import {
-  AlertCircle,
-  CheckCircle2,
-  Copy,
-  Download,
-  RefreshCw,
+  CircleAlert,
+  CircleCheckBig,
+  CopyPlus,
+  DownloadCloud,
+  RefreshCcw,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request } from "../../../api/request";
@@ -118,7 +118,7 @@ export function DockerEnvFooter() {
 
   const status = env?.status ?? "missing";
   const ok = status === "ready" || status === "installed";
-  const StatusIcon = ok ? CheckCircle2 : AlertCircle;
+  const StatusIcon = ok ? CircleCheckBig : CircleAlert;
 
   return (
     <div className={styles.drawerPanel}>
@@ -161,7 +161,7 @@ export function DockerEnvFooter() {
         <div className={styles.actions}>
           <Button
             size="small"
-            icon={<RefreshCw size={12} />}
+            icon={<RefreshCcw size={12} />}
             loading={loading}
             onClick={() => void refresh()}
           >
@@ -171,7 +171,7 @@ export function DockerEnvFooter() {
             <Button
               size="small"
               type="primary"
-              icon={<Download size={12} />}
+              icon={<DownloadCloud size={12} />}
               loading={busy}
               onClick={() => void handleEnsure()}
             >
@@ -197,7 +197,7 @@ export function DockerEnvFooter() {
         <div className={styles.actions}>
           <Button
             size="small"
-            icon={<Copy size={12} />}
+            icon={<CopyPlus size={12} />}
             onClick={() => void handleCopyScript()}
             disabled={!env?.install_script}
           >
@@ -228,7 +228,7 @@ export function DockerEnvFooter() {
         <div className={styles.actions}>
           <Button
             size="small"
-            icon={<Copy size={12} />}
+            icon={<CopyPlus size={12} />}
             onClick={() => void handleCopyPrompt()}
             disabled={!env?.agent_prompt}
           >

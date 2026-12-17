@@ -12,16 +12,16 @@ import { useTranslation } from "react-i18next";
 import { Dropdown } from "antd";
 import type { MenuProps } from "antd";
 import {
-  ChevronRight,
-  GitFork,
-  Link2,
-  MoreHorizontal,
-  Pencil,
-  Pin,
+  ChevronsRight,
+  GitMerge,
+  Link,
+  Ellipsis,
+  PenLine,
   PinOff,
-  Search,
-  Share2,
-  Trash2,
+  Pin,
+  SearchCheck,
+  Forward,
+  Trash,
 } from "lucide-react";
 import cx from "classnames";
 import type { OctopAgent } from "../../../context/AgentContext";
@@ -219,7 +219,7 @@ const PreviewSessionRow = memo(function PreviewSessionRow({
               {
                 key: "share",
                 label: t("chat.publicShare.action", "分享链接"),
-                icon: <Link2 size={14} />,
+                icon: <Link size={14} />,
                 onClick: ({
                   domEvent,
                 }: {
@@ -238,7 +238,7 @@ const PreviewSessionRow = memo(function PreviewSessionRow({
                 label: session.contributed
                   ? t("chat.uncontribute", "取消共享")
                   : t("chat.contribute", "共享会话"),
-                icon: <Share2 size={14} />,
+                icon: <Forward size={14} />,
                 onClick: (event: { domEvent: { stopPropagation(): void } }) => {
                   event.domEvent.stopPropagation();
                   onContribute(session.id, !session.contributed);
@@ -251,7 +251,7 @@ const PreviewSessionRow = memo(function PreviewSessionRow({
           label: session.pinned
             ? t("chat.unpin", "取消置顶")
             : t("chat.pin", "置顶"),
-          icon: session.pinned ? <PinOff size={14} /> : <Pin size={14} />,
+          icon: session.pinned ? <Pin size={14} /> : <PinOff size={14} />,
           onClick: ({ domEvent }) => {
             domEvent.stopPropagation();
             onPin(session.id, !session.pinned);
@@ -260,7 +260,7 @@ const PreviewSessionRow = memo(function PreviewSessionRow({
         {
           key: "fork",
           label: t("chat.fork", "分叉"),
-          icon: <GitFork size={14} />,
+          icon: <GitMerge size={14} />,
           disabled: itemForkDisabled,
           title: itemForkDisabled && itemForkHint ? itemForkHint : undefined,
           onClick: ({ domEvent }) => {
@@ -271,7 +271,7 @@ const PreviewSessionRow = memo(function PreviewSessionRow({
         {
           key: "rename",
           label: t("common.rename"),
-          icon: <Pencil size={14} />,
+          icon: <PenLine size={14} />,
           onClick: ({ domEvent }) => {
             domEvent.stopPropagation();
             setIsEditing(true);
@@ -280,7 +280,7 @@ const PreviewSessionRow = memo(function PreviewSessionRow({
         {
           key: "delete",
           label: t("common.delete", "Delete"),
-          icon: <Trash2 size={14} />,
+          icon: <Trash size={14} />,
           danger: true,
           onClick: ({ domEvent }) => {
             domEvent.stopPropagation();
@@ -343,7 +343,7 @@ const PreviewSessionRow = memo(function PreviewSessionRow({
               className={styles.sessionRowPinIndicator}
               title={t("chat.unpin")}
             >
-              <Pin size={12} strokeWidth={2} />
+              <PinOff size={12} strokeWidth={2} />
             </span>
           ) : null}
           {menuItems && menuItems.length > 0 ? (
@@ -358,7 +358,7 @@ const PreviewSessionRow = memo(function PreviewSessionRow({
                 aria-label={t("common.more", "More")}
                 onClick={(e) => e.stopPropagation()}
               >
-                <MoreHorizontal size={15} />
+                <Ellipsis size={15} />
               </button>
             </Dropdown>
           ) : null}
@@ -771,7 +771,7 @@ export default function MinimalAgentSessionNav({
         </Suspense>
       ) : null}
       <div className={styles.sessionSearchWrap}>
-        <Search
+        <SearchCheck
           size={14}
           className={styles.sessionSearchIcon}
           strokeWidth={2}
@@ -863,7 +863,7 @@ export default function MinimalAgentSessionNav({
                   }
                   onClick={() => toggleFolder(agent.agent_id)}
                 >
-                  <ChevronRight
+                  <ChevronsRight
                     size={14}
                     strokeWidth={2}
                     className={cx(

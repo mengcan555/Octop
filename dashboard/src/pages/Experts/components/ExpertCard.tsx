@@ -1,7 +1,7 @@
 // dashboard/src/pages/Experts/components/ExpertCard.tsx
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
-import { CheckCircle } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import cx from "classnames";
 import { pickLocale } from "../../../utils/localizedText";
 import { ExpertIcon, resolveExpertAvatarUrl } from "./iconForName";
@@ -87,7 +87,7 @@ export const ExpertCard = memo(function ExpertCard({
         </div>
         {isInstalled ? (
           <div className={styles.expertInstalledLabel}>
-            <CheckCircle size={12} />
+            <CircleCheck size={12} />
             {t("experts.installedBadge")}
           </div>
         ) : null}

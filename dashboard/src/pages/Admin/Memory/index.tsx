@@ -1,7 +1,7 @@
 import SectionIcon from "../../Agent/Memory/shared/SectionIcon";
 import { useCallback, useEffect, useState } from "react";
 import { Alert, Button, Card, Drawer, Select, Skeleton } from "antd";
-import { Cpu, ScrollText } from "lucide-react";
+import { Microchip, Scroll } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { message } from "@/utils/antdMessage";
 import {
@@ -171,7 +171,7 @@ export default function GlobalDefaultsDrawer({
         <div className={styles.page}>
           <Card className={styles.settingCard}>
             <div className={styles.sectionHeading}>
-              <SectionIcon icon={Cpu} />
+              <SectionIcon icon={Microchip} />
               <div>
                 <div className={styles.settingTitle}>
                   {t("adminMemory.extractModelTitle", "默认记忆提取模型")}
@@ -223,7 +223,7 @@ export default function GlobalDefaultsDrawer({
 
           <Card className={styles.settingCard}>
             <div className={styles.sectionHeading}>
-              <SectionIcon icon={ScrollText} />
+              <SectionIcon icon={Scroll} />
               <div>
                 <div className={styles.settingTitle}>
                   {t("adminMemory.rulesTitle", "默认记忆规则")}

@@ -1,4 +1,4 @@
-import { RefreshCw } from "lucide-react";
+import { RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import styles from "../index.module.less";
 
@@ -21,7 +21,7 @@ export default function SessionRefreshButton({
       disabled={busy}
       onClick={onClick}
     >
-      <RefreshCw
+      <RefreshCcw
         size={14}
         strokeWidth={2}
         className={busy ? styles.spinIcon : undefined}

@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { Button } from "antd";
-import { ImagePlus } from "lucide-react";
+import { Image } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { message } from "@/utils/antdMessage";
@@ -105,7 +105,7 @@ export function ResourceAvatarPicker({
             {allowUpload && onPick && (
               <Button
                 size="small"
-                icon={<ImagePlus size={14} />}
+                icon={<Image size={14} />}
                 disabled={disabled}
                 onClick={() => {
                   void pickImageFile().then(async (file) => {

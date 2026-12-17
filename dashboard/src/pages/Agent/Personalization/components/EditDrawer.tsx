@@ -1,5 +1,5 @@
 import { Drawer, Button, Input, Switch, Spin } from "antd";
-import { Copy, Eye, Pencil, Save, Undo2 } from "lucide-react";
+import { CopyPlus, EyeOff, PenLine, SaveAll, Undo } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Markdown from "../../../../components/Markdown/LazyMarkdown";
 import { stripFrontmatter } from "../../../../utils/markdown";
@@ -62,7 +62,7 @@ export default function EditDrawer({
               </div>
             )}
             <Button
-              icon={<Copy size={16} />}
+              icon={<CopyPlus size={16} />}
               type="text"
               onClick={actions.copyToClipboard}
               className={styles.copyButton}
@@ -80,7 +80,7 @@ export default function EditDrawer({
           /* Read-only mode */
           <div className={styles.readOnlyContent}>
             <div className={styles.readOnlyBanner}>
-              <Eye size={14} />
+              <EyeOff size={14} />
               <span>{t("scenes.readOnlyHint")}</span>
             </div>
             <Markdown
@@ -103,7 +103,7 @@ export default function EditDrawer({
             }}
           >
             <div className={styles.editHintBanner}>
-              <Pencil size={14} />
+              <PenLine size={14} />
               <span>{t("personalization.clickToEditContent")}</span>
             </div>
             <Markdown
@@ -129,7 +129,7 @@ export default function EditDrawer({
             <Button
               onClick={actions.reset}
               disabled={!state.hasChanges}
-              icon={<Undo2 size={14} />}
+              icon={<Undo size={14} />}
             >
               {t("common.reset")}
             </Button>
@@ -138,7 +138,7 @@ export default function EditDrawer({
               onClick={actions.save}
               disabled={!state.hasChanges}
               loading={state.saving}
-              icon={<Save size={14} />}
+              icon={<SaveAll size={14} />}
             >
               {t("common.save")}
             </Button>

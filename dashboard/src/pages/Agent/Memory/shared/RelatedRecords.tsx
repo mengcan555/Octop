@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ChevronRight } from "lucide-react";
+import { ChevronsRight } from "lucide-react";
 import ui from "../LibraryPage.module.less";
 
 export default function RelatedRecords({
@@ -20,7 +20,7 @@ export default function RelatedRecords({
       }}
     >
       <summary>
-        <ChevronRight size={15} aria-hidden />
+        <ChevronsRight size={15} aria-hidden />
         {label}
       </summary>
       {opened && children}

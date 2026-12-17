@@ -9,7 +9,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { Input, Button, Checkbox } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { Fingerprint, KeyRound, Lock, User } from "lucide-react";
+import { FingerprintPattern, KeySquare, LockKeyhole, UserRound } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   clearAuthToken,
@@ -102,7 +102,7 @@ function providerIcon(provider: OauthProviderStatus): ReactNode {
       <img src={googleIcon} alt="" width={18} height={18} draggable={false} />
     );
   }
-  return <KeyRound size={18} />;
+  return <KeySquare size={18} />;
 }
 
 function defaultMfaMode(methods: MfaMethod[]): MfaStepMode {
@@ -638,7 +638,7 @@ export default function LoginPage() {
             <>
               <Input
                 prefix={
-                  <Lock
+                  <LockKeyhole
                     size={16}
                     style={{ color: "var(--fn-text-quaternary)" }}
                   />
@@ -672,7 +672,7 @@ export default function LoginPage() {
               type="primary"
               size="large"
               block
-              icon={<Fingerprint size={18} />}
+              icon={<FingerprintPattern size={18} />}
               loading={loading}
               onClick={() => void handleMfaPasskey()}
               style={{ borderRadius: 10, height: 44, fontWeight: 500 }}
@@ -702,7 +702,7 @@ export default function LoginPage() {
             {showPasskey && mfaMode !== "passkey" ? (
               <Button
                 type="link"
-                icon={<Fingerprint size={16} />}
+                icon={<FingerprintPattern size={16} />}
                 onClick={() => setMfaMode("passkey")}
               >
                 {t("login.mfaUsePasskey")}
@@ -761,7 +761,7 @@ export default function LoginPage() {
 
         <Input
           prefix={
-            <User size={16} style={{ color: "var(--fn-text-quaternary)" }} />
+            <UserRound size={16} style={{ color: "var(--fn-text-quaternary)" }} />
           }
           placeholder={t("login.username")}
           size="large"
@@ -775,7 +775,7 @@ export default function LoginPage() {
 
         <Input.Password
           prefix={
-            <Lock size={16} style={{ color: "var(--fn-text-quaternary)" }} />
+            <LockKeyhole size={16} style={{ color: "var(--fn-text-quaternary)" }} />
           }
           placeholder={t("login.password")}
           size="large"
@@ -877,7 +877,7 @@ export default function LoginPage() {
               <Button
                 type="link"
                 block
-                icon={<Fingerprint size={16} />}
+                icon={<FingerprintPattern size={16} />}
                 loading={loading}
                 onClick={() => void handlePasskeyLogin()}
                 style={{ height: 36, fontWeight: 500 }}
@@ -888,7 +888,7 @@ export default function LoginPage() {
               <Button
                 size="large"
                 block
-                icon={<Fingerprint size={18} />}
+                icon={<FingerprintPattern size={18} />}
                 loading={loading}
                 onClick={() => void handlePasskeyLogin()}
                 style={{ borderRadius: 10, height: 44, fontWeight: 500 }}

@@ -2,33 +2,30 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import {
-  Send,
-  Square,
-  MessageSquarePlus,
-  Paperclip,
-  FileUp,
-  FolderUp,
-  Zap,
-  Link2,
-  Sparkles,
-  Wand2,
-  Mic,
-  CircleDot,
-  Play,
-  Loader2,
-  Cpu,
-  Brain,
-  GraduationCap,
-  BookOpen,
-  Bot,
-  Plus,
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Route,
-  Info,
-  Search,
-  Star,
+  SendHorizontal,
+  SquareCheck,
+  MessageSquare,
+  Link,
+  File,
+  Folder,
+  ZapOff,
+  Circle,
+  Wand,
+  Mic2,
+  PlayCircle,
+  LoaderCircle,
+  Microchip,
+  BrainCircuit,
+  School,
+  BookOpenText,
+  BotMessageSquare,
+  PlusCircle,
+  CheckCheck,
+  ChevronsLeft,
+  ChevronsRight,
+  RouteOff,
+  SearchCheck,
+  StarHalf,
 } from "lucide-react";
 import { Tooltip, Popover } from "antd";
 import cx from "classnames";
@@ -597,7 +594,7 @@ export default function ChatInputActionsRow({
           onClick={() => setReasoningModelRef(null)}
           aria-label={t("common.back", "返回")}
         >
-          <ChevronLeft size={16} />
+          <ChevronsLeft size={16} />
         </button>
         <Tooltip
           title={reasoningModel ? modelOptionLabel(reasoningModel) : ""}
@@ -608,9 +605,9 @@ export default function ChatInputActionsRow({
       </div>
       {reasoningModelCapability.adapter === "status_only" ? (
         <div className={styles.reasoningStatusRow}>
-          <Brain size={16} />
+          <BrainCircuit size={16} />
           <span>{t("chat.reasoningAlways", "始终推理")}</span>
-          <Check size={16} />
+          <CheckCheck size={16} />
         </div>
       ) : (
         <>
@@ -631,7 +628,7 @@ export default function ChatInputActionsRow({
               onClick={() => reasoningChange?.(mode, reasoningEffort)}
             >
               <span>{reasoningModeLabel(mode)}</span>
-              {reasoningMode === mode && <Check size={16} />}
+              {reasoningMode === mode && <CheckCheck size={16} />}
             </button>
           ))}
           {reasoningModelCapability.efforts.length > 0 && (
@@ -657,7 +654,7 @@ export default function ChatInputActionsRow({
                   }
                 >
                   <span>{effort}</span>
-                  {reasoningEffort === effort && <Check size={16} />}
+                  {reasoningEffort === effort && <CheckCheck size={16} />}
                 </button>
               ))}
             </>
@@ -679,7 +676,7 @@ export default function ChatInputActionsRow({
               value={modelQuery}
               onChange={(event) => setModelQuery(event.target.value)}
             />
-            <Search
+            <SearchCheck
               size={15}
               className={styles.skillPickerSearchIcon}
               aria-hidden
@@ -699,7 +696,7 @@ export default function ChatInputActionsRow({
                 }}
               >
                 <span className={styles.modelMenuTitle}>
-                  <Route size={16} aria-hidden />
+                  <RouteOff size={16} aria-hidden />
                   <span className={styles.modelMenuLabel}>{autoLabel}</span>
                 </span>
                 <span className={styles.modelMenuHint}>{autoHint}</span>
@@ -757,7 +754,7 @@ export default function ChatInputActionsRow({
                       void togglePreferredModel(value, modelOptionLabel(model))
                     }
                   >
-                    <Star
+                    <StarHalf
                       size={14}
                       fill={
                         preferredModelRef === value ? "currentColor" : "none"
@@ -774,10 +771,10 @@ export default function ChatInputActionsRow({
                         "思考模式",
                       )}`}
                     >
-                      <Brain size={14} />
+                      <BrainCircuit size={14} />
                       {summary && <span>{summary}</span>}
                       {capability.adapter !== "status_only" && (
-                        <ChevronRight size={15} />
+                        <ChevronsRight size={15} />
                       )}
                     </button>
                   )}
@@ -807,9 +804,9 @@ export default function ChatInputActionsRow({
             }}
           >
             {remoteManaged ? (
-              <Info size={15} aria-hidden />
+              <Circle size={15} aria-hidden />
             ) : (
-              <Cpu size={15} aria-hidden />
+              <Microchip size={15} aria-hidden />
             )}
             <span>
               {remoteManaged
@@ -887,7 +884,7 @@ export default function ChatInputActionsRow({
                   : sessionMode
                 : t(`chat.conversationMode.${conversationMode}`)}
             </span>
-            <ChevronRight size={16} />
+            <ChevronsRight size={16} />
           </span>
         </button>
       )}
@@ -905,7 +902,7 @@ export default function ChatInputActionsRow({
           }}
         >
           <span className={styles.mobileOverflowItemMain}>
-            <Cpu size={16} />
+            <Microchip size={16} />
             <span>{t("chat.selectModel", "Model")}</span>
           </span>
           <span className={styles.mobileOverflowItemMeta}>
@@ -914,7 +911,7 @@ export default function ChatInputActionsRow({
                 {selectedModelTriggerLabel}
               </span>
             </Tooltip>
-            <ChevronRight size={16} />
+            <ChevronsRight size={16} />
           </span>
         </button>
       )}
@@ -928,12 +925,12 @@ export default function ChatInputActionsRow({
           onClick={() => openCompactPicker("connector")}
         >
           <span className={styles.mobileOverflowItemMain}>
-            <Link2 size={16} />
+            <Link size={16} />
             <span>{t("connectors.chatPicker")}</span>
             <PlusMenuCount count={selectedConnectors.length} />
           </span>
           <span className={styles.mobileOverflowItemMeta}>
-            <ChevronRight size={16} />
+            <ChevronsRight size={16} />
           </span>
         </button>
       )}
@@ -947,12 +944,12 @@ export default function ChatInputActionsRow({
           onClick={() => openCompactPicker("knowledge")}
         >
           <span className={styles.mobileOverflowItemMain}>
-            <BookOpen size={16} />
+            <BookOpenText size={16} />
             <span>{t("chat.knowledgePicker")}</span>
             <PlusMenuCount count={selectedKnowledgeBaseIds.length} />
           </span>
           <span className={styles.mobileOverflowItemMeta}>
-            <ChevronRight size={16} />
+            <ChevronsRight size={16} />
           </span>
         </button>
       )}
@@ -966,12 +963,12 @@ export default function ChatInputActionsRow({
           onClick={() => openCompactPicker("skill")}
         >
           <span className={styles.mobileOverflowItemMain}>
-            <Sparkles size={16} />
+            <Circle size={16} />
             <span>{t("chat.skillPicker")}</span>
             <PlusMenuCount count={activeSkillSlugs.length} />
           </span>
           <span className={styles.mobileOverflowItemMeta}>
-            <ChevronRight size={16} />
+            <ChevronsRight size={16} />
           </span>
         </button>
       )}
@@ -985,7 +982,7 @@ export default function ChatInputActionsRow({
           onClick={() => openCompactPicker("expert")}
         >
           <span className={styles.mobileOverflowItemMain}>
-            <GraduationCap size={16} />
+            <School size={16} />
             <span>{t("chat.expertPicker")}</span>
             <PlusMenuCount
               count={mentionedExperts.length}
@@ -993,7 +990,7 @@ export default function ChatInputActionsRow({
             />
           </span>
           <span className={styles.mobileOverflowItemMeta}>
-            <ChevronRight size={16} />
+            <ChevronsRight size={16} />
           </span>
         </button>
       )}
@@ -1007,7 +1004,7 @@ export default function ChatInputActionsRow({
           onClick={() => openCompactPicker("subagent")}
         >
           <span className={styles.mobileOverflowItemMain}>
-            <Bot size={16} />
+            <BotMessageSquare size={16} />
             <span>{t("chat.subagentPicker")}</span>
             <PlusMenuCount
               count={mentionedSubagents.length}
@@ -1015,7 +1012,7 @@ export default function ChatInputActionsRow({
             />
           </span>
           <span className={styles.mobileOverflowItemMeta}>
-            <ChevronRight size={16} />
+            <ChevronsRight size={16} />
           </span>
         </button>
       )}
@@ -1029,11 +1026,11 @@ export default function ChatInputActionsRow({
           onClick={() => openCompactPicker("shortcut")}
         >
           <span className={styles.mobileOverflowItemMain}>
-            <Zap size={16} />
+            <ZapOff size={16} />
             <span>{t("shortcut.title", "快捷指令")}</span>
           </span>
           <span className={styles.mobileOverflowItemMeta}>
-            <ChevronRight size={16} />
+            <ChevronsRight size={16} />
           </span>
         </button>
       )}
@@ -1047,11 +1044,11 @@ export default function ChatInputActionsRow({
           onClick={() => openCompactPicker("upload")}
         >
           <span className={styles.mobileOverflowItemMain}>
-            <Paperclip size={16} />
+            <Link size={16} />
             <span>{t("upload.action", "Upload")}</span>
           </span>
           <span className={styles.mobileOverflowItemMeta}>
-            <ChevronRight size={16} />
+            <ChevronsRight size={16} />
           </span>
         </button>
       )}
@@ -1066,7 +1063,7 @@ export default function ChatInputActionsRow({
           }}
         >
           <span className={styles.mobileOverflowItemMain}>
-            <Wand2
+            <Wand
               size={16}
               className={polishing ? styles.spinIcon : undefined}
             />
@@ -1088,9 +1085,9 @@ export default function ChatInputActionsRow({
           >
             <span className={styles.mobileOverflowItemMain}>
               {browserRecording ? (
-                <Square size={16} />
+                <SquareCheck size={16} />
               ) : (
-                <CircleDot size={16} />
+                <Circle size={16} />
               )}
               <span>
                 {browserRecording
@@ -1117,9 +1114,9 @@ export default function ChatInputActionsRow({
         >
           <span className={styles.mobileOverflowItemMain}>
             {browserReplayBusy ? (
-              <Loader2 size={16} className={styles.spinIcon} />
+              <LoaderCircle size={16} className={styles.spinIcon} />
             ) : (
-              <Play size={16} />
+              <PlayCircle size={16} />
             )}
             <span>
               {browserLastRecordingId
@@ -1147,7 +1144,7 @@ export default function ChatInputActionsRow({
         }}
       >
         <span className={styles.mobileOverflowItemMain}>
-          <FileUp size={16} />
+          <File size={16} />
           <span>{t("upload.files", "Files")}</span>
         </span>
       </button>
@@ -1161,7 +1158,7 @@ export default function ChatInputActionsRow({
         }}
       >
         <span className={styles.mobileOverflowItemMain}>
-          <FolderUp size={16} />
+          <Folder size={16} />
           <span>{t("upload.folder", "Folder")}</span>
         </span>
       </button>
@@ -1267,7 +1264,7 @@ export default function ChatInputActionsRow({
         aria-label={t("chat.composerMore", "更多工具")}
         data-testid="composer-plus"
       >
-        <Plus size={18} strokeWidth={1.5} />
+        <PlusCircle size={18} strokeWidth={1.5} />
         {overflowBadgeCount > 0 && (
           <span className={styles.toolbarBadge}>{overflowBadgeCount}</span>
         )}
@@ -1279,21 +1276,21 @@ export default function ChatInputActionsRow({
         case "mode":
           return <ModeIcon size={16} />;
         case "model":
-          return <Cpu size={16} />;
+          return <Microchip size={16} />;
         case "connector":
-          return <Link2 size={16} />;
+          return <Link size={16} />;
         case "knowledge":
-          return <BookOpen size={16} />;
+          return <BookOpenText size={16} />;
         case "skill":
-          return <Sparkles size={16} />;
+          return <Circle size={16} />;
         case "expert":
-          return <GraduationCap size={16} />;
+          return <School size={16} />;
         case "subagent":
-          return <Bot size={16} />;
+          return <BotMessageSquare size={16} />;
         case "shortcut":
-          return <Zap size={16} />;
+          return <ZapOff size={16} />;
         case "upload":
-          return <Paperclip size={16} />;
+          return <Link size={16} />;
       }
     };
 
@@ -1360,7 +1357,7 @@ export default function ChatInputActionsRow({
                         className={styles.compactPickerBack}
                         onClick={closeCompactPicker}
                       >
-                        <ChevronLeft size={16} />
+                        <ChevronsLeft size={16} />
                         <span>{compactPickerTitle[compactPicker]}</span>
                       </button>
                     ) : null}
@@ -1420,7 +1417,7 @@ export default function ChatInputActionsRow({
                 type="button"
                 aria-label={t("shortcut.title", "快捷指令")}
               >
-                <Zap size={18} strokeWidth={1.5} />
+                <ZapOff size={18} strokeWidth={1.5} />
               </button>
             </Tooltip>
           </Popover>
@@ -1445,7 +1442,7 @@ export default function ChatInputActionsRow({
                 aria-label={t("upload.tooltip", "Upload")}
                 aria-haspopup="menu"
               >
-                <Paperclip size={18} strokeWidth={1.5} />
+                <Link size={18} strokeWidth={1.5} />
               </button>
             </Tooltip>
           </Popover>
@@ -1490,7 +1487,7 @@ export default function ChatInputActionsRow({
               onClick={onNewChat}
               type="button"
             >
-              <MessageSquarePlus size={18} strokeWidth={1.5} />
+              <MessageSquare size={18} strokeWidth={1.5} />
             </button>
           </Tooltip>
         ) : (
@@ -1501,7 +1498,7 @@ export default function ChatInputActionsRow({
                 onClick={onNewChat}
                 type="button"
               >
-                <MessageSquarePlus size={18} strokeWidth={1.5} />
+                <MessageSquare size={18} strokeWidth={1.5} />
               </button>
             </Tooltip>
             <Tooltip title={t("chat.polish.tooltip")} mouseEnterDelay={0.4}>
@@ -1511,7 +1508,7 @@ export default function ChatInputActionsRow({
                 type="button"
                 disabled={polishDisabled}
               >
-                <Wand2
+                <Wand
                   size={16}
                   className={polishing ? styles.spinIcon : undefined}
                 />
@@ -1565,7 +1562,7 @@ export default function ChatInputActionsRow({
                 : undefined
             }
           >
-            <Mic size={18} strokeWidth={1.5} />
+            <Mic2 size={18} strokeWidth={1.5} />
           </button>
         </Tooltip>
         {(onStartBrowserRecording || onStopBrowserRecording) &&
@@ -1592,9 +1589,9 @@ export default function ChatInputActionsRow({
                 }
               >
                 {browserRecording ? (
-                  <Square size={15} />
+                  <SquareCheck size={15} />
                 ) : (
-                  <CircleDot size={16} />
+                  <Circle size={16} />
                 )}
               </button>
             </Tooltip>
@@ -1627,9 +1624,9 @@ export default function ChatInputActionsRow({
                 onClick={onReplayBrowserRecording}
               >
                 {browserReplayBusy ? (
-                  <Loader2 size={16} className={styles.spinIcon} />
+                  <LoaderCircle size={16} className={styles.spinIcon} />
                 ) : (
-                  <Play size={16} />
+                  <PlayCircle size={16} />
                 )}
               </button>
             </Tooltip>
@@ -1645,7 +1642,7 @@ export default function ChatInputActionsRow({
                 type="button"
                 aria-label={t("chat.queue.action")}
               >
-                <Send size={18} />
+                <SendHorizontal size={18} />
               </button>
             </Tooltip>
           ) : (
@@ -1674,7 +1671,7 @@ export default function ChatInputActionsRow({
                 type="button"
                 aria-label={t("chat.stop", "Stop")}
               >
-                <Square size={18} />
+                <SquareCheck size={18} />
               </button>
             </Tooltip>
           )
@@ -1686,7 +1683,7 @@ export default function ChatInputActionsRow({
             title={t("chat.send", "Send")}
             type="button"
           >
-            <Send size={18} />
+            <SendHorizontal size={18} />
           </button>
         )}
       </div>

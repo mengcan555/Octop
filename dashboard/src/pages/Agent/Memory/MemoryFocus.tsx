@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button, Input, Spin } from "antd";
-import { Plus, RefreshCw, Search, Settings2 } from "lucide-react";
+import { PlusCircle, RefreshCcw, SearchCheck, SlidersHorizontal } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   type AtomItem,
@@ -224,7 +224,7 @@ export default function MemoryFocus({
         <Input
           className={styles.search}
           type="search"
-          prefix={<Search size={15} />}
+          prefix={<SearchCheck size={15} />}
           allowClear
           aria-label={tr("搜索主题或记忆正文", "Search topics or memories")}
           placeholder={tr("搜索主题或记忆正文", "Search topics or memories")}
@@ -243,7 +243,7 @@ export default function MemoryFocus({
         </div>
         <Button
           className={styles.createAction}
-          icon={<Plus size={15} aria-hidden />}
+          icon={<PlusCircle size={15} aria-hidden />}
           aria-haspopup="dialog"
           aria-label={createLabel}
           title={createLabel}
@@ -254,7 +254,7 @@ export default function MemoryFocus({
         </Button>
         <Button
           className={styles.manageAction}
-          icon={<Settings2 size={15} aria-hidden />}
+          icon={<SlidersHorizontal size={15} aria-hidden />}
           aria-haspopup="dialog"
           onClick={() => {
             createGate.begin();
@@ -267,7 +267,7 @@ export default function MemoryFocus({
         <Button
           className={styles.refreshAction}
           type="text"
-          icon={<RefreshCw size={14} />}
+          icon={<RefreshCcw size={14} />}
           aria-label={tr("刷新记忆树", "Refresh memory tree")}
           title={tr("刷新记忆树", "Refresh memory tree")}
           onClick={refresh}

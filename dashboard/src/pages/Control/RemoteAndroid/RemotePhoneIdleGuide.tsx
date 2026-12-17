@@ -1,6 +1,6 @@
 import type { Ref } from "react";
 import { Button } from "antd";
-import { Download, PlugZap, RefreshCw } from "lucide-react";
+import { DownloadCloud, PlugZap2, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import StreamSetupGuide from "../../../components/StreamSetupGuide/StreamSetupGuide";
@@ -50,7 +50,7 @@ export default function RemotePhoneIdleGuide({
   if (installPhase === "installing") {
     return (
       <div className={styles.installProgress}>
-        <RefreshCw size={32} className={styles.streamLoadingIcon} />
+        <RefreshCcw size={32} className={styles.streamLoadingIcon} />
         <div className={styles.installProgressTitle}>
           {t("remoteAndroid.installProgress", "正在安装 Android 容器…")}
         </div>
@@ -179,7 +179,7 @@ export default function RemotePhoneIdleGuide({
           ? {
               label: t("remoteAndroid.connect", "Connect"),
               onClick: onConnect,
-              icon: <PlugZap size={14} />,
+              icon: <PlugZap2 size={14} />,
               disabled: !device,
             }
           : needsInstall
@@ -189,12 +189,12 @@ export default function RemotePhoneIdleGuide({
                   ? t("remoteAndroid.installRetry", "重新安装")
                   : t("remoteAndroid.install", "安装容器"),
               onClick: onInstall,
-              icon: <Download size={14} />,
+              icon: <DownloadCloud size={14} />,
             }
           : {
               label: t("remoteAndroid.refresh", "Refresh"),
               onClick: onRefresh,
-              icon: <RefreshCw size={14} />,
+              icon: <RefreshCcw size={14} />,
               loading,
             }
       }
@@ -203,7 +203,7 @@ export default function RemotePhoneIdleGuide({
           ? {
               label: t("remoteAndroid.refresh", "Refresh"),
               onClick: onRefresh,
-              icon: <RefreshCw size={14} />,
+              icon: <RefreshCcw size={14} />,
               loading,
               type: "default",
             }

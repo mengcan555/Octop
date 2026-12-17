@@ -1,7 +1,7 @@
 import { useMemo, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useSearchParams } from "react-router-dom";
-import { Network } from "lucide-react";
+import { ChartNetwork } from "lucide-react";
 import PageShell from "../../../layouts/PageShell";
 import TabBar, { type TabBarItem } from "../../../components/TabLabel/TabBar";
 import { TabPanelHeader } from "../../Settings/AdvancedSettings/TabPanelHeader";
@@ -120,7 +120,7 @@ function AdminUsersPageBody() {
     body = (
       <div className={styles.ssoPanel}>
         <TabPanelHeader
-          icon={<Network size={22} />}
+          icon={<ChartNetwork size={22} />}
           title={t("adminSso.ldapTitle")}
           description={t("adminSso.ldapDesc")}
         />

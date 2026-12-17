@@ -12,7 +12,7 @@ import {
   Switch,
   Tooltip,
 } from "antd";
-import { Activity, CircleHelp } from "lucide-react";
+import { ActivitySquare, CircleQuestionMark } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { FormInstance } from "antd";
@@ -199,7 +199,7 @@ export function FormItemForField({
           tabIndex={0}
           className={styles.fieldHelp}
         >
-          <CircleHelp size={14} />
+          <CircleQuestionMark size={14} />
         </span>
       </Tooltip>
     </span>
@@ -1934,7 +1934,7 @@ export function ChannelDrawer({
             {(isEdit || configMode === "manual" || !supportsQuickConfig) &&
               onTest && (
                 <Button
-                  icon={<Activity size={14} />}
+                  icon={<ActivitySquare size={14} />}
                   loading={testing}
                   onClick={onTest}
                 >

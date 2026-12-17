@@ -11,7 +11,7 @@ import {
 } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { Activity, Check } from "lucide-react";
+import { ActivitySquare, CheckCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   OctopCard,
@@ -287,7 +287,7 @@ export function VoiceSettingsPanel() {
                     background: "rgba(82, 196, 26, 0.12)",
                   }}
                 >
-                  <Check size={11} style={{ marginRight: 4 }} />
+                  <CheckCheck size={11} style={{ marginRight: 4 }} />
                   {t("voice.active")}
                 </OctopCardState>
               ) : null}
@@ -381,7 +381,7 @@ export function VoiceSettingsPanel() {
               {t("common.cancel")}
             </Button>
             <Button
-              icon={<Activity size={14} />}
+              icon={<ActivitySquare size={14} />}
               loading={probing}
               onClick={() => void handleProbe()}
             >

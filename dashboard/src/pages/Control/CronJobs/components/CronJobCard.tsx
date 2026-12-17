@@ -1,15 +1,15 @@
 import { Dropdown, Switch, Tooltip } from "antd";
 import type { MenuProps } from "antd";
 import {
-  Pencil,
-  Play,
-  Trash2,
-  MoreHorizontal,
-  Clock,
-  History,
-  AlertCircle,
-  CircleHelp,
-  MessageSquare,
+  PenLine,
+  PlayCircle,
+  Trash,
+  Ellipsis,
+  Clock3,
+  Circle,
+  CircleAlert,
+  CircleQuestionMark,
+  MessageSquareText,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { CronJobSpecOutput } from "../../../../api/types";
@@ -152,14 +152,14 @@ export function CronJobCard({
     {
       key: "edit",
       label: t("common.edit"),
-      icon: <Pencil size={13} />,
+      icon: <PenLine size={13} />,
       disabled: job.enabled,
       onClick: () => onEdit(job),
     },
     {
       key: "delete",
       label: t("common.delete"),
-      icon: <Trash2 size={13} />,
+      icon: <Trash size={13} />,
       disabled: job.enabled,
       danger: true,
       onClick: () => onDelete(job.id),
@@ -187,7 +187,7 @@ export function CronJobCard({
             }}
           >
             {channel === "dashboard" ? (
-              <MessageSquare size={28} strokeWidth={1.75} aria-label={label} />
+              <MessageSquareText size={28} strokeWidth={1.75} aria-label={label} />
             ) : icon ? (
               <img
                 src={icon}
@@ -201,7 +201,7 @@ export function CronJobCard({
                 }}
               />
             ) : (
-              <Clock size={26} />
+              <Clock3 size={26} />
             )}
           </OctopCardIcon>
         </Tooltip>
@@ -240,7 +240,7 @@ export function CronJobCard({
           >
             <Tooltip title={t("common.more", "更多")} mouseEnterDelay={0.5}>
               <OctopCardMoreBtn aria-label={t("common.more", "更多")}>
-                <MoreHorizontal size={13} />
+                <Ellipsis size={13} />
               </OctopCardMoreBtn>
             </Tooltip>
           </Dropdown>
@@ -271,7 +271,7 @@ export function CronJobCard({
               className={styles.scheduleHelpBtn}
               aria-label={t("cronJobs.form.cronTooltip")}
             >
-              <CircleHelp size={13} />
+              <CircleQuestionMark size={13} />
             </button>
           </Tooltip>
         </div>
@@ -290,13 +290,13 @@ export function CronJobCard({
         <OctopCardFooterStart>
           {lastRunHint ? (
             <OctopCardHint title={lastRunHint} className={styles.lastRunHint}>
-              <Clock size={11} className={styles.lastRunIcon} />
+              <Clock3 size={11} className={styles.lastRunIcon} />
               <span className={styles.lastRunText}>{lastRunHint}</span>
             </OctopCardHint>
           ) : null}
           {lastStatus === "error" && lastError ? (
             <Tooltip title={lastError}>
-              <AlertCircle size={13} color="#ff4d4f" />
+              <CircleAlert size={13} color="#ff4d4f" />
             </Tooltip>
           ) : null}
         </OctopCardFooterStart>
@@ -306,11 +306,11 @@ export function CronJobCard({
               onClick={() => onOpenRuns(job)}
               aria-label={t("cronJobs.runs.open")}
             >
-              <History size={13} />
+              <Circle size={13} />
             </OctopCardIconBtn>
           </Tooltip>
           <OctopCardOutlineBtn onClick={() => onExecuteNow(job)}>
-            <Play size={13} />
+            <PlayCircle size={13} />
             {t("cronJobs.executeNow")}
           </OctopCardOutlineBtn>
         </OctopCardFooterRight>

@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
-import { Plus } from "lucide-react";
+import { PlusCircle } from "lucide-react";
 import { CHAT_NAV_SCOPES, type ChatNavScope } from "../utils/chatNavScope";
 import styles from "../index.module.less";
 
@@ -81,7 +81,7 @@ export function ChatNavCreateButton({
       className={styles.sessionScopeCreate}
       onClick={onCreate}
     >
-      <Plus size={14} strokeWidth={2} aria-hidden />
+      <PlusCircle size={14} strokeWidth={2} aria-hidden />
       {t(action.key, action.fallback)}
     </button>
   );

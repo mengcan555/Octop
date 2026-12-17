@@ -16,7 +16,7 @@ import {
 } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { RefreshCw, Search } from "lucide-react";
+import { RefreshCcw, SearchCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useIsMobile } from "../../../hooks/useIsMobile";
 import { useServerTimezone } from "../../../hooks/useServerTimezone";
@@ -205,12 +205,12 @@ export default function AuditLogPanel() {
               <Button
                 type="primary"
                 htmlType="submit"
-                icon={<Search size={14} />}
+                icon={<SearchCheck size={14} />}
               >
                 {t("adminAudit.filter")}
               </Button>
               <Button
-                icon={<RefreshCw size={14} />}
+                icon={<RefreshCcw size={14} />}
                 onClick={() => void fetchAudit(form.getFieldsValue())}
               >
                 {t("common.refresh")}

@@ -3,14 +3,14 @@ import ui from "./LibraryPage.module.less";
 import { useEffect, useRef, useState, useId } from "react";
 import { Button, Drawer, Skeleton, Space, Tag, Typography } from "antd";
 import {
-  ArrowRight,
-  BookOpen,
-  ChevronDown,
-  FolderTree,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Trash2,
+  ArrowRightCircle,
+  BookOpenText,
+  ChevronsDown,
+  Folder,
+  PenLine,
+  PlusCircle,
+  RefreshCcw,
+  Trash,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -211,7 +211,7 @@ function TopicTree({
       aria-label={embedded ? t("memory.tabs.library", "记忆树") : undefined}
     >
       <header className={styles.header}>
-        {!embedded && <SectionIcon icon={FolderTree} />}
+        {!embedded && <SectionIcon icon={Folder} />}
         <div className={styles.titleBlock}>
           {!embedded && (
             <h3 id={listId}>{t("memory.tabs.library", "记忆树")}</h3>
@@ -263,14 +263,14 @@ function TopicTree({
               className={styles.link}
               onClick={() => onOpenLibrary?.()}
             >
-              {openTree} <ArrowRight size={14} />
+              {openTree} <ArrowRightCircle size={14} />
             </button>
           ) : (
             <>
               {editable && (
                 <Button
                   size="small"
-                  icon={<Plus size={15} />}
+                  icon={<PlusCircle size={15} />}
                   onClick={() => setCreate({})}
                 >
                   {t("memory.create.title", "新建记忆")}
@@ -280,7 +280,7 @@ function TopicTree({
                 size="small"
                 aria-label={t("common.refresh", "刷新")}
                 title={t("common.refresh", "刷新")}
-                icon={<RefreshCw size={14} />}
+                icon={<RefreshCcw size={14} />}
                 onClick={onRefresh}
               />
             </>
@@ -362,7 +362,7 @@ function TopicTree({
                           </small>
                         )}
                       </span>
-                      <ChevronDown
+                      <ChevronsDown
                         size={15}
                         aria-hidden
                         className={styles.chevron}
@@ -387,14 +387,14 @@ function TopicTree({
                               "memory.create.addToTopicTip",
                               "在此主题下添加记忆",
                             )}
-                            icon={<Plus size={15} />}
+                            icon={<PlusCircle size={15} />}
                             onClick={() => setCreate({ entityId: entity.id })}
                           />
                         )}
                         <Button
                           size="small"
                           type="text"
-                          icon={<BookOpen size={15} />}
+                          icon={<BookOpenText size={15} />}
                           onClick={() => setSummaryEntity(entity)}
                         >
                           {t("memory.tree.viewSummary", "查看摘要")}
@@ -468,7 +468,7 @@ function TopicTree({
                                       "memory.edit.tooltip",
                                       "编辑这条记忆",
                                     )}
-                                    icon={<Pencil size={13} />}
+                                    icon={<PenLine size={13} />}
                                     onClick={() => editAtom(atom)}
                                   />
                                   <Button
@@ -479,7 +479,7 @@ function TopicTree({
                                       "memory.tree.deprecateTooltip",
                                     )}
                                     title={t("memory.tree.deprecateTooltip")}
-                                    icon={<Trash2 size={13} />}
+                                    icon={<Trash size={13} />}
                                     onClick={() => forgetAtom(atom)}
                                   />
                                 </div>
@@ -498,7 +498,7 @@ function TopicTree({
                             "memory.topicBrowser.openTopic",
                             "在记忆树中查看此主题",
                           )}{" "}
-                          <ArrowRight size={13} />
+                          <ArrowRightCircle size={13} />
                         </button>
                       )}
                     </div>
@@ -704,7 +704,7 @@ function EntitySummaryDrawer({
       {entity ? (
         <div>
           <Space size={4} wrap style={{ marginBottom: 4 }}>
-            <BookOpen size={16} aria-hidden />
+            <BookOpenText size={16} aria-hidden />
             <span style={{ fontSize: 16, fontWeight: 600 }}>
               {entity.canonical_name}
             </span>

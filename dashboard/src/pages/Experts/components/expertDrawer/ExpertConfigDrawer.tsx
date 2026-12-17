@@ -1,6 +1,6 @@
 import type { AriaAttributes, ReactNode } from "react";
 import { Button, Drawer, Space } from "antd";
-import { ChevronRight } from "lucide-react";
+import { ChevronsRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { expertDrawerWidth } from "./expertDrawerWidth";
 import styles from "./expertDrawer.module.less";
@@ -54,7 +54,7 @@ export default function ExpertConfigDrawer({
           <span className={styles.configEntryTitle}>{title}</span>
           <span className={styles.configSummary}>{summary}</span>
         </span>
-        <ChevronRight size={16} aria-hidden />
+        <ChevronsRight size={16} aria-hidden />
       </button>
       <Drawer
         title={title}

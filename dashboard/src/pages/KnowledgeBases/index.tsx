@@ -35,32 +35,31 @@ import type { MenuProps, TreeDataNode } from "antd";
 import type { InputRef } from "antd/es/input";
 import { ResizableTable } from "@/components/ResizableTable";
 import {
-  Check,
-  ChevronLeft,
-  ChevronRight,
-  Download,
-  Eye,
-  FilePlus,
-  FileUp,
+  CheckCheck,
+  ChevronsLeft,
+  ChevronsRight,
+  DownloadCloud,
+  EyeOff,
+  FilePlus2,
+  File,
+  FolderOpen,
   Folder,
-  FolderInput,
-  FolderPlus,
-  LayoutGrid,
-  List as ListIcon,
-  ListTree,
-  Maximize2,
-  MessageSquarePlus,
-  Minimize2,
-  MoreHorizontal,
+  Layout,
+  ListTree as ListIcon,
+  List,
+  Maximize,
+  MessageSquare,
+  Minimize,
+  Ellipsis,
+  PenLine,
   Pencil,
-  PencilLine,
-  Plus,
-  RefreshCw,
-  Search,
-  Settings,
-  Signpost,
-  Trash2,
-  X,
+  PlusCircle,
+  RefreshCcw,
+  SearchCheck,
+  Settings2,
+  SignpostBig,
+  Trash,
+  XCircle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -283,7 +282,7 @@ function DocumentFormatIcon({
   isDir?: boolean;
 }) {
   const { Icon, color } = isDir
-    ? { Icon: Folder, color: FOLDER_ICON_COLOR }
+    ? { Icon: FolderOpen, color: FOLDER_ICON_COLOR }
     : fileTreeIconSpec(filename);
   return (
     <span
@@ -311,9 +310,9 @@ function ReadinessRow({
     <div className={styles.onnxReadinessRow}>
       <span className={styles.onnxReadinessLabel}>{label}</span>
       {ok ? (
-        <Check size={13} color="var(--fn-color-success)" />
+        <CheckCheck size={13} color="var(--fn-color-success)" />
       ) : (
-        <X size={13} color="var(--fn-color-warning)" />
+        <XCircle size={13} color="var(--fn-color-warning)" />
       )}
       <Typography.Text type={ok ? "success" : "warning"}>
         {ok ? okText : failText}
@@ -947,7 +946,7 @@ export default function KnowledgeBasesPage() {
       isLeaf: !node.children?.length,
       title: (
         <span className={styles.docTreeNode}>
-          <Folder size={13} className={styles.docTreeFolderIcon} aria-hidden />
+          <FolderOpen size={13} className={styles.docTreeFolderIcon} aria-hidden />
           <span className={styles.docTreeName} title={node.name}>
             {node.name}
           </span>
@@ -962,7 +961,7 @@ export default function KnowledgeBasesPage() {
       isLeaf: false,
       title: (
         <span className={styles.docTreeNode}>
-          <Folder size={13} className={styles.docTreeFolderIcon} aria-hidden />
+          <FolderOpen size={13} className={styles.docTreeFolderIcon} aria-hidden />
           <span className={styles.docTreeName}>
             {t("knowledgeBases.documents")}
           </span>
@@ -1002,7 +1001,7 @@ export default function KnowledgeBasesPage() {
           size={14}
         />
       ) : (
-        <Folder size={13} className={styles.docTreeFolderIcon} aria-hidden />
+        <FolderOpen size={13} className={styles.docTreeFolderIcon} aria-hidden />
       );
     };
     const toAntd = (node: KnowledgeMoveTreeNode): MoveTreeNode => ({
@@ -1483,7 +1482,7 @@ export default function KnowledgeBasesPage() {
     if (usable) {
       items.push({
         key: "addToChat",
-        icon: <MessageSquarePlus size={14} />,
+        icon: <MessageSquare size={14} />,
         label: t("knowledgeBases.addToChat"),
         onClick: ({ domEvent }) => {
           domEvent.stopPropagation();
@@ -1498,7 +1497,7 @@ export default function KnowledgeBasesPage() {
       items.push(
         {
           key: "edit",
-          icon: <Pencil size={14} />,
+          icon: <PenLine size={14} />,
           label: t("common.edit"),
           onClick: ({ domEvent }) => {
             domEvent.stopPropagation();
@@ -1507,7 +1506,7 @@ export default function KnowledgeBasesPage() {
         },
         {
           key: "delete",
-          icon: <Trash2 size={14} />,
+          icon: <Trash size={14} />,
           label: t("common.delete"),
           danger: true,
           onClick: ({ domEvent }) => {
@@ -2334,7 +2333,7 @@ export default function KnowledgeBasesPage() {
     const items: MenuProps["items"] = [
       {
         key: "rename",
-        icon: <PencilLine size={14} />,
+        icon: <Pencil size={14} />,
         label: document.is_dir
           ? t("knowledgeBases.renameFolder")
           : t("knowledgeBases.renameFile"),
@@ -2348,7 +2347,7 @@ export default function KnowledgeBasesPage() {
     if (!document.is_dir) {
       items.push({
         key: "rebuild",
-        icon: <RefreshCw size={14} />,
+        icon: <RefreshCcw size={14} />,
         label: t("knowledgeBases.rebuildDocument"),
         onClick: ({ domEvent }) => {
           domEvent.stopPropagation();
@@ -2364,7 +2363,7 @@ export default function KnowledgeBasesPage() {
     items.push(
       {
         key: "move",
-        icon: <FolderInput size={14} />,
+        icon: <Folder size={14} />,
         label: t("knowledgeBases.moveEntry"),
         onClick: ({ domEvent }) => {
           domEvent.stopPropagation();
@@ -2375,7 +2374,7 @@ export default function KnowledgeBasesPage() {
       {
         key: "delete",
         danger: true,
-        icon: <Trash2 size={14} />,
+        icon: <Trash size={14} />,
         label: t("common.delete"),
         onClick: ({ domEvent }) => {
           domEvent.stopPropagation();
@@ -2395,7 +2394,7 @@ export default function KnowledgeBasesPage() {
           aria-label={t("common.more")}
           onClick={(event) => event.stopPropagation()}
         >
-          <MoreHorizontal size={15} />
+          <Ellipsis size={15} />
         </OctopCardMoreBtn>
       </Dropdown>
     );
@@ -2420,7 +2419,7 @@ export default function KnowledgeBasesPage() {
             setCurrentFolder(document.path || document.filename);
           }}
         >
-          <Folder size={12} />
+          <FolderOpen size={12} />
           {t("knowledgeBases.openFolder")}
         </OctopCardChip>
       );
@@ -2440,7 +2439,7 @@ export default function KnowledgeBasesPage() {
                 if (canPreview) void openDocumentPreview(document);
               }}
             >
-              <Eye size={12} />
+              <EyeOff size={12} />
               {t("knowledgeBases.previewDocument")}
             </OctopCardChip>
           </span>
@@ -2454,7 +2453,7 @@ export default function KnowledgeBasesPage() {
             void downloadDocumentOriginal(document.id, document.filename);
           }}
         >
-          <Download size={12} />
+          <DownloadCloud size={12} />
           {t("knowledgeBases.downloadOriginal")}
         </OctopCardChip>
       );
@@ -2466,7 +2465,7 @@ export default function KnowledgeBasesPage() {
             void openEditTextDocument(document);
           }}
         >
-          <Pencil size={12} />
+          <PenLine size={12} />
           {t("knowledgeBases.editDocument")}
         </OctopCardChip>
       );
@@ -2510,7 +2509,7 @@ export default function KnowledgeBasesPage() {
                   openRenameFile(document);
                 }}
               >
-                <PencilLine size={13} strokeWidth={2} aria-hidden />
+                <Pencil size={13} strokeWidth={2} aria-hidden />
               </button>
             </Tooltip>
           ) : null}
@@ -2543,7 +2542,7 @@ export default function KnowledgeBasesPage() {
       subtitle={t("knowledgeBases.subtitle")}
       actions={
         canConfigureKb ? (
-          <Button icon={<Settings size={15} />} onClick={openSettings}>
+          <Button icon={<Settings2 size={15} />} onClick={openSettings}>
             {t("knowledgeBases.settingsTitle")}
           </Button>
         ) : undefined
@@ -2610,7 +2609,7 @@ export default function KnowledgeBasesPage() {
                         ? {
                             label: t("knowledgeBases.settingsTitle"),
                             onClick: openSettings,
-                            icon: <Settings size={14} />,
+                            icon: <Settings2 size={14} />,
                           }
                         : undefined
                     }
@@ -2642,7 +2641,7 @@ export default function KnowledgeBasesPage() {
                     primaryAction={{
                       label: t("knowledgeBases.create"),
                       onClick: openCreate,
-                      icon: <Plus size={14} />,
+                      icon: <PlusCircle size={14} />,
                       disabled: atBaseLimit,
                     }}
                   />
@@ -2675,7 +2674,7 @@ export default function KnowledgeBasesPage() {
                     >
                       {baseView === "docs" && dragActive && canDropUpload ? (
                         <div className={styles.dropOverlay} aria-hidden>
-                          <FileUp size={36} strokeWidth={1.75} />
+                          <File size={36} strokeWidth={1.75} />
                           <span>{t("knowledgeBases.dropToUpload")}</span>
                         </div>
                       ) : null}
@@ -2692,13 +2691,13 @@ export default function KnowledgeBasesPage() {
                             onClick={leaveBase}
                             aria-label={t("knowledgeBases.backToList")}
                           >
-                            <ChevronLeft size={18} />
+                            <ChevronsLeft size={18} />
                           </button>
                           <nav
                             className={styles.pathBreadcrumb}
                             aria-label={t("knowledgeBases.pathBreadcrumb")}
                           >
-                            <Signpost
+                            <SignpostBig
                               size={14}
                               className={styles.pathBreadcrumbIcon}
                               aria-hidden
@@ -2786,7 +2785,7 @@ export default function KnowledgeBasesPage() {
                                   value: "card",
                                   label: (
                                     <span className={skillStyles.viewModeLabel}>
-                                      <LayoutGrid size={14} />
+                                      <Layout size={14} />
                                       {t("knowledgeBases.viewCard")}
                                     </span>
                                   ),
@@ -2823,7 +2822,7 @@ export default function KnowledgeBasesPage() {
                               />
                               {canWriteSelected ? (
                                 <Button
-                                  icon={<FolderPlus size={14} />}
+                                  icon={<Folder size={14} />}
                                   onClick={() => {
                                     setFolderName("");
                                     setFolderModalOpen(true);
@@ -2834,7 +2833,7 @@ export default function KnowledgeBasesPage() {
                               ) : null}
                               {canWriteSelected ? (
                                 <Button
-                                  icon={<FilePlus size={14} />}
+                                  icon={<FilePlus2 size={14} />}
                                   disabled={isAtDocumentLimit}
                                   onClick={openCreateTextDocument}
                                 >
@@ -2844,7 +2843,7 @@ export default function KnowledgeBasesPage() {
                               {canWriteSelected ? (
                                 <Button
                                   type="primary"
-                                  icon={<FileUp size={14} />}
+                                  icon={<File size={14} />}
                                   loading={uploadingThisBase}
                                   disabled={isAtDocumentLimit || uploadBusy}
                                   onClick={() => uploadRef.current?.click()}
@@ -2985,9 +2984,9 @@ export default function KnowledgeBasesPage() {
                                     }
                                   >
                                     {docTreeCollapsed ? (
-                                      <ChevronRight size={14} strokeWidth={2} />
+                                      <ChevronsRight size={14} strokeWidth={2} />
                                     ) : (
-                                      <ChevronLeft size={14} strokeWidth={2} />
+                                      <ChevronsLeft size={14} strokeWidth={2} />
                                     )}
                                   </button>
                                 </Tooltip>
@@ -3083,7 +3082,7 @@ export default function KnowledgeBasesPage() {
                                             label: t("knowledgeBases.upload"),
                                             onClick: () =>
                                               uploadRef.current?.click(),
-                                            icon: <FileUp size={14} />,
+                                            icon: <File size={14} />,
                                             loading: uploadingThisBase,
                                             disabled:
                                               isAtDocumentLimit || uploadBusy,
@@ -3097,7 +3096,7 @@ export default function KnowledgeBasesPage() {
                                               "knowledgeBases.createFile",
                                             ),
                                             onClick: openCreateTextDocument,
-                                            icon: <FilePlus size={14} />,
+                                            icon: <FilePlus2 size={14} />,
                                             type: "default",
                                             disabled: isAtDocumentLimit,
                                           }
@@ -3445,7 +3444,7 @@ export default function KnowledgeBasesPage() {
                     <div className={styles.catalogToolbarRight}>
                       <Input
                         className={styles.catalogSearch}
-                        prefix={<Search size={14} />}
+                        prefix={<SearchCheck size={14} />}
                         allowClear
                         value={baseQuery}
                         placeholder={t("knowledgeBases.searchPlaceholder")}
@@ -3460,7 +3459,7 @@ export default function KnowledgeBasesPage() {
                             value: "card",
                             label: (
                               <span className={styles.viewModeLabel}>
-                                <LayoutGrid size={14} />
+                                <Layout size={14} />
                                 {t("knowledgeBases.viewCard")}
                               </span>
                             ),
@@ -3483,7 +3482,7 @@ export default function KnowledgeBasesPage() {
                           disabled={refreshing}
                           onClick={() => void refresh()}
                         >
-                          <RefreshCw
+                          <RefreshCcw
                             size={14}
                             className={refreshing ? styles.spinning : undefined}
                           />
@@ -3495,7 +3494,7 @@ export default function KnowledgeBasesPage() {
                         disabled={!usable || atBaseLimit}
                         onClick={openCreate}
                       >
-                        <Plus size={14} />
+                        <PlusCircle size={14} />
                         {t("knowledgeBases.create")}
                       </button>
                     </div>
@@ -3602,7 +3601,7 @@ export default function KnowledgeBasesPage() {
                                   <Button
                                     type="text"
                                     size="small"
-                                    icon={<MessageSquarePlus size={14} />}
+                                    icon={<MessageSquare size={14} />}
                                     aria-label={t("knowledgeBases.addToChat")}
                                     onClick={() => addBaseToChat(base)}
                                   />
@@ -3613,7 +3612,7 @@ export default function KnowledgeBasesPage() {
                                   <Button
                                     type="text"
                                     size="small"
-                                    icon={<Pencil size={14} />}
+                                    icon={<PenLine size={14} />}
                                     aria-label={t("common.edit")}
                                     onClick={() => openEdit(base)}
                                   />
@@ -3625,7 +3624,7 @@ export default function KnowledgeBasesPage() {
                                     type="text"
                                     size="small"
                                     danger
-                                    icon={<Trash2 size={14} />}
+                                    icon={<Trash size={14} />}
                                     aria-label={t("common.delete")}
                                     onClick={() => confirmDeleteBase(base)}
                                   />
@@ -3695,7 +3694,7 @@ export default function KnowledgeBasesPage() {
                       if (prev) void openDocumentPreview(prev);
                     }}
                   >
-                    <ChevronLeft size={14} strokeWidth={2} aria-hidden />
+                    <ChevronsLeft size={14} strokeWidth={2} aria-hidden />
                   </button>
                 </Tooltip>
                 <span className={styles.previewModalNavMeta}>
@@ -3712,7 +3711,7 @@ export default function KnowledgeBasesPage() {
                       if (next) void openDocumentPreview(next);
                     }}
                   >
-                    <ChevronRight size={14} strokeWidth={2} aria-hidden />
+                    <ChevronsRight size={14} strokeWidth={2} aria-hidden />
                   </button>
                 </Tooltip>
               </span>
@@ -3735,9 +3734,9 @@ export default function KnowledgeBasesPage() {
                 onClick={togglePreviewFullscreen}
               >
                 {previewMaximized ? (
-                  <Minimize2 size={14} strokeWidth={2} aria-hidden />
+                  <Minimize size={14} strokeWidth={2} aria-hidden />
                 ) : (
-                  <Maximize2 size={14} strokeWidth={2} aria-hidden />
+                  <Maximize size={14} strokeWidth={2} aria-hidden />
                 )}
               </button>
             </Tooltip>
@@ -3748,7 +3747,7 @@ export default function KnowledgeBasesPage() {
                 aria-label={t("common.close", "关闭")}
                 onClick={requestClosePreview}
               >
-                <X size={14} strokeWidth={2} aria-hidden />
+                <XCircle size={14} strokeWidth={2} aria-hidden />
               </button>
             </Tooltip>
           </div>
@@ -3759,7 +3758,7 @@ export default function KnowledgeBasesPage() {
         footer={
           previewDocId && previewHasOriginal ? (
             <Button
-              icon={<Download size={14} />}
+              icon={<DownloadCloud size={14} />}
               onClick={() =>
                 void downloadDocumentOriginal(previewDocId, previewFilename)
               }
@@ -3863,7 +3862,7 @@ export default function KnowledgeBasesPage() {
                     disabled={mdOutlineItems.length === 0}
                     onClick={() => setMdOutlineOpen((v) => !v)}
                   >
-                    <ListTree size={14} strokeWidth={2} aria-hidden />
+                    <List size={14} strokeWidth={2} aria-hidden />
                   </button>
                 </span>
               </Tooltip>
@@ -3915,7 +3914,7 @@ export default function KnowledgeBasesPage() {
                     disabled={mdFindHitCount === 0}
                     onClick={() => jumpMdFind(-1)}
                   >
-                    <ChevronLeft size={14} strokeWidth={2} aria-hidden />
+                    <ChevronsLeft size={14} strokeWidth={2} aria-hidden />
                   </button>
                   <button
                     type="button"
@@ -3924,7 +3923,7 @@ export default function KnowledgeBasesPage() {
                     disabled={mdFindHitCount === 0}
                     onClick={() => jumpMdFind(1)}
                   >
-                    <ChevronRight size={14} strokeWidth={2} aria-hidden />
+                    <ChevronsRight size={14} strokeWidth={2} aria-hidden />
                   </button>
                 </span>
               ) : (
@@ -3941,7 +3940,7 @@ export default function KnowledgeBasesPage() {
                       );
                     }}
                   >
-                    <Search size={14} strokeWidth={2} aria-hidden />
+                    <SearchCheck size={14} strokeWidth={2} aria-hidden />
                   </button>
                 </Tooltip>
               )}
@@ -4563,7 +4562,7 @@ export default function KnowledgeBasesPage() {
                         {model.downloaded ? null : (
                           <Button
                             size="small"
-                            icon={<Download size={14} />}
+                            icon={<DownloadCloud size={14} />}
                             loading={downloading}
                             disabled={onnxDownloading && !downloading}
                             onClick={(event) => {

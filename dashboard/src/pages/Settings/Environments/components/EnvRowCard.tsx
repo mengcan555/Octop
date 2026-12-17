@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Checkbox, Input } from "antd";
-import { Plus, Trash2, Eye, EyeOff } from "lucide-react";
+import { PlusCircle, Trash, EyeOff, ScanEye } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { isSensitiveKey } from "../utils";
@@ -47,7 +47,7 @@ export function EnvRowCard({
             title={t("environments.insertRowBelow")}
             aria-label={t("environments.insertRowBelow")}
           >
-            <Plus size={16} />
+            <PlusCircle size={16} />
           </button>
           <button
             type="button"
@@ -56,7 +56,7 @@ export function EnvRowCard({
             title={t("environments.deleteRow")}
             aria-label={t("environments.deleteRow")}
           >
-            <Trash2 size={16} />
+            <Trash size={16} />
           </button>
         </div>
       </div>
@@ -98,7 +98,7 @@ export function EnvRowCard({
                   : t("environments.showValue")
               }
             >
-              {isValueVisible ? <Eye size={16} /> : <EyeOff size={16} />}
+              {isValueVisible ? <EyeOff size={16} /> : <ScanEye size={16} />}
             </button>
           )}
         </div>

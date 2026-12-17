@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
 import { Alert, Button, Modal, Spin, Tag, Upload } from "antd";
 import {
-  Check,
-  Download,
-  Palette,
-  Trash2,
-  Upload as UploadIcon,
+  CheckCheck,
+  DownloadCloud,
+  SwatchBook,
+  Trash,
+  UploadCloud as UploadIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { message } from "@/utils/antdMessage";
@@ -77,7 +77,7 @@ function ThemeCard({
           <Button
             size="small"
             type={active ? "default" : "primary"}
-            icon={<Check size={14} />}
+            icon={<CheckCheck size={14} />}
             disabled={locked || active || !theme.valid}
             onClick={() => onUse(theme)}
           >
@@ -87,7 +87,7 @@ function ThemeCard({
             <Button
               size="small"
               danger
-              icon={<Trash2 size={14} />}
+              icon={<Trash size={14} />}
               disabled={active}
               onClick={() => onDelete(theme)}
             >
@@ -215,7 +215,7 @@ export default function ThemesPanel() {
   return (
     <Spin spinning={loading && !view}>
       <TabPanelHeader
-        icon={<Palette size={22} />}
+        icon={<SwatchBook size={22} />}
         title={t("adminThemes.title")}
         description={t("adminThemes.description")}
       />
@@ -235,7 +235,7 @@ export default function ThemesPanel() {
         </div>
         <div className={styles.gridToolbarRight}>
           <Button
-            icon={<Download size={14} />}
+            icon={<DownloadCloud size={14} />}
             loading={downloading}
             onClick={async () => {
               setDownloading(true);

@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Monitor, Smartphone } from "lucide-react";
+import { MonitorSmartphone, SmartphoneNfc } from "lucide-react";
 import PageShell from "../../../layouts/PageShell";
 import { usePathTabs } from "../../../hooks/usePathTabs";
 import { useCurrentUser } from "../../../hooks/useCurrentUser";
@@ -18,8 +18,8 @@ const REMOTE_DESKTOP_TABS = [
 ] as const satisfies readonly RemoteDesktopTab[];
 
 const TAB_ICONS = {
-  desktop: Monitor,
-  phone: Smartphone,
+  desktop: MonitorSmartphone,
+  phone: SmartphoneNfc,
 } as const;
 
 export default function RemoteDesktopPage() {

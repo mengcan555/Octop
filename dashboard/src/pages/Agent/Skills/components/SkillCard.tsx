@@ -1,14 +1,13 @@
 import { Checkbox } from "antd";
 import {
-  Archive,
-  Code2,
-  FileSpreadsheet,
-  FileText,
-  Image,
-  Info,
-  Presentation,
-  Sparkles,
-  Trash2,
+  ArchiveRestore,
+  Code,
+  File,
+  FileType,
+  ImagePlus,
+  Circle,
+  MonitorPlay,
+  Trash,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -61,7 +60,7 @@ const getFileIcon = (filePath: string) => {
     case "md":
     case "markdown":
       return (
-        <FileText
+        <FileType
           size={FILE_ICON_SIZE}
           color="var(--fn-color-info)"
           strokeWidth={2}
@@ -73,7 +72,7 @@ const getFileIcon = (filePath: string) => {
     case "tar":
     case "gz":
       return (
-        <Archive
+        <ArchiveRestore
           size={FILE_ICON_SIZE}
           color="var(--fn-color-file-zip)"
           strokeWidth={2}
@@ -81,7 +80,7 @@ const getFileIcon = (filePath: string) => {
       );
     case "pdf":
       return (
-        <FileText
+        <FileType
           size={FILE_ICON_SIZE}
           color="var(--fn-color-danger)"
           strokeWidth={2}
@@ -90,7 +89,7 @@ const getFileIcon = (filePath: string) => {
     case "doc":
     case "docx":
       return (
-        <FileText
+        <FileType
           size={FILE_ICON_SIZE}
           color="var(--fn-color-file-word)"
           strokeWidth={2}
@@ -99,7 +98,7 @@ const getFileIcon = (filePath: string) => {
     case "xls":
     case "xlsx":
       return (
-        <FileSpreadsheet
+        <File
           size={FILE_ICON_SIZE}
           color="var(--fn-color-success)"
           strokeWidth={2}
@@ -108,7 +107,7 @@ const getFileIcon = (filePath: string) => {
     case "ppt":
     case "pptx":
       return (
-        <Presentation
+        <MonitorPlay
           size={FILE_ICON_SIZE}
           color="var(--fn-color-file-ppt)"
           strokeWidth={2}
@@ -121,7 +120,7 @@ const getFileIcon = (filePath: string) => {
     case "svg":
     case "webp":
       return (
-        <Image
+        <ImagePlus
           size={FILE_ICON_SIZE}
           color="var(--fn-color-file-image)"
           strokeWidth={2}
@@ -140,7 +139,7 @@ const getFileIcon = (filePath: string) => {
     case "rb":
     case "php":
       return (
-        <Code2
+        <Code
           size={FILE_ICON_SIZE}
           color="var(--fn-color-success)"
           strokeWidth={2}
@@ -148,7 +147,7 @@ const getFileIcon = (filePath: string) => {
       );
     default:
       return (
-        <FileText
+        <FileType
           size={FILE_ICON_SIZE}
           color="var(--fn-color-info)"
           strokeWidth={2}
@@ -182,7 +181,7 @@ const renderSkillIcon = (skill: SkillSpec) => {
     return (
       <>
         <CustomizedSkillIcon />
-        <Sparkles size={26} style={{ stroke: "url(#customSkillGradient)" }} />
+        <Circle size={26} style={{ stroke: "url(#customSkillGradient)" }} />
       </>
     );
   }
@@ -293,7 +292,7 @@ export function SkillCard({
               onClick();
             }}
           >
-            <Info size={12} />
+            <Circle size={12} />
             {t("common.viewDetail")}
           </OctopCardChip>
           {skill.enabled ? <OctopCardEnabled /> : null}
@@ -312,7 +311,7 @@ export function SkillCard({
                     : (t("common.delete") as string)
                 }
               >
-                <Trash2 size={14} />
+                <Trash size={14} />
               </OctopCardIconBtn>
             ) : null}
             {showEnableToggle ? (

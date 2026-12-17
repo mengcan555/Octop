@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Input } from "antd";
-import { Check } from "lucide-react";
+import { CheckCheck } from "lucide-react";
 import cx from "classnames";
 
 import {
@@ -79,7 +79,7 @@ export default function ManagedRunnerPicker({
               >
                 {active ? (
                   <span className={styles.memberPickCheck} aria-hidden>
-                    <Check size={11} strokeWidth={3} />
+                    <CheckCheck size={11} strokeWidth={3} />
                   </span>
                 ) : null}
                 <div

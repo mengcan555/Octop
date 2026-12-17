@@ -1,5 +1,5 @@
 import { Popconfirm } from "antd";
-import { FileCode2, Info, Trash2 } from "lucide-react";
+import { FileCode, Circle, Trash } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { SkillPackageSkill } from "../../api/types/skillPackage";
 import {
@@ -67,7 +67,7 @@ export function PackageSkillCard({
           ) : emoji ? (
             <span style={{ fontSize: 26, lineHeight: 1 }}>{emoji}</span>
           ) : (
-            <FileCode2 size={26} strokeWidth={2} />
+            <FileCode size={26} strokeWidth={2} />
           )}
         </OctopCardIcon>
         <OctopCardTitleBlock>
@@ -92,7 +92,7 @@ export function PackageSkillCard({
               onClick();
             }}
           >
-            <Info size={12} />
+            <Circle size={12} />
             {t("common.viewDetail")}
           </OctopCardChip>
         </OctopCardFooterStart>
@@ -109,7 +109,7 @@ export function PackageSkillCard({
                 onClick={(e) => e.stopPropagation()}
                 aria-label={t("common.delete")}
               >
-                <Trash2 size={14} />
+                <Trash size={14} />
               </OctopCardIconBtn>
             </Popconfirm>
           </OctopCardFooterRight>

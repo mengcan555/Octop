@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Button, Tooltip } from "antd";
-import { HelpCircle } from "lucide-react";
+import { CircleHelp } from "lucide-react";
 
 import styles from "./expertDrawer.module.less";
 
@@ -35,7 +35,7 @@ export default function ExpertFieldLabel({
               className={styles.fieldLabelHelp}
               aria-label={tooltip}
             >
-              <HelpCircle size={13} />
+              <CircleHelp size={13} />
             </button>
           </Tooltip>
         )}

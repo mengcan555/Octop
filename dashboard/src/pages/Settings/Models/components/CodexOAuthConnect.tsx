@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, Button, Input, Space, Spin, Typography } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { ExternalLink, RefreshCw } from "lucide-react";
+import { SquareArrowOutUpRight, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   type CodexCatalogResult,
@@ -287,7 +287,7 @@ export function CodexOAuthConnect({
           </Typography.Paragraph>
           <Space wrap>
             <Button
-              icon={<ExternalLink size={14} />}
+              icon={<SquareArrowOutUpRight size={14} />}
               onClick={() =>
                 window.open(
                   pending.authorizeUrl,
@@ -344,7 +344,7 @@ export function CodexOAuthConnect({
           {hasBinding && status?.connected && status.plan_usage_enabled && (
             <Button
               type="primary"
-              icon={<RefreshCw size={14} />}
+              icon={<RefreshCcw size={14} />}
               loading={syncing}
               disabled={signingOut || loading}
               onClick={() => void handleSync()}
@@ -363,7 +363,7 @@ export function CodexOAuthConnect({
           {status?.connected && (
             <>
               <Button
-                icon={<ExternalLink size={14} />}
+                icon={<SquareArrowOutUpRight size={14} />}
                 onClick={() =>
                   window.open(usageUrl, "_blank", "noopener,noreferrer")
                 }

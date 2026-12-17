@@ -1,8 +1,8 @@
 import {
-  Hammer,
-  ListTodo,
-  MessageCircleQuestion,
-  ShieldOff,
+  Anvil,
+  List,
+  MessageCircle,
+  Shield,
   type LucideIcon,
 } from "lucide-react";
 import cx from "classnames";
@@ -16,18 +16,18 @@ import styles from "../index.module.less";
 export function sessionModeIcon(modeId: string): LucideIcon {
   const folded = modeId.toLowerCase();
   if (isUnattendedSessionMode(modeId)) {
-    return ShieldOff;
+    return Shield;
   }
-  if (folded.includes("plan")) return ListTodo;
+  if (folded.includes("plan")) return List;
   if (
     folded.includes("read-only") ||
     folded.includes("readonly") ||
     folded === "default" ||
     folded.includes("ask")
   ) {
-    return MessageCircleQuestion;
+    return MessageCircle;
   }
-  return Hammer;
+  return Anvil;
 }
 
 export function SessionModeMenu({

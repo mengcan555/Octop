@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { Button } from "antd";
-import { Wand2 } from "lucide-react";
+import { Wand } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 
@@ -75,7 +75,7 @@ export function TextAssistBar({
         type="link"
         size="small"
         className={styles.button}
-        icon={<Wand2 size={14} />}
+        icon={<Wand size={14} />}
         loading={loading}
         disabled={disabled || loading}
         onClick={() => void handleClick()}

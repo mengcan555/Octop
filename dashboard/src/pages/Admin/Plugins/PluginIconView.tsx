@@ -1,4 +1,4 @@
-import { Package, Wrench } from "lucide-react";
+import { Package2, Hammer } from "lucide-react";
 import type { CSSProperties } from "react";
 import { FadeInImg } from "../../../components/FadeInImg";
 import { useAuthImageSrc } from "../../../hooks/useAuthImageSrc";
@@ -74,7 +74,7 @@ function PluginIconImage({
           />
         )
       ) : (
-        <Package size={Math.round(size * 0.42)} />
+        <Package2 size={Math.round(size * 0.42)} />
       )}
     </span>
   );
@@ -137,7 +137,7 @@ export function PluginIconView({
     );
   }
 
-  const Icon = fallback === "wrench" ? Wrench : Package;
+  const Icon = fallback === "wrench" ? Hammer : Package2;
   return (
     <span className={className} style={{ ...shell, ...style }}>
       <Icon size={Math.round(size * 0.42)} />

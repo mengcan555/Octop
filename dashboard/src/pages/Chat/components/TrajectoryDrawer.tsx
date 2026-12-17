@@ -1,5 +1,5 @@
 import { Button, Drawer, Empty, Space, Spin } from "antd";
-import { Download, RefreshCw, X } from "lucide-react";
+import { DownloadCloud, RefreshCcw, XCircle } from "lucide-react";
 import {
   useEffect,
   useMemo,
@@ -241,7 +241,7 @@ export default function TrajectoryDrawer({
     <Space size={isMobile ? 4 : 8} className={styles.drawerTitleActions}>
       <Button
         size="small"
-        icon={<RefreshCw size={13} />}
+        icon={<RefreshCcw size={13} />}
         onClick={() => refresh()}
         aria-label={t("common.refresh", "Refresh")}
       >
@@ -249,7 +249,7 @@ export default function TrajectoryDrawer({
       </Button>
       <Button
         size="small"
-        icon={<Download size={13} />}
+        icon={<DownloadCloud size={13} />}
         disabled={!threadId}
         onClick={() => void onExport()}
         aria-label={t("chat.trajectoryExport", "Export")}
@@ -387,7 +387,7 @@ export default function TrajectoryDrawer({
               aria-label={t("common.close", "Close")}
               onClick={() => setInspectorOpen(false)}
             >
-              <X size={14} />
+              <XCircle size={14} />
             </button>
             <TrajectoryInspector
               agentId={agentId}

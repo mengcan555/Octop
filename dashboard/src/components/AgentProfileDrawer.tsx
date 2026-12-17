@@ -7,7 +7,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 import { Collapse, Drawer, Spin, Tag } from "antd";
-import { ChevronLeft } from "lucide-react";
+import { ChevronsLeft } from "lucide-react";
 import cx from "classnames";
 import { request } from "../api/request";
 import { withFromWorkspace } from "../utils/fromWorkspace";
@@ -768,7 +768,7 @@ export default function AgentProfileDrawer({
         className={styles.drawerTitleBack}
         onClick={closeFileView}
       >
-        <ChevronLeft size={18} strokeWidth={2} />
+        <ChevronsLeft size={18} strokeWidth={2} />
         <span>{displayName(viewingFile)}</span>
       </button>
     ) : (
