@@ -2303,6 +2303,7 @@
     "total": "总计",
     "cacheHit": "缓存命中",
     "decisionSaved": "决策节省",
+    "points": "{{count}} 积分",
     "tool": "工具",
     "arguments": "参数",
     "result": "结果",

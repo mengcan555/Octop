@@ -19,6 +19,8 @@ _AGENT_NAMES: dict[str, str] = {}
 _LOCK = threading.Lock()
 _ARGS: dict[str, str] = {}
 _NAMES: dict[str, str] = {}
+_CALL_INDEX: dict[str, str] = {}
+_LAST_CALL = ""
 _PENDING: list[Any] = []
 _SENT: set[str] = set()
 _FAILED: list[str] = []
@@ -90,12 +92,23 @@ def flush_failed_media() -> None:
 
 
 def _note_call(chunk: dict[str, Any]) -> None:
+    """后段参数经常没有 id。按 index 接回同一调用，参考图才进 referenceKind。"""
+    global _LAST_CALL
     raw = chunk.get("id")
     if not isinstance(raw, str) or not raw.strip():
         raw = chunk.get("tool_call_id")
-    if not isinstance(raw, str) or not raw.strip():
+    index = chunk.get("index")
+    index_key = "" if index is None else str(index)
+    call_id = raw.strip() if isinstance(raw, str) and raw.strip() else ""
+    if call_id and index_key:
+        _CALL_INDEX[index_key] = call_id
+    elif not call_id and index_key:
+        call_id = _CALL_INDEX.get(index_key, "")
+    if not call_id:
+        call_id = _LAST_CALL
+    if not call_id:
         return
-    call_id = raw.strip()
+    _LAST_CALL = call_id
     name = chunk.get("name")
     if isinstance(name, str) and name.strip():
         _NAMES[call_id] = name.strip()

@@ -23,6 +23,10 @@ import { useHitlEnabled } from "../../hooks/useHitlEnabled";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import { navAllowed, userCan } from "../../utils/permissions";
 import { useChat } from "./hooks/useChat";
+import {
+  ChenmingSpendProvider,
+  useChenmingSpend,
+} from "./hooks/useChenmingSpend";
 import { useThreadExecution } from "./hooks/useThreadExecution";
 import ScheduledRunBanner from "./components/ScheduledRunBanner";
 import { useSessions, fetchAndSyncSessionArtifacts } from "./hooks/useSessions";
@@ -738,6 +742,13 @@ function ChatPageInner() {
   const decisionSaved =
     (sessionUsage?.decision_saved ?? 0) +
     (isStreaming ? runUsage?.decision_saved ?? 0 : 0);
+  const chenmingSpend = useChenmingSpend({
+    agentId: resolvedAgentId,
+    threadId: activeThreadId,
+    messages,
+    isStreaming,
+    historyHydrated,
+  });
   const sessionUsageLabel = formatRunUsage(sessionUsage, {
     input: t("chatUsage.input"),
     output: t("chatUsage.output"),
@@ -745,6 +756,13 @@ function ChatPageInner() {
     cacheHit: t("chatUsage.cacheHit"),
     decisionSaved: t("chatUsage.decisionSaved"),
   });
+  const sessionPointsLabel =
+    chenmingSpend.total != null
+      ? t("chatUsage.points", { count: chenmingSpend.total })
+      : "";
+  const sessionBarLabel =
+    [sessionUsageLabel, sessionPointsLabel].filter(Boolean).join(" / ") ||
+    null;
 
   const { resetNavForAgentSwitch, markInitialNavDone } = useChatNavigation({
     routeAgentId,
@@ -1492,6 +1510,7 @@ function ChatPageInner() {
   ) : null;
 
   return (
+    <ChenmingSpendProvider value={chenmingSpend}>
     <ChatFilePreviewProvider
       openFilePreview={openFileAt}
       openGitChange={(path) => openGitTab(path)}
@@ -1954,7 +1973,7 @@ function ChatPageInner() {
               </div>
             )}
 
-            <ChatComposerChrome sessionUsageLabel={sessionUsageLabel} />
+            <ChatComposerChrome sessionUsageLabel={sessionBarLabel} />
             {pendingAsk ? (
               <div className={styles.askQuestionDock}>
                 <div className={styles.askQuestionDockInner}>
@@ -2173,5 +2192,6 @@ function ChatPageInner() {
         </div>
       </ChatToolDockProvider>
     </ChatFilePreviewProvider>
+    </ChenmingSpendProvider>
   );
 }

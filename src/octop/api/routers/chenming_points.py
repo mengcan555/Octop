@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import asyncio
+from typing import Any
 
 from fastapi import APIRouter, Depends
 from pydantic import BaseModel, Field
 
-from octop.api.deps import current_user
+from octop.api.deps import current_user, get_server
 from octop.infra.chenming_billing.point_query import query_points
+from octop.infra.chenming_billing.point_spend import query_spend
+from octop.infra.chenming_billing.thread_media_ids import media_call_ids
 from octop.infra.users.identity import User
 
 router = APIRouter()
@@ -31,3 +34,57 @@ class PointQueryResponse(BaseModel):
 async def chenming_point_query(user: User = Depends(current_user)) -> PointQueryResponse:
     result = await asyncio.to_thread(query_points, int(user.id), user.username)
     return PointQueryResponse(**result)
+
+
+class PointSpendRequest(BaseModel):
+    agent_id: str = Field(alias="agentId")
+    thread_id: str = Field(alias="threadId")
+    tool_call_ids: list[str] = Field(default_factory=list, alias="toolCallIds")
+
+    model_config = {"populate_by_name": True}
+
+
+class PointSpendChat(BaseModel):
+    id: int
+    ts: int
+    points: int
+
+
+class PointSpendMedia(BaseModel):
+    id: str
+    kind: str
+    points: int
+
+
+class PointSpendResponse(BaseModel):
+    chats: list[PointSpendChat] = Field(default_factory=list)
+    media: list[PointSpendMedia] = Field(default_factory=list)
+    total: int = 0
+    query_failed: bool = False
+
+
+@router.post(
+    "/chenming/point-spend",
+    response_model=PointSpendResponse,
+    summary="回读当前对话已经扣掉的积分",
+    description="按这条对话的 usage_log，以及服务端查出的生图生视频调用，向尘明回读。不扣分，不把积分写入 TeacherBuddy。",
+)
+async def chenming_point_spend(
+    body: PointSpendRequest,
+    user: User = Depends(current_user),
+    server: Any = Depends(get_server),
+) -> PointSpendResponse:
+    thread_id = body.thread_id.strip()
+    row = server.app_runtime.gateway.thread_registry.get_thread(thread_id)
+    if row is None or row.agent_id != body.agent_id.strip() or row.user_id != user.id:
+        return PointSpendResponse()
+    usage_rows = server.services.usage_repo.ids_for_thread(int(user.id), thread_id)
+    tool_call_ids = media_call_ids(server.services.repos.db, thread_id)
+    result = await asyncio.to_thread(
+        query_spend,
+        int(user.id),
+        user.username,
+        usage_rows,
+        tool_call_ids,
+    )
+    return PointSpendResponse(**result)
