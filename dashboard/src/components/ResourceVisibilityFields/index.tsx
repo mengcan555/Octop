@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Button, Form, Radio, Select, Tag } from "antd";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronsDown, ChevronsUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import cx from "classnames";
@@ -356,7 +356,7 @@ export function ResourceVisibilityCollapse({
           type="link"
           size="small"
           style={{ padding: 0 }}
-          icon={open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          icon={open ? <ChevronsUp size={14} /> : <ChevronsDown size={14} />}
           onClick={() => setOpen((current) => !current)}
         >
           {open

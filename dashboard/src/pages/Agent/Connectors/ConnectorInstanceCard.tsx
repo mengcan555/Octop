@@ -3,7 +3,7 @@ import {
   SharedAvatarMark,
   SharedResourceBadge,
 } from "../../../components/SharedResourceBadge";
-import { Trash2 } from "lucide-react";
+import { Trash } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   connectorsApi,
@@ -198,7 +198,7 @@ export function ConnectorInstanceCard({
                 onClick={handleDelete}
                 aria-label={t("common.delete")}
               >
-                <Trash2 size={13} />
+                <Trash size={13} />
               </OctopCardIconBtn>
             </Tooltip>
           </OctopCardFooterRight>

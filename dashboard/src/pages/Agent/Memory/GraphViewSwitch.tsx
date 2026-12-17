@@ -1,4 +1,4 @@
-import { Layers, List } from "lucide-react";
+import { Layers2, ListTree } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import styles from "./MemoryFocus.module.less";
 
@@ -12,8 +12,8 @@ export function GraphViewSwitch({
 }) {
   const { t } = useTranslation();
   const options = [
-    ["atlas", Layers, t("memory.atlas.view", "全景")],
-    ["list", List, t("memory.topicGraph.list", "列表")],
+    ["atlas", Layers2, t("memory.atlas.view", "全景")],
+    ["list", ListTree, t("memory.topicGraph.list", "列表")],
   ] as const;
   return (
     <div

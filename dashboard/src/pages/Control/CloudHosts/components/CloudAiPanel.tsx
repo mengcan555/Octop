@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Button, Dropdown, Input, Spin, Typography } from "antd";
 import {
-  ChevronRight,
-  History,
-  Plus,
-  Send,
-  Server,
-  Square,
-  Wrench,
+  ChevronsRight,
+  Circle,
+  PlusCircle,
+  SendHorizontal,
+  ServerOff,
+  SquareCheck,
+  Hammer,
 } from "lucide-react";
 
 import AssistantFrame, {
@@ -281,7 +281,7 @@ function ToolStepRow({ step }: { step: ToolStepSlice }) {
       }`}
       title={step.output?.slice(0, 2000)}
     >
-      <Wrench size={11} aria-hidden />
+      <Hammer size={11} aria-hidden />
       <span className={styles.toolStepName}>{label}</span>
       {preview ? (
         <>
@@ -324,12 +324,12 @@ function ToolStepGroup({
         }}
         aria-expanded={open}
       >
-        <Wrench size={11} aria-hidden />
+        <Hammer size={11} aria-hidden />
         <span className={styles.toolGroupText}>
           已调用 {steps.length} 次工具
           {failedCount ? ` · ${failedCount} 次失败` : ""}
         </span>
-        <ChevronRight
+        <ChevronsRight
           size={13}
           className={`${styles.toolGroupChevron} ${
             open ? styles.toolGroupChevronOpen : ""
@@ -509,7 +509,7 @@ export default function CloudAiPanel({
             type="text"
             title="新建对话"
             aria-label="新建对话"
-            icon={<Plus size={14} />}
+            icon={<PlusCircle size={14} />}
             disabled={!agentId || booting}
             onClick={() => void startNewThread()}
           />
@@ -532,7 +532,7 @@ export default function CloudAiPanel({
               type="text"
               title="历史对话"
               aria-label="历史对话"
-              icon={<History size={14} />}
+              icon={<Circle size={14} />}
               disabled={!agentId}
             />
           </Dropdown>
@@ -653,7 +653,7 @@ export default function CloudAiPanel({
                   }`}
                   title={row.toolData.output?.slice(0, 2000)}
                 >
-                  <Wrench size={11} aria-hidden />
+                  <Hammer size={11} aria-hidden />
                   <span className={styles.toolStepName}>{label}</span>
                   {preview ? (
                     <span className={styles.toolStepPreview}>{preview}</span>
@@ -743,7 +743,7 @@ export default function CloudAiPanel({
                   {ctx ? (
                     <div className={styles.ctxQuote}>
                       <div className={styles.ctxQuoteHead}>
-                        <Server size={11} aria-hidden />
+                        <ServerOff size={11} aria-hidden />
                         <span className={styles.ctxQuoteName}>{ctx.name}</span>
                         {ctx.state ? (
                           <span
@@ -839,7 +839,7 @@ export default function CloudAiPanel({
             <Button
               size="small"
               danger
-              icon={<Square size={13} />}
+              icon={<SquareCheck size={13} />}
               onClick={() => cancelStream()}
             >
               停止
@@ -860,7 +860,7 @@ export default function CloudAiPanel({
             <Button
               size="small"
               type="primary"
-              icon={<Send size={13} />}
+              icon={<SendHorizontal size={13} />}
               disabled={!draft.trim() || !agentId}
               onClick={submit}
             >

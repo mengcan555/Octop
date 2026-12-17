@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronsDown } from "lucide-react";
 
 import styles from "./expertDrawer.module.less";
 
@@ -42,7 +42,7 @@ export default function ExpertDrawerCollapsible({
               : styles.collapsibleIcon
           }
         >
-          <ChevronDown size={14} aria-hidden />
+          <ChevronsDown size={14} aria-hidden />
         </span>
       </button>
       <div style={open ? undefined : { display: "none" }}>{children}</div>

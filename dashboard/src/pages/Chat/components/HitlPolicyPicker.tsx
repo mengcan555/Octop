@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Shield, ShieldAlert, ShieldCheck, X } from "lucide-react";
+import { ShieldCheck, Shield, ShieldPlus, XCircle } from "lucide-react";
 import { Popover, Tooltip } from "antd";
 import cx from "classnames";
 import { useToolDisplayNames } from "../hooks/toolDisplayNames";
@@ -14,7 +14,7 @@ import styles from "../index.module.less";
 /** Same Lucide shield as the other approval modes, with AI in the center. */
 function ShieldAi({ size = 16 }: { size?: number }) {
   return (
-    <Shield size={size} aria-hidden>
+    <ShieldCheck size={size} aria-hidden>
       <g
         fill="none"
         stroke="currentColor"
@@ -28,7 +28,7 @@ function ShieldAi({ size = 16 }: { size?: number }) {
         <path d="M15.15 9.25v5.45" />
         <path d="M13.55 14.7h3.2" />
       </g>
-    </Shield>
+    </ShieldCheck>
   );
 }
 
@@ -83,7 +83,7 @@ export default function HitlPolicyPicker({
             }}
           >
             <span className={styles.modeMenuTitle}>
-              <ShieldAlert size={16} />
+              <Shield size={16} />
               {t("chat.hitl.policy.ask")}
             </span>
             <span className={styles.modeMenuHint}>
@@ -121,7 +121,7 @@ export default function HitlPolicyPicker({
             }}
           >
             <span className={styles.modeMenuTitle}>
-              <ShieldCheck size={16} />
+              <ShieldPlus size={16} />
               {t("chat.hitl.policy.allowAll")}
             </span>
             <span className={styles.modeMenuHint}>
@@ -146,7 +146,7 @@ export default function HitlPolicyPicker({
                       })}
                       onClick={() => onChange(withoutAllowTools(policy, name))}
                     >
-                      <X size={14} />
+                      <XCircle size={14} />
                     </button>
                   </div>
                 );
@@ -170,11 +170,11 @@ export default function HitlPolicyPicker({
           data-testid="hitl-policy-picker"
         >
           {policy.mode === "ask" ? (
-            <ShieldAlert size={16} />
+            <Shield size={16} />
           ) : policy.mode === "smart" ? (
             <ShieldAi />
           ) : (
-            <ShieldCheck size={16} />
+            <ShieldPlus size={16} />
           )}
         </button>
       </Tooltip>

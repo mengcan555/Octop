@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { Tooltip } from "antd";
-import { CheckCircle, Copy } from "lucide-react";
+import { CircleCheck, CopyPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { message } from "@/utils/antdMessage";
@@ -186,7 +186,7 @@ export function OctopCardEnabled({
   const { t } = useTranslation();
   return (
     <div className={cx(styles.enabledLabel, className)}>
-      <CheckCircle size={12} />
+      <CircleCheck size={12} />
       {children ?? t("common.enabled")}
     </div>
   );
@@ -292,7 +292,7 @@ export function OctopCardId({
         >
           <span className={styles.idLabel}>{resolvedLabel}</span>
           <span className={styles.idValue}>{shown}</span>
-          <Copy size={11} className={styles.idIcon} />
+          <CopyPlus size={11} className={styles.idIcon} />
         </button>
       </Tooltip>
     </div>

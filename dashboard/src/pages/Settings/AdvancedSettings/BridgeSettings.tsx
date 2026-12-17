@@ -24,20 +24,20 @@ import {
 import type { ColumnsType } from "antd/es/table";
 import { message } from "@/utils/antdMessage";
 import {
-  Activity,
-  Globe,
-  LayoutGrid,
-  List,
-  Lock,
-  Cloudy,
-  Plus,
-  Pencil,
-  RefreshCw,
-  Share2,
-  Tag as TagIcon,
-  Trash2,
-  Unplug,
-  User,
+  ActivitySquare,
+  Globe2,
+  Layout,
+  ListTree,
+  LockKeyhole,
+  Cloud,
+  PlusCircle,
+  PenLine,
+  RefreshCcw,
+  Forward,
+  Circle as TagIcon,
+  Trash,
+  Plug,
+  UserRound,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useSearchParams } from "react-router-dom";
@@ -508,7 +508,7 @@ function BridgeDisconnectButton({
   const disconnectLabel = t("advancedSettings.bridge.disconnect");
   if (inbound) {
     const label = connected ? disconnectLabel : connectLabel;
-    const icon = connected ? <Unplug size={14} /> : <Cloudy size={14} />;
+    const icon = connected ? <Plug size={14} /> : <Cloud size={14} />;
     return (
       <InboundLockedControl>
         {link ? (
@@ -530,7 +530,7 @@ function BridgeDisconnectButton({
         <Button
           size="small"
           type="link"
-          icon={<Cloudy size={14} />}
+          icon={<Cloud size={14} />}
           loading={busy}
           disabled={busy}
           onClick={() => void onConnect(row)}
@@ -545,7 +545,7 @@ function BridgeDisconnectButton({
         aria-label={connectLabel}
         onClick={() => void onConnect(row)}
       >
-        <Cloudy size={14} />
+        <Cloud size={14} />
         {connectLabel}
       </OctopCardOutlineBtn>
     );
@@ -554,7 +554,7 @@ function BridgeDisconnectButton({
     <Button
       size="small"
       type="link"
-      icon={<Unplug size={14} />}
+      icon={<Plug size={14} />}
       loading={busy}
       disabled={busy}
     >
@@ -562,7 +562,7 @@ function BridgeDisconnectButton({
     </Button>
   ) : (
     <OctopCardOutlineBtn disabled={busy} aria-label={disconnectLabel}>
-      <Unplug size={14} />
+      <Plug size={14} />
       {disconnectLabel}
     </OctopCardOutlineBtn>
   );
@@ -606,7 +606,7 @@ function BridgeDeleteButton({
       danger
       disabled={locked || busy}
       loading={busy}
-      icon={<Trash2 size={14} />}
+      icon={<Trash size={14} />}
       aria-label={deleteLabel}
     >
       {deleteLabel}
@@ -617,7 +617,7 @@ function BridgeDeleteButton({
       disabled={locked || busy}
       aria-label={deleteLabel}
     >
-      <Trash2 size={14} />
+      <Trash size={14} />
       {deleteLabel}
     </OctopCardOutlineBtn>
   );
@@ -827,7 +827,7 @@ function BridgeConnectionCard({
                 aria-label={t("common.edit")}
                 onClick={() => actions.onEdit(row)}
               >
-                <Pencil size={14} />
+                <PenLine size={14} />
                 {t("common.edit")}
               </OctopCardOutlineBtn>
               <BridgeDisconnectButton
@@ -1414,7 +1414,7 @@ export default function BridgeSettingsPanel({
               <Button
                 size="small"
                 type="link"
-                icon={<Pencil size={14} />}
+                icon={<PenLine size={14} />}
                 onClick={() => actions.onEdit(row)}
               >
                 {t("common.edit")}
@@ -1452,7 +1452,7 @@ export default function BridgeSettingsPanel({
           value: "card",
           label: (
             <span className={styles.viewModeLabel}>
-              <LayoutGrid size={14} />
+              <Layout size={14} />
               {t("advancedSettings.bridge.viewCard")}
             </span>
           ),
@@ -1461,7 +1461,7 @@ export default function BridgeSettingsPanel({
           value: "table",
           label: (
             <span className={styles.viewModeLabel}>
-              <List size={14} />
+              <ListTree size={14} />
               {t("advancedSettings.bridge.viewTable")}
             </span>
           ),
@@ -1524,7 +1524,7 @@ export default function BridgeSettingsPanel({
             disabled={refreshing}
             onClick={() => void handleToolbarRefresh()}
           >
-            <RefreshCw
+            <RefreshCcw
               size={14}
               className={refreshing ? styles.spinning : undefined}
             />
@@ -1547,7 +1547,7 @@ export default function BridgeSettingsPanel({
                 disabled={atConnectionLimit}
                 onClick={() => setCreateOpen(true)}
               >
-                <Plus size={14} />
+                <PlusCircle size={14} />
                 {t("advancedSettings.bridge.add")}
               </button>
             </span>
@@ -1586,7 +1586,7 @@ export default function BridgeSettingsPanel({
       primaryAction={{
         label: t("advancedSettings.bridge.add"),
         onClick: () => setCreateOpen(true),
-        icon: <Plus size={14} />,
+        icon: <PlusCircle size={14} />,
         disabled: atConnectionLimit,
         title: atConnectionLimit
           ? t("advancedSettings.bridge.addDisabled", {
@@ -1672,7 +1672,7 @@ export default function BridgeSettingsPanel({
     ) : (
       <>
         <TabPanelHeader
-          icon={<Share2 size={18} strokeWidth={1.8} />}
+          icon={<Forward size={18} strokeWidth={1.8} />}
           title={t("advancedSettings.bridge.title")}
           description={t("advancedSettings.bridge.description")}
         />
@@ -1697,7 +1697,7 @@ export default function BridgeSettingsPanel({
           <div className={styles.drawerFooter}>
             <Button onClick={closeCreateDrawer}>{t("common.cancel")}</Button>
             <Button
-              icon={<Activity size={14} />}
+              icon={<ActivitySquare size={14} />}
               loading={probing}
               onClick={() => void onProbe()}
             >
@@ -1707,7 +1707,7 @@ export default function BridgeSettingsPanel({
               type="primary"
               loading={creating}
               disabled={atConnectionLimit}
-              icon={<Cloudy size={14} />}
+              icon={<Cloud size={14} />}
               onClick={() => void onCreate()}
             >
               {t("advancedSettings.bridge.addConfirm")}
@@ -1840,7 +1840,7 @@ export default function BridgeSettingsPanel({
               ]}
             >
               <Input
-                prefix={<Globe {...FIELD_ICON} />}
+                prefix={<Globe2 {...FIELD_ICON} />}
                 placeholder={t("advancedSettings.bridge.peerUrlPlaceholder")}
                 autoComplete="url"
               />
@@ -1857,7 +1857,7 @@ export default function BridgeSettingsPanel({
               ]}
             >
               <Input
-                prefix={<User {...FIELD_ICON} />}
+                prefix={<UserRound {...FIELD_ICON} />}
                 placeholder={t("advancedSettings.bridge.peerAccount")}
                 autoComplete="username"
               />
@@ -1873,7 +1873,7 @@ export default function BridgeSettingsPanel({
               ]}
             >
               <Input.Password
-                prefix={<Lock {...FIELD_ICON} />}
+                prefix={<LockKeyhole {...FIELD_ICON} />}
                 placeholder={t("advancedSettings.bridge.password")}
                 autoComplete="current-password"
               />
@@ -1907,7 +1907,7 @@ export default function BridgeSettingsPanel({
         {probeResult ? (
           <div className={styles.probePanel}>
             <div className={styles.probePanelHead}>
-              <Activity size={14} />
+              <ActivitySquare size={14} />
               {t("advancedSettings.bridge.probeResultTitle", {
                 name: probeResult.peer_display_name,
                 count: probeResult.agent_count,
@@ -1931,7 +1931,7 @@ export default function BridgeSettingsPanel({
               <Button
                 loading={editProbing}
                 onClick={() => void onEditProbe()}
-                icon={<Activity size={14} />}
+                icon={<ActivitySquare size={14} />}
               >
                 {t("advancedSettings.bridge.probe")}
               </Button>
@@ -1939,7 +1939,7 @@ export default function BridgeSettingsPanel({
             <Button
               type="primary"
               loading={editing}
-              icon={<Cloudy size={14} />}
+              icon={<Cloud size={14} />}
               onClick={() => void onSaveEdit()}
             >
               {t("common.save")}
@@ -2124,7 +2124,7 @@ export default function BridgeSettingsPanel({
                 ]}
               >
                 <Input
-                  prefix={<Globe {...FIELD_ICON} />}
+                  prefix={<Globe2 {...FIELD_ICON} />}
                   placeholder={t("advancedSettings.bridge.peerUrlPlaceholder")}
                   autoComplete="url"
                 />
@@ -2141,7 +2141,7 @@ export default function BridgeSettingsPanel({
                 ]}
               >
                 <Input
-                  prefix={<User {...FIELD_ICON} />}
+                  prefix={<UserRound {...FIELD_ICON} />}
                   placeholder={t("advancedSettings.bridge.peerAccount")}
                   autoComplete="username"
                 />
@@ -2153,7 +2153,7 @@ export default function BridgeSettingsPanel({
                 rules={[{ max: 256 }]}
               >
                 <Input.Password
-                  prefix={<Lock {...FIELD_ICON} />}
+                  prefix={<LockKeyhole {...FIELD_ICON} />}
                   placeholder={t(
                     "advancedSettings.bridge.passwordKeepPlaceholder",
                   )}
@@ -2190,7 +2190,7 @@ export default function BridgeSettingsPanel({
         {editProbeResult ? (
           <div className={styles.probePanel}>
             <div className={styles.probePanelHead}>
-              <Activity size={14} />
+              <ActivitySquare size={14} />
               {t("advancedSettings.bridge.probeResultTitle", {
                 name: editProbeResult.peer_display_name,
                 count: editProbeResult.agent_count,

@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Share2 } from "lucide-react";
+import { Forward } from "lucide-react";
 import { Tooltip } from "antd";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -44,7 +44,7 @@ export function SharedResourceBadge({
       title={label}
       aria-label={label}
     >
-      <Share2 size={12} strokeWidth={2} aria-hidden />
+      <Forward size={12} strokeWidth={2} aria-hidden />
     </span>
   );
 }
@@ -95,7 +95,7 @@ export function SharedAvatarMark({
             aria-label={tip}
             onClick={(event) => event.stopPropagation()}
           >
-            <Share2 aria-hidden />
+            <Forward aria-hidden />
           </span>
         </Tooltip>
       ) : null}

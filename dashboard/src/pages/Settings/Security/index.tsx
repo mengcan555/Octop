@@ -3,12 +3,12 @@ import { Button, Form, Input, Select, Switch, Typography } from "antd";
 import { message } from "@/utils/antdMessage";
 import { showConfirmModal } from "@/utils/confirmModal";
 import {
-  EyeOff,
-  FileSearch,
-  FolderLock,
-  ScrollText,
-  ShieldAlert,
-  UserCheck,
+  ScanEye,
+  FileSearch2,
+  Folder,
+  Scroll,
+  Shield,
+  UserCheck2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import PageShell from "../../../layouts/PageShell";
@@ -231,7 +231,7 @@ export default function SecuritySettingsPage() {
         return (
           <>
             <TabPanelHeader
-              icon={<UserCheck size={22} />}
+              icon={<UserCheck2 size={22} />}
               title={t("security.tabHitl")}
               description={t("security.hitlDesc")}
             />
@@ -274,7 +274,7 @@ export default function SecuritySettingsPage() {
         return (
           <>
             <TabPanelHeader
-              icon={<FolderLock size={22} />}
+              icon={<Folder size={22} />}
               title={t("security.tabFilesystem")}
               description={t("security.fsDesc")}
             />
@@ -305,7 +305,7 @@ export default function SecuritySettingsPage() {
         return (
           <>
             <TabPanelHeader
-              icon={<EyeOff size={22} />}
+              icon={<ScanEye size={22} />}
               title={t("security.tabPii")}
               description={t("security.piiDesc")}
             />
@@ -335,7 +335,7 @@ export default function SecuritySettingsPage() {
         return (
           <>
             <TabPanelHeader
-              icon={<ShieldAlert size={22} />}
+              icon={<Shield size={22} />}
               title={t("security.tabToolGuard")}
               description={t("security.toolGuardDesc")}
             />
@@ -380,7 +380,7 @@ export default function SecuritySettingsPage() {
         return (
           <>
             <TabPanelHeader
-              icon={<FileSearch size={22} />}
+              icon={<FileSearch2 size={22} />}
               title={t("security.tabSkillScan")}
               description={t("security.skillScanDesc")}
             />
@@ -428,7 +428,7 @@ export default function SecuritySettingsPage() {
       {activeTab === "audit" ? (
         <div className={styles.panel}>
           <TabPanelHeader
-            icon={<ScrollText size={22} />}
+            icon={<Scroll size={22} />}
             title={t("security.tabAudit")}
             description={t("security.auditDesc")}
           />

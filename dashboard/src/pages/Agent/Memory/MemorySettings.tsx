@@ -17,11 +17,11 @@ import {
 import { message } from "@/utils/antdMessage";
 
 import {
-  Cpu,
-  Database,
-  ScrollText,
-  SlidersHorizontal,
-  Sparkles,
+  Microchip,
+  DatabaseZap,
+  Scroll,
+  Sliders,
+  Circle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -287,7 +287,7 @@ export default function MemorySettings({
       <Card className={styles.settingCard}>
         <div className={styles.settingRow}>
           <div className={styles.settingIdentity}>
-            <SectionIcon icon={Database} />
+            <SectionIcon icon={DatabaseZap} />
             <div>
               <div className={styles.settingTitle}>
                 {t("memory.settings.storageTitle", "存储记忆")}
@@ -344,7 +344,7 @@ export default function MemorySettings({
         )}
       >
         <div className={styles.sectionHeading}>
-          <SectionIcon icon={Sparkles} />
+          <SectionIcon icon={Circle} />
           <div>
             <div className={styles.settingTitle}>
               {t("memory.settings.distillTitle", "记忆提炼时机")}
@@ -459,7 +459,7 @@ export default function MemorySettings({
       >
         <div className={styles.overrideHeader}>
           <div className={styles.sectionHeading}>
-            <SectionIcon icon={Cpu} />
+            <SectionIcon icon={Microchip} />
             <div>
               <div className={styles.settingTitle}>
                 {t("memory.settings.extractModelTitle", "记忆提取模型")}
@@ -575,7 +575,7 @@ export default function MemorySettings({
       >
         <div className={styles.overrideHeader}>
           <div className={styles.sectionHeading}>
-            <SectionIcon icon={ScrollText} />
+            <SectionIcon icon={Scroll} />
             <div>
               <div className={styles.settingTitle}>
                 {t("memory.settings.rulesTitle", "记忆规则")}
@@ -683,7 +683,7 @@ export default function MemorySettings({
             key: "advanced",
             label: (
               <div className={styles.sectionHeading}>
-                <SectionIcon icon={SlidersHorizontal} />
+                <SectionIcon icon={Sliders} />
                 <div>
                   <div className={styles.settingTitle}>
                     {t("memory.settings.advancedTitle", "记忆高级设置")}

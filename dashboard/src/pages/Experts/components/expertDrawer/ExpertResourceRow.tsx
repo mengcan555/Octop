@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Button, Dropdown, Tooltip } from "antd";
-import { MoreHorizontal } from "lucide-react";
+import { Ellipsis } from "lucide-react";
 
 import { useTextOverflow } from "./useTextOverflow";
 import styles from "./expertDrawer.module.less";
@@ -122,7 +122,7 @@ export default function ExpertResourceRow({
             aria-label={menuLabel}
             onClick={(e) => e.stopPropagation()}
           >
-            <MoreHorizontal size={16} />
+            <Ellipsis size={16} />
           </button>
         </Dropdown>
       ) : null}

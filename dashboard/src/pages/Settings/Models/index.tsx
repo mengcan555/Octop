@@ -12,7 +12,7 @@
  */
 import { useMemo, useState } from "react";
 import { Button, Divider, Empty, Space, Tabs, Typography } from "antd";
-import { Plus, RefreshCw } from "lucide-react";
+import { PlusCircle, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
 import PageShell from "../../../layouts/PageShell";
@@ -270,7 +270,7 @@ export default function ModelsPage() {
         modelCategory === "chat" || modelCategory === "embedding" ? (
           <Space>
             <Button
-              icon={<RefreshCw size={14} />}
+              icon={<RefreshCcw size={14} />}
               onClick={() => void fetchAll()}
             >
               {t("common.refresh")}
@@ -433,7 +433,7 @@ export default function ModelsPage() {
                 <Button
                   type="primary"
                   size="small"
-                  icon={<Plus size={13} />}
+                  icon={<PlusCircle size={13} />}
                   onClick={() => setAddOpen(true)}
                 >
                   {t("models.addCustomProvider")}

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import cx from "classnames";
 import styles from "./index.module.less";
@@ -40,9 +40,9 @@ function ScrollArrow({
         >
           <span className={styles.arrowIcon}>
             {side === "prev" ? (
-              <ChevronLeft size={14} />
+              <ChevronsLeft size={14} />
             ) : (
-              <ChevronRight size={14} />
+              <ChevronsRight size={14} />
             )}
           </span>
         </motion.button>

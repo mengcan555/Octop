@@ -8,7 +8,7 @@
  */
 import { useCallback, useMemo, useState } from "react";
 import { Spin, Tabs, Tooltip } from "antd";
-import { HardDrive, LayoutGrid, RefreshCw } from "lucide-react";
+import { HardHat, Layout, RefreshCcw } from "lucide-react";
 
 import { useTranslation } from "react-i18next";
 import PageShell from "../../../layouts/PageShell";
@@ -80,7 +80,7 @@ export default function AdminStoragePage() {
     if (error) {
       return (
         <div className={styles.emptyState}>
-          <HardDrive size={44} style={{ color: "var(--fn-text-tertiary)" }} />
+          <HardHat size={44} style={{ color: "var(--fn-text-tertiary)" }} />
           <div className={styles.emptyTitle}>{error}</div>
           <button
             className={styles.emptyAction}
@@ -116,7 +116,7 @@ export default function AdminStoragePage() {
           primaryAction={{
             label: t("storage.goToTypes"),
             onClick: () => setActiveTab("types"),
-            icon: <LayoutGrid size={14} />,
+            icon: <Layout size={14} />,
           }}
         />
       );
@@ -167,7 +167,7 @@ export default function AdminStoragePage() {
               disabled={typeRefreshing}
               onClick={() => void refreshTypes()}
             >
-              <RefreshCw
+              <RefreshCcw
                 size={14}
                 className={typeRefreshing ? styles.spinning : undefined}
               />

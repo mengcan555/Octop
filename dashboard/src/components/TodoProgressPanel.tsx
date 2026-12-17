@@ -1,5 +1,5 @@
 import { useId, useState, type CSSProperties } from "react";
-import { Check, ChevronDown, ListTodo, X } from "lucide-react";
+import { CheckCheck, ChevronsDown, List, XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import {
@@ -22,14 +22,14 @@ function StepGlyph({
   if (status === "completed") {
     return (
       <span className={styles.check}>
-        <Check size={10} strokeWidth={3} />
+        <CheckCheck size={10} strokeWidth={3} />
       </span>
     );
   }
   if (status === "cancelled") {
     return (
       <span className={styles.cancel}>
-        <X size={10} strokeWidth={3} />
+        <XCircle size={10} strokeWidth={3} />
       </span>
     );
   }
@@ -99,9 +99,9 @@ export function TodoListView({
           style={{ "--todo-progress": `${progress}%` } as CSSProperties}
         >
           {allDone ? (
-            <Check size={11} strokeWidth={2.5} />
+            <CheckCheck size={11} strokeWidth={2.5} />
           ) : (
-            <ListTodo size={11} strokeWidth={2.25} />
+            <List size={11} strokeWidth={2.25} />
           )}
         </span>
         <span className={styles.title}>{title}</span>
@@ -119,7 +119,7 @@ export function TodoListView({
             {completed}/{total}
           </span>
         </span>
-        <ChevronDown
+        <ChevronsDown
           size={14}
           aria-hidden
           className={cx(styles.chevron, expanded && styles.chevronOpen)}

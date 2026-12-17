@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button, Divider, Drawer, Form, Input, Select } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { Download, Zap } from "lucide-react";
+import { DownloadCloud, ZapOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request } from "../../../../../api/request";
 import type { ProviderModel, ProviderRow } from "../../useProviders";
@@ -365,7 +365,7 @@ export function CustomProviderModal({
         {kind === "openai" && (
           <Form.Item style={{ marginBottom: 12 }}>
             <Button
-              icon={<Download size={14} />}
+              icon={<DownloadCloud size={14} />}
               loading={fetchingModels}
               onClick={() => void handleFetchModels()}
             >
@@ -386,7 +386,7 @@ export function CustomProviderModal({
       <div style={{ marginBottom: 16 }}>
         <Button
           size="small"
-          icon={<Zap size={12} />}
+          icon={<ZapOff size={12} />}
           loading={testing}
           onClick={async () => {
             try {
@@ -436,7 +436,7 @@ export function CustomProviderModal({
         {kind === "openai" && (
           <Button
             size="small"
-            icon={<Download size={12} />}
+            icon={<DownloadCloud size={12} />}
             loading={fetchingModels}
             onClick={() => void handleFetchModels()}
             style={{ marginLeft: 8 }}

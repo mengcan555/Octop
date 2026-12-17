@@ -7,13 +7,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button, Skeleton, Space, Tag, Tooltip } from "antd";
 import {
-  ChevronRight,
-  Crosshair,
-  Loader2,
-  MessageSquare,
-  RefreshCw,
-  Tags,
-  User,
+  ChevronsRight,
+  Locate,
+  LoaderCircle,
+  MessageSquareText,
+  RefreshCcw,
+  Tag as TagIcon,
+  UserRound,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useServerTimezone } from "../../../hooks/useServerTimezone";
@@ -139,7 +139,7 @@ export default function ProfileOverview({
             {!summaryIds && (
               <>
                 <div className={styles.dossierAvatar} aria-hidden>
-                  <User size={16} />
+                  <UserRound size={16} />
                 </div>
                 <div className={styles.dossierHeadText}>
                   <h2 className={styles.dossierTitle}>
@@ -167,9 +167,9 @@ export default function ProfileOverview({
                     size="small"
                     icon={
                       refreshing ? (
-                        <Loader2 size={14} />
+                        <LoaderCircle size={14} />
                       ) : (
-                        <RefreshCw size={14} />
+                        <RefreshCcw size={14} />
                       )
                     }
                     aria-label={t("common.refresh", "刷新")}
@@ -220,7 +220,7 @@ export default function ProfileOverview({
       {/* Body: one white card with vertical internal groups */}
       <div className={styles.dossierBody}>
         <ProfileGroup
-          icon={<User size={14} />}
+          icon={<UserRound size={14} />}
           title={
             embedded
               ? t("memory.summary.morePrefs", "已记录的偏好")
@@ -243,7 +243,7 @@ export default function ProfileOverview({
           onViewAll={onViewAll}
         />
         <ProfileGroup
-          icon={<Crosshair size={14} />}
+          icon={<Locate size={14} />}
           title={t("memory.terminal.currentFocus", "当前重点")}
           subtitle={t(
             "memory.terminal.currentFocusDesc",
@@ -258,7 +258,7 @@ export default function ProfileOverview({
           onViewAll={onViewAll}
         />
         <ProfileGroup
-          icon={<MessageSquare size={14} />}
+          icon={<MessageSquareText size={14} />}
           title={t("memory.terminal.toldMe", "你提到的事实")}
           subtitle={t(
             "memory.terminal.toldMeDesc",
@@ -430,7 +430,7 @@ function ProfileGroup({
             onClick={() => onViewAll()}
           >
             {t("memory.overview.viewAll", "查看全部")}
-            <ChevronRight className={styles.groupMoreIcon} size={14} />
+            <ChevronsRight className={styles.groupMoreIcon} size={14} />
           </button>
         ) : null}
       </>
@@ -465,7 +465,7 @@ function EntityGroup({
     <div className={styles.group}>
       <div className={styles.groupHead}>
         <span className={styles.groupIcon} aria-hidden>
-          <Tags size={16} />
+          <TagIcon size={16} />
         </span>
         <span className={styles.groupTitle}>
           {t("memory.terminal.entities", "关键人事物")}

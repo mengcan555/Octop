@@ -15,13 +15,13 @@ import {
   Typography,
 } from "antd";
 import {
-  LayoutGrid,
-  List,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Search,
-  Trash2,
+  Layout,
+  ListTree,
+  PenLine,
+  PlusCircle,
+  RefreshCcw,
+  SearchCheck,
+  Trash,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -495,7 +495,7 @@ export default function GroupsPanel() {
           <div className={styles.userSearchRow}>
             <Input
               allowClear
-              prefix={<Search size={14} />}
+              prefix={<SearchCheck size={14} />}
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder={t("adminUsers.groupSearchPlaceholder")}
@@ -511,7 +511,7 @@ export default function GroupsPanel() {
                 value: "card",
                 label: (
                   <span className={styles.roleViewModeLabel}>
-                    <LayoutGrid size={14} />
+                    <Layout size={14} />
                     {t("adminUsers.viewCard")}
                   </span>
                 ),
@@ -520,17 +520,17 @@ export default function GroupsPanel() {
                 value: "table",
                 label: (
                   <span className={styles.roleViewModeLabel}>
-                    <List size={14} />
+                    <ListTree size={14} />
                     {t("adminUsers.viewTable")}
                   </span>
                 ),
               },
             ]}
           />
-          <Button icon={<RefreshCw size={14} />} onClick={() => void load()}>
+          <Button icon={<RefreshCcw size={14} />} onClick={() => void load()}>
             {t("common.refresh")}
           </Button>
-          <Button type="primary" icon={<Plus size={14} />} onClick={openCreate}>
+          <Button type="primary" icon={<PlusCircle size={14} />} onClick={openCreate}>
             {t("adminUsers.groupCreate")}
           </Button>
         </div>
@@ -624,7 +624,7 @@ export default function GroupsPanel() {
                           onClick={() => void openEdit(row)}
                           aria-label={t("common.edit")}
                         >
-                          <Pencil size={14} />
+                          <PenLine size={14} />
                         </OctopCardIconBtn>
                       </Tooltip>
                       <Popconfirm
@@ -638,7 +638,7 @@ export default function GroupsPanel() {
                           mouseEnterDelay={0.5}
                         >
                           <OctopCardIconBtn aria-label={t("common.delete")}>
-                            <Trash2 size={14} />
+                            <Trash size={14} />
                           </OctopCardIconBtn>
                         </Tooltip>
                       </Popconfirm>
@@ -753,7 +753,7 @@ export default function GroupsPanel() {
                 <Space>
                   <Button
                     type="text"
-                    icon={<Pencil size={16} />}
+                    icon={<PenLine size={16} />}
                     onClick={() => void openEdit(row)}
                     aria-label={t("common.edit")}
                   />
@@ -766,7 +766,7 @@ export default function GroupsPanel() {
                     <Button
                       type="text"
                       danger
-                      icon={<Trash2 size={16} />}
+                      icon={<Trash size={16} />}
                       aria-label={t("common.delete")}
                     />
                   </Popconfirm>

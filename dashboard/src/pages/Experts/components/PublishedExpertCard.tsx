@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Modal, Tooltip, message } from "antd";
-import { Download, Trash2, Zap } from "lucide-react";
+import { DownloadCloud, Trash, ZapOff } from "lucide-react";
 import cx from "classnames";
 import { ExpertIcon } from "./iconForName";
 import {
@@ -88,7 +88,7 @@ export const PublishedExpertCard = memo(function PublishedExpertCard({
       <div className={styles.agentCard2Footer}>
         <div className={styles.agentCard2Chips}>
           <span className={styles.marketMeta}>
-            <Zap size={13} />
+            <ZapOff size={13} />
             {t("experts.marketSkillCount", { count: expert.skill_count ?? 0 })}
           </span>
         </div>
@@ -99,7 +99,7 @@ export const PublishedExpertCard = memo(function PublishedExpertCard({
                 size="small"
                 type="text"
                 danger
-                icon={<Trash2 size={14} />}
+                icon={<Trash size={14} />}
                 aria-label={t("experts.published.unpublish")}
                 onClick={handleDelete}
               />
@@ -108,7 +108,7 @@ export const PublishedExpertCard = memo(function PublishedExpertCard({
           <Button
             size="small"
             type="primary"
-            icon={<Download size={14} />}
+            icon={<DownloadCloud size={14} />}
             className={styles.marketCreateBtn}
             onClick={(event) => {
               event.stopPropagation();

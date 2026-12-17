@@ -9,7 +9,7 @@ import {
   type PointerEvent,
 } from "react";
 import { Button, Tooltip } from "antd";
-import { Minus, Plus, RotateCcw, Scan } from "lucide-react";
+import { MinusCircle, PlusCircle, Rotate3D, ScanEye } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 
@@ -620,7 +620,7 @@ export default function KnowledgeGraphCanvas({
           <Button
             type="text"
             size="small"
-            icon={<Plus size={15} />}
+            icon={<PlusCircle size={15} />}
             aria-label={t("knowledgeBases.graphZoomIn")}
             onClick={() => zoomBy(BUTTON_ZOOM)}
           />
@@ -629,7 +629,7 @@ export default function KnowledgeGraphCanvas({
           <Button
             type="text"
             size="small"
-            icon={<Minus size={15} />}
+            icon={<MinusCircle size={15} />}
             aria-label={t("knowledgeBases.graphZoomOut")}
             onClick={() => zoomBy(1 / BUTTON_ZOOM)}
           />
@@ -638,7 +638,7 @@ export default function KnowledgeGraphCanvas({
           <Button
             type="text"
             size="small"
-            icon={<Scan size={15} />}
+            icon={<ScanEye size={15} />}
             aria-label={t("knowledgeBases.graphFitView")}
             onClick={fit}
           />
@@ -652,7 +652,7 @@ export default function KnowledgeGraphCanvas({
               type="text"
               size="small"
               className={styles.controlEnter}
-              icon={<RotateCcw size={15} />}
+              icon={<Rotate3D size={15} />}
               aria-label={t("knowledgeBases.graphResetLayout")}
               onClick={resetLayout}
             />

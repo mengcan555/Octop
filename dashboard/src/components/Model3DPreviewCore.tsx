@@ -7,15 +7,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, Tooltip } from "antd";
 import {
-  AlertCircle,
-  ArrowDownToLine,
-  Box,
-  Grid3x3,
-  Pause,
-  Play,
-  RefreshCw,
-  RotateCcw,
-  RotateCw,
+  CircleAlert,
+  Download,
+  BoxSelect,
+  Grid,
+  PauseCircle,
+  PlayCircle,
+  RefreshCcw,
+  Rotate3D,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import * as THREE from "three";
@@ -550,7 +549,7 @@ export default function Model3DPreviewCore({
       {error === "missing" && (
         <div className={styles.errorOverlay} role="status">
           <div className={styles.errorState}>
-            <AlertCircle
+            <CircleAlert
               size={32}
               strokeWidth={1.6}
               className={styles.errorIcon}
@@ -565,7 +564,7 @@ export default function Model3DPreviewCore({
       {(error === "webgl" || error === "error") && (
         <div className={styles.errorOverlay} role="status">
           <div className={styles.errorState}>
-            <AlertCircle
+            <CircleAlert
               size={32}
               strokeWidth={1.6}
               className={styles.errorIcon}
@@ -582,7 +581,7 @@ export default function Model3DPreviewCore({
               {error === "error" && (
                 <Button
                   size="small"
-                  icon={<RefreshCw size={14} />}
+                  icon={<RefreshCcw size={14} />}
                   onClick={handleRetry}
                 >
                   {t("workspace.retryPreview", "重试")}
@@ -592,7 +591,7 @@ export default function Model3DPreviewCore({
                 <Button
                   size="small"
                   type="primary"
-                  icon={<ArrowDownToLine size={14} />}
+                  icon={<Download size={14} />}
                   onClick={() => void onDownload()}
                 >
                   {t("common.download")}
@@ -606,7 +605,7 @@ export default function Model3DPreviewCore({
       {!loading && !error && (
         <>
           <div className={styles.metaBadge}>
-            <Box size={12} strokeWidth={2} aria-hidden />
+            <BoxSelect size={12} strokeWidth={2} aria-hidden />
             <span>{kind.toUpperCase()}</span>
             {triangleCount !== null && triangleCount > 0 && (
               <span>
@@ -642,7 +641,7 @@ export default function Model3DPreviewCore({
                       : t("workspace.model3dPlayAnim", "播放动画")
                   }
                 >
-                  {playingAnim ? <Pause size={15} /> : <Play size={15} />}
+                  {playingAnim ? <PauseCircle size={15} /> : <PlayCircle size={15} />}
                 </button>
               </Tooltip>
             )}
@@ -656,7 +655,7 @@ export default function Model3DPreviewCore({
                 onClick={() => setAutoRotate((v) => !v)}
                 aria-label={t("workspace.model3dAutoRotate", "自动旋转")}
               >
-                <RotateCw size={15} />
+                <Rotate3D size={15} />
               </button>
             </Tooltip>
             <Tooltip title={t("workspace.model3dWireframe", "线框模式")}>
@@ -669,7 +668,7 @@ export default function Model3DPreviewCore({
                 onClick={() => setWireframe((v) => !v)}
                 aria-label={t("workspace.model3dWireframe", "线框模式")}
               >
-                <Box size={15} />
+                <BoxSelect size={15} />
               </button>
             </Tooltip>
             <Tooltip title={t("workspace.model3dGrid", "参考网格")}>
@@ -682,7 +681,7 @@ export default function Model3DPreviewCore({
                 onClick={() => setShowGrid((v) => !v)}
                 aria-label={t("workspace.model3dGrid", "参考网格")}
               >
-                <Grid3x3 size={15} />
+                <Grid size={15} />
               </button>
             </Tooltip>
             <Tooltip title={t("workspace.model3dResetView", "重置视角")}>
@@ -692,7 +691,7 @@ export default function Model3DPreviewCore({
                 onClick={handleResetView}
                 aria-label={t("workspace.model3dResetView", "重置视角")}
               >
-                <RotateCcw size={15} />
+                <Rotate3D size={15} />
               </button>
             </Tooltip>
           </div>

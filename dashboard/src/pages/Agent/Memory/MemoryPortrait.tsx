@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRightSquare } from "lucide-react";
 import { Skeleton } from "antd";
 import { useTranslation } from "react-i18next";
 import type { AtomItem } from "../../../api/modules/memoryDashboard";
@@ -117,7 +117,7 @@ export default function MemoryPortrait({
             onClick={() => onOpen(selected)}
           >
             {t("memory.portrait.details", "查看记忆详情")}{" "}
-            <ArrowUpRight size={14} aria-hidden />
+            <ArrowUpRightSquare size={14} aria-hidden />
           </button>
         </div>
       )}

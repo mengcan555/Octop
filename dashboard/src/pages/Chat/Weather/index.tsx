@@ -1,4 +1,4 @@
-import { Sun, Cloud, CloudRain } from "lucide-react";
+import { SunMedium, CloudSun, CloudDrizzle } from "lucide-react";
 import { Card, Typography } from "antd";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
@@ -21,13 +21,13 @@ const WeatherIcon = ({
 }) => {
   switch (type) {
     case "sunny":
-      return <Sun className={className} />;
+      return <SunMedium className={className} />;
     case "rainy":
-      return <CloudRain className={className} />;
+      return <CloudDrizzle className={className} />;
     case "cloudy":
-      return <Cloud className={className} />;
+      return <CloudSun className={className} />;
     default:
-      return <Sun className={className} />;
+      return <SunMedium className={className} />;
   }
 };
 

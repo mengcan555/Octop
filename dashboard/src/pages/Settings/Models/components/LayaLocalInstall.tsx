@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, App, Button } from "antd";
-import { Copy, RefreshCw } from "lucide-react";
+import { CopyPlus, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 
@@ -205,7 +205,7 @@ export function LayaLocalInstall({
             </span>
             <Button
               size="small"
-              icon={<Copy size={14} />}
+              icon={<CopyPlus size={14} />}
               onClick={() => void copyCommand()}
             >
               {t("models.decisionLayaCopyCommand")}
@@ -223,7 +223,7 @@ export function LayaLocalInstall({
       ) : null}
       {(status.phase === "installing" || status.phase === "starting") && (
         <div className={styles.installProgressTitle}>
-          <RefreshCw size={14} className={styles.installSpin} />
+          <RefreshCcw size={14} className={styles.installSpin} />
           {phaseLabel[status.phase]}
         </div>
       )}
@@ -280,7 +280,7 @@ export function LayaLocalInstall({
           </Button>
         ) : null}
         {status.phase === "failed" ? (
-          <Button icon={<Copy size={14} />} onClick={() => void copyLog()}>
+          <Button icon={<CopyPlus size={14} />} onClick={() => void copyLog()}>
             {t("common.copyErrorForOctop")}
           </Button>
         ) : null}

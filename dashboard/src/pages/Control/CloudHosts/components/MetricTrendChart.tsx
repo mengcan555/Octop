@@ -6,7 +6,7 @@ import {
   formatServerMonthDayTime,
 } from "@/utils/formatMessageTime";
 import { Segmented } from "antd";
-import { X } from "lucide-react";
+import { XCircle } from "lucide-react";
 import {
   Area,
   AreaChart,
@@ -274,7 +274,7 @@ export default function MetricTrendChart({
               }}
             >
               <span className={styles.focusRange}>{focusLabel}</span>
-              <X size={12} className={styles.focusClose} />
+              <XCircle size={12} className={styles.focusClose} />
             </button>
           ) : null}
           {group.metrics.map((key) => {

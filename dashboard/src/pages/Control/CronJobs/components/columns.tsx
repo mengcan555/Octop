@@ -2,7 +2,7 @@ import { Button, Dropdown, Tag, Tooltip } from "antd";
 import type { ColumnsType } from "antd/es/table";
 import type { MenuProps } from "antd";
 import type { CronJobSpecOutput } from "../../../../api/types";
-import { History, MessageSquare, MoreHorizontal, Play } from "lucide-react";
+import { Circle, MessageSquareText, Ellipsis, PlayCircle } from "lucide-react";
 import { TFunction } from "i18next";
 import {
   CHANNEL_ICONS,
@@ -85,7 +85,7 @@ export const createColumns = (
             >
               <Tooltip title={label}>
                 {channel === "dashboard" ? (
-                  <MessageSquare
+                  <MessageSquareText
                     size={12}
                     strokeWidth={1.75}
                     style={{
@@ -347,7 +347,7 @@ export const createColumns = (
               <Button
                 type="text"
                 size="small"
-                icon={<History size={14} />}
+                icon={<Circle size={14} />}
                 aria-label={handlers.t("cronJobs.runs.open")}
                 onClick={() => handlers.onOpenRuns(record)}
               />
@@ -356,7 +356,7 @@ export const createColumns = (
               <Button
                 type="text"
                 size="small"
-                icon={<Play size={14} />}
+                icon={<PlayCircle size={14} />}
                 aria-label={handlers.t("cronJobs.executeNow")}
                 onClick={() => handlers.onExecuteNow(record)}
               />
@@ -365,7 +365,7 @@ export const createColumns = (
               <Button
                 type="text"
                 size="small"
-                icon={<MoreHorizontal size={14} />}
+                icon={<Ellipsis size={14} />}
               />
             </Dropdown>
           </div>

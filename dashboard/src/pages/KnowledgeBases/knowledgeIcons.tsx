@@ -5,20 +5,19 @@
 
 import type { ReactNode } from "react";
 import {
-  Atom,
-  BookOpen,
-  Briefcase,
-  Cpu,
-  FlaskConical,
-  GraduationCap,
-  Landmark,
-  Languages,
-  Layers,
-  Palette,
-  Scale,
-  Terminal,
-  Users,
-  Wrench,
+  Orbit,
+  BookOpenText,
+  BriefcaseMedical,
+  Microchip,
+  FlaskConicalOff,
+  School,
+  Globe,
+  Layers2,
+  SwatchBook,
+  Scale3d,
+  TerminalSquare,
+  UsersRound,
+  Hammer,
 } from "lucide-react";
 
 import { useAuthImageSrc } from "../../hooks/useAuthImageSrc";
@@ -42,28 +41,28 @@ export const KNOWLEDGE_ICON_NAMES = [
 export type KnowledgeIconName = (typeof KNOWLEDGE_ICON_NAMES)[number];
 
 const iconMap: Record<KnowledgeIconName, (size: number) => ReactNode> = {
-  "book-open": (size) => <BookOpen size={size} />,
-  landmark: (size) => <Landmark size={size} />,
-  users: (size) => <Users size={size} />,
-  scale: (size) => <Scale size={size} />,
-  "flask-conical": (size) => <FlaskConical size={size} />,
-  atom: (size) => <Atom size={size} />,
-  wrench: (size) => <Wrench size={size} />,
-  cpu: (size) => <Cpu size={size} />,
-  terminal: (size) => <Terminal size={size} />,
-  "graduation-cap": (size) => <GraduationCap size={size} />,
-  briefcase: (size) => <Briefcase size={size} />,
-  palette: (size) => <Palette size={size} />,
-  languages: (size) => <Languages size={size} />,
+  "book-open": (size) => <BookOpenText size={size} />,
+  landmark: (size) => <School size={size} />,
+  users: (size) => <UsersRound size={size} />,
+  scale: (size) => <Scale3d size={size} />,
+  "flask-conical": (size) => <FlaskConicalOff size={size} />,
+  atom: (size) => <Orbit size={size} />,
+  wrench: (size) => <Hammer size={size} />,
+  cpu: (size) => <Microchip size={size} />,
+  terminal: (size) => <TerminalSquare size={size} />,
+  "graduation-cap": (size) => <School size={size} />,
+  briefcase: (size) => <BriefcaseMedical size={size} />,
+  palette: (size) => <SwatchBook size={size} />,
+  languages: (size) => <Globe size={size} />,
 };
 
 export function knowledgeIconForName(
   name: string | null | undefined,
   size = 18,
 ): ReactNode {
-  if (!name) return <Layers size={size} />;
+  if (!name) return <Layers2 size={size} />;
   const fn = iconMap[name as KnowledgeIconName];
-  return fn ? fn(size) : <Layers size={size} />;
+  return fn ? fn(size) : <Layers2 size={size} />;
 }
 
 /** Portrait when ``iconUrl`` is set; otherwise the Lucide ``iconName`` glyph. */

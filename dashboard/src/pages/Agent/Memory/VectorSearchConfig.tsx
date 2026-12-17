@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { App, Select, Input, Button, Spin, Progress, Alert } from "antd";
 
-import { Download, CheckCircle, AlertCircle } from "lucide-react";
+import { DownloadCloud, CircleCheck, CircleAlert } from "lucide-react";
 import cx from "classnames";
 import api from "../../../api";
 import type { EmbeddingConfig } from "../../../api/types/embedding";
@@ -488,7 +488,7 @@ export default function VectorSearchConfig() {
                     </span>
                   </div>
                   <div className={styles.statusError}>
-                    <AlertCircle size={15} />
+                    <CircleAlert size={15} />
                     <span>
                       {downloadState.error || t("memory.vs.downloadFailed")}
                     </span>
@@ -514,7 +514,7 @@ export default function VectorSearchConfig() {
                     </span>
                   </div>
                   <div className={styles.statusSuccess}>
-                    <CheckCircle size={15} />
+                    <CircleCheck size={15} />
                     <span>{t("memory.vs.ready")}</span>
                   </div>
                 </div>
@@ -539,7 +539,7 @@ export default function VectorSearchConfig() {
           })()}
 
           <Button
-            icon={<Download size={15} />}
+            icon={<DownloadCloud size={15} />}
             onClick={handleDownloadModel}
             loading={isStatusBusy}
             disabled={isStatusBusy}

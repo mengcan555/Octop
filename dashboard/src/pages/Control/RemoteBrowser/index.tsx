@@ -23,19 +23,19 @@ import {
 } from "antd";
 
 import {
-  AlertCircle,
-  Bot,
-  CheckCircle2,
-  Copy,
-  Globe,
-  Maximize2,
-  Play,
-  RefreshCw,
-  Square,
-  Sparkles,
-  Terminal,
-  Trash2,
-  X,
+  CircleAlert,
+  BotMessageSquare,
+  CircleCheckBig,
+  CopyPlus,
+  Globe2,
+  Maximize,
+  PlayCircle,
+  RefreshCcw,
+  SquareCheck,
+  Circle,
+  TerminalSquare,
+  Trash,
+  XCircle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -268,7 +268,7 @@ function BookmarkBar({
                 flexShrink: 0,
               }}
             >
-              <X size={12} />
+              <XCircle size={12} />
             </button>
           </div>
         </Tooltip>
@@ -870,7 +870,7 @@ export default function RemoteBrowserPage({
 
   const renderViewportUninstallProgress = () => (
     <div className={styles.installProgress}>
-      <RefreshCw size={32} className={styles.streamLoadingIcon} />
+      <RefreshCcw size={32} className={styles.streamLoadingIcon} />
       <div className={styles.installProgressTitle}>
         {t("remoteBrowser.uninstalling", "正在卸载…")}
       </div>
@@ -886,7 +886,7 @@ export default function RemoteBrowserPage({
 
   const renderViewportInstallProgress = () => (
     <div className={styles.installProgress}>
-      <RefreshCw size={32} className={styles.streamLoadingIcon} />
+      <RefreshCcw size={32} className={styles.streamLoadingIcon} />
       <div className={styles.installProgressTitle}>
         {t("remoteBrowser.installProgress", "正在安装中…")}
       </div>
@@ -924,7 +924,7 @@ export default function RemoteBrowserPage({
       return (
         <Result
           icon={
-            <CheckCircle2 size={40} color="var(--fn-color-success,#52c41a)" />
+            <CircleCheckBig size={40} color="var(--fn-color-success,#52c41a)" />
           }
           title={t("remoteBrowser.installSuccess", "安装成功")}
           subTitle={t(
@@ -940,7 +940,7 @@ export default function RemoteBrowserPage({
       return (
         <div>
           <Result
-            icon={<Terminal size={40} color="var(--fn-color-error,#ff4d4f)" />}
+            icon={<TerminalSquare size={40} color="var(--fn-color-error,#ff4d4f)" />}
             title={t("remoteBrowser.installFailed", "安装失败")}
             subTitle={t(
               "remoteBrowser.installFailedHint",
@@ -962,7 +962,7 @@ export default function RemoteBrowserPage({
               </span>
               <Button
                 size="small"
-                icon={<Copy size={14} />}
+                icon={<CopyPlus size={14} />}
                 onClick={() => void handleCopyInstallLog()}
               >
                 {t("common.copyErrorForOctop", "复制错误信息")}
@@ -991,7 +991,7 @@ export default function RemoteBrowserPage({
       return (
         <Result
           icon={
-            <CheckCircle2 size={40} color="var(--fn-color-success,#52c41a)" />
+            <CircleCheckBig size={40} color="var(--fn-color-success,#52c41a)" />
           }
           title={t("remoteBrowser.browserAlreadyInstalled", "浏览器已就绪")}
           subTitle={t(
@@ -1034,7 +1034,7 @@ export default function RemoteBrowserPage({
 
     return (
       <Result
-        icon={<AlertCircle size={40} color="var(--fn-color-warning,#faad14)" />}
+        icon={<CircleAlert size={40} color="var(--fn-color-warning,#faad14)" />}
         title={
           needsEnable
             ? t("remoteBrowser.enableTitle", "浏览器已安装，尚未启用")
@@ -1145,7 +1145,7 @@ export default function RemoteBrowserPage({
       <div className={styles.controlsActions}>
         <Button
           block
-          icon={<Maximize2 size={14} />}
+          icon={<Maximize size={14} />}
           onClick={() => {
             closeControlsDrawer();
             void handleFullscreen();
@@ -1157,7 +1157,7 @@ export default function RemoteBrowserPage({
           <Button
             block
             danger
-            icon={<Square size={14} />}
+            icon={<SquareCheck size={14} />}
             onClick={() => {
               closeControlsDrawer();
               shutdownBrowser();
@@ -1175,12 +1175,12 @@ export default function RemoteBrowserPage({
     onClick: openEnvModal,
     icon:
       envReady && !envLoading ? (
-        <CheckCircle2
+        <CircleCheckBig
           size={14}
           style={{ color: "var(--fn-color-success,#52c41a)" }}
         />
       ) : (
-        <Globe size={14} />
+        <Globe2 size={14} />
       ),
     type: envReady ? ("default" as const) : ("primary" as const),
     title: t(
@@ -1193,7 +1193,7 @@ export default function RemoteBrowserPage({
     ? {
         label: t("remoteBrowser.uninstall", "卸载"),
         onClick: handleUninstall,
-        icon: <Trash2 size={14} />,
+        icon: <Trash size={14} />,
         loading: uninstalling,
         disabled: uninstalling || envLoading,
         // Neutral outline to match the Experts-page toolbar buttons (was danger red).
@@ -1279,7 +1279,7 @@ export default function RemoteBrowserPage({
                       <Button
                         size="small"
                         type={isAiPanelOpen ? "primary" : "default"}
-                        icon={<Bot size={14} />}
+                        icon={<BotMessageSquare size={14} />}
                         onClick={handleAiPanelToggle}
                         aria-label={t("remoteBrowser.ai.title", "AI 助手")}
                         title={t("remoteBrowser.ai.title", "AI 助手")}
@@ -1296,7 +1296,7 @@ export default function RemoteBrowserPage({
                       >
                         <Button
                           size="small"
-                          icon={<Sparkles size={14} />}
+                          icon={<Circle size={14} />}
                           onClick={openSkillGuide}
                           aria-label={t(
                             "skillRecordGuide.buttonLabel",
@@ -1312,7 +1312,7 @@ export default function RemoteBrowserPage({
                         <Button
                           size="small"
                           danger
-                          icon={<Square size={14} />}
+                          icon={<SquareCheck size={14} />}
                           onClick={shutdownBrowser}
                           aria-label={t("remoteBrowser.stop", "关闭浏览器")}
                         >
@@ -1419,7 +1419,7 @@ export default function RemoteBrowserPage({
                             onClick: () => void createSession(),
                             loading: creating,
                             disabled: !envReady,
-                            icon: <Play size={14} />,
+                            icon: <PlayCircle size={14} />,
                           }
                         : checkAction
                     }

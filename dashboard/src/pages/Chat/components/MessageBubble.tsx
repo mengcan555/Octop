@@ -4,15 +4,15 @@ import { message as antMessage } from "@/utils/antdMessage";
 
 import Markdown from "../../../components/Markdown/LazyMarkdown";
 import {
-  Copy,
-  Check,
-  RotateCcw,
-  Pencil,
-  Undo2,
-  Volume2,
-  Settings,
-  GitFork,
-  PanelRight,
+  CopyPlus,
+  CheckCheck,
+  Rotate3D,
+  PenLine,
+  Undo,
+  Volume,
+  Settings2,
+  GitMerge,
+  PanelTop,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useChenmingSpendValue } from "../hooks/useChenmingSpend";
@@ -373,7 +373,7 @@ function CopyButton({ text }: { text: string }) {
       type="button"
       aria-label={t("common.copy", "复制")}
     >
-      {copied ? <Check size={14} /> : <Copy size={14} />}
+      {copied ? <CheckCheck size={14} /> : <CopyPlus size={14} />}
     </button>
   );
 }
@@ -524,7 +524,7 @@ export function ToolDetailsInline({
           onClick={openInDock}
           aria-label={t("chat.openToolUiInDock", "Open in side panel")}
         >
-          <PanelRight size={14} strokeWidth={2} aria-hidden />
+          <PanelTop size={14} strokeWidth={2} aria-hidden />
         </button>
       </Tooltip>
     </div>
@@ -539,7 +539,7 @@ export function ToolDetailsInline({
           onClick={() => toolDock?.focusToolUiPanel(callId!)}
           title={t("chat.toolUiDockedOpen", "Open side panel")}
         >
-          <PanelRight size={16} strokeWidth={2} aria-hidden />
+          <PanelTop size={16} strokeWidth={2} aria-hidden />
           <span className={styles.toolUiDockPlaceholderTitle}>
             {toolUiDockLabel(toolData)}
           </span>
@@ -1048,7 +1048,7 @@ function MessageBubble({
                         }}
                         type="button"
                       >
-                        <RotateCcw size={13} />
+                        <Rotate3D size={13} />
                         {t(errorAction.labelKey)}
                       </button>
                     ) : errorAction ? (
@@ -1057,7 +1057,7 @@ function MessageBubble({
                         onClick={() => navigate(errorAction.path)}
                         type="button"
                       >
-                        <Settings size={13} />
+                        <Settings2 size={13} />
                         {t(errorAction.labelKey)}
                       </button>
                     ) : null}
@@ -1067,7 +1067,7 @@ function MessageBubble({
                         onClick={() => onRegenerate(message.id)}
                         type="button"
                       >
-                        <RotateCcw size={13} />
+                        <Rotate3D size={13} />
                         {t("chat.retry", "重试")}
                       </button>
                     )}
@@ -1161,7 +1161,7 @@ function MessageBubble({
                         type="button"
                         aria-label={t("chat.steer.withdraw")}
                       >
-                        <Undo2 size={14} />
+                        <Undo size={14} />
                       </button>
                     ) : null}
                     {onEditUserMessage ? (
@@ -1175,7 +1175,7 @@ function MessageBubble({
                         type="button"
                         aria-label={t("common.edit")}
                       >
-                        <Pencil size={14} />
+                        <PenLine size={14} />
                       </button>
                     ) : null}
                   </div>
@@ -1201,7 +1201,7 @@ function MessageBubble({
                       title={t("voice.readAloud", "朗读")}
                       type="button"
                     >
-                      <Volume2 size={13} />
+                      <Volume size={13} />
                     </button>
                   )}
                   {!isUser && !isStreaming && onRegenerate && (
@@ -1211,7 +1211,7 @@ function MessageBubble({
                       title={t("chat.regenerate", "重新生成")}
                       type="button"
                     >
-                      <RotateCcw size={13} />
+                      <Rotate3D size={13} />
                     </button>
                   )}
                   {!isUser && !isStreaming && onForkAssistantMessage && (
@@ -1227,7 +1227,7 @@ function MessageBubble({
                       type="button"
                       aria-label={t("chat.forkFromHere")}
                     >
-                      <GitFork size={13} />
+                      <GitMerge size={13} />
                     </button>
                   )}
                 </div>

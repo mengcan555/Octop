@@ -1,13 +1,13 @@
 import type { CSSProperties } from "react";
 import { Alert, App, Button, Input, Select, Switch, Typography } from "antd";
 import {
-  Activity,
-  Cable,
-  CheckCircle2,
-  ChevronDown,
-  ChevronRight,
-  ChevronUp,
-  Trash2,
+  ActivitySquare,
+  CableCar,
+  CircleCheckBig,
+  ChevronsDown,
+  ChevronsRight,
+  ChevronsUp,
+  Trash,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -151,7 +151,7 @@ export function CustomMcpServerCard({
                 className={styles.customMcpAvatarMark}
               />
             ) : (
-              <Cable size={26} aria-hidden />
+              <CableCar size={26} aria-hidden />
             )}
           </span>
           <div className={styles.customMcpServerMeta}>
@@ -199,9 +199,9 @@ export function CustomMcpServerCard({
                 size="small"
                 icon={
                   card.collapsed ? (
-                    <ChevronDown size={16} />
+                    <ChevronsDown size={16} />
                   ) : (
-                    <ChevronUp size={16} />
+                    <ChevronsUp size={16} />
                   )
                 }
                 onClick={() =>
@@ -212,7 +212,7 @@ export function CustomMcpServerCard({
                 type="text"
                 size="small"
                 danger
-                icon={<Trash2 size={16} />}
+                icon={<Trash size={16} />}
                 onClick={handleRemove}
               />
             </>
@@ -354,9 +354,9 @@ export function CustomMcpServerCard({
                   }
                 >
                   {card.oauthClientOpen ? (
-                    <ChevronDown size={14} aria-hidden />
+                    <ChevronsDown size={14} aria-hidden />
                   ) : (
-                    <ChevronRight size={14} aria-hidden />
+                    <ChevronsRight size={14} aria-hidden />
                   )}
                   {t(
                     "connectors.customMcp.oauthClientTitle",
@@ -644,7 +644,7 @@ export function CustomMcpServerCard({
           {isHttp && !embedded ? (
             <div className={styles.customMcpCardActions}>
               <Button
-                icon={<Activity size={14} />}
+                icon={<ActivitySquare size={14} />}
                 loading={probing}
                 onClick={onProbe}
               >
@@ -656,7 +656,7 @@ export function CustomMcpServerCard({
           {isHttp && probeTools !== undefined ? (
             <div className={styles.probeResult}>
               <div className={styles.probeResultHeader}>
-                <CheckCircle2
+                <CircleCheckBig
                   size={18}
                   className={styles.probeResultIcon}
                   aria-hidden

@@ -2,13 +2,13 @@ import { useTranslation } from "react-i18next";
 import { Dropdown } from "antd";
 import type { MenuProps } from "antd";
 import {
-  Eye,
   EyeOff,
-  MessageSquarePlus,
-  MoreVertical,
-  Pencil,
-  Pin,
+  ScanEye,
+  MessageSquare,
+  EllipsisVertical,
+  PenLine,
   PinOff,
+  Pin,
 } from "lucide-react";
 import styles from "../index.module.less";
 
@@ -18,7 +18,7 @@ export function ExpertPinMark({ pinned }: { pinned: boolean }) {
   if (!pinned) return null;
   return (
     <span className={styles.sessionRowPinIndicator} title={t("chat.expertPin")}>
-      <Pin size={12} strokeWidth={2} aria-hidden />
+      <PinOff size={12} strokeWidth={2} aria-hidden />
     </span>
   );
 }
@@ -54,7 +54,7 @@ export default function ExpertNavActions({
   const items: NonNullable<MenuProps["items"]> = [
     {
       key: "pin",
-      icon: pinned ? <PinOff size={14} /> : <Pin size={14} />,
+      icon: pinned ? <Pin size={14} /> : <PinOff size={14} />,
       label: pinned ? t("chat.expertUnpin") : t("chat.expertPin"),
       onClick: ({ domEvent }) => {
         domEvent.stopPropagation();
@@ -65,7 +65,7 @@ export default function ExpertNavActions({
   if (onEdit) {
     items.push({
       key: "edit",
-      icon: <Pencil size={14} />,
+      icon: <PenLine size={14} />,
       label: editingTeam
         ? t("experts.teams.editTitle")
         : t("experts.editExpert", "编辑专家"),
@@ -78,7 +78,7 @@ export default function ExpertNavActions({
   if (onHide) {
     items.push({
       key: "hide",
-      icon: <EyeOff size={14} />,
+      icon: <ScanEye size={14} />,
       label: t("chat.expertHide"),
       onClick: ({ domEvent }) => {
         domEvent.stopPropagation();
@@ -89,7 +89,7 @@ export default function ExpertNavActions({
   if (onUnhide) {
     items.push({
       key: "unhide",
-      icon: <Eye size={14} />,
+      icon: <EyeOff size={14} />,
       label: t("chat.expertUnhide"),
       onClick: ({ domEvent }) => {
         domEvent.stopPropagation();
@@ -112,7 +112,7 @@ export default function ExpertNavActions({
           onNewChat();
         }}
       >
-        <MessageSquarePlus size={14} strokeWidth={1.75} aria-hidden />
+        <MessageSquare size={14} strokeWidth={1.75} aria-hidden />
       </button>
       <Dropdown menu={{ items }} trigger={["click"]} placement="bottomRight">
         <button
@@ -122,7 +122,7 @@ export default function ExpertNavActions({
           aria-haspopup="menu"
           onClick={(e) => e.stopPropagation()}
         >
-          <MoreVertical size={14} strokeWidth={2} aria-hidden />
+          <EllipsisVertical size={14} strokeWidth={2} aria-hidden />
         </button>
       </Dropdown>
     </span>

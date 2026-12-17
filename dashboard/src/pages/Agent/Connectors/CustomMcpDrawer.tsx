@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, Checkbox, Drawer, Input, Spin } from "antd";
-import { ChevronDown, ChevronRight } from "lucide-react";
+import { ChevronsDown, ChevronsRight } from "lucide-react";
 import { message } from "@/utils/antdMessage";
 import { useTranslation } from "react-i18next";
 
@@ -641,7 +641,7 @@ export function CustomMcpDrawer({
               });
             }}
           >
-            {jsonOpen ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+            {jsonOpen ? <ChevronsDown size={14} /> : <ChevronsRight size={14} />}
             {t("connectors.customMcp.jsonToggle", "JSON")}
           </button>
           {jsonOpen ? (

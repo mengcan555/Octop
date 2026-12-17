@@ -2,7 +2,7 @@
  * EmbeddingModelPool — list all enabled embedding models (no preferred/default).
  */
 import { useMemo, useState } from "react";
-import { Check, Info, X, Zap } from "lucide-react";
+import { CheckCheck, Circle, XCircle, ZapOff } from "lucide-react";
 import { Button, Empty, Space, Tag, Tooltip } from "antd";
 import { Link } from "react-router-dom";
 import { message } from "@/utils/antdMessage";
@@ -148,7 +148,7 @@ export function EmbeddingModelPool({
               {t("models.embeddingModelPool")}
             </h3>
             <Tooltip title={t("models.embeddingModelPoolTooltip")}>
-              <Info size={14} className={styles.poolInfoIcon} />
+              <Circle size={14} className={styles.poolInfoIcon} />
             </Tooltip>
           </div>
         </div>
@@ -179,7 +179,7 @@ export function EmbeddingModelPool({
         <div className={styles.poolHeaderLeft}>
           <h3 className={styles.slotTitle}>{t("models.embeddingModelPool")}</h3>
           <Tooltip title={t("models.embeddingModelPoolTooltip")}>
-            <Info size={14} className={styles.poolInfoIcon} />
+            <Circle size={14} className={styles.poolInfoIcon} />
           </Tooltip>
         </div>
         <div className={styles.poolHeaderRight}>
@@ -229,7 +229,7 @@ export function EmbeddingModelPool({
                         <Button type="text" size="small" loading />
                       ) : testState === "success" ? (
                         <Tooltip title={t("models.testConnection")}>
-                          <Check size={14} style={{ color: "#52c41a" }} />
+                          <CheckCheck size={14} style={{ color: "#52c41a" }} />
                         </Tooltip>
                       ) : testState === "failure" ? (
                         <Tooltip title={t("models.embeddingPoolRetest")}>
@@ -237,7 +237,7 @@ export function EmbeddingModelPool({
                             type="text"
                             size="small"
                             danger
-                            icon={<X size={14} />}
+                            icon={<XCircle size={14} />}
                             onClick={() =>
                               void handleTest({
                                 providerId: group.providerId,
@@ -254,7 +254,7 @@ export function EmbeddingModelPool({
                           <Button
                             type="text"
                             size="small"
-                            icon={<Zap size={14} />}
+                            icon={<ZapOff size={14} />}
                             onClick={() =>
                               void handleTest({
                                 providerId: group.providerId,

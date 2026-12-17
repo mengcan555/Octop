@@ -16,12 +16,12 @@ import {
 import { message } from "@/utils/antdMessage";
 
 import {
-  Activity,
-  CheckCircle2,
-  CloudUpload,
-  Plus,
-  RefreshCw,
-  Search,
+  ActivitySquare,
+  CircleCheckBig,
+  Cloud,
+  PlusCircle,
+  RefreshCcw,
+  SearchCheck,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -397,7 +397,7 @@ export function ObservabilitySettingsPanel() {
   return (
     <>
       <TabPanelHeader
-        icon={<Activity size={22} />}
+        icon={<ActivitySquare size={22} />}
         title={t("observability.title")}
         description={t("observability.description")}
       />
@@ -424,7 +424,7 @@ export function ObservabilitySettingsPanel() {
                   value: "cls",
                   label: (
                     <Space size={6}>
-                      <CloudUpload size={14} />
+                      <Cloud size={14} />
                       <span>{t("observability.clsTitle")}</span>
                       {activeBackend === "cls" && (
                         <Tag color="green" style={{ marginInlineEnd: 0 }}>
@@ -438,7 +438,7 @@ export function ObservabilitySettingsPanel() {
                   value: "langfuse",
                   label: (
                     <Space size={6}>
-                      <Activity size={14} />
+                      <ActivitySquare size={14} />
                       <span>{t("observability.langfuseTitle")}</span>
                       {activeBackend === "langfuse" && (
                         <Tag color="green" style={{ marginInlineEnd: 0 }}>
@@ -521,7 +521,7 @@ export function ObservabilitySettingsPanel() {
                         <Space direction="vertical" size={2}>
                           {clsApiKeySet && (
                             <Text type="secondary">
-                              <CheckCircle2
+                              <CircleCheckBig
                                 size={12}
                                 style={{ marginRight: 4 }}
                               />
@@ -559,7 +559,7 @@ export function ObservabilitySettingsPanel() {
                         extra={
                           clsSecretIdSet ? (
                             <Text type="secondary">
-                              <CheckCircle2
+                              <CircleCheckBig
                                 size={12}
                                 style={{ marginRight: 4 }}
                               />
@@ -591,7 +591,7 @@ export function ObservabilitySettingsPanel() {
                         extra={
                           clsSecretKeySet ? (
                             <Text type="secondary">
-                              <CheckCircle2
+                              <CircleCheckBig
                                 size={12}
                                 style={{ marginRight: 4 }}
                               />
@@ -696,7 +696,7 @@ export function ObservabilitySettingsPanel() {
                         </Form.Item>
                         <Form.Item>
                           <Button
-                            icon={<Plus size={14} />}
+                            icon={<PlusCircle size={14} />}
                             loading={creatingClsApp}
                             onClick={() => void handleCreateClsApp()}
                           >
@@ -723,7 +723,7 @@ export function ObservabilitySettingsPanel() {
                             }))}
                           />
                           <Button
-                            icon={<Search size={14} />}
+                            icon={<SearchCheck size={14} />}
                             loading={fetchingClsApps}
                             onClick={() => void handleFetchClsApps()}
                           >
@@ -807,7 +807,7 @@ export function ObservabilitySettingsPanel() {
                   {t("observability.testConnection")}
                 </Button>
                 <Button
-                  icon={<RefreshCw size={14} />}
+                  icon={<RefreshCcw size={14} />}
                   onClick={() => void fetchConfig()}
                 >
                   {t("common.refresh")}
@@ -866,7 +866,7 @@ export function ObservabilitySettingsPanel() {
                     extra={
                       langfuseSecretSet ? (
                         <Text type="secondary">
-                          <CheckCircle2 size={12} style={{ marginRight: 4 }} />
+                          <CircleCheckBig size={12} style={{ marginRight: 4 }} />
                           {t("observability.secretKeySet")}
                         </Text>
                       ) : null
@@ -903,7 +903,7 @@ export function ObservabilitySettingsPanel() {
                   {t("observability.testConnection")}
                 </Button>
                 <Button
-                  icon={<RefreshCw size={14} />}
+                  icon={<RefreshCcw size={14} />}
                   onClick={() => void fetchConfig()}
                 >
                   {t("common.refresh")}

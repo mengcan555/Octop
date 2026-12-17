@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import { App, Button, Card, Switch, Tooltip } from "antd";
 
-import { Pencil, Trash2, Zap } from "lucide-react";
+import { PenLine, Trash, ZapOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { request } from "../../../../../api/request";
@@ -413,7 +413,7 @@ export function ProviderCard({
                     disabled={testing}
                     onClick={(event) => void handleTestConnection(event)}
                   >
-                    <Zap size={14} />
+                    <ZapOff size={14} />
                   </OctopCardIconBtn>
                 </Tooltip>
               ) : null}
@@ -425,7 +425,7 @@ export function ProviderCard({
                     setModalOpen(true);
                   }}
                 >
-                  <Pencil size={14} />
+                  <PenLine size={14} />
                 </OctopCardIconBtn>
               </Tooltip>
               {isLocalRuntime ? null : (
@@ -434,7 +434,7 @@ export function ProviderCard({
                     aria-label={t("common.delete")}
                     onClick={handleDelete}
                   >
-                    <Trash2 size={14} />
+                    <Trash size={14} />
                   </OctopCardIconBtn>
                 </Tooltip>
               )}
@@ -553,7 +553,7 @@ export function ProviderCard({
                   loading={testing}
                   onClick={handleTestConnection}
                   className={styles.cardActionBtn}
-                  icon={<Zap size={14} />}
+                  icon={<ZapOff size={14} />}
                 />
               </Tooltip>
             )}
@@ -566,7 +566,7 @@ export function ProviderCard({
                   setModalOpen(true);
                 }}
                 className={styles.cardActionBtn}
-                icon={<Pencil size={14} />}
+                icon={<PenLine size={14} />}
               />
             </Tooltip>
             {isLocalRuntime ? null : (
@@ -577,7 +577,7 @@ export function ProviderCard({
                   danger
                   onClick={handleDelete}
                   className={styles.cardActionBtn}
-                  icon={<Trash2 size={14} />}
+                  icon={<Trash size={14} />}
                 />
               </Tooltip>
             )}

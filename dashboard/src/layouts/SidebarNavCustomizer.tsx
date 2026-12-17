@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { Button, Drawer, Input, Popconfirm } from "antd";
 import { useTranslation } from "react-i18next";
-import { Eye, EyeOff, GripVertical, Plus, Trash2 } from "lucide-react";
+import { EyeOff, ScanEye, Grip, PlusCircle, Trash } from "lucide-react";
 import { message } from "../utils/antdMessage";
 import { apiErrorMessage } from "../utils/apiError";
 import { preferencesApi } from "../api/modules/preferences";
@@ -140,7 +140,7 @@ export default function SidebarNavCustomizer({
       width={520}
       destroyOnClose
       extra={
-        <Button icon={<Plus size={14} />} onClick={addGroup}>
+        <Button icon={<PlusCircle size={14} />} onClick={addGroup}>
           {t("nav.newGroup")}
         </Button>
       }
@@ -216,7 +216,7 @@ export default function SidebarNavCustomizer({
                     onDragStart(event, { type: "group", id: group.id })
                   }
                 >
-                  <GripVertical size={14} />
+                  <Grip size={14} />
                 </span>
                 <Input
                   className={styles.groupName}
@@ -247,7 +247,7 @@ export default function SidebarNavCustomizer({
                     type="text"
                     size="small"
                     aria-label={t("nav.deleteGroup")}
-                    icon={<Trash2 size={14} />}
+                    icon={<Trash size={14} />}
                   />
                 </Popconfirm>
               </div>
@@ -339,7 +339,7 @@ function ItemList({
                 onDragStart(event, { type: "item", key });
               }}
             >
-              <GripVertical size={14} />
+              <Grip size={14} />
             </span>
             <span className={styles.itemIcon}>{item.icon}</span>
             <span className={styles.itemLabel}>{t(item.labelKey)}</span>
@@ -347,7 +347,7 @@ function ItemList({
               type="text"
               size="small"
               aria-label={hidden ? t("nav.showInNav") : t("nav.hideFromNav")}
-              icon={hidden ? <Eye size={14} /> : <EyeOff size={14} />}
+              icon={hidden ? <EyeOff size={14} /> : <ScanEye size={14} />}
               onClick={() =>
                 onMove(key, hidden ? { kind: "ungrouped" } : { kind: "hidden" })
               }

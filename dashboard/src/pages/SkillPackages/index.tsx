@@ -26,19 +26,19 @@ import type { MenuProps } from "antd";
 import { message } from "@/utils/antdMessage";
 
 import {
-  ChevronLeft,
-  ChevronRight,
-  Download,
-  FileDown,
-  LayoutGrid,
-  List as ListIcon,
-  MoreHorizontal,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Signpost,
-  Store,
-  Trash2,
+  ChevronsLeft,
+  ChevronsRight,
+  DownloadCloud,
+  File,
+  Layout,
+  ListTree as ListIcon,
+  Ellipsis,
+  PenLine,
+  PlusCircle,
+  RefreshCcw,
+  SignpostBig,
+  ShoppingBag,
+  Trash,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -443,7 +443,7 @@ export default function SkillPackagesPage() {
   const packageMenuItems = (item: SkillPackage): MenuProps["items"] => [
     {
       key: "edit",
-      icon: <Pencil size={14} />,
+      icon: <PenLine size={14} />,
       label: t("common.edit"),
       onClick: ({ domEvent }) => {
         domEvent.stopPropagation();
@@ -452,7 +452,7 @@ export default function SkillPackagesPage() {
     },
     {
       key: "delete",
-      icon: <Trash2 size={14} />,
+      icon: <Trash size={14} />,
       label: t("common.delete"),
       danger: true,
       onClick: ({ domEvent }) => {
@@ -616,7 +616,7 @@ export default function SkillPackagesPage() {
             ? {
                 label: t("skillPackages.createSkill"),
                 onClick: openCreateSkill,
-                icon: <Plus size={14} />,
+                icon: <PlusCircle size={14} />,
               }
             : undefined
         }
@@ -625,7 +625,7 @@ export default function SkillPackagesPage() {
             ? {
                 label: t("skills.tencentSkillHub"),
                 onClick: () => setHubOpen(true),
-                icon: <Store size={14} />,
+                icon: <ShoppingBag size={14} />,
                 type: "default",
               }
             : undefined
@@ -694,7 +694,7 @@ export default function SkillPackagesPage() {
           primaryAction={{
             label: t("skillPackages.createPackage"),
             onClick: openCreatePackage,
-            icon: <Plus size={14} />,
+            icon: <PlusCircle size={14} />,
           }}
           secondaryAction={{
             label: t("skillPackages.marketTab"),
@@ -726,7 +726,7 @@ export default function SkillPackagesPage() {
             <div className={styles.packageListActions}>
               <Button
                 type="primary"
-                icon={<Plus size={15} />}
+                icon={<PlusCircle size={15} />}
                 onClick={openCreatePackage}
               >
                 {t("skillPackages.createPackage")}
@@ -812,7 +812,7 @@ export default function SkillPackagesPage() {
                               aria-label={t("common.more")}
                               onClick={(event) => event.stopPropagation()}
                             >
-                              <MoreHorizontal size={15} />
+                              <Ellipsis size={15} />
                             </button>
                           </Dropdown>
                         ) : null}
@@ -889,9 +889,9 @@ export default function SkillPackagesPage() {
                 }
               >
                 {listPanelCollapsed ? (
-                  <ChevronRight size={14} strokeWidth={2} />
+                  <ChevronsRight size={14} strokeWidth={2} />
                 ) : (
-                  <ChevronLeft size={14} strokeWidth={2} />
+                  <ChevronsLeft size={14} strokeWidth={2} />
                 )}
               </button>
             </Tooltip>
@@ -943,14 +943,14 @@ export default function SkillPackagesPage() {
                         onClick={() => setMobilePane("list")}
                         aria-label={t("skillPackages.backToList")}
                       >
-                        <ChevronLeft size={18} />
+                        <ChevronsLeft size={18} />
                       </button>
                     ) : null}
                     <span
                       className={styles.packageNav}
                       aria-label={t("skillPackages.packageNav")}
                     >
-                      <Signpost
+                      <SignpostBig
                         size={14}
                         className={styles.packageNavIcon}
                         aria-hidden
@@ -980,7 +980,7 @@ export default function SkillPackagesPage() {
                           value: "card",
                           label: (
                             <span className={skillStyles.viewModeLabel}>
-                              <LayoutGrid size={14} />
+                              <Layout size={14} />
                               {t("experts.viewCard")}
                             </span>
                           ),
@@ -1003,7 +1003,7 @@ export default function SkillPackagesPage() {
                         onClick={() => void handleRefresh()}
                         disabled={refreshing || detailLoading}
                       >
-                        <RefreshCw
+                        <RefreshCcw
                           size={14}
                           className={
                             refreshing ? skillStyles.spinning : undefined
@@ -1021,7 +1021,7 @@ export default function SkillPackagesPage() {
                       }
                       onClick={() => void exportPackage()}
                     >
-                      <FileDown size={14} />
+                      <File size={14} />
                       {t("skills.exportSkill")}
                     </button>
                     {canMutate ? (
@@ -1031,7 +1031,7 @@ export default function SkillPackagesPage() {
                           className={skillStyles.toolbarBtn}
                           onClick={() => setHubOpen(true)}
                         >
-                          <Store size={14} />
+                          <ShoppingBag size={14} />
                           {t("skills.tencentSkillHub")}
                         </button>
                         <button
@@ -1039,7 +1039,7 @@ export default function SkillPackagesPage() {
                           className={skillStyles.toolbarBtn}
                           onClick={() => setImportModalOpen(true)}
                         >
-                          <Download size={14} />
+                          <DownloadCloud size={14} />
                           {t("skills.importSkills")}
                         </button>
                         <button
@@ -1047,7 +1047,7 @@ export default function SkillPackagesPage() {
                           className={skillStyles.toolbarBtnPrimary}
                           onClick={openCreateSkill}
                         >
-                          <Plus size={14} />
+                          <PlusCircle size={14} />
                           {t("skillPackages.createSkill")}
                         </button>
                       </>

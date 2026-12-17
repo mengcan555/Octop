@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Switch } from "antd";
-import { Info, Settings2 } from "lucide-react";
+import { Circle, SlidersHorizontal } from "lucide-react";
 import cx from "classnames";
 import SearchablePickerPanel, {
   pickerStyles,
@@ -48,9 +48,9 @@ export default function KnowledgePickerPopover({
       width="narrow"
       footerIcon={
         remoteManaged ? (
-          <Info size={15} aria-hidden />
+          <Circle size={15} aria-hidden />
         ) : (
-          <Settings2 size={15} aria-hidden />
+          <SlidersHorizontal size={15} aria-hidden />
         )
       }
       footerLabel={

@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { Popover } from "antd";
 import cx from "classnames";
-import { ChevronDown } from "lucide-react";
+import { ChevronsDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import styles from "./RegionPicker.module.less";
 
@@ -276,7 +276,7 @@ export default function RegionPicker({
             })}
           </span>
         ) : null}
-        <ChevronDown
+        <ChevronsDown
           size={12}
           className={cx(styles.caret, open && !disabled && styles.caretOpen)}
         />

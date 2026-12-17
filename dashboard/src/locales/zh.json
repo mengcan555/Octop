@@ -1751,7 +1751,7 @@
     "processRunningTools": "正在调用工具",
     "processThinkingLive": "深度思考中",
     "points": {
-      "blocked": "积分不足"
+      "blocked": "您的使用积分不足"
     },
     "send": "发送",
     "sharedTurnBusy": "上一次对话尚未结束。",

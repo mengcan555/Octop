@@ -1,6 +1,6 @@
 import { useCallback } from "react";
 import { Tooltip } from "antd";
-import { Copy } from "lucide-react";
+import { CopyPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 
@@ -46,7 +46,7 @@ export function CopyableResourceId({
           {inline ? (valueOnly ? value : `${label}: ${value}`) : label}
         </span>
         {!inline ? <span className={styles.value}>{value}</span> : null}
-        <Copy
+        <CopyPlus
           size={inline ? 12 : 11}
           className={inline ? styles.inlineIcon : styles.icon}
           aria-hidden

@@ -22,15 +22,15 @@ import { message } from "@/utils/antdMessage";
 
 import type { ColumnsType } from "antd/es/table";
 import {
-  RefreshCw,
-  AlertCircle,
-  Cpu,
-  LayoutGrid,
-  List,
-  Play,
-  Square,
-  Trash2,
-  User,
+  RefreshCcw,
+  CircleAlert,
+  Microchip,
+  Layout,
+  ListTree,
+  PlayCircle,
+  SquareCheck,
+  Trash,
+  UserRound,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request } from "../../../api/request";
@@ -182,9 +182,9 @@ export default function OctopAgentsPage() {
         width: 120,
         render: (owner: string | undefined, row: OctopAgent) =>
           owner ? (
-            <Tag icon={<User size={11} />}>{owner}</Tag>
+            <Tag icon={<UserRound size={11} />}>{owner}</Tag>
           ) : row.user_id != null ? (
-            <Tag icon={<User size={11} />}>#{row.user_id}</Tag>
+            <Tag icon={<UserRound size={11} />}>#{row.user_id}</Tag>
           ) : (
             <Text type="secondary">—</Text>
           ),
@@ -221,7 +221,7 @@ export default function OctopAgentsPage() {
         render: (model: string | null) =>
           model ? (
             <Space size={4}>
-              <Cpu size={12} />
+              <Microchip size={12} />
               <Text code style={{ fontSize: 12 }}>
                 {model}
               </Text>
@@ -247,7 +247,7 @@ export default function OctopAgentsPage() {
             </Tag>
             {row.last_error && (
               <Tooltip title={formatAgentError(row.last_error, t)}>
-                <AlertCircle size={14} color="var(--fn-color-error, #ff4d4f)" />
+                <CircleAlert size={14} color="var(--fn-color-error, #ff4d4f)" />
               </Tooltip>
             )}
           </Space>
@@ -267,7 +267,7 @@ export default function OctopAgentsPage() {
                   <Button
                     type="text"
                     size="small"
-                    icon={<Play size={14} />}
+                    icon={<PlayCircle size={14} />}
                     loading={busy}
                     onClick={() => void onAct(row, "start")}
                   />
@@ -278,7 +278,7 @@ export default function OctopAgentsPage() {
                   <Button
                     type="text"
                     size="small"
-                    icon={<Square size={14} />}
+                    icon={<SquareCheck size={14} />}
                     loading={busy}
                     onClick={() => void onAct(row, "stop")}
                   />
@@ -288,7 +288,7 @@ export default function OctopAgentsPage() {
                 <Button
                   type="text"
                   size="small"
-                  icon={<RefreshCw size={14} />}
+                  icon={<RefreshCcw size={14} />}
                   loading={busy}
                   onClick={() => void onAct(row, "reload")}
                 />
@@ -305,7 +305,7 @@ export default function OctopAgentsPage() {
                     type="text"
                     size="small"
                     danger
-                    icon={<Trash2 size={14} />}
+                    icon={<Trash size={14} />}
                     loading={busy}
                   />
                 </Tooltip>
@@ -323,7 +323,7 @@ export default function OctopAgentsPage() {
       title={t("pageShell.adminAgents.title")}
       subtitle={t("pageShell.adminAgents.subtitle")}
       actions={
-        <Button icon={<RefreshCw size={14} />} onClick={() => void refresh()}>
+        <Button icon={<RefreshCcw size={14} />} onClick={() => void refresh()}>
           {t("common.refresh")}
         </Button>
       }
@@ -340,7 +340,7 @@ export default function OctopAgentsPage() {
               value: "card",
               label: (
                 <Space size={6}>
-                  <LayoutGrid size={14} />
+                  <Layout size={14} />
                   {t("adminAgents.viewCard")}
                 </Space>
               ),
@@ -349,7 +349,7 @@ export default function OctopAgentsPage() {
               value: "table",
               label: (
                 <Space size={6}>
-                  <List size={14} />
+                  <ListTree size={14} />
                   {t("adminAgents.viewTable")}
                 </Space>
               ),

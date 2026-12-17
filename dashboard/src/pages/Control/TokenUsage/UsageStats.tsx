@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Popover } from "antd";
-import { MoreVertical } from "lucide-react";
+import { EllipsisVertical } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import styles from "./index.module.less";
 
@@ -130,7 +130,7 @@ export function UsageStats({
               className={styles.statsMoreIcon}
               aria-label={t("common.viewMore")}
             >
-              <MoreVertical size={18} strokeWidth={2} aria-hidden />
+              <EllipsisVertical size={18} strokeWidth={2} aria-hidden />
             </button>
           </Popover>
         ) : null}

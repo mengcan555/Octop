@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Spin, Tooltip, Tree } from "antd";
 import type { TreeDataNode } from "antd";
-import { Folder, PanelLeftClose } from "lucide-react";
+import { FolderOpen, PanelTop } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { message } from "@/utils/antdMessage";
 import { request } from "../../../../api/request";
@@ -59,7 +59,7 @@ function toTreeNodes(infos: FileInfo[]): TreeDataNode[] {
       title: (
         <span className={styles.treeNodeTitle}>
           {info.is_dir ? (
-            <Folder size={13} className={styles.treeFileIcon} aria-hidden />
+            <FolderOpen size={13} className={styles.treeFileIcon} aria-hidden />
           ) : (
             <span className={styles.treeFileIcon}>
               {fileTreeIcon(fullPath)}
@@ -226,7 +226,7 @@ export function SkillFileTree({
             onClick={onCollapse}
             aria-label={t("skills.fileTreeHide")}
           >
-            <PanelLeftClose size={15} strokeWidth={1.8} />
+            <PanelTop size={15} strokeWidth={1.8} />
           </button>
         </Tooltip>
       </div>

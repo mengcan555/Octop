@@ -16,7 +16,7 @@ import {
   useState,
 } from "react";
 import { Button, Progress, Select, Space, Tag, Typography } from "antd";
-import { Layers, Plus, SlidersHorizontal } from "lucide-react";
+import { Layers2, PlusCircle, Sliders } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useServerTimezone } from "@/hooks/useServerTimezone";
 import { formatServerDate } from "@/utils/formatMessageTime";
@@ -263,7 +263,7 @@ export default function AtomsList({
     <div className={ui.atomTools}>
       <Button
         size="small"
-        icon={<SlidersHorizontal size={14} />}
+        icon={<Sliders size={14} />}
         aria-expanded={filtersOpen}
         onClick={() => setFiltersOpen(!filtersOpen)}
       >
@@ -273,7 +273,7 @@ export default function AtomsList({
       {showCreate && (
         <Button
           size="small"
-          icon={<Plus size={14} />}
+          icon={<PlusCircle size={14} />}
           onClick={() => setCreateOpen(true)}
         >
           {entityId
@@ -299,7 +299,7 @@ export default function AtomsList({
   return (
     <>
       <MemoryLayerView<AtomItem>
-        icon={Layers}
+        icon={Layers2}
         title={topic?.name ?? t("memory.workspace.all", "全部记忆")}
         embedded
         headerControl={listLayout}

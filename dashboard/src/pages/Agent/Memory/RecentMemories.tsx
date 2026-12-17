@@ -1,5 +1,5 @@
 import { Skeleton } from "antd";
-import { ArrowRight, History } from "lucide-react";
+import { ArrowRightCircle, Circle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { AtomItem } from "../../../api/modules/memoryDashboard";
 import { useServerTimezone } from "../../../hooks/useServerTimezone";
@@ -32,7 +32,7 @@ export default function RecentMemories({
   return (
     <section className={styles.digestRow} aria-label={title}>
       <h3>
-        <History size={17} aria-hidden />
+        <Circle size={17} aria-hidden />
         {title}
       </h3>
       <div>
@@ -84,7 +84,7 @@ export default function RecentMemories({
             onClick={onViewAll}
           >
             {t("memory.digest.viewAll", "查看全部记忆")}{" "}
-            <ArrowRight size={13} aria-hidden />
+            <ArrowRightCircle size={13} aria-hidden />
           </button>
         )}
       </div>

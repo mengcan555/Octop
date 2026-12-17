@@ -8,16 +8,16 @@ import { showConfirmModal } from "@/utils/confirmModal";
 import { copyText } from "@/utils/copyText";
 
 import {
-  AlertCircle,
-  Copy,
-  FolderOpen,
-  MoreHorizontal,
-  Notebook,
-  Pencil,
-  RefreshCw,
-  Trash2,
-  Users,
-  Waypoints,
+  CircleAlert,
+  CopyPlus,
+  FolderOpenDot,
+  Ellipsis,
+  NotebookPen,
+  PenLine,
+  RefreshCcw,
+  Trash,
+  UsersRound,
+  Route,
 } from "lucide-react";
 import cx from "classnames";
 import WorkspaceDrawer from "../../Agent/Workspace/components/WorkspaceDrawer";
@@ -313,7 +313,7 @@ export const TeamCard = memo(function TeamCard({
             <div className={styles.agentCard2NameRow}>
               <div className={styles.agentCard2Name}>{agent.name}</div>
               <span className={styles.teamCardBadge}>
-                <Users size={10} strokeWidth={2.4} aria-hidden />
+                <UsersRound size={10} strokeWidth={2.4} aria-hidden />
                 {t("chat.teamBadge")}
               </span>
               <RemoteExpertHint agent={agent} compact />
@@ -340,7 +340,7 @@ export const TeamCard = memo(function TeamCard({
                   <span className={styles.agentCardIdValue}>
                     {agent.agent_id}
                   </span>
-                  <Copy size={11} className={styles.agentCardIdIcon} />
+                  <CopyPlus size={11} className={styles.agentCardIdIcon} />
                 </button>
               </Tooltip>
             </div>
@@ -360,20 +360,20 @@ export const TeamCard = memo(function TeamCard({
                   items: [
                     {
                       key: "reload",
-                      icon: <RefreshCw size={14} />,
+                      icon: <RefreshCcw size={14} />,
                       label: t("experts.reloadAgent"),
                       disabled: isTransient || actionLoading,
                       onClick: () => void handleReload(),
                     },
                     {
                       key: "edit",
-                      icon: <Pencil size={14} />,
+                      icon: <PenLine size={14} />,
                       label: t("common.edit", "Edit"),
                       onClick: () => onEdit(agent.agent_id),
                     },
                     {
                       key: "delete",
-                      icon: <Trash2 size={14} />,
+                      icon: <Trash size={14} />,
                       label: t("common.delete", "Delete"),
                       danger: true,
                       onClick: () => handleDelete(),
@@ -389,7 +389,7 @@ export const TeamCard = memo(function TeamCard({
                     className={styles.agentCard2More}
                     aria-label={t("common.more")}
                   >
-                    <MoreHorizontal size={13} />
+                    <Ellipsis size={13} />
                   </button>
                 </Tooltip>
               </Dropdown>
@@ -451,7 +451,7 @@ export const TeamCard = memo(function TeamCard({
               overlayStyle={{ maxWidth: 360 }}
             >
               <div className={styles.agentCardError}>
-                <AlertCircle size={13} className={styles.agentCardErrorIcon} />
+                <CircleAlert size={13} className={styles.agentCardErrorIcon} />
                 <span className={styles.agentCardErrorText}>{cardError}</span>
               </div>
             </Tooltip>
@@ -483,7 +483,7 @@ export const TeamCard = memo(function TeamCard({
                 disabled={!chatReady}
                 onClick={() => setWorkspaceDrawerOpen(true)}
               >
-                <FolderOpen size={12} />
+                <FolderOpenDot size={12} />
                 {t("experts.chips.workspace", "工作区")}
               </button>
             </Tooltip>
@@ -496,7 +496,7 @@ export const TeamCard = memo(function TeamCard({
                   navigate(memoryPaths.library);
                 }}
               >
-                <Notebook size={12} />
+                <NotebookPen size={12} />
                 {t("experts.teams.memoryBtn")}
               </button>
             ) : null}
@@ -506,7 +506,7 @@ export const TeamCard = memo(function TeamCard({
                 className={styles.agentCard2Chip}
                 onClick={() => setChannelCatalogOpen(true)}
               >
-                <Waypoints size={12} />
+                <Route size={12} />
                 {t("experts.channelsBtn")}
               </button>
             ) : null}

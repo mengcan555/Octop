@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { Button, Card, Switch, Tag, Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
-import { Pencil } from "lucide-react";
+import { PenLine } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { request } from "../../../../../api/request";
@@ -298,7 +298,7 @@ export function LocalServiceCard({
                     void handleOpenSettings(event);
                   }}
                 >
-                  <Pencil size={14} />
+                  <PenLine size={14} />
                 </OctopCardIconBtn>
               </Tooltip>
             </OctopCardFooterRight>
@@ -442,7 +442,7 @@ export function LocalServiceCard({
                   void handleOpenSettings(e);
                 }}
                 className={styles.cardActionBtn}
-                icon={<Pencil size={14} />}
+                icon={<PenLine size={14} />}
               />
             </Tooltip>
           </div>

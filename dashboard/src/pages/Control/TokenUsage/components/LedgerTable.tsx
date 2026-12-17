@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Empty, Input, Pagination, Spin } from "antd";
-import { Search } from "lucide-react";
+import { SearchCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { UsageLedgerResponse } from "../../../../api/types/usage";
 import { useServerTimezone } from "../../../../hooks/useServerTimezone";
@@ -61,7 +61,7 @@ export function LedgerTable({
         <div className={styles.ledgerSearchWrap}>
           <Input
             allowClear
-            prefix={<Search size={14} className={styles.searchIcon} />}
+            prefix={<SearchCheck size={14} className={styles.searchIcon} />}
             value={draft}
             placeholder={t("tokenUsage.studio.ledger.searchPlaceholder")}
             onChange={(e) => {

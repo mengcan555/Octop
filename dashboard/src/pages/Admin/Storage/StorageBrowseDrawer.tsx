@@ -6,7 +6,7 @@ import { Button, Drawer, Empty, Modal, Spin, Tree } from "antd";
 import { message } from "@/utils/antdMessage";
 
 import type { TreeDataNode } from "antd";
-import { ArrowDownToLine, Folder, RefreshCw } from "lucide-react";
+import { Download, FolderOpen, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request, requestBlob } from "../../../api/request";
 import { fileTreeIcon } from "../../../utils/fileTreeIcon";
@@ -110,7 +110,7 @@ function toTreeNodes(infos: FileInfo[], listedPath?: string): TreeDataNode[] {
       title: (
         <span className={styles.browseTreeNode}>
           {info.is_dir ? (
-            <Folder size={13} className={styles.browseTreeIcon} aria-hidden />
+            <FolderOpen size={13} className={styles.browseTreeIcon} aria-hidden />
           ) : (
             <span className={styles.browseTreeIcon}>
               {fileTreeIcon(fullPath)}
@@ -155,7 +155,7 @@ export function StorageBrowseDrawer({
       key: storageRootKey(),
       title: (
         <span className={styles.browseTreeNode}>
-          <Folder size={13} className={styles.browseTreeIcon} aria-hidden />
+          <FolderOpen size={13} className={styles.browseTreeIcon} aria-hidden />
           <span>{STORAGE_ROOT_PATH}</span>
         </span>
       ),
@@ -324,7 +324,7 @@ export function StorageBrowseDrawer({
           disabled={loading || !backend}
           aria-label={t("common.refresh")}
         >
-          <RefreshCw size={14} />
+          <RefreshCcw size={14} />
         </button>
       }
     >
@@ -364,7 +364,7 @@ export function StorageBrowseDrawer({
         width={fillPreview ? "min(900px, 92vw)" : 640}
         footer={
           <Button
-            icon={<ArrowDownToLine size={14} />}
+            icon={<Download size={14} />}
             onClick={() => {
               if (previewPath) void downloadFile(previewPath);
             }}

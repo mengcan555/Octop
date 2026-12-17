@@ -9,12 +9,12 @@ import {
 } from "react";
 import { Button, Input, Tooltip } from "antd";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Globe,
-  RotateCcw,
-  Star,
-  AlertTriangle,
+  ArrowLeftCircle,
+  ArrowRightCircle,
+  Globe2,
+  Rotate3D,
+  StarHalf,
+  TriangleAlert,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -195,7 +195,7 @@ export const BrowserViewer = forwardRef<
         tabs={tabs.map((tab) => ({
           key: String(tab.id),
           label: tab.title || tab.url || tab.id,
-          leading: <Globe size={11} style={{ flexShrink: 0 }} />,
+          leading: <Globe2 size={11} style={{ flexShrink: 0 }} />,
           tooltip: tab.url,
           closable: tabs.length > 1,
         }))}
@@ -217,21 +217,21 @@ export const BrowserViewer = forwardRef<
         <Tooltip title={t("browserViewer.goBack")}>
           <Button
             size="small"
-            icon={<ArrowLeft size={14} />}
+            icon={<ArrowLeftCircle size={14} />}
             onClick={() => sendEvent({ type: "goback" })}
           />
         </Tooltip>
         <Tooltip title={t("browserViewer.goForward")}>
           <Button
             size="small"
-            icon={<ArrowRight size={14} />}
+            icon={<ArrowRightCircle size={14} />}
             onClick={() => sendEvent({ type: "goforward" })}
           />
         </Tooltip>
         <Tooltip title={t("browserViewer.reload")}>
           <Button
             size="small"
-            icon={<RotateCcw size={14} />}
+            icon={<Rotate3D size={14} />}
             onClick={() => sendEvent({ type: "reload" })}
           />
         </Tooltip>
@@ -242,7 +242,7 @@ export const BrowserViewer = forwardRef<
           placeholder={t("browserViewer.urlPlaceholder")}
           onChange={(e) => onNavUrlChange(e.target.value)}
           onKeyDown={handleNavInputKeyDown}
-          prefix={<Globe size={13} />}
+          prefix={<Globe2 size={13} />}
           suffix={
             onToggleBookmark && (
               <Tooltip
@@ -266,7 +266,7 @@ export const BrowserViewer = forwardRef<
                   }
                   onClick={() => onToggleBookmark(navUrl, activeTabTitle(tabs))}
                 >
-                  <Star size={14} fill={bookmarked ? "currentColor" : "none"} />
+                  <StarHalf size={14} fill={bookmarked ? "currentColor" : "none"} />
                 </button>
               </Tooltip>
             )
@@ -292,7 +292,7 @@ export const BrowserViewer = forwardRef<
       >
         {isError ? (
           <div className={styles.placeholder}>
-            <AlertTriangle
+            <TriangleAlert
               size={24}
               style={{ marginBottom: 8, color: "#faad14" }}
             />

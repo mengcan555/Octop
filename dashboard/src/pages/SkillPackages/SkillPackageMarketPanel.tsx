@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Empty, Spin, Tooltip } from "antd";
-import { Download, RefreshCw } from "lucide-react";
+import { DownloadCloud, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -125,7 +125,7 @@ export function SkillPackageMarketPanel({
               disabled={refreshing}
               onClick={() => void load({ silent: true })}
             >
-              <RefreshCw
+              <RefreshCcw
                 size={14}
                 className={refreshing ? skillStyles.spinning : undefined}
               />
@@ -184,7 +184,7 @@ export function SkillPackageMarketPanel({
                       disabled={Boolean(importingSlug)}
                       onClick={() => void importSkillset(expert)}
                     >
-                      <Download size={13} />
+                      <DownloadCloud size={13} />
                       {importingSlug === expert.slug
                         ? t("common.loading")
                         : t("skillPackages.addAsPackage")}

@@ -24,14 +24,14 @@ import { Input, Tabs, Segmented, Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
 
 import {
-  Cable,
-  Cloudy,
-  LayoutGrid,
-  List,
-  Plus,
-  RefreshCw,
-  Search,
-  Store,
+  CableCar,
+  Cloud,
+  Layout,
+  ListTree,
+  PlusCircle,
+  RefreshCcw,
+  SearchCheck,
+  ShoppingBag,
 } from "lucide-react";
 import cx from "classnames";
 import PageShell from "../../layouts/PageShell";
@@ -416,7 +416,7 @@ export default function ExpertsPage() {
           disabled={refreshing}
           type="button"
         >
-          <RefreshCw
+          <RefreshCcw
             size={14}
             className={refreshing ? styles.spinning : undefined}
           />
@@ -430,7 +430,7 @@ export default function ExpertsPage() {
     () => (
       <Input
         className={styles.toolbarSearch}
-        prefix={<Search size={14} />}
+        prefix={<SearchCheck size={14} />}
         allowClear
         value={searchQuery}
         placeholder={t("experts.searchPlaceholder")}
@@ -475,14 +475,14 @@ export default function ExpertsPage() {
             primaryAction={{
               label: t("experts.newExpert"),
               onClick: () => void openDefaultCreate(),
-              icon: <Plus size={14} />,
+              icon: <PlusCircle size={14} />,
               loading: defaultCreating,
               disabled: defaultCreating,
             }}
             secondaryAction={{
               label: t("experts.goToMarket"),
               onClick: openExpertMarket,
-              icon: <Store size={14} />,
+              icon: <ShoppingBag size={14} />,
               type: "default",
             }}
             extraAction={
@@ -490,7 +490,7 @@ export default function ExpertsPage() {
                 ? {
                     label: t("experts.addCloudExpert"),
                     onClick: openCloudCollab,
-                    icon: <Cloudy size={14} />,
+                    icon: <Cloud size={14} />,
                     type: "default",
                     title: t("experts.addCloudExpertHint"),
                   }
@@ -505,7 +505,7 @@ export default function ExpertsPage() {
                   </span>
                 ),
                 onClick: () => setManagedOpen(true),
-                icon: <Cable size={14} />,
+                icon: <CableCar size={14} />,
                 type: "default",
               },
             ]}
@@ -534,7 +534,7 @@ export default function ExpertsPage() {
                   value: "card",
                   label: (
                     <span className={styles.viewModeLabel}>
-                      <LayoutGrid size={14} />
+                      <Layout size={14} />
                       {t("experts.viewCard", "卡片")}
                     </span>
                   ),
@@ -543,7 +543,7 @@ export default function ExpertsPage() {
                   value: "table",
                   label: (
                     <span className={styles.viewModeLabel}>
-                      <List size={14} />
+                      <ListTree size={14} />
                       {t("experts.viewTable", "表格")}
                     </span>
                   ),
@@ -558,7 +558,7 @@ export default function ExpertsPage() {
                   type="button"
                   onClick={openCloudCollab}
                 >
-                  <Cloudy size={14} />
+                  <Cloud size={14} />
                   {t("experts.addCloudExpert")}
                 </button>
               </Tooltip>
@@ -568,7 +568,7 @@ export default function ExpertsPage() {
               type="button"
               onClick={() => setManagedOpen(true)}
             >
-              <Cable size={14} />
+              <CableCar size={14} />
               <span className={styles.titleWithBeta}>
                 {t("experts.managed.createTitle")}
                 <BetaBadge />
@@ -579,7 +579,7 @@ export default function ExpertsPage() {
               type="button"
               onClick={openExpertMarket}
             >
-              <Store size={14} />
+              <ShoppingBag size={14} />
               {t("experts.addFromMarket")}
             </button>
             <button
@@ -588,7 +588,7 @@ export default function ExpertsPage() {
               disabled={defaultCreating}
               onClick={() => void openDefaultCreate()}
             >
-              <Plus size={14} />
+              <PlusCircle size={14} />
               {t("experts.newExpert")}
             </button>
           </div>
@@ -704,7 +704,7 @@ export default function ExpertsPage() {
             primaryAction={{
               label: t("experts.teams.create"),
               onClick: () => setTeamDrawer({ mode: "create" }),
-              icon: <Plus size={14} />,
+              icon: <PlusCircle size={14} />,
               disabled: !canCreate,
               title: canCreate ? undefined : t("experts.teams.membersMin"),
             }}
@@ -729,7 +729,7 @@ export default function ExpertsPage() {
               type="button"
               onClick={() => setTeamDrawer({ mode: "create" })}
             >
-              <Plus size={14} />
+              <PlusCircle size={14} />
               {t("experts.teams.create")}
             </button>
           </div>

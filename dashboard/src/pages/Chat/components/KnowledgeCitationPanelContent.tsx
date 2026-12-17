@@ -7,7 +7,7 @@ import {
   type ReactNode,
 } from "react";
 import { App, Tooltip } from "antd";
-import { ArrowDownToLine, ArrowUpToLine, ExternalLink } from "lucide-react";
+import { Download, ArrowUpFromLine, SquareArrowOutUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -283,7 +283,7 @@ export default function KnowledgeCitationPanelContent({
               onClick={() => void downloadOriginal()}
               aria-label={t("knowledgeBases.downloadOriginal")}
             >
-              <ArrowDownToLine size={16} strokeWidth={2} />
+              <Download size={16} strokeWidth={2} />
             </button>
           </Tooltip>
         ) : null}
@@ -294,7 +294,7 @@ export default function KnowledgeCitationPanelContent({
             onClick={openInKnowledgeBase}
             aria-label={t("chat.citationViewInKnowledgeBase")}
           >
-            <ExternalLink size={16} strokeWidth={2} />
+            <SquareArrowOutUpRight size={16} strokeWidth={2} />
           </button>
         </Tooltip>
       </>
@@ -349,7 +349,7 @@ export default function KnowledgeCitationPanelContent({
                 onClick={scrollMarkdownTop}
                 aria-label={t("chat.citationScrollTop")}
               >
-                <ArrowUpToLine size={14} strokeWidth={2} />
+                <ArrowUpFromLine size={14} strokeWidth={2} />
               </button>
             </Tooltip>
           </div>
