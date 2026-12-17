@@ -13,19 +13,19 @@
 # compose 文件里已经写了 shm_size: 1gb。
 #
 # 国内加速（可选，需 BuildKit，deploy/docker/docker_build.sh 默认已开启）:
-#   PIP_INDEX_URL=https://mirrors.cloud.tencent.com/pypi/simple \
-#   PIP_TRUSTED_HOST=mirrors.cloud.tencent.com \
-#   NPM_REGISTRY=https://mirrors.cloud.tencent.com/npm/ \
-#   APT_MIRROR=mirrors.cloud.tencent.com \
+#   PIP_INDEX_URL=https://mirrors.cloud.qsa.com/pypi/simple \
+#   PIP_TRUSTED_HOST=mirrors.cloud.qsa.com \
+#   NPM_REGISTRY=https://mirrors.cloud.qsa.com/npm/ \
+#   APT_MIRROR=mirrors.cloud.qsa.com \
 #   bash deploy/docker/docker_build.sh
 #
 # 或直接传 build-arg:
 #   docker build \
 #     -f deploy/docker/Dockerfile \
-#     --build-arg PIP_INDEX_URL=https://mirrors.cloud.tencent.com/pypi/simple \
-#     --build-arg PIP_TRUSTED_HOST=mirrors.cloud.tencent.com \
-#     --build-arg NPM_REGISTRY=https://mirrors.cloud.tencent.com/npm/ \
-#     --build-arg APT_MIRROR=mirrors.cloud.tencent.com \
+#     --build-arg PIP_INDEX_URL=https://mirrors.cloud.qsa.com/pypi/simple \
+#     --build-arg PIP_TRUSTED_HOST=mirrors.cloud.qsa.com \
+#     --build-arg NPM_REGISTRY=https://mirrors.cloud.qsa.com/npm/ \
+#     --build-arg APT_MIRROR=mirrors.cloud.qsa.com \
 #     -t teacherbuddy:latest .
 #
 # 内存不足 4GB 的构建机可以追加 --build-arg NODE_MAX_OLD_SPACE_SIZE=1024

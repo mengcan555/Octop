@@ -12,7 +12,7 @@
 | `../.dockerignore` | 构建上下文忽略规则（Podman 与 BuildKit 均适用） |
 | `docker_build.sh` | 从源码构建镜像（默认开启 BuildKit 缓存） |
 | `docker-compose.yml` | 本地开发 / 自托管一键启动 |
-| `docker-compose.cn.yml` | 同一套服务，拉取 `ghcr.nju.edu.cn/tencentcloud/teacherbuddy:latest`（不本地构建） |
+| `docker-compose.cn.yml` | 同一套服务，拉取 `ghcr.nju.edu.cn/qsacloud/teacherbuddy:latest`（不本地构建） |
 | `docker-compose.postgres.yml` | 仅 PostgreSQL（+ pgvector）开发/测试库；扩展在 `postgres/init-vector.sql` |
 | `docker-compose.cluster.yml` | 实验用：一台 PostgreSQL 加两个数据目录分开的 teacherbuddy |
 | `postgres/init-vector.sql` | 实例级 `CREATE EXTENSION vector`（initdb.d；**不**进 teacherbuddy 迁移） |
@@ -45,17 +45,17 @@ docker run -d \
   teacherbuddy:latest
 ```
 
-已发布标签：`ghcr.io/tencentcloud/teacherbuddy:<version>` 和 `:latest` 是精简版。`:<version>-full` 和 `:full` 才带桌面、OCR 和本地向量。本地构建默认是完整版，精简版要加 `--build-arg teacherbuddy_IMAGE_VARIANT=lite`。`docker-compose.cn.yml` 和 `docker-compose.cluster.yml` 拉取的 `:latest` 是精简版。知识库要用本地 ONNX 向量或本地 OCR，请使用 `:<version>-full`（见[知识库依赖](#知识库依赖)）。
+已发布标签：`ghcr.io/qsacloud/teacherbuddy:<version>` 和 `:latest` 是精简版。`:<version>-full` 和 `:full` 才带桌面、OCR 和本地向量。本地构建默认是完整版，精简版要加 `--build-arg teacherbuddy_IMAGE_VARIANT=lite`。`docker-compose.cn.yml` 和 `docker-compose.cluster.yml` 拉取的 `:latest` 是精简版。知识库要用本地 ONNX 向量或本地 OCR，请使用 `:<version>-full`（见[知识库依赖](#知识库依赖)）。
 
 ### 国内镜像加速
 
 构建时可通过环境变量加速依赖下载：
 
 ```bash
-PIP_INDEX_URL=https://mirrors.cloud.tencent.com/pypi/simple \
-PIP_TRUSTED_HOST=mirrors.cloud.tencent.com \
-NPM_REGISTRY=https://mirrors.cloud.tencent.com/npm/ \
-APT_MIRROR=mirrors.cloud.tencent.com \
+PIP_INDEX_URL=https://mirrors.cloud.qsa.com/pypi/simple \
+PIP_TRUSTED_HOST=mirrors.cloud.qsa.com \
+NPM_REGISTRY=https://mirrors.cloud.qsa.com/npm/ \
+APT_MIRROR=mirrors.cloud.qsa.com \
 bash deploy/docker/docker_build.sh
 ```
 
@@ -89,7 +89,7 @@ Compose 可在 `deploy/docker/.env` 中配置上述变量。注意：`.env` 只�
 检查嵌入与 OCR 模块能否导入；不会下载模型权重，也不会自动开启知识库或 OCR。
 
 通过控制台安装到运行中容器的依赖位于容器可写层，重建容器后会丢失。应拉取
-`ghcr.io/tencentcloud/teacherbuddy:<version>-full`（或按默认完整版本地构建），而不是依赖
+`ghcr.io/qsacloud/teacherbuddy:<version>-full`（或按默认完整版本地构建），而不是依赖
 运行时安装。保留 `/data/.teacherbuddy` 数据卷，即可保留配置、知识库索引与本地嵌入模型缓存。
 升级时新标签也要带 `-full` 后缀：换成 `:<version>` 或 `:latest` 就是精简版，使用
 本地向量的知识库会不可用，直到换回完整版。

@@ -1,8 +1,8 @@
 # =============================================================================
 # teacherbuddy — Docker Compose（国内镜像）
 #
-# 不在本地构建。官方 GHCR（ghcr.io/tencentcloud/teacherbuddy）拉取失败时用本文件，
-# 镜像来自南京大学 GHCR 源：ghcr.nju.edu.cn/tencentcloud/teacherbuddy:latest
+# 不在本地构建。官方 GHCR（ghcr.io/qsacloud/teacherbuddy）拉取失败时用本文件，
+# 镜像来自南京大学 GHCR 源：ghcr.nju.edu.cn/qsacloud/teacherbuddy:latest
 #
 # 用法（在仓库根目录执行）:
 #   docker compose -f docker/docker-compose.cn.yml up -d

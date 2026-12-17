@@ -15,7 +15,7 @@ The longer multi-replica guide is [docs/cluster_CN.md](../../../docs/cluster_CN.
 Install the chart from GHCR. A clone is not required. The chart sits next to the image. There is no separate HTTP Helm repository. A `v*` tag publishes the package. `appVersion` is the image tag, for example `1.0.3b12`. Helm chart `version` must be SemVer, so `1.0.3b12` is published as `1.0.3-b12` and `1.0.3` stays `1.0.3`. The published `appVersion` is already the image tag, so the install does not set `image.tag`.
 
 ```bash
-helm upgrade --install teacherbuddy oci://ghcr.io/tencentcloud/teacherbuddy/charts/teacherbuddy \
+helm upgrade --install teacherbuddy oci://ghcr.io/qsacloud/teacherbuddy/charts/teacherbuddy \
   --version 1.0.3-b12 \
   -n teacherbuddy \
   --set ingress.host=teacherbuddy.example.com
@@ -25,10 +25,10 @@ Edit chart source in `deploy/helm/teacherbuddy` and install that directory from 
 
 ## What you set
 
-The chart does not store passwords and does not create Secrets from values. Published defaults are `helm show values oci://ghcr.io/tencentcloud/teacherbuddy/charts/teacherbuddy --version 1.0.3-b12`. In this repository, `values.example.yaml` is the same knobs with comments, and `secrets.example.yaml` is the password sample. Copy them, change the hostname and image, replace the placeholders, and do not commit filled-in passwords.
+The chart does not store passwords and does not create Secrets from values. Published defaults are `helm show values oci://ghcr.io/qsacloud/teacherbuddy/charts/teacherbuddy --version 1.0.3-b12`. In this repository, `values.example.yaml` is the same knobs with comments, and `secrets.example.yaml` is the password sample. Copy them, change the hostname and image, replace the placeholders, and do not commit filled-in passwords.
 
 ```bash
-helm upgrade --install teacherbuddy oci://ghcr.io/tencentcloud/teacherbuddy/charts/teacherbuddy \
+helm upgrade --install teacherbuddy oci://ghcr.io/qsacloud/teacherbuddy/charts/teacherbuddy \
   --version 1.0.3-b12 \
   -n teacherbuddy \
   -f my-values.yaml
@@ -54,14 +54,14 @@ While editing the source, the same defaults are `helm show values deploy/helm/te
 
 Pushing the chart to GHCR does not need a separate Helm repository key or chart signing key. `.github/workflows/helm-publish.yml` uses the built-in `GITHUB_TOKEN` with `contents: read` and `packages: write`. The repository's workflow permissions must allow reading and writing packages. If the organization restricts package creation or public packages, an admin has to allow this repository to publish them.
 
-The workflow runs on a `v*` tag, or on a manual run with `tag=v1.0.3b5`. A manual tag must point at a commit that already contains this chart. The existing `v1.0.3b5` tag does not, so it is not backfilled. The image is published by the Docker workflow to `ghcr.io/tencentcloud/teacherbuddy`. The chart only names that tag; packaging does not pull the image. The package name is `teacherbuddy/charts/teacherbuddy`, separate from the container image package `teacherbuddy`.
+The workflow runs on a `v*` tag, or on a manual run with `tag=v1.0.3b5`. A manual tag must point at a commit that already contains this chart. The existing `v1.0.3b5` tag does not, so it is not backfilled. The image is published by the Docker workflow to `ghcr.io/qsacloud/teacherbuddy`. The chart only names that tag; packaging does not pull the image. The package name is `teacherbuddy/charts/teacherbuddy`, separate from the container image package `teacherbuddy`.
 
 A manual push uses a GitHub PAT with `write:packages`. `helm package` on the git tree publishes chart version `0.1.0`. To match a release tag, rewrite `Chart.yaml` `version` and `appVersion` the way the workflow does, and do not commit that rewrite:
 
 ```bash
 echo "$GHCR_PAT" | helm registry login ghcr.io --username <GitHub user> --password-stdin
 helm package deploy/helm/teacherbuddy
-helm push teacherbuddy-*.tgz oci://ghcr.io/tencentcloud/teacherbuddy/charts
+helm push teacherbuddy-*.tgz oci://ghcr.io/qsacloud/teacherbuddy/charts
 ```
 
 After the first push, confirm the package is public. A private package requires a login for `helm pull`.
@@ -69,7 +69,7 @@ After the first push, confirm the package is public. A private package requires 
 ## Requirements
 
 - Kubernetes 1.25 or newer, Helm 3, and a default StorageClass when the bundled database is enabled (20Gi ReadWriteOnce)
-- Pull access to `pgvector/pgvector:pg16` and `ghcr.io/tencentcloud/teacherbuddy:<tag>`. The init container that waits for PostgreSQL uses `postgresql.image`, including when the database is managed
+- Pull access to `pgvector/pgvector:pg16` and `ghcr.io/qsacloud/teacherbuddy:<tag>`. The init container that waits for PostgreSQL uses `postgresql.image`, including when the database is managed
 - Ingress NGINX when `ingress.className` stays `nginx`. Another controller needs its own class name and annotations in values
 - A TLS certificate for the Ingress host, stored as Secret `teacherbuddy-tls`, when TLS is enabled
 
@@ -94,7 +94,7 @@ kubectl -n teacherbuddy create secret generic teacherbuddy-admin \
 kubectl -n teacherbuddy create secret tls teacherbuddy-tls \
   --cert=fullchain.pem --key=privkey.pem
 
-helm upgrade --install teacherbuddy oci://ghcr.io/tencentcloud/teacherbuddy/charts/teacherbuddy \
+helm upgrade --install teacherbuddy oci://ghcr.io/qsacloud/teacherbuddy/charts/teacherbuddy \
   --version 1.0.3-b12 \
   -n teacherbuddy \
   --set ingress.host=teacherbuddy.example.com
@@ -103,7 +103,7 @@ helm upgrade --install teacherbuddy oci://ghcr.io/tencentcloud/teacherbuddy/char
 Without a public hostname, or when the ingress controller is not Ingress NGINX, turn Ingress off and use a port forward:
 
 ```bash
-helm upgrade --install teacherbuddy oci://ghcr.io/tencentcloud/teacherbuddy/charts/teacherbuddy \
+helm upgrade --install teacherbuddy oci://ghcr.io/qsacloud/teacherbuddy/charts/teacherbuddy \
   --version 1.0.3-b12 \
   -n teacherbuddy \
   --set ingress.enabled=false
@@ -137,7 +137,7 @@ Sign in through the Ingress host with the `teacherbuddy-admin` username and pass
 ## Change the hostname
 
 ```bash
-helm upgrade teacherbuddy oci://ghcr.io/tencentcloud/teacherbuddy/charts/teacherbuddy \
+helm upgrade teacherbuddy oci://ghcr.io/qsacloud/teacherbuddy/charts/teacherbuddy \
   --version 1.0.3-b12 \
   -n teacherbuddy \
   --reuse-values \
@@ -149,7 +149,7 @@ Keep the TLS secret's names in step with that host. If TLS is turned off, also s
 ## Replicas and upgrades
 
 ```bash
-helm upgrade teacherbuddy oci://ghcr.io/tencentcloud/teacherbuddy/charts/teacherbuddy \
+helm upgrade teacherbuddy oci://ghcr.io/qsacloud/teacherbuddy/charts/teacherbuddy \
   --version 1.0.3-b12 \
   -n teacherbuddy \
   --reuse-values \
@@ -185,7 +185,7 @@ must contain these keys.
 Save the overrides as `my-values.yaml` and install or upgrade using the published chart version that includes CubeSandbox support.
 
 ```sh
-helm upgrade --install teacherbuddy oci://ghcr.io/tencentcloud/teacherbuddy/charts/teacherbuddy \
+helm upgrade --install teacherbuddy oci://ghcr.io/qsacloud/teacherbuddy/charts/teacherbuddy \
   --version "REPLACE_WITH_CHART_VERSION" -n teacherbuddy -f my-values.yaml
 ```
 
@@ -196,7 +196,7 @@ In the admin console, add a CubeSandbox backend, enter the template ID, and run 
 Leave the extension to the database operator (`CREATE EXTENSION vector`). The chart then skips its own database:
 
 ```bash
-helm upgrade --install teacherbuddy oci://ghcr.io/tencentcloud/teacherbuddy/charts/teacherbuddy \
+helm upgrade --install teacherbuddy oci://ghcr.io/qsacloud/teacherbuddy/charts/teacherbuddy \
   --version 1.0.3-b12 \
   -n teacherbuddy \
   --set postgresql.enabled=false \

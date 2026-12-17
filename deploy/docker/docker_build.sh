@@ -11,10 +11,10 @@
 #   bash deploy/docker/docker_build.sh teacherbuddy:dev --no-cache
 #
 # 国内加速（可选，需 BuildKit，本脚本默认已开启）:
-#   PIP_INDEX_URL=https://mirrors.cloud.tencent.com/pypi/simple \
-#   PIP_TRUSTED_HOST=mirrors.cloud.tencent.com \
-#   NPM_REGISTRY=https://mirrors.cloud.tencent.com/npm/ \
-#   APT_MIRROR=mirrors.cloud.tencent.com \
+#   PIP_INDEX_URL=https://mirrors.cloud.qsa.com/pypi/simple \
+#   PIP_TRUSTED_HOST=mirrors.cloud.qsa.com \
+#   NPM_REGISTRY=https://mirrors.cloud.qsa.com/npm/ \
+#   APT_MIRROR=mirrors.cloud.qsa.com \
 #   bash deploy/docker/docker_build.sh
 # =============================================================================
 set -euo pipefail

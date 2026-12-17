@@ -12,7 +12,7 @@ This directory contains the Docker build and deployment assets for teacherbuddy.
 | `../.dockerignore` | Build context ignore rules (applies to both Podman and BuildKit) |
 | `docker_build.sh` | Build image from source (BuildKit cache enabled by default) |
 | `docker-compose.yml` | One-command local / self-hosted deployment |
-| `docker-compose.cn.yml` | Same stack, pulls `ghcr.nju.edu.cn/tencentcloud/teacherbuddy:latest` (no local build) |
+| `docker-compose.cn.yml` | Same stack, pulls `ghcr.nju.edu.cn/qsacloud/teacherbuddy:latest` (no local build) |
 | `docker-compose.postgres.yml` | PostgreSQL (+ pgvector) for dual-backend dev/tests |
 | `docker-compose.cluster.yml` | Lab: one PostgreSQL and two teacherbuddy processes with separate data directories |
 | `postgres/init-vector.sql` | Instance-level `CREATE EXTENSION vector` (initdb.d; **not** teacherbuddy migrations) |
@@ -45,17 +45,17 @@ docker run -d \
   teacherbuddy:latest
 ```
 
-Published tags: `ghcr.io/tencentcloud/teacherbuddy:<version>` and `:latest` are the lite image. `:<version>-full` and `:full` add desktop, OCR, and local embedding. A local build is full unless you pass `--build-arg teacherbuddy_IMAGE_VARIANT=lite`. `docker-compose.cn.yml` and `docker-compose.cluster.yml` pull `:latest`, the lite image. To use local ONNX embeddings or local OCR in the knowledge base, use `:<version>-full` (see [Knowledge-base dependencies](#knowledge-base-dependencies)).
+Published tags: `ghcr.io/qsacloud/teacherbuddy:<version>` and `:latest` are the lite image. `:<version>-full` and `:full` add desktop, OCR, and local embedding. A local build is full unless you pass `--build-arg teacherbuddy_IMAGE_VARIANT=lite`. `docker-compose.cn.yml` and `docker-compose.cluster.yml` pull `:latest`, the lite image. To use local ONNX embeddings or local OCR in the knowledge base, use `:<version>-full` (see [Knowledge-base dependencies](#knowledge-base-dependencies)).
 
 ### Faster downloads (China mirrors)
 
 Pass mirror env vars when building:
 
 ```bash
-PIP_INDEX_URL=https://mirrors.cloud.tencent.com/pypi/simple \
-PIP_TRUSTED_HOST=mirrors.cloud.tencent.com \
-NPM_REGISTRY=https://mirrors.cloud.tencent.com/npm/ \
-APT_MIRROR=mirrors.cloud.tencent.com \
+PIP_INDEX_URL=https://mirrors.cloud.qsa.com/pypi/simple \
+PIP_TRUSTED_HOST=mirrors.cloud.qsa.com \
+NPM_REGISTRY=https://mirrors.cloud.qsa.com/npm/ \
+APT_MIRROR=mirrors.cloud.qsa.com \
 bash deploy/docker/docker_build.sh
 ```
 
@@ -93,7 +93,7 @@ feature.
 
 Dependencies installed from the dashboard into a running container live in its
 writable layer and disappear when that container is recreated. Pull
-`ghcr.io/tencentcloud/teacherbuddy:<version>-full` (or build the default full variant)
+`ghcr.io/qsacloud/teacherbuddy:<version>-full` (or build the default full variant)
 instead of relying on runtime installation. Keep the `/data/.teacherbuddy` volume to
 preserve settings, knowledge indexes and the local embedding model cache. When
 upgrading, keep the `-full` suffix on the new tag: moving to `:<version>` or
