@@ -1,14 +1,14 @@
 # =============================================================================
-# Octop — Docker Compose (China image mirror)
+# teacherbuddy — Docker Compose (China image mirror)
 #
-# Does not build locally. Use this when ghcr.io/tencentcloud/octop cannot be
+# Does not build locally. Use this when ghcr.io/tencentcloud/teacherbuddy cannot be
 # pulled. The image comes from the NJU GHCR mirror:
-# ghcr.nju.edu.cn/tencentcloud/octop:latest
+# ghcr.nju.edu.cn/tencentcloud/teacherbuddy:latest
 #
 # From the repository root:
 #   docker compose -f deploy/docker/docker-compose.cn.yml up -d
-#   OCTOP_PORT=9090 docker compose -f deploy/docker/docker-compose.cn.yml up -d
-#   OCTOP_DEFAULT_PASSWORD=<your-strong-password> docker compose -f deploy/docker/docker-compose.cn.yml up -d
+#   teacherbuddy_PORT=9090 docker compose -f deploy/docker/docker-compose.cn.yml up -d
+#   teacherbuddy_DEFAULT_PASSWORD=<your-strong-password> docker compose -f deploy/docker/docker-compose.cn.yml up -d
 #
 # Environment keys match docker-compose.yml. deploy/docker/.env is Compose
 # interpolation only; a key enters the container only if listed under

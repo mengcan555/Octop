@@ -1,8 +1,8 @@
 # =============================================================================
-# Lab: one PostgreSQL and two Octop processes with separate data directories.
+# Lab: one PostgreSQL and two teacherbuddy processes with separate data directories.
 #
 # From the repository root:
-#   OCTOP_DEFAULT_PASSWORD='<8+ chars, letters and digits>' \
+#   teacherbuddy_DEFAULT_PASSWORD='<8+ chars, letters and digits>' \
 #     docker compose -f deploy/docker/docker-compose.cluster.yml up -d
 #
 # Host ports 8088 and 8089 both serve the same database. They are for checking
@@ -10,7 +10,7 @@
 # through one sticky proxy (cookie affinity, long WebSocket timeout), not
 # through these two ports directly.
 #
-# Do not mount one volume on both Octop services. Local workspace files and
+# Do not mount one volume on both teacherbuddy services. Local workspace files and
 # the Feishu dedup database are single-writer.
 # =============================================================================
 
