@@ -40,7 +40,7 @@ import cx from "classnames";
 import { authApi } from "../api/modules/auth";
 import { preferencesApi } from "../api/modules/preferences";
 import { holdDesktopLocalAutoLogin } from "../api/desktopSession";
-import { redirectToChenmingPortalIfKnown } from "../utils/chenmingPortal";
+import { redirectToChenmingPortalLogout } from "../utils/chenmingPortal";
 import { clearAuthToken } from "../api/request";
 import { isDesktopShell } from "../utils/desktopBridge";
 import { applyGuestLocale, applyUserLocale } from "../utils/locale";
@@ -135,7 +135,7 @@ export default function AvatarDropdown({
     await authApi.logout();
     clearAuthToken();
     await applyGuestLocale();
-    if (redirectToChenmingPortalIfKnown()) return;
+    if (redirectToChenmingPortalLogout()) return;
     navigate("/login", { replace: true });
   }, [navigate, user?.username]);
 
