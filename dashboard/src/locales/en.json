@@ -1751,7 +1751,8 @@
     "processRunningTools": "Calling tools",
     "processThinkingLive": "Thinking",
     "points": {
-      "blocked": "Not enough points"
+      "blocked": "Not enough points",
+      "noRights": "No active membership"
     },
     "send": "Send",
     "sharedTurnBusy": "The previous reply has not finished yet.",
@@ -2297,6 +2298,16 @@
   "chatUsage": {
     "latestRun": "Latest run",
     "sessionTotal": "Session total",
+    "floatToggle": "Session stats",
+    "floatTitle": "This session",
+    "floatSubtitle": "How this conversation was processed",
+    "readIn": "Read in",
+    "reused": "Reused",
+    "generated": "Newly generated",
+    "processed": "Total processed",
+    "pointsSpent": "Points used",
+    "closeStats": "Close details",
+    "reuseHint": "About {{percent}}% of the content was reused from earlier results, which keeps the conversation faster and lighter.",
     "elapsed": "{{seconds}}s",
     "input": "input",
     "output": "output",

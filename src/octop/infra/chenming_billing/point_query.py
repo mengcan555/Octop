@@ -20,7 +20,7 @@ _TIMEOUT_S = 10
 
 
 def query_points(user_id: int, username: str, require_count: int = 0) -> dict[str, Any]:
-    """用当前用户查尘明积分。只有积分可继续且余额大于 0 才放行。"""
+    """用当前用户查尘明积分。没有权益直接拒绝；有权益后再看积分余额。"""
     public_key = os.environ.get(_PUBLIC_KEY_ENV, "").strip()
     if not public_key:
         return _result(configured=False, allow=False, message="积分不足")
@@ -73,13 +73,17 @@ def _post(url: str, cipher: str) -> dict[str, Any]:
 
 
 def _decide(payload: dict[str, Any]) -> dict[str, Any]:
-    """只有 quota.canContinue 为 true 且 remainCount > 0 才放行。"""
-    quota: dict[str, Any] = {}
-    if payload.get("code") in (None, 200):
-        data = payload.get("data")
-        raw_quota = data.get("quota") if isinstance(data, dict) else None
-        if isinstance(raw_quota, dict):
-            quota = raw_quota
+    """先看权益。memberValidity.canContinue 不是 true 就直接拒绝；通过后再看积分。"""
+    if payload.get("code") not in (None, 200):
+        return _result(configured=True, allow=False, query_failed=True, message="积分不足")
+    data = payload.get("data")
+    data = data if isinstance(data, dict) else {}
+    member = data.get("memberValidity")
+    member = member if isinstance(member, dict) else {}
+    if member.get("canContinue") is not True:
+        return _result(configured=True, allow=False, message="权益不足")
+    quota = data.get("quota")
+    quota = quota if isinstance(quota, dict) else {}
     remain = quota.get("remainCount")
     remain_count = remain if isinstance(remain, int) and not isinstance(remain, bool) else None
     if quota.get("canContinue") is True and remain_count is not None and remain_count > 0:
@@ -89,7 +93,6 @@ def _decide(payload: dict[str, Any]) -> dict[str, Any]:
         allow=False,
         remain_count=remain_count,
         message="积分不足",
-        query_failed=payload.get("code") not in (None, 200),
     )
 
 

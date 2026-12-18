@@ -31,7 +31,7 @@ import { useThreadExecution } from "./hooks/useThreadExecution";
 import ScheduledRunBanner from "./components/ScheduledRunBanner";
 import { useSessions, fetchAndSyncSessionArtifacts } from "./hooks/useSessions";
 import * as chatStore from "./hooks/chatStore";
-import { formatRunUsage, assistantTurnsFromEnd } from "./utils/chatMessages";
+import { assistantTurnsFromEnd } from "./utils/chatMessages";
 import { useChatSidebarState } from "./hooks/useChatSidebarState";
 import { useChatHistoryRail } from "./hooks/useChatHistoryRail";
 import { useChatDockPanel } from "./hooks/useChatDockPanel";
@@ -749,21 +749,6 @@ function ChatPageInner() {
     isStreaming,
     historyHydrated,
   });
-  const sessionUsageLabel = formatRunUsage(sessionUsage, {
-    input: t("chatUsage.input"),
-    output: t("chatUsage.output"),
-    total: t("chatUsage.total"),
-    cacheHit: t("chatUsage.cacheHit"),
-    decisionSaved: t("chatUsage.decisionSaved"),
-  });
-  const sessionPointsLabel =
-    chenmingSpend.total != null
-      ? t("chatUsage.points", { count: chenmingSpend.total })
-      : "";
-  const sessionBarLabel =
-    [sessionUsageLabel, sessionPointsLabel].filter(Boolean).join(" / ") ||
-    null;
-
   const { resetNavForAgentSwitch, markInitialNavDone } = useChatNavigation({
     routeAgentId,
     threadId,
@@ -1788,6 +1773,10 @@ function ChatPageInner() {
                   </ChatAgentProfileProvider>
                 </>
               )}
+              <ChatComposerChrome
+                usage={sessionUsage}
+                points={chenmingSpend.total}
+              />
             </div>
 
             {!isMobile && !dockOpen && !agentProfileOpen && (
@@ -1973,7 +1962,6 @@ function ChatPageInner() {
               </div>
             )}
 
-            <ChatComposerChrome sessionUsageLabel={sessionBarLabel} />
             {pendingAsk ? (
               <div className={styles.askQuestionDock}>
                 <div className={styles.askQuestionDockInner}>

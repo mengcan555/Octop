@@ -132,7 +132,7 @@ def test_query_points_allows_only_when_quota_can_continue_with_balance(monkeypat
             return None
 
         def read(self) -> bytes:
-            return b'{"code":200,"data":{"quota":{"canContinue":true,"remainCount":2}}}'
+            return b'{"code":200,"data":{"quota":{"canContinue":true,"remainCount":2},"memberValidity":{"canContinue":true}}}'
 
     monkeypatch.setenv("TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY", _public_b64(private))
     monkeypatch.setenv("TeacherBuddy_CHENMING_POINT_QUERY_URL", "https://points.example/query")
@@ -141,6 +141,32 @@ def test_query_points_allows_only_when_quota_can_continue_with_balance(monkeypat
     result = point_query.query_points(1, "a")
     assert result["allow"] is True
     assert result["remain_count"] == 2
+
+
+def test_query_points_blocks_when_member_has_no_rights(monkeypatch: Any) -> None:
+    private = rsa.generate_private_key(public_exponent=65537, key_size=2048)
+
+    class _Response:
+        def __enter__(self) -> "_Response":
+            return self
+
+        def __exit__(self, *_exc: object) -> None:
+            return None
+
+        def read(self) -> bytes:
+            return (
+                b'{"code":200,"data":{"quota":{"canContinue":true,"remainCount":9},'
+                b'"memberValidity":{"canContinue":false,"message":null}}}'
+            )
+
+    monkeypatch.setenv("TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY", _public_b64(private))
+    monkeypatch.setenv("TeacherBuddy_CHENMING_POINT_QUERY_URL", "https://points.example/query")
+    monkeypatch.setattr(point_query.urllib.request, "urlopen", lambda *_a, **_k: _Response())
+
+    result = point_query.query_points(1, "a")
+    assert result["allow"] is False
+    assert result["remain_count"] is None
+    assert result["message"] == "权益不足"
 
 
 def test_query_points_blocks_when_public_key_missing(monkeypatch: Any) -> None:

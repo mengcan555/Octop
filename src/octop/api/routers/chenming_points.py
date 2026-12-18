@@ -19,9 +19,11 @@ router = APIRouter()
 
 class PointQueryResponse(BaseModel):
     configured: bool = Field(description="是否已配置尘明公钥。")
-    allow: bool = Field(description="quota.canContinue 为真且剩余积分大于 0 时为 true。")
-    remain_count: int | None = Field(default=None, description="剩余积分。对不上尘明用户时为空。")
-    message: str | None = Field(default=None, description="不能继续时的说明。")
+    allow: bool = Field(
+        description="先要求 memberValidity.canContinue 为真，再要求 quota.canContinue 为真且剩余积分大于 0。"
+    )
+    remain_count: int | None = Field(default=None, description="剩余积分。没有权益或对不上尘明用户时为空。")
+    message: str | None = Field(default=None, description="不能继续时的说明：权益不足或积分不足。")
     query_failed: bool = Field(default=False, description="这次没查成，可以过一会儿再试。")
 
 
