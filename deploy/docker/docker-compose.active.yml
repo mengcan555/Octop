@@ -20,7 +20,7 @@ services:
       POSTGRES_PASSWORD: ${TeacherBuddy_DATABASE_PASSWORD:-TeacherBuddy}
       POSTGRES_DB: ${TeacherBuddy_DATABASE_NAME:-TeacherBuddy}
     volumes:
-      - ${TeacherBuddy_DATA}/postgre:/var/lib/postgresql/data
+      - ${TeacherBuddy_DATA}/postgres:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
