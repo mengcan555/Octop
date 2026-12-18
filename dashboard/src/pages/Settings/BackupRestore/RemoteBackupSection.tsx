@@ -1,6 +1,6 @@
 import { useMemo, type ReactNode } from "react";
 import { App, Select, Tag } from "antd";
-import { Cloud, HardDrive } from "lucide-react";
+import { CloudSun, HardHat } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
@@ -92,7 +92,7 @@ export function RemoteBackupSection({
     label: ReactNode,
   ) => (
     <span className={styles.destinationOption}>
-      {value === LOCAL_VALUE ? <HardDrive size={14} /> : <Cloud size={14} />}
+      {value === LOCAL_VALUE ? <HardHat size={14} /> : <CloudSun size={14} />}
       {label}
     </span>
   );
@@ -119,7 +119,7 @@ export function RemoteBackupSection({
   return (
     <>
       <TabPanelHeader
-        icon={<Cloud size={22} />}
+        icon={<CloudSun size={22} />}
         title={t("backup.remoteTitle")}
         description={t("backup.remoteDesc")}
       />

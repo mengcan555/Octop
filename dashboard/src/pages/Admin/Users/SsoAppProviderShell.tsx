@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Button, Input, Space, Tooltip, Typography } from "antd";
-import { Check, Copy } from "lucide-react";
+import { CheckCheck, CopyPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import SsoProviderCard from "./SsoProviderCard";
@@ -87,7 +87,7 @@ export default function SsoAppProviderShell({
                   )}
                 >
                   <span className={styles.ssoGuideIndex} aria-hidden>
-                    {done ? <Check size={12} /> : index + 1}
+                    {done ? <CheckCheck size={12} /> : index + 1}
                   </span>
                   <span>{t(key)}</span>
                 </li>
@@ -137,7 +137,7 @@ export default function SsoAppProviderShell({
                 </Tooltip>
                 <Button
                   type="primary"
-                  icon={copiedDomain ? <Check size={15} /> : <Copy size={15} />}
+                  icon={copiedDomain ? <CheckCheck size={15} /> : <CopyPlus size={15} />}
                   onClick={onCopyDomain}
                   aria-label={t("adminSso.copyCallbackDomain")}
                 >
@@ -160,7 +160,7 @@ export default function SsoAppProviderShell({
             </Tooltip>
             <Button
               type="primary"
-              icon={copied ? <Check size={15} /> : <Copy size={15} />}
+              icon={copied ? <CheckCheck size={15} /> : <CopyPlus size={15} />}
               onClick={onCopyRedirect}
               disabled={!redirectUri}
               aria-label={t("adminSso.copyRedirectUri")}

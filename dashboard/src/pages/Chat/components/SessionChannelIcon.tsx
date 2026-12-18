@@ -1,5 +1,5 @@
 import { Tooltip } from "antd";
-import { MessageSquare } from "lucide-react";
+import { MessageSquareText } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   CHANNEL_ICONS,
@@ -31,7 +31,7 @@ export default function SessionChannelIcon({
 
   if (channelType === "dashboard") {
     return (
-      <MessageSquare
+      <MessageSquareText
         size={size}
         className={className}
         strokeWidth={1.75}

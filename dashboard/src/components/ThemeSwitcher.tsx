@@ -1,14 +1,14 @@
-import { Monitor, Sun, Moon } from "lucide-react";
+import { MonitorSmartphone, SunMedium, MoonStar } from "lucide-react";
 import { useTheme } from "../context/ThemeContext";
 import { Tooltip } from "antd";
 import { useTranslation } from "react-i18next";
 
 type ThemePreference = "system" | "light" | "dark";
 
-const options: { key: ThemePreference; Icon: typeof Monitor }[] = [
-  { key: "system", Icon: Monitor },
-  { key: "light", Icon: Sun },
-  { key: "dark", Icon: Moon },
+const options: { key: ThemePreference; Icon: typeof MonitorSmartphone }[] = [
+  { key: "system", Icon: MonitorSmartphone },
+  { key: "light", Icon: SunMedium },
+  { key: "dark", Icon: MoonStar },
 ];
 
 interface ThemeSwitcherProps {

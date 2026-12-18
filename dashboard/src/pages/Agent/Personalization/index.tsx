@@ -3,13 +3,13 @@ import { useTranslation } from "react-i18next";
 import { useLocation, useMatch, useNavigate } from "react-router-dom";
 import { Alert, Button, Empty } from "antd";
 import {
-  Bot,
-  Brain,
-  Notebook,
-  Puzzle,
-  Sparkles,
-  Waypoints,
-  Wrench,
+  BotMessageSquare,
+  BrainCircuit,
+  NotebookPen,
+  Blocks,
+  Circle,
+  Route,
+  Hammer,
 } from "lucide-react";
 import PageShell, { pageShellStyles } from "../../../layouts/PageShell";
 import { useAgent } from "../../../context/AgentContext";
@@ -51,13 +51,13 @@ const PERSONALIZATION_TABS = [
 ] as const satisfies readonly PersonalizationTab[];
 
 const TAB_ICONS = {
-  skills: Sparkles,
-  subagents: Bot,
-  tools: Wrench,
-  plugins: Puzzle,
-  mbti: Brain,
-  memory: Notebook,
-  channels: Waypoints,
+  skills: Circle,
+  subagents: BotMessageSquare,
+  tools: Hammer,
+  plugins: Blocks,
+  mbti: BrainCircuit,
+  memory: NotebookPen,
+  channels: Route,
 } as const;
 
 export default function PersonalizationPage() {

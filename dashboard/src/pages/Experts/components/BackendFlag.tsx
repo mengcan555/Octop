@@ -1,13 +1,13 @@
 import { Tooltip } from "antd";
 import {
-  Archive,
-  Box,
-  CircleDashed,
-  Database,
-  Folder,
-  HardDrive,
-  Layers,
-  Monitor,
+  ArchiveRestore,
+  BoxSelect,
+  CircleOff,
+  DatabaseZap,
+  FolderOpen,
+  HardHat,
+  Layers2,
+  MonitorSmartphone,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -27,14 +27,14 @@ interface BackendFlagProps {
 }
 
 const FAMILY_ICON: Record<BackendFlagIcon, LucideIcon> = {
-  shell: Monitor,
-  filesystem: Folder,
-  database: Database,
-  storage: Archive,
-  sandbox: Box,
-  composite: Layers,
-  state: CircleDashed,
-  generic: HardDrive,
+  shell: MonitorSmartphone,
+  filesystem: FolderOpen,
+  database: DatabaseZap,
+  storage: ArchiveRestore,
+  sandbox: BoxSelect,
+  composite: Layers2,
+  state: CircleOff,
+  generic: HardHat,
 };
 
 /**

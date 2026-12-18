@@ -9,7 +9,7 @@ import {
   Spin,
   Switch,
 } from "antd";
-import { ChevronLeft, ChevronRight, FileJson, Power, Save } from "lucide-react";
+import { ChevronsLeft, ChevronsRight, FileJson2, PowerCircle, SaveAll } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { message } from "@/utils/antdMessage";
 import {
@@ -264,7 +264,7 @@ export default function AppConfigPanel() {
   return (
     <Spin spinning={loading}>
       <TabPanelHeader
-        icon={<FileJson size={22} />}
+        icon={<FileJson2 size={22} />}
         title={t("adminAppConfig.title")}
         description={t("adminAppConfig.description")}
       />
@@ -797,7 +797,7 @@ export default function AppConfigPanel() {
                   aria-label={t("adminAppConfig.collapseFile")}
                   onClick={() => setFileOpen(false)}
                 >
-                  <ChevronRight size={16} />
+                  <ChevronsRight size={16} />
                 </button>
               </div>
               <p className={styles.sectionHint}>
@@ -833,7 +833,7 @@ export default function AppConfigPanel() {
               aria-label={t("adminAppConfig.expandFile")}
               onClick={() => setFileOpen(true)}
             >
-              <ChevronLeft size={16} />
+              <ChevronsLeft size={16} />
               <span className={styles.fileRailLabel}>
                 {t("adminAppConfig.rawTitle")}
               </span>
@@ -847,7 +847,7 @@ export default function AppConfigPanel() {
         <div className={styles.footerActions}>
           <Button
             type="primary"
-            icon={<Save size={15} />}
+            icon={<SaveAll size={15} />}
             loading={saving}
             disabled={!dirty || saving}
             onClick={requestSave}
@@ -856,7 +856,7 @@ export default function AppConfigPanel() {
           </Button>
           {restartAvailable ? (
             <Button
-              icon={<Power size={15} />}
+              icon={<PowerCircle size={15} />}
               disabled={restartLocked || saving}
               onClick={requestRestart}
             >

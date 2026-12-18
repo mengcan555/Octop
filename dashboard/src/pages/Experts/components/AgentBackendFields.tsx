@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Form, Input, Select } from "antd";
 import RootDirSelect from "./RootDirSelect";
-import { MinusCircle } from "lucide-react";
+import { Minus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useCurrentUser } from "../../../hooks/useCurrentUser";
 import {
@@ -448,7 +448,7 @@ export default function AgentBackendFields({
                     padding: 0,
                   }}
                 >
-                  <MinusCircle size={16} />
+                  <Minus size={16} />
                 </button>
               </div>
             ))}

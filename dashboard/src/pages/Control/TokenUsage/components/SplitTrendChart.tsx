@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Empty } from "antd";
-import { BarChart3, TrendingUp } from "lucide-react";
+import { ChartColumn, TrendingDown } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type {
   UsageSplitBy,
@@ -293,7 +293,7 @@ export function SplitTrendChart({
               onClick={() => setChartMode("bar")}
               title={t("tokenUsage.studio.trend.modeBar")}
             >
-              <BarChart3 size={14} />
+              <ChartColumn size={14} />
             </button>
             <button
               type="button"
@@ -303,7 +303,7 @@ export function SplitTrendChart({
               onClick={() => setChartMode("area")}
               title={t("tokenUsage.studio.trend.modeArea")}
             >
-              <TrendingUp size={14} />
+              <TrendingDown size={14} />
             </button>
           </div>
         </div>

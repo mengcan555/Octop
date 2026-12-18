@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { Tooltip } from "antd";
-import { FileText } from "lucide-react";
+import { FileType } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { KnowledgeCitation } from "../../../utils/parseKnowledgeCitations";
 import {
@@ -49,7 +49,7 @@ function KnowledgeCitationChip({
         className={styles.knowledgeCitationChip}
         onClick={onOpen}
       >
-        <FileText size={13} strokeWidth={2} aria-hidden />
+        <FileType size={13} strokeWidth={2} aria-hidden />
         <span ref={nameRef} className={styles.knowledgeCitationName}>
           {citation.filename}
         </span>

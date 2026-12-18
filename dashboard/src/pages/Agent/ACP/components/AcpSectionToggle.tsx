@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronsDown } from "lucide-react";
 
 import styles from "../index.module.less";
 
@@ -25,7 +25,7 @@ export function AcpSectionToggle({
       >
         <span className={styles.sectionToggleLabel}>
           {label}
-          <ChevronDown
+          <ChevronsDown
             size={14}
             aria-hidden
             className={

@@ -1,12 +1,12 @@
 import { useMemo, useState } from "react";
 import {
-  Activity,
-  Cloud,
-  Cpu,
-  Network,
-  Server,
+  ActivitySquare,
+  CloudSun,
+  Microchip,
+  ChartNetwork,
+  ServerOff,
+  ShieldCheck,
   Shield,
-  ShieldAlert,
 } from "lucide-react";
 
 import { useServerTimezone } from "@/hooks/useServerTimezone";
@@ -369,7 +369,7 @@ export default function CloudOverviewBoard({
   return (
     <div className={styles.board}>
       <div className={styles.summaryBand}>
-        <Shield size={14} className={styles.bandIcon} />
+        <ShieldCheck size={14} className={styles.bandIcon} />
         <span className={styles.bandMain}>
           {!summary.total
             ? "暂无匹配节点"
@@ -391,7 +391,7 @@ export default function CloudOverviewBoard({
           <div className={styles.kpiHead}>
             <span>在线节点</span>
             <span className={styles.kpiIcon}>
-              <Server size={13} />
+              <ServerOff size={13} />
             </span>
           </div>
           <div className={styles.kpiValue}>
@@ -410,7 +410,7 @@ export default function CloudOverviewBoard({
           <div className={styles.kpiHead}>
             <span>在线节点健康比例</span>
             <span className={styles.kpiIcon}>
-              <Shield size={13} />
+              <ShieldCheck size={13} />
             </span>
           </div>
           <div className={styles.kpiValue}>
@@ -428,7 +428,7 @@ export default function CloudOverviewBoard({
           <div className={styles.kpiHead}>
             <span>CPU 平均使用率</span>
             <span className={styles.kpiIcon}>
-              <Cpu size={13} />
+              <Microchip size={13} />
             </span>
           </div>
           <div className={styles.kpiValue}>
@@ -457,7 +457,7 @@ export default function CloudOverviewBoard({
           <div className={styles.kpiHead}>
             <span>集群网络吞吐</span>
             <span className={styles.kpiIcon}>
-              <Network size={13} />
+              <ChartNetwork size={13} />
             </span>
           </div>
           <div className={styles.kpiValue}>
@@ -606,7 +606,7 @@ export default function CloudOverviewBoard({
                     : "暂无采样数据"}
                 </p>
               </div>
-              <Activity size={14} className={styles.headIcon} />
+              <ActivitySquare size={14} className={styles.headIcon} />
             </div>
             <div className={styles.trendLegend}>
               <span>
@@ -824,7 +824,7 @@ export default function CloudOverviewBoard({
             ))}
             {!attention.length ? (
               <div className={styles.empty}>
-                <ShieldAlert size={22} />
+                <Shield size={22} />
                 <span>当前没有需要关注的事件</span>
               </div>
             ) : null}
@@ -842,7 +842,7 @@ export default function CloudOverviewBoard({
           采样覆盖 {summary.online}/{summary.total}
         </span>
         <span className={styles.footerRight}>
-          <Cloud size={12} /> 数据来自腾讯云监控
+          <CloudSun size={12} /> 数据来自腾讯云监控
         </span>
       </div>
 

@@ -1,12 +1,12 @@
 import { useMemo, useState, useCallback, useEffect } from "react";
 import { Checkbox, Form, Segmented, Tooltip } from "antd";
 import {
-  Download,
-  FileDown,
-  LayoutGrid,
-  List,
-  Plus,
-  RefreshCw,
+  DownloadCloud,
+  File,
+  Layout,
+  ListTree,
+  PlusCircle,
+  RefreshCcw,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAgent } from "../../../../context/AgentContext";
@@ -241,12 +241,12 @@ export default function InstalledSkillsTab({
           primaryAction={{
             label: t("skills.createSkill"),
             onClick: handleCreate,
-            icon: <Plus size={14} />,
+            icon: <PlusCircle size={14} />,
           }}
           secondaryAction={{
             label: t("skills.importSkills"),
             onClick: () => setImportModalOpen(true),
-            icon: <Download size={14} />,
+            icon: <DownloadCloud size={14} />,
             type: "default",
           }}
         />
@@ -316,7 +316,7 @@ export default function InstalledSkillsTab({
                 value: "card",
                 label: (
                   <span className={styles.viewModeLabel}>
-                    <LayoutGrid size={14} />
+                    <Layout size={14} />
                     {t("experts.viewCard")}
                   </span>
                 ),
@@ -325,7 +325,7 @@ export default function InstalledSkillsTab({
                 value: "table",
                 label: (
                   <span className={styles.viewModeLabel}>
-                    <List size={14} />
+                    <ListTree size={14} />
                     {t("experts.viewTable")}
                   </span>
                 ),
@@ -339,7 +339,7 @@ export default function InstalledSkillsTab({
               onClick={() => void handleRefresh()}
               disabled={refreshing || loading}
             >
-              <RefreshCw
+              <RefreshCcw
                 size={14}
                 className={refreshing ? styles.spinning : undefined}
               />
@@ -355,7 +355,7 @@ export default function InstalledSkillsTab({
                   void exportSkills(selectedSkills.map((skill) => skill.slug))
                 }
               >
-                <FileDown size={14} />
+                <File size={14} />
                 {t("skills.exportSelected", { count: selectedSkills.length })}
               </button>
               <button
@@ -363,7 +363,7 @@ export default function InstalledSkillsTab({
                 className={styles.toolbarBtn}
                 onClick={() => setImportModalOpen(true)}
               >
-                <Download size={14} />
+                <DownloadCloud size={14} />
                 {t("skills.importSkills")}
               </button>
               <button
@@ -371,7 +371,7 @@ export default function InstalledSkillsTab({
                 className={styles.toolbarBtnPrimary}
                 onClick={handleCreate}
               >
-                <Plus size={14} />
+                <PlusCircle size={14} />
                 {t("skills.createSkill")}
               </button>
             </>

@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { Download, Eye, Paperclip } from "lucide-react";
+import { DownloadCloud, EyeOff, Link } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { downloadAuthFile } from "../../../components/AuthFileDownloadLink";
 import { saveBlobAsFile } from "../../../utils/saveBlobAsFile";
@@ -96,7 +96,7 @@ export function MessageFileCard({
   return (
     <div className={styles.messageFileCard}>
       <div className={styles.messageFileMeta}>
-        <Paperclip
+        <Link
           size={16}
           strokeWidth={2}
           className={styles.messageFileIcon}
@@ -114,7 +114,7 @@ export function MessageFileCard({
           title={t("common.preview")}
           aria-label={t("common.preview")}
         >
-          <Eye size={15} strokeWidth={2} />
+          <EyeOff size={15} strokeWidth={2} />
         </button>
       )}
       <button
@@ -128,7 +128,7 @@ export function MessageFileCard({
         title={t("common.download")}
         aria-label={t("common.download")}
       >
-        <Download size={15} strokeWidth={2} />
+        <DownloadCloud size={15} strokeWidth={2} />
       </button>
     </div>
   );

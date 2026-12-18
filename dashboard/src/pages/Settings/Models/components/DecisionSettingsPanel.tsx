@@ -14,7 +14,7 @@ import {
   Switch,
   Typography,
 } from "antd";
-import { Activity } from "lucide-react";
+import { ActivitySquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import {
@@ -753,7 +753,7 @@ export function DecisionSettingsPanel({
                             className={styles.iconBtn}
                             aria-label={t("models.decisionTest")}
                             title={t("models.decisionTest")}
-                            icon={<Activity size={15} />}
+                            icon={<ActivitySquare size={15} />}
                             loading={testingId === id}
                             onClick={(event) => {
                               event.stopPropagation();
@@ -887,7 +887,7 @@ export function DecisionSettingsPanel({
               {t("common.cancel")}
             </Button>
             <Button
-              icon={<Activity size={14} />}
+              icon={<ActivitySquare size={14} />}
               loading={editing !== null && testingId === editing}
               onClick={() => {
                 if (editing) void runTest(editing);

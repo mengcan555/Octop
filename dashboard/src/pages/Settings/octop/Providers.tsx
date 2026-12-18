@@ -26,7 +26,7 @@ import {
 } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { Plus, RefreshCw } from "lucide-react";
+import { PlusCircle, RefreshCcw } from "lucide-react";
 import { request } from "../../../api/request";
 import { authApi } from "../../../api/modules/auth";
 
@@ -129,12 +129,12 @@ export default function OctopProvidersPage() {
       title={t("adminProviders.title")}
       extra={
         <Space>
-          <Button icon={<RefreshCw size={14} />} onClick={() => void refresh()}>
+          <Button icon={<RefreshCcw size={14} />} onClick={() => void refresh()}>
             {t("common.refresh")}
           </Button>
           <Button
             type="primary"
-            icon={<Plus size={14} />}
+            icon={<PlusCircle size={14} />}
             onClick={() => setCreateOpen(true)}
           >
             {t("adminProviders.newProvider")}

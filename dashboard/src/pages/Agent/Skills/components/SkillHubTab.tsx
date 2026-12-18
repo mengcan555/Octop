@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { Button, Input, Spin, Segmented } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { CircleCheck, Download, Link, RefreshCw, Zap } from "lucide-react";
+import { CircleCheckBig, DownloadCloud, Link2, RefreshCcw, ZapOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request } from "../../../../api/request";
 import { apiErrorMessage } from "../../../../utils/apiError";
@@ -373,7 +373,7 @@ export default function SkillHubTab({
           {loadError}
         </div>
         <Button
-          icon={<RefreshCw size={14} />}
+          icon={<RefreshCcw size={14} />}
           onClick={() => void fetchRankings(true)}
         >
           {t("common.refresh")}
@@ -394,7 +394,7 @@ export default function SkillHubTab({
           suffix={searching ? <Spin size="small" /> : undefined}
         />
         <Button
-          icon={<Link size={14} />}
+          icon={<Link2 size={14} />}
           href="https://skillhub.cn"
           target="_blank"
           type="text"
@@ -404,7 +404,7 @@ export default function SkillHubTab({
           {t("skills.skillHub")}
         </Button>
         <Button
-          icon={<RefreshCw size={14} />}
+          icon={<RefreshCcw size={14} />}
           type="text"
           size="small"
           style={{ color: "var(--fn-text-tertiary)" }}
@@ -471,7 +471,7 @@ export default function SkillHubTab({
                         }}
                       />
                     ) : (
-                      <Zap size={26} fill="currentColor" />
+                      <ZapOff size={26} fill="currentColor" />
                     )}
                   </OctopCardIcon>
                   <OctopCardTitleBlock>
@@ -488,7 +488,7 @@ export default function SkillHubTab({
                         </OctopCardState>
                       ) : null}
                       {skill.verified ? (
-                        <CircleCheck
+                        <CircleCheckBig
                           size={14}
                           style={{
                             color: "var(--fn-text-brand)",
@@ -514,7 +514,7 @@ export default function SkillHubTab({
                   <OctopCardFooterStart>
                     {typeof skill.downloads === "number" ? (
                       <OctopCardHint>
-                        <Download size={12} style={{ marginRight: 4 }} />
+                        <DownloadCloud size={12} style={{ marginRight: 4 }} />
                         {skill.downloads.toLocaleString()}
                       </OctopCardHint>
                     ) : null}
@@ -537,12 +537,12 @@ export default function SkillHubTab({
                         )
                       ) : installed ? (
                         <>
-                          <RefreshCw size={13} />
+                          <RefreshCcw size={13} />
                           {t("skills.reinstall")}
                         </>
                       ) : (
                         <>
-                          <Download size={13} />
+                          <DownloadCloud size={13} />
                           {t("skills.install")}
                         </>
                       )}

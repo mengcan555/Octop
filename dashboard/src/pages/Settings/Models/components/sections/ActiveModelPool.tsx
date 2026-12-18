@@ -5,7 +5,14 @@
  * Mirrors finnie's ActiveModelPool component.
  */
 import { useMemo, useState } from "react";
-import { Brain, Check, Info, Star, X, Zap } from "lucide-react";
+import {
+  BrainCircuit,
+  CheckCheck,
+  Circle,
+  StarHalf,
+  XCircle,
+  ZapOff,
+} from "lucide-react";
 import { Button, Empty, Popover, Segmented, Select, Tag, Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
 
@@ -192,7 +199,7 @@ export function ActiveModelPool({
       return (
         <Tooltip title={t("chat.reasoningAlways", "始终推理")}>
           <Tag color="purple" style={{ marginInlineEnd: 0 }}>
-            <Brain size={12} style={{ marginRight: 4, verticalAlign: -2 }} />
+            <BrainCircuit size={12} style={{ marginRight: 4, verticalAlign: -2 }} />
             {t("chat.reasoningAlways", "始终推理")}
           </Tag>
         </Tooltip>
@@ -247,7 +254,7 @@ export function ActiveModelPool({
     return (
       <Popover trigger="click" placement="left" content={content}>
         <Tag color="purple" style={{ cursor: "pointer", marginInlineEnd: 0 }}>
-          <Brain size={12} style={{ marginRight: 4, verticalAlign: -2 }} />
+          <BrainCircuit size={12} style={{ marginRight: 4, verticalAlign: -2 }} />
           {preference.effort ||
             (preference.mode === "enabled"
               ? t("chat.reasoningEnabled", "开启")
@@ -277,7 +284,7 @@ export function ActiveModelPool({
           <div className={styles.poolHeaderLeft}>
             <h3 className={styles.slotTitle}>{t("models.modelPool")}</h3>
             <Tooltip title={t("models.autoRouteTooltip")}>
-              <Info size={14} className={styles.poolInfoIcon} />
+              <Circle size={14} className={styles.poolInfoIcon} />
             </Tooltip>
           </div>
         </div>
@@ -295,7 +302,7 @@ export function ActiveModelPool({
         <div className={styles.poolHeaderLeft}>
           <h3 className={styles.slotTitle}>{t("models.modelPool")}</h3>
           <Tooltip title={t("models.autoRouteTooltip")}>
-            <Info size={14} className={styles.poolInfoIcon} />
+            <Circle size={14} className={styles.poolInfoIcon} />
           </Tooltip>
         </div>
         <Tag color="green" className={styles.poolCountTag}>
@@ -356,7 +363,7 @@ export function ActiveModelPool({
                         )}
                         onClick={() => void handleSetPreferred(m)}
                         icon={
-                          <Star
+                          <StarHalf
                             size={14}
                             fill={isPreferred ? "currentColor" : "none"}
                           />
@@ -388,15 +395,15 @@ export function ActiveModelPool({
                         {isTesting ? (
                           <Button type="text" size="small" loading />
                         ) : testState === "success" ? (
-                          <Check size={14} style={{ color: "#52c41a" }} />
+                          <CheckCheck size={14} style={{ color: "#52c41a" }} />
                         ) : testState === "failure" ? (
-                          <X size={14} style={{ color: "#ff4d4f" }} />
+                          <XCircle size={14} style={{ color: "#ff4d4f" }} />
                         ) : (
                           <Tooltip title={t("models.testConnection")}>
                             <Button
                               type="text"
                               size="small"
-                              icon={<Zap size={14} />}
+                              icon={<ZapOff size={14} />}
                               onClick={() => void handleTestModel(m)}
                             />
                           </Tooltip>

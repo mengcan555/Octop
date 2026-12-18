@@ -20,7 +20,14 @@ import {
   Select,
 } from "antd";
 
-import { Download, Key, Loader2, Trash2, X, Zap } from "lucide-react";
+import {
+  DownloadCloud,
+  KeyRound,
+  LoaderCircle,
+  Trash,
+  XCircle,
+  ZapOff,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request } from "../../../../../api/request";
 import { ApiResponseError } from "../../../../../api/responseError";
@@ -671,7 +678,7 @@ export function ProviderConfigModal({
           rel="noopener noreferrer"
           className={styles.getApiKeyLink}
         >
-          <Key size={12} style={{ marginRight: 4 }} />
+          <KeyRound size={12} style={{ marginRight: 4 }} />
           {t("models.getApiKey")}
         </a>
       </>
@@ -1310,7 +1317,7 @@ export function ProviderConfigModal({
       <div style={{ marginBottom: 16 }}>
         <Button
           size="small"
-          icon={<Zap size={12} />}
+          icon={<ZapOff size={12} />}
           loading={testing}
           disabled={needsOAuth || (isCodexOAuth && !draftModels.length)}
           onClick={handleTest}
@@ -1320,7 +1327,7 @@ export function ProviderConfigModal({
         {!isCodexOAuth && (
           <Button
             size="small"
-            icon={<Download size={12} />}
+            icon={<DownloadCloud size={12} />}
             loading={fetchingModels}
             onClick={() => void handleFetchModels()}
             style={{ marginLeft: 8 }}
@@ -1434,7 +1441,7 @@ export function ProviderConfigModal({
             </div>
           ) : loadingOllama ? (
             <div style={{ padding: "8px 0", fontSize: 12 }}>
-              <Loader2 size={12} style={{ marginRight: 6 }} />
+              <LoaderCircle size={12} style={{ marginRight: 6 }} />
               {t("models.loading")}
             </div>
           ) : (
@@ -1474,7 +1481,7 @@ export function ProviderConfigModal({
                         type="text"
                         size="small"
                         danger
-                        icon={<Trash2 size={14} />}
+                        icon={<Trash size={14} />}
                         onClick={() => handleOllamaDelete(m)}
                       />
                     </div>
@@ -1495,7 +1502,7 @@ export function ProviderConfigModal({
                       "1px solid var(--ant-color-split, rgba(0,0,0,0.06))",
                   }}
                 >
-                  <Loader2 size={12} />
+                  <LoaderCircle size={12} />
                   <span style={{ fontSize: 13, flex: 1 }}>
                     {t("models.localDownloading", { repo: task.name })}
                   </span>
@@ -1503,7 +1510,7 @@ export function ProviderConfigModal({
                     type="text"
                     size="small"
                     danger
-                    icon={<X size={14} />}
+                    icon={<XCircle size={14} />}
                     onClick={() => handleCancelOllamaDownload(task)}
                   />
                 </div>
@@ -1530,7 +1537,7 @@ export function ProviderConfigModal({
             <Form.Item>
               <Button
                 type="primary"
-                icon={<Download size={14} />}
+                icon={<DownloadCloud size={14} />}
                 onClick={handleOllamaDownload}
               >
                 {t("models.localDownloadModel")}

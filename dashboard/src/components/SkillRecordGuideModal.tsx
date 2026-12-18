@@ -9,7 +9,7 @@
 import { useState } from "react";
 import { Modal, Button, Steps, Typography, Space, Alert } from "antd";
 import { useTranslation } from "react-i18next";
-import { Sparkles, ArrowRight } from "lucide-react";
+import { Circle, ArrowRightCircle } from "lucide-react";
 
 interface SkillRecordGuideModalProps {
   open: boolean;
@@ -74,7 +74,7 @@ export default function SkillRecordGuideModal({
     <Modal
       title={
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <Sparkles
+          <Circle
             size={18}
             style={{ color: "var(--fn-color-brand, #635bff)" }}
           />
@@ -89,7 +89,7 @@ export default function SkillRecordGuideModal({
           <Button onClick={handleClose}>{t("common.cancel", "取消")}</Button>
           <Button
             type="primary"
-            icon={<ArrowRight size={14} />}
+            icon={<ArrowRightCircle size={14} />}
             onClick={handleStart}
             disabled={!envReady}
           >

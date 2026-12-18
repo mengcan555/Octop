@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { ExternalLink, Variable } from "lucide-react";
+import { SquareArrowOutUpRight, Circle } from "lucide-react";
 import { TabPanelHeader } from "../../AdvancedSettings/TabPanelHeader";
 
 interface PageHeaderProps {
@@ -12,7 +12,7 @@ export function PageHeader({ className }: PageHeaderProps) {
   return (
     <div className={className}>
       <TabPanelHeader
-        icon={<Variable size={22} />}
+        icon={<Circle size={22} />}
         title={t("environments.title")}
         description={
           <>
@@ -32,7 +32,7 @@ export function PageHeader({ className }: PageHeaderProps) {
                 }}
               >
                 {t("environments.secretGuideLink")}
-                <ExternalLink size={12} />
+                <SquareArrowOutUpRight size={12} />
               </a>
             </p>
           </>

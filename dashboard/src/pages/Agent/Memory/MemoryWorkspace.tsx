@@ -2,11 +2,11 @@ import ui from "./LibraryPage.module.less";
 import { useEffect, useRef, useState } from "react";
 import { Button, Drawer, Empty, Input } from "antd";
 import {
-  ChevronRight,
-  Inbox,
-  MessagesSquare,
-  Search,
-  SlidersHorizontal,
+  ChevronsRight,
+  Circle,
+  MessageSquare,
+  SearchCheck,
+  Sliders,
 } from "lucide-react";
 import cx from "classnames";
 import { useTranslation } from "react-i18next";
@@ -150,10 +150,10 @@ export default function MemoryPanel({
       aria-haspopup="dialog"
       onClick={() => onNavigate("global")}
     >
-      <SlidersHorizontal size={17} aria-hidden />
+      <Sliders size={17} aria-hidden />
       <span>{globalLabel}</span>
       <small>{t("memory.workspace.globalScope", "提取模型与记忆规则")}</small>
-      <ChevronRight size={16} aria-hidden />
+      <ChevronsRight size={16} aria-hidden />
     </button>
   );
 
@@ -252,7 +252,7 @@ export default function MemoryPanel({
             <Input
               className={focusStyles.search}
               type="search"
-              prefix={<Search size={15} />}
+              prefix={<SearchCheck size={15} />}
               allowClear
               aria-label={searchPlaceholder}
               placeholder={searchPlaceholder}
@@ -270,7 +270,7 @@ export default function MemoryPanel({
                   aria-pressed={conversationsView === "records"}
                   onClick={() => setConversationsView("records")}
                 >
-                  <MessagesSquare size={14} aria-hidden />
+                  <MessageSquare size={14} aria-hidden />
                   {t("memory.conversationHistory", "对话记录")}
                 </button>
                 <button
@@ -278,7 +278,7 @@ export default function MemoryPanel({
                   aria-pressed={conversationsView === "raw"}
                   onClick={() => setConversationsView("raw")}
                 >
-                  <Inbox size={14} aria-hidden />
+                  <Circle size={14} aria-hidden />
                   {t("memory.library.viewRaw", "原始素材")}
                 </button>
               </div>
@@ -344,7 +344,7 @@ export default function MemoryPanel({
         </nav>
         {inSettings && canManageDefaults && !isMobile && (
           <Button
-            icon={<SlidersHorizontal size={14} />}
+            icon={<Sliders size={14} />}
             aria-haspopup="dialog"
             onClick={() => onNavigate("global")}
           >

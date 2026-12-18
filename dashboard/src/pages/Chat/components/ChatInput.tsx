@@ -655,7 +655,7 @@ const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(
       void chenmingPointsAllowSend()
         .then((points) => {
           if (!points.allow) {
-            window.alert(t("chat.points.blocked", "积分不足"));
+            antMessage.warning(t("chat.points.blocked", "您的使用积分不足"));
             return;
           }
           if ((isStreaming && !isTeam) || holdSend) {
@@ -709,6 +709,7 @@ const ChatInput = forwardRef<ChatInputHandle, ChatInputProps>(
       reasoningEffort,
       defaultModel,
       t,
+      antMessage,
     ]);
 
     submitRef.current = submitMessage;

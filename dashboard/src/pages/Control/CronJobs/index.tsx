@@ -9,7 +9,7 @@ import {
   Tooltip,
   Alert,
 } from "antd";
-import { LayoutGrid, List, RefreshCw } from "lucide-react";
+import { Layout, ListTree, RefreshCcw } from "lucide-react";
 import type { CronJobSpecOutput } from "../../../api/types";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -340,7 +340,7 @@ function CronJobsPage() {
                   value: "table",
                   label: (
                     <span className={styles.viewModeLabel}>
-                      <List size={14} />
+                      <ListTree size={14} />
                       {t("cronJobs.viewTable")}
                     </span>
                   ),
@@ -349,7 +349,7 @@ function CronJobsPage() {
                   value: "card",
                   label: (
                     <span className={styles.viewModeLabel}>
-                      <LayoutGrid size={14} />
+                      <Layout size={14} />
                       {t("cronJobs.viewCard")}
                     </span>
                   ),
@@ -358,7 +358,7 @@ function CronJobsPage() {
             />
             <Tooltip title={t("common.refresh")}>
               <Button
-                icon={<RefreshCw size={15} />}
+                icon={<RefreshCcw size={15} />}
                 loading={refreshing || listRefreshing || listStale}
                 onClick={() => void handleRefresh()}
               />

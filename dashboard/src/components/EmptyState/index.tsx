@@ -1,5 +1,5 @@
 import { Button } from "antd";
-import { Inbox, AlertCircle } from "lucide-react";
+import { Circle, CircleAlert } from "lucide-react";
 import type { ReactNode } from "react";
 import { OctopEmptyMascot } from "./OctopEmptyMascot";
 
@@ -39,7 +39,7 @@ export function EmptyState({
 }: EmptyStateProps) {
   const defaultIcon =
     variant === "error" ? (
-      <AlertCircle
+      <CircleAlert
         size={40}
         strokeWidth={1.2}
         style={{ color: "var(--fn-color-danger)" }}
@@ -47,7 +47,7 @@ export function EmptyState({
     ) : variant === "mascot" ? (
       <OctopEmptyMascot />
     ) : (
-      <Inbox
+      <Circle
         size={40}
         strokeWidth={1.2}
         style={{ color: "var(--fn-text-quaternary, #bfbfbf)" }}

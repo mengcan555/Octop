@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   CHENMING_PORTAL_HOST_KEY,
   buildChenmingPortalLoginUrl,
+  buildChenmingPortalLogoutUrl,
   captureChenmingPortalFromArrival,
   normalizeChenmingPortalHost,
   resolveDefaultPortalOrigin,
@@ -89,6 +90,17 @@ describe("chenmingPortal", () => {
     saveChenmingPortalHost("qsa-dev.chenmingedu.com");
     expect(buildChenmingPortalLoginUrl("https://ai.chenmingedu.com/chat")).toContain(
       "http://qsa-dev.chenmingedu.com/?redirect=",
+    );
+  });
+
+  it("builds a portal login url that also logs the portal out", () => {
+    saveChenmingPortalHost("bnufe.chenmingedu.com");
+    expect(buildChenmingPortalLogoutUrl()).toBe(
+      "https://bnufe.chenmingedu.com/login?logout=1",
+    );
+    saveChenmingPortalHost("qsa-dev.chenmingedu.com");
+    expect(buildChenmingPortalLogoutUrl()).toBe(
+      "http://qsa-dev.chenmingedu.com/login?logout=1",
     );
   });
 

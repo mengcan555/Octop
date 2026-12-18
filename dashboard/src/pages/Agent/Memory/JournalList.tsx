@@ -17,7 +17,7 @@ import {
   useState,
 } from "react";
 import { Card, Empty, Pagination, Select, Skeleton, Space, Tag } from "antd";
-import { History, ChevronDown, ChevronRight } from "lucide-react";
+import { Circle, ChevronsDown, ChevronsRight } from "lucide-react";
 
 import {
   memoryDashboardApi,
@@ -124,7 +124,7 @@ export default function JournalList({ agentId, embedded }: Props) {
         countLabel && <p className={ui.recordTotal}>{countLabel}</p>
       ) : (
         <h3 className={ui.pageTitle}>
-          <SectionIcon icon={History} />
+          <SectionIcon icon={Circle} />
           {t("memory.tabs.journal", "整理记录")}{" "}
           {countLabel && <small>{countLabel}</small>}
         </h3>
@@ -350,7 +350,7 @@ function PipelineStoryRow({
         <span
           style={{ color: "var(--mem-muted)", fontSize: 12, paddingTop: 2 }}
         >
-          {isExpanded ? <ChevronDown size={12} /> : <ChevronRight size={12} />}
+          {isExpanded ? <ChevronsDown size={12} /> : <ChevronsRight size={12} />}
         </span>
       </div>
       {isExpanded && (

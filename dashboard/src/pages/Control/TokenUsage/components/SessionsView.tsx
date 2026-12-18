@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Empty, Input, Pagination } from "antd";
-import { Search, Wrench } from "lucide-react";
+import { SearchCheck, Hammer } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type {
   UsageSessionItem,
@@ -365,7 +365,7 @@ export function SessionsView({
         <div className={styles.cardHeader}>
           <div>
             <h3 className={styles.cardTitle}>
-              <Wrench size={14} className={styles.inlineIcon} />
+              <Hammer size={14} className={styles.inlineIcon} />
               {t("tokenUsage.studio.sessions.toolsTitle")}
             </h3>
             <p className={styles.cardSub}>
@@ -448,7 +448,7 @@ export function SessionsView({
           <div className={styles.ledgerSearchWrap}>
             <Input
               allowClear
-              prefix={<Search size={14} className={styles.searchIcon} />}
+              prefix={<SearchCheck size={14} className={styles.searchIcon} />}
               value={draftQuery}
               placeholder={t("tokenUsage.studio.sessions.searchPlaceholder")}
               onChange={(e) => {

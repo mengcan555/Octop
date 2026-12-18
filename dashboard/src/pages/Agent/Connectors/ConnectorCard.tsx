@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { Button } from "antd";
-import { CheckCircle2, Plus } from "lucide-react";
+import { CircleCheckBig, PlusCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type {
   ConnectorCatalogEntry,
@@ -77,7 +77,7 @@ export const ConnectorCard = memo(function ConnectorCard({
             </OctopCardFlag>
             {isConnected ? (
               <OctopCardState>
-                <CheckCircle2 size={12} aria-hidden />
+                <CircleCheckBig size={12} aria-hidden />
                 {t("connectors.configuredBadge", "已连接")}
                 {connectedCount > 1 ? ` (${connectedCount})` : ""}
               </OctopCardState>
@@ -118,7 +118,7 @@ export const ConnectorCard = memo(function ConnectorCard({
             <Button
               type="link"
               size="small"
-              icon={<Plus size={12} aria-hidden />}
+              icon={<PlusCircle size={12} aria-hidden />}
               style={{ padding: 0, height: "auto" }}
               onClick={(e) => {
                 e.stopPropagation();

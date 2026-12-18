@@ -1,12 +1,12 @@
 import {
-  Code2,
-  Cog,
-  Crown,
-  Feather,
-  Landmark,
-  Megaphone,
-  PieChart,
-  Users,
+  Code,
+  Settings,
+  Gem,
+  PenLine,
+  School,
+  MegaphoneOff,
+  ChartPie,
+  UsersRound,
 } from "lucide-react";
 
 import type { AvatarPreset } from "../types";
@@ -16,49 +16,49 @@ export const ROLE_AVATAR_PRESETS: AvatarPreset[] = [
   {
     id: "member",
     labelKey: "adminUsers.avatarIconMember",
-    Icon: Users,
+    Icon: UsersRound,
     tone: "plain",
   },
   {
     id: "award",
     labelKey: "adminUsers.avatarIconAward",
-    Icon: Crown,
+    Icon: Gem,
     tone: "plain",
   },
   {
     id: "terminal",
     labelKey: "adminUsers.avatarIconTerminal",
-    Icon: Code2,
+    Icon: Code,
     tone: "plain",
   },
   {
     id: "pen",
     labelKey: "adminUsers.avatarIconPen",
-    Icon: Feather,
+    Icon: PenLine,
     tone: "plain",
   },
   {
     id: "chart",
     labelKey: "adminUsers.avatarIconChart",
-    Icon: PieChart,
+    Icon: ChartPie,
     tone: "plain",
   },
   {
     id: "headset",
     labelKey: "adminUsers.avatarIconHeadset",
-    Icon: Megaphone,
+    Icon: MegaphoneOff,
     tone: "plain",
   },
   {
     id: "wrench",
     labelKey: "adminUsers.avatarIconWrench",
-    Icon: Cog,
+    Icon: Settings,
     tone: "plain",
   },
   {
     id: "scale",
     labelKey: "adminUsers.avatarIconScale",
-    Icon: Landmark,
+    Icon: School,
     tone: "plain",
   },
 ];

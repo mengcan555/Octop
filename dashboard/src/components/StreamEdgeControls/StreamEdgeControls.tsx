@@ -1,4 +1,4 @@
-import { Maximize2, SlidersHorizontal } from "lucide-react";
+import { Maximize, Sliders } from "lucide-react";
 import { Tooltip } from "antd";
 import cx from "classnames";
 
@@ -43,7 +43,7 @@ export default function StreamEdgeControls({
                 aria-label={fullscreenLabel}
                 onClick={onFullscreen}
               >
-                <Maximize2 size={15} strokeWidth={1.75} />
+                <Maximize size={15} strokeWidth={1.75} />
               </button>
             </Tooltip>
           )}
@@ -66,7 +66,7 @@ export default function StreamEdgeControls({
               aria-label={controlsLabel}
               onClick={onOpenControls}
             >
-              <SlidersHorizontal size={15} strokeWidth={1.75} />
+              <Sliders size={15} strokeWidth={1.75} />
             </button>
           </Tooltip>
         </div>

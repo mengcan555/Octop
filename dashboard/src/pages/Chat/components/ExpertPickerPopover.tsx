@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Eye, EyeOff, GraduationCap, Info } from "lucide-react";
+import { EyeOff, ScanEye, School, Circle } from "lucide-react";
 import cx from "classnames";
 import SearchablePickerPanel, {
   pickerStyles,
@@ -109,9 +109,9 @@ export default function ExpertPickerPopover({
       }
       footerIcon={
         remoteManaged ? (
-          <Info size={15} aria-hidden />
+          <Circle size={15} aria-hidden />
         ) : (
-          <GraduationCap size={15} aria-hidden />
+          <School size={15} aria-hidden />
         )
       }
       footerLabel={
@@ -193,7 +193,7 @@ export default function ExpertPickerPopover({
                   else hide(agent.agent_id);
                 }}
               >
-                {viewingHidden ? <Eye size={15} /> : <EyeOff size={15} />}
+                {viewingHidden ? <EyeOff size={15} /> : <ScanEye size={15} />}
               </button>
             ) : null}
           </div>

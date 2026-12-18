@@ -10,7 +10,7 @@ import {
   Spin,
 } from "antd";
 
-import { Activity, Check, CheckCircle, Search, Trash2 } from "lucide-react";
+import { ActivitySquare, CheckCheck, CircleCheck, SearchCheck, Trash } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import {
@@ -383,7 +383,7 @@ function ConfigureDrawer({
         <div className={styles.drawerFooter}>
           <Button onClick={onClose}>{t("common.cancel")}</Button>
           <Button
-            icon={<Activity size={14} />}
+            icon={<ActivitySquare size={14} />}
             loading={testing}
             onClick={() => void handleProbe()}
           >
@@ -470,7 +470,7 @@ function ConfigureDrawer({
       {provider.configured ? (
         <Button
           danger
-          icon={<Trash2 size={14} />}
+          icon={<Trash size={14} />}
           loading={revoking}
           onClick={handleRevoke}
         >
@@ -569,7 +569,7 @@ export default function SearchConfigPage() {
 
       <div className={cx(styles.status, activeSource && styles.statusOk)}>
         <span className={styles.statusIcon} aria-hidden="true">
-          {activeSource ? <CheckCircle size={18} /> : <Search size={18} />}
+          {activeSource ? <CircleCheck size={18} /> : <SearchCheck size={18} />}
         </span>
         <div className={styles.statusBody}>
           <p className={styles.statusTitle}>
@@ -641,7 +641,7 @@ export default function SearchConfigPage() {
                       }
                     >
                       {isActive ? (
-                        <Check size={11} style={{ marginRight: 4 }} />
+                        <CheckCheck size={11} style={{ marginRight: 4 }} />
                       ) : null}
                       {statusLabel}
                     </OctopCardState>

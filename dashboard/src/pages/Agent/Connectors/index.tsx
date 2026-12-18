@@ -3,16 +3,16 @@ import { Button, Drawer, Form, Input, Select, Spin, Switch, Alert } from "antd";
 import { message } from "@/utils/antdMessage";
 
 import {
-  Activity,
-  CheckCircle2,
-  ClipboardPaste,
-  Copy,
-  Download,
-  ExternalLink,
-  Plug,
-  Plus,
-  RefreshCw,
-  Sparkles,
+  ActivitySquare,
+  CircleCheckBig,
+  Clipboard,
+  CopyPlus,
+  DownloadCloud,
+  SquareArrowOutUpRight,
+  Plug2,
+  PlusCircle,
+  RefreshCcw,
+  Circle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
@@ -1580,7 +1580,7 @@ function ConnectorConfigDrawer({
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
           <Button onClick={onClose}>{t("common.cancel")}</Button>
           <Button
-            icon={<Activity size={14} />}
+            icon={<ActivitySquare size={14} />}
             loading={probing}
             disabled={entry.kind === "agently-cli" && !hasStoredCredentials}
             onClick={() => void handleProbe()}
@@ -1683,7 +1683,7 @@ function ConnectorConfigDrawer({
             <>
               {guidedKind === "weknora" && (
                 <Button
-                  icon={<RefreshCw size={14} />}
+                  icon={<RefreshCcw size={14} />}
                   loading={detectingLocalWeKnora}
                   onClick={() => void handleDetectLocalWeKnora()}
                 >
@@ -1691,7 +1691,7 @@ function ConnectorConfigDrawer({
                 </Button>
               )}
               <Button
-                icon={<ClipboardPaste size={14} />}
+                icon={<Clipboard size={14} />}
                 onClick={() => void handleGuidedPaste()}
               >
                 {guidedKind === "dify"
@@ -1707,9 +1707,9 @@ function ConnectorConfigDrawer({
                   type={cliInfo?.installed ? "default" : "primary"}
                   icon={
                     cliInfo?.installed ? (
-                      <CheckCircle2 size={14} />
+                      <CircleCheckBig size={14} />
                     ) : (
-                      <Download size={14} />
+                      <DownloadCloud size={14} />
                     )
                   }
                   loading={installingCli}
@@ -1723,7 +1723,7 @@ function ConnectorConfigDrawer({
               {!canInstallCli && cliInfo?.installed && (
                 <Button
                   type="default"
-                  icon={<CheckCircle2 size={14} />}
+                  icon={<CircleCheckBig size={14} />}
                   disabled
                 >
                   {t("connectors.cliReady", "CLI 已就绪")}
@@ -1741,7 +1741,7 @@ function ConnectorConfigDrawer({
                 entry.kind === "feishu-cli" ||
                 entry.kind === "wecom-cli") && (
                 <Button
-                  icon={<Copy size={14} />}
+                  icon={<CopyPlus size={14} />}
                   onClick={() =>
                     void handleCopyInstallCommand(
                       cliInfo?.install_command ??
@@ -1759,7 +1759,7 @@ function ConnectorConfigDrawer({
                 entry.guide_url ||
                 entry.doc_url) && (
                 <Button
-                  icon={<ExternalLink size={14} />}
+                  icon={<SquareArrowOutUpRight size={14} />}
                   onClick={() =>
                     openUrl(
                       cliInfo?.guide_url ||
@@ -1777,7 +1777,7 @@ function ConnectorConfigDrawer({
           {isBrowserLoginKind && (
             <Button
               type="primary"
-              icon={<Sparkles size={14} />}
+              icon={<Circle size={14} />}
               loading={browserLoginPhase === "starting"}
               onClick={() => void handleStartBrowserLogin()}
             >
@@ -1787,7 +1787,7 @@ function ConnectorConfigDrawer({
           {hasOAuthPopup && (
             <Button
               type="primary"
-              icon={<Sparkles size={14} />}
+              icon={<Circle size={14} />}
               loading={authorizing}
               onClick={() => void handleOAuth()}
             >
@@ -1800,7 +1800,7 @@ function ConnectorConfigDrawer({
             !isBrowserLoginKind && (
               <Button
                 type="primary"
-                icon={<ExternalLink size={14} />}
+                icon={<SquareArrowOutUpRight size={14} />}
                 loading={openingAuthorize}
                 onClick={() => void handleOpenAuthorize()}
               >
@@ -1811,7 +1811,7 @@ function ConnectorConfigDrawer({
             )}
           {hasOAuthPopup && entry.kind === "qcc" && hasAuthorizeUrl && (
             <Button
-              icon={<ExternalLink size={14} />}
+              icon={<SquareArrowOutUpRight size={14} />}
               loading={openingAuthorize}
               onClick={() => void handleOpenAuthorize()}
             >
@@ -1819,7 +1819,7 @@ function ConnectorConfigDrawer({
             </Button>
           )}
           {hasLoginUrl && !hideTopAuth && (
-            <Button icon={<ExternalLink size={14} />} onClick={handleOpenLogin}>
+            <Button icon={<SquareArrowOutUpRight size={14} />} onClick={handleOpenLogin}>
               {t("connectors.openLoginPage", "打开登录页")}
             </Button>
           )}
@@ -1831,7 +1831,7 @@ function ConnectorConfigDrawer({
             entry.auth_kind !== "oauth2" && (
               <Button
                 type="primary"
-                icon={<ExternalLink size={14} />}
+                icon={<SquareArrowOutUpRight size={14} />}
                 loading={openingAuthorize}
                 onClick={() => void handleOpenAuthorize()}
               >
@@ -1846,7 +1846,7 @@ function ConnectorConfigDrawer({
               entry.kind !== "feishu-cli" &&
               entry.kind !== "wecom-cli")) && (
             <Button
-              icon={<ClipboardPaste size={14} />}
+              icon={<Clipboard size={14} />}
               onClick={() => void handlePasteToken()}
             >
               {t("connectors.pasteFromClipboard", "从剪贴板粘贴")}
@@ -1893,7 +1893,7 @@ function ConnectorConfigDrawer({
                 </span>
                 <Button
                   size="small"
-                  icon={<Copy size={12} />}
+                  icon={<CopyPlus size={12} />}
                   onClick={() => {
                     void copyText(browserLoginUserCode).then((ok) => {
                       if (ok) {
@@ -2689,7 +2689,7 @@ function ConnectorConfigDrawer({
         {probeResult !== null && (
           <div className={styles.probeResult}>
             <div className={styles.probeResultHeader}>
-              <CheckCircle2
+              <CircleCheckBig
                 size={18}
                 className={styles.probeResultIcon}
                 aria-hidden
@@ -2991,7 +2991,7 @@ export default function ConnectorsPage() {
                   primaryAction={{
                     label: t("connectors.emptyGuideBrowseBuiltin"),
                     onClick: () => setActiveTab("builtin"),
-                    icon: <Plug size={14} />,
+                    icon: <Plug2 size={14} />,
                   }}
                   secondaryAction={
                     canAddCustom
@@ -3003,7 +3003,7 @@ export default function ConnectorsPage() {
                               serverName: null,
                               avatarUrl: null,
                             }),
-                          icon: <Plus size={14} />,
+                          icon: <PlusCircle size={14} />,
                           type: "default",
                         }
                       : undefined
@@ -3031,7 +3031,7 @@ export default function ConnectorsPage() {
                     {canAddCustom ? (
                       <Button
                         type="primary"
-                        icon={<Plus size={14} />}
+                        icon={<PlusCircle size={14} />}
                         onClick={() =>
                           setCustomDrawer({
                             open: true,
@@ -3044,7 +3044,7 @@ export default function ConnectorsPage() {
                       </Button>
                     ) : null}
                     <Button
-                      icon={<RefreshCw size={14} />}
+                      icon={<RefreshCcw size={14} />}
                       loading={loading}
                       onClick={() => void refresh()}
                     >
@@ -3105,7 +3105,7 @@ export default function ConnectorsPage() {
               })}
             </span>
             <Button
-              icon={<RefreshCw size={14} />}
+              icon={<RefreshCcw size={14} />}
               loading={loading}
               onClick={() => void refresh()}
             >

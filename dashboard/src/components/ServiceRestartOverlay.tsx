@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { CSSProperties } from "react";
 import { createPortal } from "react-dom";
-import { CheckCircle, AlertTriangle, Power } from "lucide-react";
+import { CircleCheck, TriangleAlert, PowerCircle } from "lucide-react";
 import { Button, Spin } from "antd";
 import { useTranslation } from "react-i18next";
 import type { RestartPhase } from "../hooks/useServiceRestart";
@@ -93,7 +93,7 @@ export default function ServiceRestartOverlay({
       <div className={styles.panel} style={PANEL_STYLE}>
         {phase === "confirm" && (
           <>
-            <Power size={28} className={styles.confirmIcon} />
+            <PowerCircle size={28} className={styles.confirmIcon} />
             <p style={TITLE_STYLE}>
               {t("advancedSettings.update.restartConfirmTitle")}
             </p>
@@ -125,7 +125,7 @@ export default function ServiceRestartOverlay({
         )}
         {phase === "success" && (
           <>
-            <CheckCircle size={28} className={styles.successIcon} />
+            <CircleCheck size={28} className={styles.successIcon} />
             <p style={TITLE_STYLE}>
               {t("advancedSettings.update.restartSuccess")}
             </p>
@@ -136,7 +136,7 @@ export default function ServiceRestartOverlay({
         )}
         {phase === "timeout" && (
           <>
-            <AlertTriangle size={28} className={styles.warnIcon} />
+            <TriangleAlert size={28} className={styles.warnIcon} />
             <p style={TITLE_STYLE}>
               {t("advancedSettings.update.restartTimeout")}
             </p>

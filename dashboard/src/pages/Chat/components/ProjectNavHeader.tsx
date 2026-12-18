@@ -1,5 +1,5 @@
 import { Popover } from "antd";
-import { Check, ListFilter, Plus } from "lucide-react";
+import { CheckCheck, ListFilterPlus, PlusCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ExpertSortMode } from "../utils/pinnedExpertsPrefs";
 import { CHAT_NAV_SCOPES, type ChatNavScope } from "../utils/chatNavScope";
@@ -30,7 +30,7 @@ const CREATE_LABEL: Record<ChatNavScope, { key: string; fallback: string }> = {
 function FilterMark({ on }: { on: boolean }) {
   return (
     <span className={styles.projectFilterMark} aria-hidden>
-      {on ? <Check size={14} strokeWidth={2.25} /> : null}
+      {on ? <CheckCheck size={14} strokeWidth={2.25} /> : null}
     </span>
   );
 }
@@ -113,7 +113,7 @@ export default function ProjectNavHeader({
                   onClick={() => onCreate(scope)}
                 >
                   <span className={styles.projectFilterMark} aria-hidden>
-                    <Plus size={14} strokeWidth={2} />
+                    <PlusCircle size={14} strokeWidth={2} />
                   </span>
                   {t(label.key, label.fallback)}
                 </button>
@@ -130,7 +130,7 @@ export default function ProjectNavHeader({
           aria-label={t("chat.projectFilter", "筛选项目")}
           title={t("chat.projectFilter", "筛选项目")}
         >
-          <ListFilter size={16} strokeWidth={1.75} />
+          <ListFilterPlus size={16} strokeWidth={1.75} />
           {narrowed ? <span className={styles.projectFilterDot} /> : null}
         </button>
       </Popover>

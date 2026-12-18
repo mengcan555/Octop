@@ -1,6 +1,6 @@
 import type { MenuProps } from "antd";
 import { Dropdown, Tooltip } from "antd";
-import { MoreHorizontal, Waypoints } from "lucide-react";
+import { Ellipsis, Route } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import type { KnowledgeBase } from "../../api/modules/knowledgeBases";
@@ -129,7 +129,7 @@ export function KnowledgeBaseCard({
                 aria-label={t("common.more")}
                 onClick={(event) => event.stopPropagation()}
               >
-                <MoreHorizontal size={15} />
+                <Ellipsis size={15} />
               </OctopCardMoreBtn>
             </Dropdown>
           </OctopCardHeaderActions>
@@ -162,7 +162,7 @@ export function KnowledgeBaseCard({
                       onOpenGraph(base);
                     }}
                   >
-                    <Waypoints size={16} />
+                    <Route size={16} />
                   </OctopCardIconBtn>
                 </span>
               </Tooltip>

@@ -1,7 +1,7 @@
 import SectionIcon from "./shared/SectionIcon";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 import MemoryPortrait from "./MemoryPortrait";
-import { ContactRound, ChevronDown, NotebookPen } from "lucide-react";
+import { Contact, ChevronsDown, Notebook } from "lucide-react";
 import { Button } from "antd";
 import { useTranslation } from "react-i18next";
 import {
@@ -109,7 +109,7 @@ export default function ProfileSummary({
     >
       <header className={styles.digestHeading}>
         <h2 id={headingId}>
-          <SectionIcon icon={ContactRound} />
+          <SectionIcon icon={Contact} />
           {t("memory.summary.title", "用户画像")}
         </h2>
         {counts && (
@@ -125,7 +125,7 @@ export default function ProfileSummary({
           <Button
             size="small"
             className={styles.documentsButton}
-            icon={<NotebookPen size={14} aria-hidden />}
+            icon={<Notebook size={14} aria-hidden />}
             aria-haspopup="dialog"
             onClick={() => onNavigate("userFile")}
           >
@@ -154,7 +154,7 @@ export default function ProfileSummary({
           {expanded
             ? t("memory.summary.collapse", "收起画像")
             : t("memory.summary.expand", "展开完整画像")}
-          <ChevronDown size={14} aria-hidden />
+          <ChevronsDown size={14} aria-hidden />
         </button>
       </footer>
       <div className={styles.digestDetails} id={detailsId} hidden={!expanded}>

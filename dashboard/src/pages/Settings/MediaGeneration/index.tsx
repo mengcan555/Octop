@@ -15,15 +15,15 @@ import {
   Typography,
 } from "antd";
 import {
-  Box,
-  CheckCircle2,
-  Images,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Trash2,
-  Video,
-  Zap,
+  BoxSelect,
+  CircleCheckBig,
+  Image,
+  PenLine,
+  PlusCircle,
+  RefreshCcw,
+  Trash,
+  VideoOff,
+  ZapOff,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -641,7 +641,7 @@ export function MediaGenerationSettingsPanel() {
         <div className={styles.routeHeader}>
           <div className={styles.routeHeading}>
             <span className={styles.routeIcon}>
-              <Images size={19} />
+              <Image size={19} />
             </span>
             <div>
               <h2 className={styles.routeTitle}>
@@ -665,7 +665,7 @@ export function MediaGenerationSettingsPanel() {
         <div className={styles.routeGrid}>
           <div className={styles.routeField}>
             <div className={styles.routeFieldLabel}>
-              <Images size={14} />
+              <Image size={14} />
               <span>{t("mediaGeneration.defaultImageRoute")}</span>
             </div>
             <Select
@@ -684,7 +684,7 @@ export function MediaGenerationSettingsPanel() {
           </div>
           <div className={styles.routeField}>
             <div className={styles.routeFieldLabel}>
-              <Video size={14} />
+              <VideoOff size={14} />
               <span>{t("mediaGeneration.defaultVideoRoute")}</span>
             </div>
             <Select
@@ -703,7 +703,7 @@ export function MediaGenerationSettingsPanel() {
           </div>
           <div className={styles.routeField}>
             <div className={styles.routeFieldLabel}>
-              <Box size={14} />
+              <BoxSelect size={14} />
               <span>{t("mediaGeneration.defaultThreeDRoute")}</span>
             </div>
             <Select
@@ -724,7 +724,7 @@ export function MediaGenerationSettingsPanel() {
 
         <div className={styles.routeFooter}>
           <Button
-            icon={<RefreshCw size={14} />}
+            icon={<RefreshCcw size={14} />}
             onClick={() => void fetchConfig()}
           >
             {t("common.refresh")}
@@ -748,7 +748,7 @@ export function MediaGenerationSettingsPanel() {
             {t("mediaGeneration.providerSectionDescription")}
           </p>
         </div>
-        <Button icon={<Plus size={14} />} onClick={() => openCreateModal()}>
+        <Button icon={<PlusCircle size={14} />} onClick={() => openCreateModal()}>
           {t("mediaGeneration.addProvider")}
         </Button>
       </div>
@@ -830,7 +830,7 @@ export function MediaGenerationSettingsPanel() {
                   {provider.image_enabled && (
                     <div className={styles.detailRow}>
                       <span className={styles.detailLabel}>
-                        <Images size={13} />
+                        <Image size={13} />
                         {t("mediaGeneration.image")}
                       </span>
                       <span
@@ -844,7 +844,7 @@ export function MediaGenerationSettingsPanel() {
                   {provider.video_enabled && (
                     <div className={styles.detailRow}>
                       <span className={styles.detailLabel}>
-                        <Video size={13} />
+                        <VideoOff size={13} />
                         {t("mediaGeneration.video")}
                       </span>
                       <span
@@ -858,7 +858,7 @@ export function MediaGenerationSettingsPanel() {
                   {provider.three_d_enabled && (
                     <div className={styles.detailRow}>
                       <span className={styles.detailLabel}>
-                        <Box size={13} />
+                        <BoxSelect size={13} />
                         {t("mediaGeneration.threeD")}
                       </span>
                       <span
@@ -887,7 +887,7 @@ export function MediaGenerationSettingsPanel() {
                         type="text"
                         size="small"
                         className={styles.iconButton}
-                        icon={<Zap size={14} />}
+                        icon={<ZapOff size={14} />}
                         loading={testing === `${provider.id}:credentials`}
                         disabled={!statusReady}
                         onClick={(event) => {
@@ -901,7 +901,7 @@ export function MediaGenerationSettingsPanel() {
                         type="text"
                         size="small"
                         className={styles.iconButton}
-                        icon={<Pencil size={14} />}
+                        icon={<PenLine size={14} />}
                         onClick={(event) => {
                           event.stopPropagation();
                           openProviderModal("edit", provider);
@@ -914,7 +914,7 @@ export function MediaGenerationSettingsPanel() {
                         type="text"
                         size="small"
                         className={styles.iconButton}
-                        icon={<Trash2 size={14} />}
+                        icon={<Trash size={14} />}
                         onClick={(event) => {
                           event.stopPropagation();
                           handleDeleteProvider(provider);
@@ -976,7 +976,7 @@ export function MediaGenerationSettingsPanel() {
                   </div>
                   <div className={styles.detailRow}>
                     <span className={styles.detailLabel}>
-                      <Images size={13} />
+                      <Image size={13} />
                       {t("mediaGeneration.image")}
                     </span>
                     <span
@@ -988,7 +988,7 @@ export function MediaGenerationSettingsPanel() {
                   </div>
                   <div className={styles.detailRow}>
                     <span className={styles.detailLabel}>
-                      <Video size={13} />
+                      <VideoOff size={13} />
                       {t("mediaGeneration.video")}
                     </span>
                     <span
@@ -1001,7 +1001,7 @@ export function MediaGenerationSettingsPanel() {
                   {preset.three_d_models.length > 0 && (
                     <div className={styles.detailRow}>
                       <span className={styles.detailLabel}>
-                        <Box size={13} />
+                        <BoxSelect size={13} />
                         {t("mediaGeneration.threeD")}
                       </span>
                       <span
@@ -1099,7 +1099,7 @@ export function MediaGenerationSettingsPanel() {
             extra={
               editingProvider?.api_key_set ? (
                 <Text type="secondary">
-                  <CheckCircle2 size={12} style={{ marginRight: 4 }} />
+                  <CircleCheckBig size={12} style={{ marginRight: 4 }} />
                   {t("mediaGeneration.apiKeySet")}
                 </Text>
               ) : null
@@ -1237,7 +1237,7 @@ export function MediaGenerationSettingsPanel() {
 
           <div className={styles.testActions}>
             <Button
-              icon={<RefreshCw size={14} />}
+              icon={<RefreshCcw size={14} />}
               loading={fetchingModels}
               disabled={!modalHasKey}
               onClick={() => void handleFetchModels()}
@@ -1245,7 +1245,7 @@ export function MediaGenerationSettingsPanel() {
               {t("mediaGeneration.fetchModels")}
             </Button>
             <Button
-              icon={<Zap size={14} />}
+              icon={<ZapOff size={14} />}
               loading={
                 editingProvider != null &&
                 testing === `${editingProvider.id}:credentials`

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { KeyRound } from "lucide-react";
+import { KeySquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { message } from "@/utils/antdMessage";
@@ -96,7 +96,7 @@ export function ConnectorAuthAction({
       disabled={authorizing}
       type="button"
     >
-      <KeyRound size={13} />
+      <KeySquare size={13} />
       {authorizing
         ? t("connectors.authorizing", "正在等待授权…")
         : t("chat.connectorAuthorize", {

@@ -25,7 +25,7 @@ import {
   Typography,
 } from "antd";
 import type { TableColumnsType } from "antd";
-import { KeyRound, Plus, Terminal, Trash2, UserRoundCog } from "lucide-react";
+import { KeySquare, PlusCircle, TerminalSquare, Trash, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import {
@@ -688,7 +688,7 @@ export default function McpAccess() {
             type="link"
             size="small"
             aria-label={t("memory.mcp.command", "接入配置")}
-            icon={<Terminal size={14} />}
+            icon={<TerminalSquare size={14} />}
             disabled={!!token.revoked_at}
             onClick={() =>
               void copySetupCommand(buildClientConfig(token.mcp_url))
@@ -724,7 +724,7 @@ export default function McpAccess() {
               type="link"
               size="small"
               aria-label={t("memory.mcp.switchExpert", "切换专家")}
-              icon={<UserRoundCog size={14} />}
+              icon={<User size={14} />}
               disabled={!!token.revoked_at}
               onClick={() => openSwitchExpert(token)}
               style={ACTION_TEXT_STYLE}
@@ -749,7 +749,7 @@ export default function McpAccess() {
               type="link"
               size="small"
               aria-label={t("memory.mcp.revoke", "撤销")}
-              icon={<Trash2 size={14} />}
+              icon={<Trash size={14} />}
               loading={revokingId === token.token_id}
               disabled={!!token.revoked_at}
               style={ACTION_TEXT_STYLE}
@@ -773,7 +773,7 @@ export default function McpAccess() {
     >
       <div className={styles.overrideHeader}>
         <div className={styles.settingIdentity}>
-          <SectionIcon icon={KeyRound} />
+          <SectionIcon icon={KeySquare} />
           <div>
             <h3 className={styles.settingTitle}>
               {t("memory.sharing.title", "共享记忆")}
@@ -804,7 +804,7 @@ export default function McpAccess() {
         {sharingSession?.connected && (
           <Button
             type="primary"
-            icon={<Plus size={15} />}
+            icon={<PlusCircle size={15} />}
             disabled={!canCreate}
             onClick={openCreate}
           >

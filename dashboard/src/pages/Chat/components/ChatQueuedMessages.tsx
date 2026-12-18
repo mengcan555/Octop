@@ -1,4 +1,4 @@
-import { CornerDownLeft, Paperclip, Pencil, X } from "lucide-react";
+import { CornerLeftUp, Link, PenLine, XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { QueuedChatItem } from "../hooks/useChatMessageQueue";
 import styles from "../index.module.less";
@@ -61,7 +61,7 @@ export default function ChatQueuedMessages({
                     count: attachmentCount,
                   })}
                 >
-                  <Paperclip size={12} />
+                  <Link size={12} />
                   {attachmentCount}
                 </span>
               )}
@@ -75,7 +75,7 @@ export default function ChatQueuedMessages({
                   title={t("chat.steer.hint")}
                   aria-label={t("chat.steer.action", "Steer")}
                 >
-                  <CornerDownLeft size={14} aria-hidden />
+                  <CornerLeftUp size={14} aria-hidden />
                 </button>
               ) : null}
               <button
@@ -85,7 +85,7 @@ export default function ChatQueuedMessages({
                 aria-label={t("chat.queue.reclaim")}
                 title={t("chat.queue.reclaim")}
               >
-                <Pencil size={14} />
+                <PenLine size={14} />
               </button>
               <button
                 type="button"
@@ -94,7 +94,7 @@ export default function ChatQueuedMessages({
                 aria-label={t("chat.queue.remove")}
                 title={t("chat.queue.remove")}
               >
-                <X size={14} />
+                <XCircle size={14} />
               </button>
             </div>
           </div>

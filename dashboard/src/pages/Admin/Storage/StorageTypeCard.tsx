@@ -2,7 +2,7 @@
  * StorageTypeCard — preset storage backend type card in the supported-types tab.
  */
 import { memo } from "react";
-import { CheckCircle } from "lucide-react";
+import { CircleCheck } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { CatalogTypeCard } from "../../../components/CatalogTypeCard";
 import { storageKindGroup, type StorageTypeDef } from "./useStorageBackends";
@@ -48,7 +48,7 @@ export const StorageTypeCard = memo(function StorageTypeCard({
       configuredBadge={
         isConfigured ? (
           <div className={cardStyles.configuredBadge}>
-            <CheckCircle size={15} />
+            <CircleCheck size={15} />
             <span>{t("storage.configuredBadge")}</span>
           </div>
         ) : undefined

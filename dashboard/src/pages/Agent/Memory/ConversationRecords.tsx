@@ -24,12 +24,12 @@ import { message } from "@/utils/antdMessage";
 
 import type { ColumnsType } from "antd/es/table";
 import {
-  Clock3,
-  Eye,
+  Clock,
+  EyeOff,
+  MessageSquareText,
   MessageSquare,
-  MessagesSquare,
-  RefreshCw,
-  Trash2,
+  RefreshCcw,
+  Trash,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -99,10 +99,10 @@ function ConversationChannel({ channel }: { channel: string }) {
   );
   const Glyph =
     key === "dashboard"
-      ? MessageSquare
+      ? MessageSquareText
       : channel === "cron"
-      ? Clock3
-      : MessagesSquare;
+      ? Clock
+      : MessageSquare;
 
   return (
     <Tooltip title={label} trigger={["hover", "focus", "click"]}>
@@ -179,7 +179,7 @@ function ConversationThreadCard({
         <Button
           type="default"
           size="small"
-          icon={<Eye size={15} />}
+          icon={<EyeOff size={15} />}
           onClick={() => void onView(thread)}
         >
           {t("common.view")}
@@ -188,7 +188,7 @@ function ConversationThreadCard({
           type="default"
           size="small"
           danger
-          icon={<Trash2 size={15} />}
+          icon={<Trash size={15} />}
           loading={deleting}
           onClick={() => onDelete(thread)}
         >
@@ -517,7 +517,7 @@ export default function ConversationRecords({
               <Button
                 type="text"
                 size="small"
-                icon={<Eye size={15} />}
+                icon={<EyeOff size={15} />}
                 aria-label={t("common.view")}
                 onClick={() => void openThread(row)}
               />
@@ -527,7 +527,7 @@ export default function ConversationRecords({
                 type="text"
                 size="small"
                 danger
-                icon={<Trash2 size={15} />}
+                icon={<Trash size={15} />}
                 loading={deletingId === row.thread_id}
                 aria-label={t("common.delete")}
                 onClick={() => confirmDelete(row)}
@@ -546,7 +546,7 @@ export default function ConversationRecords({
   const toolbar = (
     <div className={styles.conversationHeader}>
       <h3 className={ui.pageTitle}>
-        <SectionIcon icon={MessagesSquare} />
+        <SectionIcon icon={MessageSquare} />
         {t("memory.conversationHistory")}{" "}
         {!listLoading && (
           <small>
@@ -562,7 +562,7 @@ export default function ConversationRecords({
           size="small"
           className={styles.conversationRefreshBtn}
           onClick={() => void loadThreads()}
-          icon={<RefreshCw size={14} />}
+          icon={<RefreshCcw size={14} />}
           loading={listLoading}
           aria-label={t("common.refresh")}
         />

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button, Form, Input, Switch } from "antd";
-import { KeyRound } from "lucide-react";
+import { KeySquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { message } from "@/utils/antdMessage";
 import {
@@ -116,7 +116,7 @@ export default function WebauthnSettingsPanel() {
   return (
     <div className={styles.page}>
       <TabPanelHeader
-        icon={<KeyRound size={20} />}
+        icon={<KeySquare size={20} />}
         title={t("advancedSettings.webauthn.title")}
         description={t("advancedSettings.webauthn.description")}
       />

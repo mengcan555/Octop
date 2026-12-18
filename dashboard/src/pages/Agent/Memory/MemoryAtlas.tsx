@@ -19,16 +19,16 @@ import { useAtlasSearch } from "./useAtlasSearch";
 import { readMemoryTopics } from "./memoryTopicDirectory";
 import { placeTopicLabels } from "./atlasTopicLabels";
 import {
-  ChevronDown,
-  Focus,
-  Layers,
-  Maximize2,
-  Minimize2,
-  Minus,
-  Plus,
-  Pause,
-  Play,
-  MousePointer2,
+  ChevronsDown,
+  Crosshair,
+  Layers2,
+  Maximize,
+  Minimize,
+  MinusCircle,
+  PlusCircle,
+  PauseCircle,
+  PlayCircle,
+  MousePointer,
 } from "lucide-react";
 import {
   memoryDashboardApi as api,
@@ -988,7 +988,7 @@ function AtlasBoard({
               }
             >
               {scope === "memory" ? moreViews : scopeNames[scope]}
-              <ChevronDown size={13} aria-hidden />
+              <ChevronsDown size={13} aria-hidden />
             </button>
           </Dropdown>
           {topicFilter}
@@ -1009,12 +1009,12 @@ function AtlasBoard({
           {tool(
             paused ? label("play", "播放动效") : label("pause", "暂停动效"),
             toggleMotion,
-            paused ? <Play size={15} /> : <Pause size={15} />,
+            paused ? <PlayCircle size={15} /> : <PauseCircle size={15} />,
           )}
           {tool(
             full ? label("exit", "退出大图") : label("expand", "展开大图"),
             () => setFull(!full),
-            full ? <Minimize2 size={16} /> : <Maximize2 size={16} />,
+            full ? <Minimize size={16} /> : <Maximize size={16} />,
           )}
         </div>
       </div>
@@ -1195,7 +1195,7 @@ function AtlasBoard({
               onClick={stacked ? undefined : () => select(group.id)}
             >
               {stacked ? (
-                <Layers size={12} aria-hidden />
+                <Layers2 size={12} aria-hidden />
               ) : (
                 <i className={styles.dot} />
               )}
@@ -1299,7 +1299,7 @@ function AtlasBoard({
       )}
       <div className={styles.foot}>
         <span className={styles.hint} id={hint}>
-          <MousePointer2 size={14} />
+          <MousePointer size={14} />
           <span className={styles.pointerHint}>
             {label("hint", "拖动画布或卡片 · 滚轮或双指缩放")}
           </span>
@@ -1323,11 +1323,11 @@ function AtlasBoard({
           {tool(
             label("zoomOut", "缩小"),
             () => zoom(1 / 1.45),
-            <Minus size={15} />,
+            <MinusCircle size={15} />,
           )}
           <output>{Math.round(camera.k * 100)}%</output>
-          {tool(label("zoomIn", "放大"), () => zoom(1.45), <Plus size={15} />)}
-          {tool(label("fit", "回到全景"), reset, <Focus size={16} />)}
+          {tool(label("zoomIn", "放大"), () => zoom(1.45), <PlusCircle size={15} />)}
+          {tool(label("fit", "回到全景"), reset, <Crosshair size={16} />)}
         </div>
       </div>
     </div>

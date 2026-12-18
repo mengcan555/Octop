@@ -10,7 +10,7 @@ import {
 } from "antd";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { History, MessageSquare } from "lucide-react";
+import { Circle, MessageSquareText } from "lucide-react";
 import type { CronJobSpecOutput } from "../../../../api/types";
 import { setPendingPrefillText } from "../../../Chat/hooks/chatStore";
 import { CHANNEL_LABEL_KEYS } from "../../../Agent/Channels/components/constants";
@@ -107,7 +107,7 @@ export function JobDetailDrawer({
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
           {onOpenRuns ? (
             <Button
-              icon={<History size={14} />}
+              icon={<Circle size={14} />}
               onClick={() => onOpenRuns(job)}
             >
               {t("cronJobs.runs.open")}
@@ -116,7 +116,7 @@ export function JobDetailDrawer({
           {agentPrompt ? (
             <Button
               type="primary"
-              icon={<MessageSquare size={14} />}
+              icon={<MessageSquareText size={14} />}
               onClick={handleGoToChat}
             >
               {t("cronJobs.goToChat", "发送到聊天")}

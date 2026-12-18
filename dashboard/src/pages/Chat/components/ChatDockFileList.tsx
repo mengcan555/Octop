@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Empty, Tooltip } from "antd";
-import { ChevronDown, ChevronRight, Download, Info } from "lucide-react";
+import { ChevronsDown, ChevronsRight, DownloadCloud, Circle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { message } from "@/utils/antdMessage";
 import { requestBlob } from "../../../api/request";
@@ -48,9 +48,9 @@ function FolderRow({
       title={node.path}
     >
       {expanded ? (
-        <ChevronDown size={15} strokeWidth={2} aria-hidden />
+        <ChevronsDown size={15} strokeWidth={2} aria-hidden />
       ) : (
-        <ChevronRight size={15} strokeWidth={2} aria-hidden />
+        <ChevronsRight size={15} strokeWidth={2} aria-hidden />
       )}
       <span className={styles.dockFileTreeFolderName}>{node.name}</span>
     </button>
@@ -108,7 +108,7 @@ function FileRow({
           disabled={downloading}
           aria-label={downloadLabel}
         >
-          <Download size={15} strokeWidth={2} />
+          <DownloadCloud size={15} strokeWidth={2} />
         </button>
       </Tooltip>
     </div>
@@ -282,7 +282,7 @@ export default function ChatDockFileList({
 
   const listHint = (
     <div className={styles.dockFileListHint} role="note">
-      <Info
+      <Circle
         size={14}
         strokeWidth={2}
         className={styles.dockFileListHintIcon}

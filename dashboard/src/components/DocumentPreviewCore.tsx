@@ -19,7 +19,7 @@ import {
   useState,
 } from "react";
 import { Button, Image, Tabs } from "antd";
-import { ArrowDownToLine } from "lucide-react";
+import { Download } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { isNotFoundApiError } from "../utils/apiError";
@@ -609,7 +609,7 @@ export default function DocumentPreviewCore({
         {onDownload ? (
           <Button
             type="primary"
-            icon={<ArrowDownToLine size={14} />}
+            icon={<Download size={14} />}
             onClick={handleDownload}
           >
             {t("common.download", "下载")}
@@ -665,7 +665,7 @@ export default function DocumentPreviewCore({
                 <Button
                   size="small"
                   type="link"
-                  icon={<ArrowDownToLine size={14} />}
+                  icon={<Download size={14} />}
                   onClick={handleDownload}
                 >
                   {t("workspace.excelDownloadFull", "Download full file")}

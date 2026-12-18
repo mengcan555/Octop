@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { Button, Checkbox, Input, Segmented, Spin } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { Globe, Plus, Terminal } from "lucide-react";
+import { Globe2, PlusCircle, TerminalSquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 
@@ -739,22 +739,22 @@ export function CustomMcpTab({ focusServerName }: CustomMcpTabProps) {
                 className={styles.customMcpAddBtn}
                 onClick={() => handleAdd("streamable_http")}
               >
-                <Globe size={18} />
+                <Globe2 size={18} />
                 <span>
                   {t("connectors.customMcp.addHttp", "添加 HTTP Server")}
                 </span>
-                <Plus size={16} />
+                <PlusCircle size={16} />
               </button>
               <button
                 type="button"
                 className={styles.customMcpAddBtn}
                 onClick={() => handleAdd("stdio")}
               >
-                <Terminal size={18} />
+                <TerminalSquare size={18} />
                 <span>
                   {t("connectors.customMcp.addStdio", "添加 Stdio Server")}
                 </span>
-                <Plus size={16} />
+                <PlusCircle size={16} />
               </button>
             </div>
 

@@ -15,14 +15,14 @@ import { ResizableTable } from "@/components/ResizableTable";
 
 import type { ColumnsType } from "antd/es/table";
 import {
-  Copy,
-  Pencil,
-  Trash2,
-  ChevronRight,
-  AlertCircle,
-  FolderOpen,
-  RefreshCw,
-  MessageSquare,
+  CopyPlus,
+  PenLine,
+  Trash,
+  ChevronsRight,
+  CircleAlert,
+  FolderOpenDot,
+  RefreshCcw,
+  MessageSquareText,
 } from "lucide-react";
 import WorkspaceDrawer from "../../Agent/Workspace/components/WorkspaceDrawer";
 import SubagentCatalogDrawer from "./SubagentCatalogDrawer";
@@ -360,7 +360,7 @@ export default function AgentExpertsTable({
             onClick={() => void copyAgentId(agentId)}
           >
             <span className={styles.tableAgentIdValue}>{agentId}</span>
-            <Copy size={11} className={styles.tableAgentIdIcon} />
+            <CopyPlus size={11} className={styles.tableAgentIdIcon} />
           </button>
         </Tooltip>
       ),
@@ -401,7 +401,7 @@ export default function AgentExpertsTable({
               <div className={styles.tableErrorWrap}>
                 <Tooltip title={friendlyError} overlayStyle={{ maxWidth: 360 }}>
                   <div className={styles.tableErrorText}>
-                    <AlertCircle size={12} />
+                    <CircleAlert size={12} />
                     <span>{friendlyError}</span>
                   </div>
                 </Tooltip>
@@ -488,7 +488,7 @@ export default function AgentExpertsTable({
                     onClick={() => setWorkspaceAgentId(row.agent_id)}
                     aria-label={t("pageShell.workspace.title")}
                   >
-                    <FolderOpen size={13} />
+                    <FolderOpenDot size={13} />
                   </button>
                 </Tooltip>
                 <Tooltip title={t("experts.reloadAgent")}>
@@ -499,7 +499,7 @@ export default function AgentExpertsTable({
                     onClick={() => void handleReload(row)}
                     aria-label={t("experts.reloadAgent")}
                   >
-                    <RefreshCw size={13} />
+                    <RefreshCcw size={13} />
                   </button>
                 </Tooltip>
                 <Tooltip title={t("common.edit", "Edit")} mouseEnterDelay={0.5}>
@@ -509,7 +509,7 @@ export default function AgentExpertsTable({
                     onClick={() => onEdit(row.agent_id)}
                     aria-label={t("common.edit", "Edit")}
                   >
-                    <Pencil size={13} />
+                    <PenLine size={13} />
                   </button>
                 </Tooltip>
                 <Popconfirm
@@ -529,7 +529,7 @@ export default function AgentExpertsTable({
                       className={styles.tableActionBtn}
                       aria-label={t("common.delete", "Delete")}
                     >
-                      <Trash2 size={13} />
+                      <Trash size={13} />
                     </button>
                   </Tooltip>
                 </Popconfirm>
@@ -563,9 +563,9 @@ export default function AgentExpertsTable({
                 className={styles.tableChatBtn}
                 onClick={() => handleOpenChat(row.agent_id)}
               >
-                <MessageSquare size={13} />
+                <MessageSquareText size={13} />
                 {t("experts.openChat", "对话")}
-                <ChevronRight size={13} />
+                <ChevronsRight size={13} />
               </button>
             ) : canManage &&
               (state === "failed" ||

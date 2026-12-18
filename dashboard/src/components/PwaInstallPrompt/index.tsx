@@ -2,7 +2,7 @@ import { useEffect, useSyncExternalStore, useState } from "react";
 import { createPortal } from "react-dom";
 import { Tooltip } from "antd";
 import { useTranslation } from "react-i18next";
-import { Download, MonitorDown, Share, X } from "lucide-react";
+import { DownloadCloud, Monitor, Share2, XCircle } from "lucide-react";
 import cx from "classnames";
 import {
   subscribePwaPrompt,
@@ -52,7 +52,7 @@ export function IosGuide({ onClose }: { onClose: () => void }) {
           onClick={onClose}
           aria-label={t("pwa.close", "关闭")}
         >
-          <X size={18} />
+          <XCircle size={18} />
         </button>
         <div className={styles.guideTitle}>
           {t("pwa.addToHomeScreen", "添加到主屏幕")}
@@ -65,7 +65,7 @@ export function IosGuide({ onClose }: { onClose: () => void }) {
             <span className={styles.guideStep}>1</span>
             <span>
               {t("pwa.iosStep1Prefix", "点击底部工具栏的")}{" "}
-              <Share size={14} className={styles.guideInlineIcon} />{" "}
+              <Share2 size={14} className={styles.guideInlineIcon} />{" "}
               {t("pwa.iosStep1Suffix", "分享按钮")}
             </span>
           </li>
@@ -106,7 +106,7 @@ export function DesktopInstallGuide({ onClose }: { onClose: () => void }) {
           onClick={onClose}
           aria-label={t("pwa.close", "关闭")}
         >
-          <X size={18} />
+          <XCircle size={18} />
         </button>
         <div className={styles.guideTitle}>
           {t("pwa.installDesktopApp", "安装为桌面应用")}
@@ -122,7 +122,7 @@ export function DesktopInstallGuide({ onClose }: { onClose: () => void }) {
             <span className={styles.guideStep}>1</span>
             <span>
               {t("pwa.desktopStep1Prefix", "查看地址栏右侧的")}{" "}
-              <MonitorDown size={14} className={styles.guideInlineIcon} />{" "}
+              <Monitor size={14} className={styles.guideInlineIcon} />{" "}
               {t("pwa.desktopStep1Suffix", "安装图标并点击")}
             </span>
           </li>
@@ -248,7 +248,7 @@ export default function PwaInstallPrompt({
       disabled={installing}
       aria-label={t("pwa.installApp", "安装应用")}
     >
-      <Download
+      <DownloadCloud
         size={chatFloat ? 20 : compact ? 15 : 16}
         strokeWidth={chatFloat ? 2.1 : 1.8}
         className={styles.installIcon}

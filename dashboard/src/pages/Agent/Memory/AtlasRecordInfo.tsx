@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { AudioLines, GitMerge, Quote } from "lucide-react";
+import { AudioWaveform, GitFork, Circle } from "lucide-react";
 import {
   isCandidate,
   type AtlasRecord,
@@ -82,18 +82,18 @@ export function AtlasRecordPeek({
       <Signals record={record} />
       {quote && (
         <blockquote>
-          <Quote size={13} aria-hidden />
+          <Circle size={13} aria-hidden />
           {quote}
         </blockquote>
       )}
       <div className={styles.peekFoot}>
-        <AudioLines size={13} />
+        <AudioWaveform size={13} />
         {t("memory.atlas.events", "{{n}} 个来源事件", {
           n: evidenceCount(record),
         })}
         {linked > 0 && (
           <span>
-            <GitMerge size={13} />
+            <GitFork size={13} />
             {draft
               ? t("memory.atlas.derived", "形成 {{n}} 条记忆", { n: linked })
               : t("memory.atlas.hasDraft", "可追溯至草稿")}

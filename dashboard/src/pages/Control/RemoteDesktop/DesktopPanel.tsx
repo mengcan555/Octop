@@ -14,18 +14,18 @@ import {
 } from "antd";
 
 import {
-  CheckCircle2,
-  Copy,
-  FolderOpen,
-  LayoutGrid,
-  Maximize2,
-  Monitor,
-  PlugZap,
-  RefreshCw,
-  Terminal,
-  Trash2,
-  Unplug,
-  X,
+  CircleCheckBig,
+  CopyPlus,
+  FolderOpenDot,
+  Layout,
+  Maximize,
+  MonitorSmartphone,
+  PlugZap2,
+  RefreshCcw,
+  TerminalSquare,
+  Trash,
+  Plug,
+  XCircle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -544,42 +544,42 @@ export default function DesktopPanel({
       {
         id: "showDesktop",
         label: t("remoteDesktop.showDesktop", "进入桌面"),
-        icon: LayoutGrid,
+        icon: Layout,
         tone: "blue" as const,
         onClick: handleShowDesktop,
       },
       {
         id: "openTerminal",
         label: t("remoteDesktop.openTerminal", "终端"),
-        icon: Terminal,
+        icon: TerminalSquare,
         tone: "emerald" as const,
         onClick: handleOpenTerminal,
       },
       {
         id: "openMenu",
         label: t("remoteDesktop.openMenu", "开始菜单"),
-        icon: Monitor,
+        icon: MonitorSmartphone,
         tone: "violet" as const,
         onClick: handleOpenMenu,
       },
       {
         id: "openFiles",
         label: t("remoteDesktop.openFiles", "文件管理"),
-        icon: FolderOpen,
+        icon: FolderOpenDot,
         tone: "amber" as const,
         onClick: handleOpenFiles,
       },
       {
         id: "closeWindow",
         label: t("remoteDesktop.closeWindow", "关闭窗口"),
-        icon: X,
+        icon: XCircle,
         tone: "rose" as const,
         onClick: handleCloseWindow,
       },
       {
         id: "refreshStream",
         label: t("remoteDesktop.refreshStream", "刷新画面"),
-        icon: RefreshCw,
+        icon: RefreshCcw,
         tone: "orange" as const,
         onClick: handleRefreshStream,
         disabled: !isStreaming,
@@ -656,7 +656,7 @@ export default function DesktopPanel({
       {isMobile && (
         <Button
           block
-          icon={<Maximize2 size={14} />}
+          icon={<Maximize size={14} />}
           onClick={() => {
             closeControlsDrawer();
             void handleFullscreen();
@@ -754,7 +754,7 @@ export default function DesktopPanel({
 
   const renderViewportUninstallProgress = () => (
     <div className={styles.installProgress}>
-      <RefreshCw size={32} className={styles.streamLoadingIcon} />
+      <RefreshCcw size={32} className={styles.streamLoadingIcon} />
       <div className={styles.installProgressTitle}>
         {t("remoteDesktop.uninstalling", "正在卸载…")}
       </div>
@@ -770,7 +770,7 @@ export default function DesktopPanel({
 
   const renderViewportInstallProgress = () => (
     <div className={styles.installProgress}>
-      <RefreshCw size={32} className={styles.streamLoadingIcon} />
+      <RefreshCcw size={32} className={styles.streamLoadingIcon} />
       <div className={styles.installProgressTitle}>
         {desktopBundled
           ? t("remoteDesktop.enabling", "正在启用桌面…")
@@ -810,7 +810,7 @@ export default function DesktopPanel({
       return (
         <Result
           icon={
-            <CheckCircle2 size={40} color="var(--fn-color-success,#52c41a)" />
+            <CircleCheckBig size={40} color="var(--fn-color-success,#52c41a)" />
           }
           title={t("remoteDesktop.installSuccess", "桌面环境已就绪")}
           subTitle={t("remoteDesktop.installSuccessHint")}
@@ -823,7 +823,7 @@ export default function DesktopPanel({
       return (
         <Space direction="vertical" size="middle" style={{ width: "100%" }}>
           <Result
-            icon={<Terminal size={40} color="var(--fn-color-error,#ff4d4f)" />}
+            icon={<TerminalSquare size={40} color="var(--fn-color-error,#ff4d4f)" />}
             title={t("remoteDesktop.installFailed", "安装失败")}
             subTitle={t("remoteDesktop.installFailedHint")}
             style={{ padding: "8px 0" }}
@@ -842,7 +842,7 @@ export default function DesktopPanel({
               </span>
               <Button
                 size="small"
-                icon={<Copy size={14} />}
+                icon={<CopyPlus size={14} />}
                 onClick={() => void handleCopyInstallLog()}
               >
                 {t("common.copyErrorForOctop", "复制错误信息")}
@@ -894,7 +894,7 @@ export default function DesktopPanel({
         <Space direction="vertical" size="middle" style={{ width: "100%" }}>
           <Result
             icon={
-              <CheckCircle2 size={40} color="var(--fn-color-success,#52c41a)" />
+              <CircleCheckBig size={40} color="var(--fn-color-success,#52c41a)" />
             }
             title={t("remoteDesktop.envReady", "桌面环境已就绪")}
             subTitle={
@@ -1044,7 +1044,7 @@ export default function DesktopPanel({
         <Button
           size={isMobile ? "small" : "middle"}
           danger
-          icon={<Unplug size={14} />}
+          icon={<Plug size={14} />}
           onClick={handleDisconnect}
           aria-label={t("remoteDesktop.disconnect", "断开")}
         >
@@ -1058,7 +1058,7 @@ export default function DesktopPanel({
     ? {
         label: t("remoteDesktop.recheck", "重新检测"),
         onClick: () => void refreshEnv(),
-        icon: <RefreshCw size={14} />,
+        icon: <RefreshCcw size={14} />,
         loading: envLoading,
         type: envReady ? ("default" as const) : ("primary" as const),
       }
@@ -1067,12 +1067,12 @@ export default function DesktopPanel({
         onClick: openEnvModal,
         icon:
           envReady && !envLoading ? (
-            <CheckCircle2
+            <CircleCheckBig
               size={14}
               style={{ color: "var(--fn-color-success,#52c41a)" }}
             />
           ) : (
-            <Monitor size={14} />
+            <MonitorSmartphone size={14} />
           ),
         type: envReady ? ("default" as const) : ("primary" as const),
         title: t("remoteDesktop.checkInstallTip"),
@@ -1081,7 +1081,7 @@ export default function DesktopPanel({
   const connectGuideAction = {
     label: t("remoteDesktop.connect", "连接"),
     onClick: handleConnect,
-    icon: <PlugZap size={14} />,
+    icon: <PlugZap2 size={14} />,
     disabled: !envReady,
     type: envReady ? ("primary" as const) : ("default" as const),
     title: envReady
@@ -1098,7 +1098,7 @@ export default function DesktopPanel({
     ? {
         label: t("remoteDesktop.uninstall", "卸载"),
         onClick: handleUninstall,
-        icon: <Trash2 size={14} />,
+        icon: <Trash size={14} />,
         loading: uninstalling,
         disabled: uninstalling || envLoading,
         // Neutral outline to match the Experts-page toolbar buttons (was danger red).
