@@ -1790,7 +1790,7 @@ function ChatPageInner() {
               )}
             </div>
 
-            {!isMobile && !dockOpen && !agentProfileOpen && (
+            {isAdmin && !isMobile && !dockOpen && !agentProfileOpen && (
               <div className={styles.chatFloatActions}>
                 {/* PWA install first when available — same column as browser / experts. */}
                 <PwaInstallPrompt appearance="chatFloat" />
