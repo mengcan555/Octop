@@ -8,7 +8,7 @@ import React, {
 import { Button, Input, Tooltip, Tag, Spin } from "antd";
 import { message as antMessage } from "@/utils/antdMessage";
 
-import { Bot, Square, Play, Loader2, Send } from "lucide-react";
+import { BotMessageSquare, SquareCheck, PlayCircle, LoaderCircle, SendHorizontal } from "lucide-react";
 import AssistantFrame, {
   type AssistantPlacement,
 } from "./AssistantFrame/AssistantFrame";
@@ -636,7 +636,7 @@ export default function BrowserAiPanel({
   if (!activeAgent) {
     return frame(
       <div className={styles.emptyState}>
-        <Bot size={30} color="var(--fn-text-quaternary, #9ca3af)" />
+        <BotMessageSquare size={30} color="var(--fn-text-quaternary, #9ca3af)" />
         <div className={styles.emptyTitle}>
           {t("remoteBrowser.ai.noAgentTitle", "请选择一个 Agent")}
         </div>
@@ -729,7 +729,7 @@ export default function BrowserAiPanel({
                   className={cx(styles.actionBtn, styles.actionBtnDanger)}
                   onClick={handleEndRecording}
                 >
-                  <Square size={14} />
+                  <SquareCheck size={14} />
                 </button>
               </Tooltip>
             )}
@@ -748,12 +748,12 @@ export default function BrowserAiPanel({
                     disabled={isStreaming}
                     onClick={handleReplay}
                   >
-                    <Play size={14} />
+                    <PlayCircle size={14} />
                   </button>
                 </Tooltip>
               )}
             {browserReplayBusy && (
-              <Loader2 size={14} className={styles.spinIcon} />
+              <LoaderCircle size={14} className={styles.spinIcon} />
             )}
             <span className={styles.hint}>{t("chat.composerHint")}</span>
           </span>
@@ -761,7 +761,7 @@ export default function BrowserAiPanel({
             <Button
               size="small"
               danger
-              icon={<Square size={13} />}
+              icon={<SquareCheck size={13} />}
               disabled={booting || !threadId}
               onClick={cancelStream}
             >
@@ -771,7 +771,7 @@ export default function BrowserAiPanel({
             <Button
               size="small"
               type="primary"
-              icon={<Send size={13} />}
+              icon={<SendHorizontal size={13} />}
               disabled={!inputValue.trim() || inputDisabled}
               onClick={handleSend}
             >

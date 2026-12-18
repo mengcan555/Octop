@@ -19,18 +19,18 @@ import {
 import { message } from "@/utils/antdMessage";
 
 import {
-  LogOut,
-  ChevronDown,
-  ChevronUp,
-  Settings,
-  Palette,
-  CircleHelp,
-  Github,
-  RefreshCw,
-  KeyRound,
-  ShieldCheck,
-  SlidersHorizontal,
-  Compass,
+  LogIn,
+  ChevronsDown,
+  ChevronsUp,
+  Settings2,
+  SwatchBook,
+  CircleQuestionMark,
+  GitBranch,
+  RefreshCcw,
+  KeySquare,
+  ShieldPlus,
+  Sliders,
+  DraftingCompass,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -75,7 +75,7 @@ function oauthProviderIcon(kind: string): ReactNode {
       : kind === "wecom"
       ? wecomIcon
       : null;
-  if (!src) return <KeyRound size={18} />;
+  if (!src) return <KeySquare size={18} />;
   return <img src={src} alt="" width={20} height={20} draggable={false} />;
 }
 
@@ -334,7 +334,7 @@ export default function AvatarDropdown({
 
       <div className={styles.menuItemRow}>
         <div className={styles.menuItemLabel}>
-          <Palette size={16} strokeWidth={1.8} />
+          <SwatchBook size={16} strokeWidth={1.8} />
           <span>{t("account.appearance")}</span>
         </div>
         <ThemeSwitcher compact />
@@ -347,7 +347,7 @@ export default function AvatarDropdown({
         rel="noopener noreferrer"
         onClick={() => setMenuOpen(false)}
       >
-        <CircleHelp size={16} strokeWidth={1.8} />
+        <CircleQuestionMark size={16} strokeWidth={1.8} />
         <span>{t("account.helpFeedback")}</span>
       </a>
 
@@ -357,7 +357,7 @@ export default function AvatarDropdown({
           className={styles.menuItem}
           onClick={openOnboarding}
         >
-          <Compass size={16} strokeWidth={1.8} />
+          <DraftingCompass size={16} strokeWidth={1.8} />
           <span>{t("account.onboarding")}</span>
         </button>
       ) : null}
@@ -369,7 +369,7 @@ export default function AvatarDropdown({
         rel="noopener noreferrer"
         onClick={() => setMenuOpen(false)}
       >
-        <Github size={16} strokeWidth={1.8} />
+        <GitBranch size={16} strokeWidth={1.8} />
         <span>{t("account.projectUrl")}</span>
       </a>
 
@@ -379,18 +379,18 @@ export default function AvatarDropdown({
           className={styles.menuItem}
           onClick={openCustomizeNav}
         >
-          <SlidersHorizontal size={16} strokeWidth={1.8} />
+          <Sliders size={16} strokeWidth={1.8} />
           <span>{t("nav.customize")}</span>
         </button>
       ) : null}
 
       <button type="button" className={styles.menuItem} onClick={openSettings}>
-        <Settings size={16} strokeWidth={1.8} />
+        <Settings2 size={16} strokeWidth={1.8} />
         <span>{t("account.settings")}</span>
       </button>
 
       <button type="button" className={styles.menuItem} onClick={openSecurity}>
-        <ShieldCheck size={16} strokeWidth={1.8} />
+        <ShieldPlus size={16} strokeWidth={1.8} />
         <span>{t("account.security")}</span>
       </button>
 
@@ -403,7 +403,7 @@ export default function AvatarDropdown({
             navigate("/admin/advanced?tab=updates");
           }}
         >
-          <RefreshCw size={16} strokeWidth={1.8} />
+          <RefreshCcw size={16} strokeWidth={1.8} />
           <span>{t("account.checkUpdates")}</span>
         </button>
       )}
@@ -415,7 +415,7 @@ export default function AvatarDropdown({
         className={cx(styles.menuItem, styles.menuItemDanger)}
         onClick={() => void handleLogout()}
       >
-        <LogOut size={16} strokeWidth={1.8} />
+        <LogIn size={16} strokeWidth={1.8} />
         <span>{t("auth.logout")}</span>
       </button>
     </div>
@@ -436,13 +436,13 @@ export default function AvatarDropdown({
         {avatar}
         <span className={styles.triggerName}>{displayName}</span>
         {menuOpen ? (
-          <ChevronUp
+          <ChevronsUp
             size={14}
             strokeWidth={1.8}
             className={styles.triggerChevron}
           />
         ) : (
-          <ChevronDown
+          <ChevronsDown
             size={14}
             strokeWidth={1.8}
             className={styles.triggerChevron}

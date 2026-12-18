@@ -11,12 +11,12 @@ import {
   Tag,
 } from "antd";
 import {
-  Check,
-  CheckCircle2,
-  FlaskConical,
-  Lock,
-  Save,
-  XCircle,
+  CheckCheck,
+  CircleCheckBig,
+  FlaskConicalOff,
+  LockKeyhole,
+  SaveAll,
+  X,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -357,7 +357,7 @@ export default function LdapPanel() {
                           )}
                         >
                           <span className={styles.ssoGuideIndex} aria-hidden>
-                            {done ? <Check size={12} /> : index + 1}
+                            {done ? <CheckCheck size={12} /> : index + 1}
                           </span>
                           <span>{t(key)}</span>
                         </li>
@@ -412,9 +412,9 @@ export default function LdapPanel() {
                     showIcon
                     icon={
                       testResult.ok ? (
-                        <CheckCircle2 size={16} />
+                        <CircleCheckBig size={16} />
                       ) : (
-                        <XCircle size={16} />
+                        <X size={16} />
                       )
                     }
                     message={
@@ -531,7 +531,7 @@ export default function LdapPanel() {
                         {t("adminSso.ldap.bindPassword")}
                         {hasBindPassword && (
                           <Tag className={styles.ssoSecretTag}>
-                            <Lock size={11} />
+                            <LockKeyhole size={11} />
                             {t("adminSso.ldap.bindPasswordConfiguredTag")}
                           </Tag>
                         )}
@@ -779,13 +779,13 @@ export default function LdapPanel() {
                     <Button
                       type="primary"
                       htmlType="submit"
-                      icon={<Save size={15} />}
+                      icon={<SaveAll size={15} />}
                       loading={saving}
                     >
                       {t("adminSso.ldap.save")}
                     </Button>
                     <Button
-                      icon={<FlaskConical size={15} />}
+                      icon={<FlaskConicalOff size={15} />}
                       loading={testing}
                       disabled={dirty}
                       onClick={() => void testConnection()}

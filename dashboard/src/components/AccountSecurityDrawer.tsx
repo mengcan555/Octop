@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Alert, Button, Drawer, Form, Input, Modal, Space, Spin } from "antd";
 import {
-  Fingerprint,
-  KeyRound,
+  FingerprintPattern,
+  KeySquare,
+  LockKeyhole,
   Lock,
-  LockOpen,
-  ShieldCheck,
+  ShieldPlus,
 } from "lucide-react";
 import { QRCodeSVG } from "qrcode.react";
 import { Link } from "react-router-dom";
@@ -125,7 +125,7 @@ function ChangePasswordCard() {
     <section className={styles.card}>
       <div className={styles.cardLead}>
         <span className={styles.iconWrap} aria-hidden>
-          <Lock size={18} strokeWidth={1.75} />
+          <LockKeyhole size={18} strokeWidth={1.75} />
         </span>
         <h3 className={styles.cardTitle}>{t("account.changePassword")}</h3>
       </div>
@@ -146,7 +146,7 @@ function ChangePasswordCard() {
         >
           <Input.Password
             autoComplete="current-password"
-            prefix={<Lock {...PASSWORD_FIELD_ICON_PROPS} />}
+            prefix={<LockKeyhole {...PASSWORD_FIELD_ICON_PROPS} />}
           />
         </Form.Item>
         <Form.Item
@@ -172,7 +172,7 @@ function ChangePasswordCard() {
         >
           <Input.Password
             autoComplete="new-password"
-            prefix={<Lock {...PASSWORD_FIELD_ICON_PROPS} />}
+            prefix={<LockKeyhole {...PASSWORD_FIELD_ICON_PROPS} />}
           />
         </Form.Item>
         <Form.Item
@@ -193,7 +193,7 @@ function ChangePasswordCard() {
         >
           <Input.Password
             autoComplete="new-password"
-            prefix={<LockOpen {...PASSWORD_FIELD_ICON_PROPS} />}
+            prefix={<Lock {...PASSWORD_FIELD_ICON_PROPS} />}
           />
         </Form.Item>
         <div className={styles.cardActions}>
@@ -459,7 +459,7 @@ export default function AccountSecurityDrawer({
                         )}
                         aria-hidden
                       >
-                        <ShieldCheck size={18} strokeWidth={1.75} />
+                        <ShieldPlus size={18} strokeWidth={1.75} />
                       </span>
                       <div className={styles.cardIdentity}>
                         <h3 className={styles.cardTitle}>
@@ -573,7 +573,7 @@ export default function AccountSecurityDrawer({
                         )}
                         aria-hidden
                       >
-                        <Fingerprint size={18} strokeWidth={1.75} />
+                        <FingerprintPattern size={18} strokeWidth={1.75} />
                       </span>
                       <div className={styles.cardIdentity}>
                         <h3 className={styles.cardTitle}>
@@ -710,7 +710,7 @@ export default function AccountSecurityDrawer({
                         )}
                         aria-hidden
                       >
-                        <KeyRound size={18} strokeWidth={1.75} />
+                        <KeySquare size={18} strokeWidth={1.75} />
                       </span>
                       <div className={styles.cardIdentity}>
                         <h3 className={styles.cardTitle}>

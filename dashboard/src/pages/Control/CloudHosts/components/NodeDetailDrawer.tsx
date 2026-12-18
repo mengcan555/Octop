@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
-import { X } from "lucide-react";
+import { XCircle } from "lucide-react";
 import { useServerTimezone } from "@/hooks/useServerTimezone";
 import { formatServerClock } from "@/utils/formatMessageTime";
 
@@ -116,7 +116,7 @@ export default function NodeDetailDrawer({
             onClick={onClose}
             aria-label={t("cloud.nodeDrawer.closeAria")}
           >
-            <X size={16} />
+            <XCircle size={16} />
           </button>
         </div>
 

@@ -2,11 +2,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Button, Segmented, Spin, Typography } from "antd";
 import { message } from "@/utils/antdMessage";
 import {
-  AlertCircle,
-  CheckCircle2,
-  Copy,
-  Download,
-  RefreshCw,
+  CircleAlert,
+  CircleCheckBig,
+  CopyPlus,
+  DownloadCloud,
+  RefreshCcw,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -128,7 +128,7 @@ export function AcpHostPanel({
 
   const status = env?.status ?? "missing";
   const ok = status === "ready" || status === "installed";
-  const StatusIcon = ok ? CheckCircle2 : AlertCircle;
+  const StatusIcon = ok ? CircleCheckBig : CircleAlert;
   const scripts = env?.scripts ?? {};
   const scriptPlatforms = PLATFORMS.filter((item) => scripts[item]);
   const selectedScript = scripts[platform] || env?.install_script || "";
@@ -165,7 +165,7 @@ export function AcpHostPanel({
       <div className={styles.hostActions}>
         <Button
           size="small"
-          icon={<RefreshCw size={12} />}
+          icon={<RefreshCcw size={12} />}
           loading={loading}
           onClick={() => void refresh()}
         >
@@ -194,7 +194,7 @@ export function AcpHostPanel({
                 <Button
                   size="small"
                   type="primary"
-                  icon={<Download size={12} />}
+                  icon={<DownloadCloud size={12} />}
                   loading={busy}
                   onClick={() => void handleInstall()}
                 >
@@ -232,7 +232,7 @@ export function AcpHostPanel({
             <div className={styles.hostActions}>
               <Button
                 size="small"
-                icon={<Copy size={12} />}
+                icon={<CopyPlus size={12} />}
                 disabled={!selectedScript}
                 onClick={() =>
                   void copyValue(selectedScript, "acp.host.copiedScript")
@@ -264,7 +264,7 @@ export function AcpHostPanel({
           <div className={styles.hostActions}>
             <Button
               size="small"
-              icon={<Copy size={12} />}
+              icon={<CopyPlus size={12} />}
               disabled={!env?.agent_prompt}
               onClick={() =>
                 void copyValue(env?.agent_prompt ?? "", "acp.host.copiedPrompt")

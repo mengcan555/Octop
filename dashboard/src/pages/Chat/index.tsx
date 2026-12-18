@@ -3,15 +3,15 @@ import { createPortal } from "react-dom";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams, useLocation } from "react-router-dom";
 import {
-  PanelLeftOpen,
-  GraduationCap,
-  Users,
-  Globe,
-  FilePen,
-  Terminal,
-  FolderOpen,
-  Activity,
-  Link2,
+  PanelTop,
+  School,
+  UsersRound,
+  Globe2,
+  File,
+  TerminalSquare,
+  FolderOpenDot,
+  ActivitySquare,
+  Link,
 } from "lucide-react";
 import { Alert, Button, Tooltip } from "antd";
 import cx from "classnames";
@@ -23,6 +23,10 @@ import { useHitlEnabled } from "../../hooks/useHitlEnabled";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import { navAllowed, userCan } from "../../utils/permissions";
 import { useChat } from "./hooks/useChat";
+import {
+  ChenmingSpendProvider,
+  useChenmingSpend,
+} from "./hooks/useChenmingSpend";
 import { useThreadExecution } from "./hooks/useThreadExecution";
 import ScheduledRunBanner from "./components/ScheduledRunBanner";
 import { useSessions, fetchAndSyncSessionArtifacts } from "./hooks/useSessions";
@@ -259,7 +263,7 @@ function ChatPageInner() {
   const profileOpenLabel = isTeamChat
     ? t("chat.agentProfile.openTeam")
     : t("chat.agentProfile.open");
-  const ProfileIcon = isTeamChat ? Users : GraduationCap;
+  const ProfileIcon = isTeamChat ? UsersRound : School;
   const noAgents = !agentsLoading && agents.length === 0;
 
   // Sidebar only lists "enabled" experts (harness running). Stopped / failed
@@ -738,6 +742,13 @@ function ChatPageInner() {
   const decisionSaved =
     (sessionUsage?.decision_saved ?? 0) +
     (isStreaming ? runUsage?.decision_saved ?? 0 : 0);
+  const chenmingSpend = useChenmingSpend({
+    agentId: resolvedAgentId,
+    threadId: activeThreadId,
+    messages,
+    isStreaming,
+    historyHydrated,
+  });
   const sessionUsageLabel = formatRunUsage(sessionUsage, {
     input: t("chatUsage.input"),
     output: t("chatUsage.output"),
@@ -745,6 +756,13 @@ function ChatPageInner() {
     cacheHit: t("chatUsage.cacheHit"),
     decisionSaved: t("chatUsage.decisionSaved"),
   });
+  const sessionPointsLabel =
+    chenmingSpend.total != null
+      ? t("chatUsage.points", { count: chenmingSpend.total })
+      : "";
+  const sessionBarLabel =
+    [sessionUsageLabel, sessionPointsLabel].filter(Boolean).join(" / ") ||
+    null;
 
   const { resetNavForAgentSwitch, markInitialNavDone } = useChatNavigation({
     routeAgentId,
@@ -1492,6 +1510,7 @@ function ChatPageInner() {
   ) : null;
 
   return (
+    <ChenmingSpendProvider value={chenmingSpend}>
     <ChatFilePreviewProvider
       openFilePreview={openFileAt}
       openGitChange={(path) => openGitTab(path)}
@@ -1542,7 +1561,7 @@ function ChatPageInner() {
                   }}
                   title={t("nav.chatHistory") || "会话列表"}
                 >
-                  <PanelLeftOpen size={18} strokeWidth={1.8} />
+                  <PanelTop size={18} strokeWidth={1.8} />
                 </button>
                 {activeSessionTitle && (
                   <div
@@ -1573,7 +1592,7 @@ function ChatPageInner() {
                     title={t("chat.publicShare.action", "分享链接")}
                     aria-label={t("chat.publicShare.action", "分享链接")}
                   >
-                    <Link2 size={18} strokeWidth={1.8} />
+                    <Link size={18} strokeWidth={1.8} />
                   </button>
                 ) : null}
                 {resolvedAgentId && !sharedExpertViewer && (
@@ -1597,7 +1616,7 @@ function ChatPageInner() {
                       }
                       aria-label={t("chat.openWorkspace", "工作区")}
                     >
-                      <FolderOpen size={18} strokeWidth={1.8} />
+                      <FolderOpenDot size={18} strokeWidth={1.8} />
                     </button>
                     )}
                     <button
@@ -1606,7 +1625,7 @@ function ChatPageInner() {
                       title={t("chat.openBrowser")}
                       aria-label={t("chat.openBrowser")}
                     >
-                      <Globe size={18} strokeWidth={1.8} />
+                      <Globe2 size={18} strokeWidth={1.8} />
                     </button>
                     {!sharedExpertViewer && panelFilePaths.length > 0 && (
                       <button
@@ -1621,7 +1640,7 @@ function ChatPageInner() {
                           defaultValue: "已修改文件（{{count}}）",
                         })}
                       >
-                        <FilePen size={18} strokeWidth={1.8} />
+                        <File size={18} strokeWidth={1.8} />
                       </button>
                     )}
                   </div>
@@ -1815,7 +1834,7 @@ function ChatPageInner() {
                           onClick={toggleWorkspacePanel}
                           aria-label={t("chat.openWorkspace", "工作区")}
                         >
-                          <FolderOpen size={20} strokeWidth={2.1} />
+                          <FolderOpenDot size={20} strokeWidth={2.1} />
                         </button>
                       </span>
                     </Tooltip>
@@ -1845,7 +1864,7 @@ function ChatPageInner() {
                           defaultValue: "已修改文件（{{count}}）",
                         })}
                       >
-                        <FilePen size={20} strokeWidth={2.1} />
+                        <File size={20} strokeWidth={2.1} />
                       </button>
                       {panelFilePaths.length > 1 && (
                         <span className={styles.chatFloatBadge}>
@@ -1875,7 +1894,7 @@ function ChatPageInner() {
                         onClick={toggleTerminalPanel}
                         aria-label={t("chat.openTerminal", "打开终端")}
                       >
-                        <Terminal size={20} strokeWidth={2.1} />
+                        <TerminalSquare size={20} strokeWidth={2.1} />
                       </button>
                     </span>
                   </Tooltip>
@@ -1903,7 +1922,7 @@ function ChatPageInner() {
                         onClick={toggleTrajectoryPanel}
                         aria-label={t("chat.openTrajectory", "运行轨迹")}
                       >
-                        <Activity size={20} strokeWidth={2.1} />
+                        <ActivitySquare size={20} strokeWidth={2.1} />
                       </button>
                     </span>
                   </Tooltip>
@@ -1939,7 +1958,7 @@ function ChatPageInner() {
                       onClick={() => void handleToggleBrowserPanel()}
                       aria-label={t("chat.openBrowser")}
                     >
-                      <Globe size={20} strokeWidth={2.1} />
+                      <Globe2 size={20} strokeWidth={2.1} />
                       {browserSessionId && (
                         <span
                           className={cx(
@@ -1954,7 +1973,7 @@ function ChatPageInner() {
               </div>
             )}
 
-            <ChatComposerChrome sessionUsageLabel={sessionUsageLabel} />
+            <ChatComposerChrome sessionUsageLabel={sessionBarLabel} />
             {pendingAsk ? (
               <div className={styles.askQuestionDock}>
                 <div className={styles.askQuestionDockInner}>
@@ -2173,5 +2192,6 @@ function ChatPageInner() {
         </div>
       </ChatToolDockProvider>
     </ChatFilePreviewProvider>
+    </ChenmingSpendProvider>
   );
 }

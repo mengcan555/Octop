@@ -8,16 +8,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { App, Button, Form, Input, Select, Switch, Tooltip } from "antd";
 
 import {
-  Check,
-  ChevronDown,
-  ChevronUp,
-  Download,
-  Pencil,
-  Plus,
-  Search,
-  Trash2,
-  X,
-  Zap,
+  CheckCheck,
+  ChevronsDown,
+  ChevronsUp,
+  DownloadCloud,
+  PenLine,
+  PlusCircle,
+  SearchCheck,
+  Trash,
+  XCircle,
+  ZapOff,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -517,7 +517,7 @@ export function ModelListEditor({
           allowClear
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
-          prefix={<Search size={14} />}
+          prefix={<SearchCheck size={14} />}
           placeholder={t("models.searchModelsPlaceholder")}
           style={{ marginTop: 12 }}
         />
@@ -597,7 +597,7 @@ export function ModelListEditor({
                     <Button
                       type="text"
                       size="small"
-                      icon={<Download size={14} />}
+                      icon={<DownloadCloud size={14} />}
                       loading={isDownloading}
                       onClick={() => localDownload.onDownload(m.id)}
                       title={t("models.localDownloadModel")}
@@ -613,7 +613,7 @@ export function ModelListEditor({
                         style={{ marginRight: 4 }}
                       />
                     ) : testResults.get(m.id) === "success" ? (
-                      <Check
+                      <CheckCheck
                         size={14}
                         style={{
                           color: "#52c41a",
@@ -621,7 +621,7 @@ export function ModelListEditor({
                         }}
                       />
                     ) : testResults.get(m.id) === "failure" ? (
-                      <X
+                      <XCircle
                         size={14}
                         style={{
                           color: "#ff4d4f",
@@ -632,7 +632,7 @@ export function ModelListEditor({
                       <Button
                         type="text"
                         size="small"
-                        icon={<Zap size={14} />}
+                        icon={<ZapOff size={14} />}
                         onClick={() => handleTestModel(m.id, m.name)}
                         title={t("models.testConnection")}
                         style={{ marginRight: 4 }}
@@ -641,7 +641,7 @@ export function ModelListEditor({
                   <Button
                     type="text"
                     size="small"
-                    icon={<Pencil size={14} />}
+                    icon={<PenLine size={14} />}
                     title={t("models.editModel")}
                     aria-label={t("models.editModel")}
                     onClick={() =>
@@ -654,7 +654,7 @@ export function ModelListEditor({
                       type="text"
                       size="small"
                       danger
-                      icon={<Trash2 size={14} />}
+                      icon={<Trash size={14} />}
                       onClick={() => handleRemoveModel(m.id, m.name)}
                     />
                   )}
@@ -807,9 +807,9 @@ export function ModelListEditor({
                     style={{ padding: 0 }}
                     icon={
                       showAdvanced ? (
-                        <ChevronUp size={14} />
+                        <ChevronsUp size={14} />
                       ) : (
-                        <ChevronDown size={14} />
+                        <ChevronsDown size={14} />
                       )
                     }
                     onClick={() => setShowAdvanced(!showAdvanced)}
@@ -886,9 +886,9 @@ export function ModelListEditor({
                               style={{ padding: 0, marginBottom: 8 }}
                               icon={
                                 showReasoningProtocol ? (
-                                  <ChevronUp size={14} />
+                                  <ChevronsUp size={14} />
                                 ) : (
-                                  <ChevronDown size={14} />
+                                  <ChevronsDown size={14} />
                                 )
                               }
                               onClick={() =>
@@ -1069,7 +1069,7 @@ export function ModelListEditor({
               {hasApiKey && (
                 <Button
                   size="small"
-                  icon={<Zap size={14} />}
+                  icon={<ZapOff size={14} />}
                   loading={testingForm}
                   onClick={() => void handleTestFormModel()}
                 >
@@ -1095,7 +1095,7 @@ export function ModelListEditor({
         <Button
           type="dashed"
           block
-          icon={<Plus size={14} />}
+          icon={<PlusCircle size={14} />}
           onClick={startAdding}
           style={{ marginTop: 12 }}
         >

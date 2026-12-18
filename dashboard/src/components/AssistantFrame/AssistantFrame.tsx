@@ -9,11 +9,10 @@ import {
 import { createPortal } from "react-dom";
 import { Button, ConfigProvider, Tooltip } from "antd";
 import {
-  AppWindow,
-  GripHorizontal,
-  PanelBottom,
-  PanelRight,
-  X,
+  AppWindowMac,
+  Grip,
+  PanelTop,
+  XCircle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -28,9 +27,9 @@ function placementLabel(placement: AssistantPlacement): [string, string] {
 }
 
 function placementIcon(placement: AssistantPlacement) {
-  if (placement === "bottom") return <PanelBottom size={14} />;
-  if (placement === "right") return <PanelRight size={14} />;
-  return <AppWindow size={14} />;
+  if (placement === "bottom") return <PanelTop size={14} />;
+  if (placement === "right") return <PanelTop size={14} />;
+  return <AppWindowMac size={14} />;
 }
 
 type ResizeDir = "n" | "s" | "e" | "w" | "ne" | "nw" | "se" | "sw";
@@ -357,7 +356,7 @@ export default function AssistantFrame({
         >
           <span className={styles.title}>
             {floating ? (
-              <GripHorizontal size={14} className={styles.grip} />
+              <Grip size={14} className={styles.grip} />
             ) : null}
             <span className={styles.titleText}>{title}</span>
           </span>
@@ -393,7 +392,7 @@ export default function AssistantFrame({
                     placement === "right" ? styles.activeAction : undefined
                   }
                   aria-pressed={placement === "right"}
-                  icon={<PanelRight size={14} />}
+                  icon={<PanelTop size={14} />}
                   onClick={() =>
                     choose(placement === "right" ? "float" : "right")
                   }
@@ -404,7 +403,7 @@ export default function AssistantFrame({
               size="small"
               type="text"
               aria-label={t("common.close", "关闭")}
-              icon={<X size={14} />}
+              icon={<XCircle size={14} />}
               onClick={onClose}
             />
           </span>

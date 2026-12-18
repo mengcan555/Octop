@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Hammer,
-  ListTodo,
-  MessageCircleQuestion,
+  Anvil,
+  List,
+  MessageCircle,
   type LucideIcon,
 } from "lucide-react";
 import { Popover, Tooltip } from "antd";
@@ -18,23 +18,23 @@ const MODE_OPTIONS: readonly {
 }[] = [
   {
     mode: "craft",
-    Icon: Hammer,
+    Icon: Anvil,
     hintKey: "chat.conversationMode.craftHint",
   },
   {
     mode: "plan",
-    Icon: ListTodo,
+    Icon: List,
     hintKey: "chat.conversationMode.planHint",
   },
   {
     mode: "ask",
-    Icon: MessageCircleQuestion,
+    Icon: MessageCircle,
     hintKey: "chat.conversationMode.askHint",
   },
 ];
 
 export function conversationModeIcon(mode: ConversationMode): LucideIcon {
-  return MODE_OPTIONS.find((item) => item.mode === mode)?.Icon ?? Hammer;
+  return MODE_OPTIONS.find((item) => item.mode === mode)?.Icon ?? Anvil;
 }
 
 function ModeGlyph({ mode }: { mode: ConversationMode }) {

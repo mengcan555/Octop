@@ -17,7 +17,7 @@ import {
 } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { Plus, Trash2, Zap } from "lucide-react";
+import { PlusCircle, Trash, ZapOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { request } from "../../../api/request";
@@ -579,7 +579,7 @@ export default function ModelStep({ onBack, onSkip, onContinue }: Props) {
       <Space>
         <Button
           htmlType="button"
-          icon={<Zap size={14} />}
+          icon={<ZapOff size={14} />}
           loading={testing}
           onClick={() => void handleTest()}
         >
@@ -1032,7 +1032,7 @@ export default function ModelStep({ onBack, onSkip, onContinue }: Props) {
                     size="small"
                     danger
                     className={setupStyles.wizardModelDeleteFab}
-                    icon={<Trash2 size={14} />}
+                    icon={<Trash size={14} />}
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
@@ -1062,7 +1062,7 @@ export default function ModelStep({ onBack, onSkip, onContinue }: Props) {
           <Button
             type="dashed"
             block
-            icon={<Plus size={14} />}
+            icon={<PlusCircle size={14} />}
             onClick={() => setAddingPresetModel(true)}
             style={{ display: addingPresetModel ? "none" : undefined }}
           >
@@ -1166,7 +1166,7 @@ export default function ModelStep({ onBack, onSkip, onContinue }: Props) {
                   size="small"
                   danger
                   className={setupStyles.wizardModelDeleteFab}
-                  icon={<Trash2 size={14} />}
+                  icon={<Trash size={14} />}
                   onClick={() => {
                     resetTest();
                     setCustomModels((prev) =>
@@ -1182,7 +1182,7 @@ export default function ModelStep({ onBack, onSkip, onContinue }: Props) {
         <Button
           type="dashed"
           block
-          icon={<Plus size={14} />}
+          icon={<PlusCircle size={14} />}
           onClick={() => setAddingCustomModel(true)}
           style={{
             marginTop: 12,

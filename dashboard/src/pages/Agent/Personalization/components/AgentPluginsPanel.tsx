@@ -11,7 +11,7 @@ import {
   Spin,
   Switch,
 } from "antd";
-import { Info, Settings2, Wrench } from "lucide-react";
+import { Circle, SlidersHorizontal, Hammer } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import {
@@ -264,7 +264,7 @@ export default function AgentPluginsPanel({ agentId }: AgentPluginsPanelProps) {
   return (
     <div className={styles.panel}>
       <div className={styles.hint}>
-        <Info size={15} className={styles.hintIcon} />
+        <Circle size={15} className={styles.hintIcon} />
         <span>{t("plugins.agentPluginHint")}</span>
       </div>
       {groupOptions.length > 1 ? (
@@ -379,7 +379,7 @@ export default function AgentPluginsPanel({ agentId }: AgentPluginsPanelProps) {
                   return (
                     <div key={key} className={pluginStyles.detailToolItem}>
                       <span className={pluginStyles.detailToolIcon} aria-hidden>
-                        <Wrench size={15} />
+                        <Hammer size={15} />
                       </span>
                       <div className={pluginStyles.detailToolMeta}>
                         <div className={pluginStyles.detailToolName}>
@@ -396,7 +396,7 @@ export default function AgentPluginsPanel({ agentId }: AgentPluginsPanelProps) {
                           <Button
                             type="text"
                             size="small"
-                            icon={<Settings2 size={15} />}
+                            icon={<SlidersHorizontal size={15} />}
                             disabled={!detail.enabled}
                             onClick={() => openConfig(tool)}
                             aria-label={t("plugins.configure")}

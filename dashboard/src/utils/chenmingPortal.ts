@@ -134,6 +134,17 @@ export function buildChenmingPortalLoginUrl(returnUrl?: string): string | null {
   return `${origin.replace(/\/$/, "")}/?redirect=${encodeURIComponent(target)}`;
 }
 
+/** 主动退出：打开门户登录页并带上 logout，由门户清掉自己的登录态。 */
+export function buildChenmingPortalLogoutUrl(): string | null {
+  const stored = readStoredPortalHost();
+  if (stored) {
+    return `${portalProtocol(stored)}//${stored}/login?logout=1`;
+  }
+  const origin = resolveDefaultPortalOrigin();
+  if (!origin) return null;
+  return `${origin.replace(/\/$/, "")}/login?logout=1`;
+}
+
 /**
  * 1. 有 sessionStorage 门户 → 回该地址
  * 2. 没有 → VITE_DEFAULT_PORTAL_ORIGIN
@@ -143,6 +154,16 @@ export function redirectToChenmingPortalIfKnown(): boolean {
   if (isDesktopShell()) return false;
   captureChenmingPortalFromArrival();
   const url = buildChenmingPortalLoginUrl();
+  if (!url) return false;
+  window.location.replace(url);
+  return true;
+}
+
+/** 退出登录时让门户一起退出，并停在门户登录页。 */
+export function redirectToChenmingPortalLogout(): boolean {
+  if (isDesktopShell()) return false;
+  captureChenmingPortalFromArrival();
+  const url = buildChenmingPortalLogoutUrl();
   if (!url) return false;
   window.location.replace(url);
   return true;

@@ -26,12 +26,12 @@ import {
   Typography,
 } from "antd";
 import {
-  LocateFixed,
-  RefreshCw,
-  Search,
-  Trash2,
-  Waypoints,
-  X,
+  Locate,
+  RefreshCcw,
+  SearchCheck,
+  Trash,
+  Route,
+  XCircle,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -404,7 +404,7 @@ export default function KnowledgeGraphModal({
           <Empty
             image={
               <span className={styles.placeholderIcon}>
-                <Waypoints size={40} strokeWidth={1.5} />
+                <Route size={40} strokeWidth={1.5} />
               </span>
             }
             description={
@@ -444,7 +444,7 @@ export default function KnowledgeGraphModal({
         <div className={styles.placeholder}>
           <div className={styles.extracting} role="status">
             <span className={styles.extractingIcon}>
-              <Waypoints size={36} strokeWidth={1.5} />
+              <Route size={36} strokeWidth={1.5} />
             </span>
             <div className={styles.placeholderTitle}>
               {t("knowledgeBases.graphBuilding")}
@@ -498,7 +498,7 @@ export default function KnowledgeGraphModal({
     if (!selectedId) {
       return (
         <div className={styles.detailEmpty}>
-          <Waypoints size={28} strokeWidth={1.5} aria-hidden />
+          <Route size={28} strokeWidth={1.5} aria-hidden />
           <Typography.Text type="secondary" className={styles.detailHint}>
             {t("knowledgeBases.graphSelectHint")}
           </Typography.Text>
@@ -526,7 +526,7 @@ export default function KnowledgeGraphModal({
                 <Button
                   type="text"
                   size="small"
-                  icon={<LocateFixed size={15} />}
+                  icon={<Locate size={15} />}
                   aria-label={t("knowledgeBases.graphLocate")}
                   onClick={() => goTo(entity.id)}
                 />
@@ -536,7 +536,7 @@ export default function KnowledgeGraphModal({
               <Button
                 type="text"
                 size="small"
-                icon={<X size={15} />}
+                icon={<XCircle size={15} />}
                 aria-label={t("knowledgeBases.graphCloseDetail")}
                 onClick={() => setSelectedId(null)}
               />
@@ -633,7 +633,7 @@ export default function KnowledgeGraphModal({
       <Input
         className={styles.search}
         allowClear
-        prefix={<Search size={14} />}
+        prefix={<SearchCheck size={14} />}
         placeholder={t("knowledgeBases.graphSearch")}
         value={searchDraft}
         onChange={(event) => {
@@ -645,7 +645,7 @@ export default function KnowledgeGraphModal({
       {canWrite
         ? confirmBuild(
             <Button
-              icon={<RefreshCw size={14} />}
+              icon={<RefreshCcw size={14} />}
               loading={building}
               disabled={!canBuild}
               title={t(
@@ -667,7 +667,7 @@ export default function KnowledgeGraphModal({
         >
           <Button
             danger
-            icon={<Trash2 size={14} />}
+            icon={<Trash size={14} />}
             aria-label={t("knowledgeBases.graphDelete")}
             title={t("knowledgeBases.graphDelete")}
           />

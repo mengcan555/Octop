@@ -2,7 +2,7 @@
  * AddProviderCard — dashed "+" card that opens the custom-provider drawer.
  */
 import { Card } from "antd";
-import { Plus } from "lucide-react";
+import { PlusCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { OctopCard } from "../../../../../components/OctopCard";
@@ -37,7 +37,7 @@ export function AddProviderCard({
         onMouseEnter={onMouseEnter}
         onMouseLeave={onMouseLeave}
       >
-        <Plus size={28} strokeWidth={1.75} />
+        <PlusCircle size={28} strokeWidth={1.75} />
         <span className={styles.addProviderLabel}>{text}</span>
       </OctopCard>
     );
@@ -56,7 +56,7 @@ export function AddProviderCard({
       )}
     >
       <div className={styles.addProviderCardInner}>
-        <Plus size={28} strokeWidth={1.75} className={styles.addProviderIcon} />
+        <PlusCircle size={28} strokeWidth={1.75} className={styles.addProviderIcon} />
         <span className={styles.addProviderLabel}>{text}</span>
       </div>
     </Card>

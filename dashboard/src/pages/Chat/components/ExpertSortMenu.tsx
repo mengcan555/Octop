@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Dropdown } from "antd";
 import type { MenuProps } from "antd";
-import { ArrowUpDown } from "lucide-react";
+import { ChevronsUpDown } from "lucide-react";
 import type { ExpertSortMode } from "../utils/pinnedExpertsPrefs";
 import styles from "../index.module.less";
 
@@ -46,7 +46,7 @@ export default function ExpertSortMenu({
         })}
         title={current}
       >
-        <ArrowUpDown size={14} strokeWidth={2} aria-hidden />
+        <ChevronsUpDown size={14} strokeWidth={2} aria-hidden />
       </button>
     </Dropdown>
   );

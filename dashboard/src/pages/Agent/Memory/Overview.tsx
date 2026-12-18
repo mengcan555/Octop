@@ -1,7 +1,7 @@
 import SectionIcon from "./shared/SectionIcon";
 import { useCallback, useEffect, useState } from "react";
 import { Button, Card, Popover, Skeleton, Tooltip } from "antd";
-import { Loader2, RefreshCw, Settings2, Workflow, Info } from "lucide-react";
+import { LoaderCircle, RefreshCcw, SlidersHorizontal, Circle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import cx from "classnames";
@@ -219,7 +219,7 @@ export default function Overview({
               {t("memory.overview.dashboardTitle", "记忆概览")}
             </span>
             <h2>
-              <SectionIcon icon={Workflow} />{" "}
+              <SectionIcon icon={Circle} />{" "}
               {t("memory.pipeline.title", "记忆处理进度")}
             </h2>
             {Boolean(state.counts?.raw_events && state.counts.atoms) && (
@@ -240,7 +240,7 @@ export default function Overview({
                   className={styles.pipelineInfo}
                   aria-label={t("memory.summary.pipelineHelp", "处理流程说明")}
                 >
-                  <Info size={14} aria-hidden />
+                  <Circle size={14} aria-hidden />
                 </button>
               </Popover>
             )}
@@ -259,7 +259,7 @@ export default function Overview({
           </div>
           <div className={styles.overviewActions}>
             {onOpenSettings ? (
-              <Button icon={<Settings2 size={14} />} onClick={onOpenSettings}>
+              <Button icon={<SlidersHorizontal size={14} />} onClick={onOpenSettings}>
                 {t("memory.tabs.settings", "设置")}
               </Button>
             ) : null}
@@ -268,9 +268,9 @@ export default function Overview({
                 aria-label={t("common.refresh", "刷新")}
                 icon={
                   state.refreshing ? (
-                    <Loader2 className={styles.spinning} size={14} />
+                    <LoaderCircle className={styles.spinning} size={14} />
                   ) : (
-                    <RefreshCw size={14} />
+                    <RefreshCcw size={14} />
                   )
                 }
                 onClick={refresh}

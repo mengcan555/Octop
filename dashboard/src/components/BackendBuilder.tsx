@@ -33,7 +33,7 @@ import {
   Tooltip,
   Typography,
 } from "antd";
-import { Trash2, Plus, Info } from "lucide-react";
+import { Trash, PlusCircle, Circle } from "lucide-react";
 
 const { Text } = Typography;
 
@@ -148,7 +148,7 @@ function IndependentEditor({
               <Space size={6}>
                 <span>{o.label}</span>
                 <Tooltip title={o.hint}>
-                  <Info size={12} color="var(--fn-text-tertiary)" />
+                  <Circle size={12} color="var(--fn-text-tertiary)" />
                 </Tooltip>
               </Space>
             ),
@@ -273,7 +273,7 @@ export default function BackendBuilder({
           <Space size={6}>
             <span>Backend</span>
             <Tooltip title="决定 agent 的工具/文件读写后端。Composite 模式按路径前缀路由到不同后端。">
-              <Info size={12} color="var(--fn-text-tertiary)" />
+              <Circle size={12} color="var(--fn-text-tertiary)" />
             </Tooltip>
           </Space>
         }
@@ -353,7 +353,7 @@ export default function BackendBuilder({
                   size="small"
                   type="text"
                   danger
-                  icon={<Trash2 size={12} />}
+                  icon={<Trash size={12} />}
                   onClick={() =>
                     setRouteList((rs) => rs.filter((_, i) => i !== idx))
                   }
@@ -389,7 +389,7 @@ export default function BackendBuilder({
 
           <Button
             block
-            icon={<Plus size={14} />}
+            icon={<PlusCircle size={14} />}
             onClick={() =>
               setRouteList((rs) => [
                 ...rs,

@@ -2,13 +2,13 @@ import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button, Form, Input, Segmented, Steps, Typography } from "antd";
 import {
-  CheckCircle2,
-  IdCard,
-  KeyRound,
-  Lock,
-  Mail,
-  User,
-  UserPlus,
+  CircleCheckBig,
+  IdCardLanyard,
+  KeySquare,
+  LockKeyhole,
+  MailPlus,
+  UserRound,
+  UserPlus2,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -161,9 +161,9 @@ export default function InvitePage() {
             current={step}
             className={styles.inviteSteps}
             items={[
-              { title: t("invite.stepCode"), icon: <KeyRound size={14} /> },
-              { title: t("invite.stepAccount"), icon: <UserPlus size={14} /> },
-              { title: t("invite.stepDone"), icon: <CheckCircle2 size={14} /> },
+              { title: t("invite.stepCode"), icon: <KeySquare size={14} /> },
+              { title: t("invite.stepAccount"), icon: <UserPlus2 size={14} /> },
+              { title: t("invite.stepDone"), icon: <CircleCheckBig size={14} /> },
             ]}
           />
 
@@ -174,7 +174,7 @@ export default function InvitePage() {
               </Text>
               <Input
                 size="large"
-                prefix={<KeyRound size={16} />}
+                prefix={<KeySquare size={16} />}
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 onPressEnter={() => void onValidate()}
@@ -217,7 +217,7 @@ export default function InvitePage() {
               >
                 <Input
                   size="large"
-                  prefix={<User size={16} />}
+                  prefix={<UserRound size={16} />}
                   autoComplete="username"
                 />
               </Form.Item>
@@ -228,7 +228,7 @@ export default function InvitePage() {
               >
                 <Input
                   size="large"
-                  prefix={<Mail size={16} />}
+                  prefix={<MailPlus size={16} />}
                   type="email"
                   autoComplete="email"
                 />
@@ -236,7 +236,7 @@ export default function InvitePage() {
               <Form.Item name="display_name" label={t("invite.displayName")}>
                 <Input
                   size="large"
-                  prefix={<IdCard size={16} />}
+                  prefix={<IdCardLanyard size={16} />}
                   autoComplete="nickname"
                 />
               </Form.Item>
@@ -262,7 +262,7 @@ export default function InvitePage() {
               >
                 <Input.Password
                   size="large"
-                  prefix={<Lock size={16} />}
+                  prefix={<LockKeyhole size={16} />}
                   autoComplete="new-password"
                 />
               </Form.Item>
@@ -289,7 +289,7 @@ export default function InvitePage() {
               >
                 <Input.Password
                   size="large"
-                  prefix={<Lock size={16} />}
+                  prefix={<LockKeyhole size={16} />}
                   autoComplete="new-password"
                 />
               </Form.Item>
@@ -315,7 +315,7 @@ export default function InvitePage() {
 
           {step === 2 ? (
             <div className={styles.inviteSuccess}>
-              <CheckCircle2
+              <CircleCheckBig
                 size={40}
                 style={{
                   color: "var(--fn-success, #52c41a)",

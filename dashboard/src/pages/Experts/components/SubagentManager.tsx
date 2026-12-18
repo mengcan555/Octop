@@ -12,13 +12,13 @@ import {
 import { Alert, App, Empty, Form, Input, Spin, Tabs } from "antd";
 
 import {
-  Download,
-  Eye,
-  Pencil,
-  Plus,
-  RefreshCw,
-  Search,
-  Trash2,
+  DownloadCloud,
+  EyeOff,
+  PenLine,
+  PlusCircle,
+  RefreshCcw,
+  SearchCheck,
+  Trash,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -438,7 +438,7 @@ export default function SubagentManager({
               <OctopCardFooter>
                 <OctopCardFooterRight>
                   <OctopCardOutlineBtn onClick={() => setPreviewItem(item)}>
-                    <Eye size={13} />
+                    <EyeOff size={13} />
                     {t("common.view")}
                   </OctopCardOutlineBtn>
                   <OctopCardOutlineBtn
@@ -450,9 +450,9 @@ export default function SubagentManager({
                     ) : (
                       <>
                         {installed ? (
-                          <RefreshCw size={13} />
+                          <RefreshCcw size={13} />
                         ) : (
-                          <Download size={13} />
+                          <DownloadCloud size={13} />
                         )}
                         {installed
                           ? t("subagents.reinstall")
@@ -492,7 +492,7 @@ export default function SubagentManager({
               className={styles.toolbarBtnPrimary}
               onClick={handleCreate}
             >
-              <Plus size={14} />
+              <PlusCircle size={14} />
               {t("subagents.createSubagent")}
             </button>
           ) : null}
@@ -541,14 +541,14 @@ export default function SubagentManager({
                   <OctopCardOutlineBtn
                     onClick={() => void openFileEditor(subagent)}
                   >
-                    <Pencil size={13} />
+                    <PenLine size={13} />
                     {t("common.edit")}
                   </OctopCardOutlineBtn>
                   <OctopCardOutlineBtn
                     danger
                     onClick={() => confirmDeleteSubagent(subagent)}
                   >
-                    <Trash2 size={13} />
+                    <Trash size={13} />
                     {t("common.delete")}
                   </OctopCardOutlineBtn>
                 </OctopCardFooterRight>
@@ -580,7 +580,7 @@ export default function SubagentManager({
         <div className={styles.catalogToolbar}>
           <Input
             allowClear
-            prefix={<Search size={14} />}
+            prefix={<SearchCheck size={14} />}
             placeholder={t("subagents.searchPlaceholder")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -593,7 +593,7 @@ export default function SubagentManager({
               onClick={handleCreate}
               disabled={!agentReady}
             >
-              <Plus size={14} />
+              <PlusCircle size={14} />
               {t("subagents.createSubagent")}
             </button>
           ) : null}

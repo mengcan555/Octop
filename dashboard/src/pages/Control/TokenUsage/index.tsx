@@ -12,11 +12,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Button, DatePicker, Select, Spin } from "antd";
 import dayjs, { type Dayjs } from "dayjs";
 import {
-  Activity,
-  Download,
-  Layers,
-  LayoutGrid,
-  MessageSquare,
+  ActivitySquare,
+  DownloadCloud,
+  Layers2,
+  Layout,
+  MessageSquareText,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import PageShell from "../../../layouts/PageShell";
@@ -310,22 +310,22 @@ export default function TokenUsagePage() {
     {
       key: "overview",
       label: t("tokenUsage.studio.tabs.overview"),
-      icon: <LayoutGrid size={14} />,
+      icon: <Layout size={14} />,
     },
     {
       key: "requests",
       label: t("tokenUsage.studio.tabs.requests"),
-      icon: <Activity size={14} />,
+      icon: <ActivitySquare size={14} />,
     },
     {
       key: "sessions",
       label: t("tokenUsage.studio.tabs.sessions"),
-      icon: <MessageSquare size={14} />,
+      icon: <MessageSquareText size={14} />,
     },
     {
       key: "context",
       label: t("tokenUsage.studio.tabs.context"),
-      icon: <Layers size={14} />,
+      icon: <Layers2 size={14} />,
     },
   ];
 
@@ -345,7 +345,7 @@ export default function TokenUsagePage() {
       bottomGap={0}
       actions={
         <Button
-          icon={<Download size={15} />}
+          icon={<DownloadCloud size={15} />}
           loading={exporting}
           onClick={handleExport}
         >

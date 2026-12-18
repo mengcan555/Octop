@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Form, Input, Button, Alert, Typography, Space } from "antd";
-import { User, Lock, IdCard, Mail } from "lucide-react";
+import { UserRound, LockKeyhole, IdCardLanyard, MailPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { wizardApi, wizardSession } from "../wizardClient";
@@ -175,14 +175,14 @@ export default function AdminStep({
           ]}
         >
           <Input
-            prefix={<User size={16} />}
+            prefix={<UserRound size={16} />}
             autoFocus
             disabled={lockUsername}
           />
         </Form.Item>
 
         <Form.Item label={t("wizard.admin.displayName")} name="display_name">
-          <Input prefix={<IdCard size={16} />} />
+          <Input prefix={<IdCardLanyard size={16} />} />
         </Form.Item>
 
         <Form.Item
@@ -198,7 +198,7 @@ export default function AdminStep({
           <Input
             type="email"
             autoComplete="email"
-            prefix={<Mail size={16} />}
+            prefix={<MailPlus size={16} />}
           />
         </Form.Item>
 
@@ -228,7 +228,7 @@ export default function AdminStep({
               ]}
             >
               <Input.Password
-                prefix={<Lock size={16} />}
+                prefix={<LockKeyhole size={16} />}
                 autoComplete="new-password"
               />
             </Form.Item>
@@ -255,7 +255,7 @@ export default function AdminStep({
               ]}
             >
               <Input.Password
-                prefix={<Lock size={16} />}
+                prefix={<LockKeyhole size={16} />}
                 autoComplete="new-password"
               />
             </Form.Item>

@@ -8,12 +8,12 @@ import React, {
 import { Button, Select, Tag, Tooltip, Space } from "antd";
 import { useTranslation } from "react-i18next";
 import {
-  AlertTriangle,
-  ArrowLeftRight,
-  Globe,
-  Monitor,
-  RefreshCw,
-  User,
+  TriangleAlert,
+  ArrowRightLeft,
+  Globe2,
+  MonitorSmartphone,
+  RefreshCcw,
+  UserRound,
 } from "lucide-react";
 import cx from "classnames";
 import { api } from "../../api";
@@ -306,7 +306,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
           <div className={styles.headerLeft}>
             {!hasSession && (
               <span className={styles.emptyHeaderTitle}>
-                <Globe size={14} style={{ marginRight: 6 }} />
+                <Globe2 size={14} style={{ marginRight: 6 }} />
                 {t("browserWorkspace.title")}
               </span>
             )}
@@ -317,7 +317,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
                 <Button
                   type="text"
                   size="small"
-                  icon={<RefreshCw size={14} />}
+                  icon={<RefreshCcw size={14} />}
                   onClick={handleRetry}
                 />
               </Tooltip>
@@ -329,7 +329,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
       {/* Auth alert banner */}
       {authAlert && isAuthNeeded && (
         <div className={styles.authBanner}>
-          <AlertTriangle size={14} style={{ marginRight: 8 }} />
+          <TriangleAlert size={14} style={{ marginRight: 8 }} />
           {authAlert}
           <button
             className={styles.authBannerClose}
@@ -419,7 +419,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
               {controlOwner === "user" ? (
                 <Button
                   size="small"
-                  icon={<ArrowLeftRight size={14} />}
+                  icon={<ArrowRightLeft size={14} />}
                   onClick={() => handleHandoff("agent")}
                 >
                   {t("browserWorkspace.returnToAgent")}
@@ -427,7 +427,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
               ) : (
                 <Button
                   size="small"
-                  icon={<User size={14} />}
+                  icon={<UserRound size={14} />}
                   onClick={() => handleHandoff("user")}
                 >
                   {t("browserWorkspace.takeover")}
@@ -435,7 +435,7 @@ const BrowserWorkspace: React.FC<BrowserWorkspaceProps> = ({
               )}
               {environment === "desktop" && (
                 <Tooltip title={t("browserWorkspace.openDesktopChrome")}>
-                  <Button size="small" icon={<Monitor size={14} />}>
+                  <Button size="small" icon={<MonitorSmartphone size={14} />}>
                     {t("browserWorkspace.openBrowserWindow")}
                   </Button>
                 </Tooltip>

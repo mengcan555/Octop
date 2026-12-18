@@ -14,24 +14,23 @@ import type {
 import { Alert, Button, Select, Space, Spin, Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
 import {
-  Bot,
-  Camera,
-  Circle,
-  Cpu,
-  Download,
-  HardDrive,
-  MonitorSmartphone,
-  PlugZap,
-  Power,
-  RefreshCw,
-  RotateCw,
-  Smartphone,
-  Square,
-  TerminalSquare,
-  Triangle,
-  Unplug,
-  Volume1,
-  Volume2,
+  BotMessageSquare,
+  CameraOff,
+  CircleDot,
+  Microchip,
+  DownloadCloud,
+  HardHat,
+  Monitor,
+  PlugZap2,
+  PowerCircle,
+  RefreshCcw,
+  Rotate3D,
+  SmartphoneNfc,
+  SquareCheck,
+  Terminal,
+  TriangleRight,
+  Plug,
+  Volume,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -69,8 +68,8 @@ const REMOTE_PHONE_VIEW_TABS = [
 ] as const satisfies readonly RemotePhoneViewTab[];
 
 const PHONE_TAB_ICONS = {
-  screen: Smartphone,
-  shell: TerminalSquare,
+  screen: SmartphoneNfc,
+  shell: Terminal,
 } as const;
 
 const MOBILE_AI_PANEL_KEY = "octop:remote-phone:ai-panel-open";
@@ -851,53 +850,53 @@ export default function RemoteAndroidPage({
     {
       key: "power",
       label: t("remoteAndroid.railPower", "Power"),
-      icon: <Power size={15} />,
+      icon: <PowerCircle size={15} />,
       onClick: () => sendRailKey("power"),
       dividerAfter: true,
     },
     {
       key: "volume_up",
       label: t("remoteAndroid.railVolumeUp", "Volume up"),
-      icon: <Volume2 size={15} />,
+      icon: <Volume size={15} />,
       onClick: () => sendRailKey("volume_up"),
     },
     {
       key: "volume_down",
       label: t("remoteAndroid.railVolumeDown", "Volume down"),
-      icon: <Volume1 size={15} />,
+      icon: <Volume size={15} />,
       onClick: () => sendRailKey("volume_down"),
       dividerAfter: true,
     },
     {
       key: "screenshot",
       label: t("remoteAndroid.railScreenshot", "Screenshot"),
-      icon: <Camera size={15} />,
+      icon: <CameraOff size={15} />,
       onClick: handleScreenshot,
       dividerAfter: true,
     },
     {
       key: "rotate",
       label: t("remoteAndroid.railRotate", "Rotate screen"),
-      icon: <RotateCw size={15} />,
+      icon: <Rotate3D size={15} />,
       onClick: handleRotate,
       dividerAfter: true,
     },
     {
       key: "back",
       label: t("remoteAndroid.navBack", "Back"),
-      icon: <Triangle size={13} style={{ transform: "rotate(-90deg)" }} />,
+      icon: <TriangleRight size={13} style={{ transform: "rotate(-90deg)" }} />,
       onClick: () => sendRailKey("back"),
     },
     {
       key: "home",
       label: t("remoteAndroid.navHome", "Home"),
-      icon: <Circle size={13} />,
+      icon: <CircleDot size={13} />,
       onClick: () => sendRailKey("home"),
     },
     {
       key: "recents",
       label: t("remoteAndroid.navRecents", "Recents"),
-      icon: <Square size={12} />,
+      icon: <SquareCheck size={12} />,
       onClick: () => sendRailKey("recents"),
     },
   ];
@@ -959,7 +958,7 @@ export default function RemoteAndroidPage({
       <Button
         size="small"
         type={isAiPanelOpen ? "primary" : "default"}
-        icon={<Bot size={14} />}
+        icon={<BotMessageSquare size={14} />}
         onClick={handleAiPanelToggle}
         aria-label={t("remoteAndroid.ai.title", "AI 助手")}
         className={styles.commandIconBtn}
@@ -970,7 +969,7 @@ export default function RemoteAndroidPage({
   const shellToggleButton = (
     <Button
       type={isShellPanelOpen ? "primary" : "default"}
-      icon={<TerminalSquare size={14} />}
+      icon={<Terminal size={14} />}
       onClick={handleShellPanelToggle}
       aria-pressed={isShellPanelOpen}
     >
@@ -1052,7 +1051,7 @@ export default function RemoteAndroidPage({
       {needsInstall ? (
         <Button
           type="primary"
-          icon={<Download size={14} />}
+          icon={<DownloadCloud size={14} />}
           loading={installPhase === "installing"}
           onClick={handleInstall}
         >
@@ -1061,20 +1060,20 @@ export default function RemoteAndroidPage({
       ) : null}
       {!isMobile ? shellToggleButton : null}
       <Button
-        icon={<RefreshCw size={14} />}
+        icon={<RefreshCcw size={14} />}
         onClick={() => void refreshStatus()}
         loading={loading}
       >
         {t("remoteAndroid.refresh", "Refresh")}
       </Button>
       {showStream ? (
-        <Button icon={<Unplug size={14} />} onClick={handleDisconnect} danger>
+        <Button icon={<Plug size={14} />} onClick={handleDisconnect} danger>
           {t("remoteAndroid.disconnect", "Disconnect")}
         </Button>
       ) : (
         <Button
           type={needsInstall ? "default" : "primary"}
-          icon={<PlugZap size={14} />}
+          icon={<PlugZap2 size={14} />}
           disabled={!ready || !device}
           onClick={handleConnect}
         >
@@ -1116,7 +1115,7 @@ export default function RemoteAndroidPage({
             <Button
               size="small"
               type="primary"
-              icon={<Download size={14} />}
+              icon={<DownloadCloud size={14} />}
               onClick={handleInstall}
             >
               {t("remoteAndroid.install", "安装容器")}
@@ -1313,7 +1312,7 @@ export default function RemoteAndroidPage({
                             <aside className={styles.sidePanel}>
                               <section className={styles.infoSection}>
                                 <header className={styles.infoSectionHead}>
-                                  <Smartphone
+                                  <SmartphoneNfc
                                     size={15}
                                     strokeWidth={2}
                                     aria-hidden
@@ -1356,7 +1355,7 @@ export default function RemoteAndroidPage({
 
                               <section className={styles.infoSection}>
                                 <header className={styles.infoSectionHead}>
-                                  <Cpu size={15} strokeWidth={2} aria-hidden />
+                                  <Microchip size={15} strokeWidth={2} aria-hidden />
                                   <h3 className={styles.sidePanelTitle}>
                                     {t(
                                       "remoteAndroid.infoSpecsTitle",
@@ -1370,7 +1369,7 @@ export default function RemoteAndroidPage({
                                       <span
                                         className={styles.infoLabelWithIcon}
                                       >
-                                        <Cpu size={12} aria-hidden />
+                                        <Microchip size={12} aria-hidden />
                                         {t(
                                           "remoteAndroid.infoHardware",
                                           "Hardware",
@@ -1386,7 +1385,7 @@ export default function RemoteAndroidPage({
                                       <span
                                         className={styles.infoLabelWithIcon}
                                       >
-                                        <HardDrive size={12} aria-hidden />
+                                        <HardHat size={12} aria-hidden />
                                         {t(
                                           "remoteAndroid.infoStorage",
                                           "Storage",
@@ -1407,7 +1406,7 @@ export default function RemoteAndroidPage({
                                       <span
                                         className={styles.infoLabelWithIcon}
                                       >
-                                        <MonitorSmartphone
+                                        <Monitor
                                           size={12}
                                           aria-hidden
                                         />

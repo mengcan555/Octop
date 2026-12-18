@@ -9,7 +9,7 @@ import {
 } from "react";
 import { Input, Spin, TreeSelect } from "antd";
 import type { TreeSelectProps } from "antd";
-import { ChevronDown, FolderPlus, Pencil } from "lucide-react";
+import { ChevronsDown, Folder, PenLine } from "lucide-react";
 import cx from "classnames";
 import { useTranslation } from "react-i18next";
 import { message } from "@/utils/antdMessage";
@@ -393,7 +393,7 @@ export default function RootDirSelect({
                 }}
                 onMouseDown={stopRowEvent}
               >
-                <Pencil size={14} />
+                <PenLine size={14} />
               </button>
             )}
             <button
@@ -409,7 +409,7 @@ export default function RootDirSelect({
               }}
               onMouseDown={stopRowEvent}
             >
-              <FolderPlus size={14} />
+              <Folder size={14} />
             </button>
           </span>
         </span>
@@ -456,7 +456,7 @@ export default function RootDirSelect({
       disabled={disabled}
       variant={chip ? "borderless" : undefined}
       placement={chip ? "topLeft" : undefined}
-      suffixIcon={chip ? <ChevronDown size={14} /> : undefined}
+      suffixIcon={chip ? <ChevronsDown size={14} /> : undefined}
       open={disabled ? false : open}
       onOpenChange={(next) => {
         if (disabled) return;

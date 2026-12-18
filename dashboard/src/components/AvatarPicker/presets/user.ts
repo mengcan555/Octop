@@ -1,4 +1,4 @@
-import { UserRound } from "lucide-react";
+import { UserRoundCheck } from "lucide-react";
 
 import adminPortrait from "../../../assets/avatars/admin.png";
 import bossPortrait from "../../../assets/avatars/boss.png";
@@ -19,7 +19,7 @@ export const USER_AVATAR_PRESETS: AvatarPreset[] = [
     labelKey: "adminUsers.avatarIconUser",
     bg: "#e8f1ff",
     fg: "#175cd3",
-    Icon: UserRound,
+    Icon: UserRoundCheck,
     tone: "tinted",
   },
   {

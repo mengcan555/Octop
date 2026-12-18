@@ -6,11 +6,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { Button, Spin, Tooltip } from "antd";
 import {
-  History,
-  RefreshCw,
-  ShieldAlert,
-  ShieldCheck,
-  ShieldX,
+  Circle,
+  RefreshCcw,
+  Shield,
+  ShieldPlus,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { gitApi, type GitHistoryRow } from "../../../api/modules/git";
@@ -22,18 +21,18 @@ import styles from "../../Agent/Workspace/index.module.less";
 interface SignatureBadge {
   key: string;
   tone: "good" | "bad" | "warn" | "muted";
-  Icon: typeof ShieldCheck;
+  Icon: typeof ShieldPlus;
 }
 
 const SIGNATURE_BADGES: Record<string, SignatureBadge> = {
-  G: { key: "verified", tone: "good", Icon: ShieldCheck },
-  B: { key: "bad", tone: "bad", Icon: ShieldX },
-  U: { key: "unknown", tone: "warn", Icon: ShieldAlert },
-  X: { key: "expired", tone: "warn", Icon: ShieldAlert },
-  Y: { key: "expiredKey", tone: "warn", Icon: ShieldAlert },
-  R: { key: "revoked", tone: "bad", Icon: ShieldX },
-  E: { key: "missingKey", tone: "warn", Icon: ShieldAlert },
-  N: { key: "unsigned", tone: "muted", Icon: ShieldAlert },
+  G: { key: "verified", tone: "good", Icon: ShieldPlus },
+  B: { key: "bad", tone: "bad", Icon: Shield },
+  U: { key: "unknown", tone: "warn", Icon: Shield },
+  X: { key: "expired", tone: "warn", Icon: Shield },
+  Y: { key: "expiredKey", tone: "warn", Icon: Shield },
+  R: { key: "revoked", tone: "bad", Icon: Shield },
+  E: { key: "missingKey", tone: "warn", Icon: Shield },
+  N: { key: "unsigned", tone: "muted", Icon: Shield },
 };
 
 function SignatureBadgeView({ row }: { row: GitHistoryRow }) {
@@ -104,7 +103,7 @@ export default function GitHistoryPanelContent({
   return (
     <div className={styles.gitHistory} data-testid="git-history">
       <div className={styles.gitDiffHeader}>
-        <History size={14} aria-hidden />
+        <Circle size={14} aria-hidden />
         <span className={styles.gitDiffHeaderPath}>
           {t("git.history.title", "提交历史")}
         </span>
@@ -112,7 +111,7 @@ export default function GitHistoryPanelContent({
           <Button
             size="small"
             icon={
-              <RefreshCw
+              <RefreshCcw
                 size={13}
                 className={loading ? styles.gitSpin : undefined}
               />

@@ -4,17 +4,18 @@ import { message as antMessage } from "@/utils/antdMessage";
 
 import Markdown from "../../../components/Markdown/LazyMarkdown";
 import {
-  Copy,
-  Check,
-  RotateCcw,
-  Pencil,
-  Undo2,
-  Volume2,
-  Settings,
-  GitFork,
-  PanelRight,
+  CopyPlus,
+  CheckCheck,
+  Rotate3D,
+  PenLine,
+  Undo,
+  Volume,
+  Settings2,
+  GitMerge,
+  PanelTop,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useChenmingSpendValue } from "../hooks/useChenmingSpend";
 import { useNavigate } from "react-router-dom";
 import cx from "classnames";
 import type { ChatAttachment, ChatMessage } from "../hooks/useChat";
@@ -372,7 +373,7 @@ function CopyButton({ text }: { text: string }) {
       type="button"
       aria-label={t("common.copy", "复制")}
     >
-      {copied ? <Check size={14} /> : <Copy size={14} />}
+      {copied ? <CheckCheck size={14} /> : <CopyPlus size={14} />}
     </button>
   );
 }
@@ -412,6 +413,7 @@ export function ToolDetailsInline({
   forceInline?: boolean;
 }) {
   const { t } = useTranslation();
+  const { mediaPoints } = useChenmingSpendValue();
   const toolDock = useChatToolDock();
   // Plugin UIs load async after mount — bump forces resolve() to re-run.
   const rendererVersion = useToolRendererVersion();
@@ -501,6 +503,18 @@ export function ToolDetailsInline({
     });
   }, [callId, toolData, toolDock]);
 
+  const mediaPointsLabel = (() => {
+    const callId = toolData.callId?.trim() ?? "";
+    const name = toolData.name;
+    if (name !== "generate_image" && name !== "generate_video") return "";
+    const points = callId ? mediaPoints.get(callId) : undefined;
+    if (typeof points !== "number" || points <= 0) return "";
+    return t("chatUsage.points", { count: points });
+  })();
+  const mediaPointsNode = mediaPointsLabel ? (
+    <div className={styles.msgUsage}>{mediaPointsLabel}</div>
+  ) : null;
+
   const dockActions = showDockButton ? (
     <div className={styles.toolUiDockActions} style={buttonStyle}>
       <Tooltip title={t("chat.openToolUiInDock", "Open in side panel")}>
@@ -510,7 +524,7 @@ export function ToolDetailsInline({
           onClick={openInDock}
           aria-label={t("chat.openToolUiInDock", "Open in side panel")}
         >
-          <PanelRight size={14} strokeWidth={2} aria-hidden />
+          <PanelTop size={14} strokeWidth={2} aria-hidden />
         </button>
       </Tooltip>
     </div>
@@ -518,20 +532,23 @@ export function ToolDetailsInline({
 
   if (isDocked) {
     return (
-      <button
-        type="button"
-        className={styles.toolUiDockPlaceholder}
-        onClick={() => toolDock?.focusToolUiPanel(callId!)}
-        title={t("chat.toolUiDockedOpen", "Open side panel")}
-      >
-        <PanelRight size={16} strokeWidth={2} aria-hidden />
-        <span className={styles.toolUiDockPlaceholderTitle}>
-          {toolUiDockLabel(toolData)}
-        </span>
-        <span className={styles.toolUiDockPlaceholderHint}>
-          {t("chat.toolUiDockedHint", "Moved to side panel")}
-        </span>
-      </button>
+      <>
+        <button
+          type="button"
+          className={styles.toolUiDockPlaceholder}
+          onClick={() => toolDock?.focusToolUiPanel(callId!)}
+          title={t("chat.toolUiDockedOpen", "Open side panel")}
+        >
+          <PanelTop size={16} strokeWidth={2} aria-hidden />
+          <span className={styles.toolUiDockPlaceholderTitle}>
+            {toolUiDockLabel(toolData)}
+          </span>
+          <span className={styles.toolUiDockPlaceholderHint}>
+            {t("chat.toolUiDockedHint", "Moved to side panel")}
+          </span>
+        </button>
+        {mediaPointsNode}
+      </>
     );
   }
 
@@ -547,6 +564,7 @@ export function ToolDetailsInline({
           <Comp {...props} />
         </ToolUiErrorBoundary>
         {dockActions}
+        {mediaPointsNode}
       </div>
     );
   }
@@ -569,6 +587,7 @@ export function ToolDetailsInline({
           annotateMissingPlugin={annotateMissingPlugin}
         />
         {dockActions}
+        {mediaPointsNode}
       </div>
     );
   }
@@ -576,6 +595,7 @@ export function ToolDetailsInline({
   return (
     <div data-octop-tool-renderer="">
       <DefaultToolRenderer {...props} />
+      {mediaPointsNode}
     </div>
   );
 }
@@ -601,6 +621,7 @@ function MessageBubble({
   readAloud = true,
 }: MessageBubbleProps) {
   const { t } = useTranslation();
+  const { chatPoints } = useChenmingSpendValue();
   const navigate = useNavigate();
   const serverTimezone = useServerTimezone();
   const user = useCurrentUser();
@@ -694,9 +715,16 @@ function MessageBubble({
     [message.usage, t],
   );
   const elapsedText = formatElapsedSeconds(message.durationMs);
+  const chatPointCount =
+    !message.toolData && message.role === "assistant"
+      ? chatPoints.get(message.id)
+      : undefined;
   const usageLine = [
     elapsedText ? t("chatUsage.elapsed", { seconds: elapsedText }) : "",
     ...usageParts,
+    typeof chatPointCount === "number" && chatPointCount > 0
+      ? t("chatUsage.points", { count: chatPointCount })
+      : "",
   ].filter(Boolean);
   const errorDebugTags = useMemo(
     () => formatErrorDebugTags(message.errorInfo),
@@ -1020,7 +1048,7 @@ function MessageBubble({
                         }}
                         type="button"
                       >
-                        <RotateCcw size={13} />
+                        <Rotate3D size={13} />
                         {t(errorAction.labelKey)}
                       </button>
                     ) : errorAction ? (
@@ -1029,7 +1057,7 @@ function MessageBubble({
                         onClick={() => navigate(errorAction.path)}
                         type="button"
                       >
-                        <Settings size={13} />
+                        <Settings2 size={13} />
                         {t(errorAction.labelKey)}
                       </button>
                     ) : null}
@@ -1039,7 +1067,7 @@ function MessageBubble({
                         onClick={() => onRegenerate(message.id)}
                         type="button"
                       >
-                        <RotateCcw size={13} />
+                        <Rotate3D size={13} />
                         {t("chat.retry", "重试")}
                       </button>
                     )}
@@ -1133,7 +1161,7 @@ function MessageBubble({
                         type="button"
                         aria-label={t("chat.steer.withdraw")}
                       >
-                        <Undo2 size={14} />
+                        <Undo size={14} />
                       </button>
                     ) : null}
                     {onEditUserMessage ? (
@@ -1147,7 +1175,7 @@ function MessageBubble({
                         type="button"
                         aria-label={t("common.edit")}
                       >
-                        <Pencil size={14} />
+                        <PenLine size={14} />
                       </button>
                     ) : null}
                   </div>
@@ -1173,7 +1201,7 @@ function MessageBubble({
                       title={t("voice.readAloud", "朗读")}
                       type="button"
                     >
-                      <Volume2 size={13} />
+                      <Volume size={13} />
                     </button>
                   )}
                   {!isUser && !isStreaming && onRegenerate && (
@@ -1183,7 +1211,7 @@ function MessageBubble({
                       title={t("chat.regenerate", "重新生成")}
                       type="button"
                     >
-                      <RotateCcw size={13} />
+                      <Rotate3D size={13} />
                     </button>
                   )}
                   {!isUser && !isStreaming && onForkAssistantMessage && (
@@ -1199,7 +1227,7 @@ function MessageBubble({
                       type="button"
                       aria-label={t("chat.forkFromHere")}
                     >
-                      <GitFork size={13} />
+                      <GitMerge size={13} />
                     </button>
                   )}
                 </div>

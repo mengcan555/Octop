@@ -1,7 +1,7 @@
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Check, Import, Info } from "lucide-react";
+import { CheckCheck, Circle } from "lucide-react";
 import cx from "classnames";
 import SearchablePickerPanel, {
   pickerStyles,
@@ -107,9 +107,9 @@ export default function SkillPickerPopover({
       width="wide"
       footerIcon={
         remoteManaged ? (
-          <Info size={15} aria-hidden />
+          <Circle size={15} aria-hidden />
         ) : (
-          <Import size={15} aria-hidden />
+          <Circle size={15} aria-hidden />
         )
       }
       footerLabel={
@@ -153,7 +153,7 @@ export default function SkillPickerPopover({
               ) : null}
             </span>
             {active ? (
-              <Check
+              <CheckCheck
                 size={16}
                 className={styles.skillPickerCheck}
                 aria-hidden

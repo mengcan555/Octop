@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { App, Select, Input, Button, Spin, Progress, Alert } from "antd";
 
-import { Download, CheckCircle, AlertCircle } from "lucide-react";
+import { DownloadCloud, CircleCheck, CircleAlert } from "lucide-react";
 import cx from "classnames";
 import api from "../../../api";
 import type { EmbeddingConfig } from "../../../api/types/embedding";
@@ -407,14 +407,14 @@ export default function EmbeddingPage() {
 
                   {displayStatus === "done" && (
                     <div className={styles.statusSuccess}>
-                      <CheckCircle size={16} />
+                      <CircleCheck size={16} />
                       <span>{t("embedding.ready")}</span>
                     </div>
                   )}
 
                   {displayStatus === "failed" && (
                     <div className={styles.statusError}>
-                      <AlertCircle size={16} />
+                      <CircleAlert size={16} />
                       <span>
                         {downloadState.error || t("embedding.downloadFailed")}
                       </span>
@@ -426,7 +426,7 @@ export default function EmbeddingPage() {
 
           <Button
             type="primary"
-            icon={<Download size={16} />}
+            icon={<DownloadCloud size={16} />}
             onClick={handleDownloadLocalModel}
             loading={isStatusBusy}
             disabled={isStatusBusy}

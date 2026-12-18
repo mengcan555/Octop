@@ -6,13 +6,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { App, Button, Empty, Spin, Tooltip } from "antd";
 import {
-  ChevronDown,
-  ChevronRight,
-  FileDiff,
-  GitBranch,
-  GitCommitHorizontal,
-  History,
-  RefreshCw,
+  ChevronsDown,
+  ChevronsRight,
+  File,
+  GitBranchPlus,
+  GitFork,
+  Circle,
+  RefreshCcw,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -196,7 +196,7 @@ export default function ChatGitPanel({
             title={status?.upstream ?? undefined}
             data-testid="git-tools-branch"
           >
-            <GitBranch size={14} aria-hidden />
+            <GitBranchPlus size={14} aria-hidden />
             <span className={styles.gitToolsBranchName}>
               {status?.branch ?? "—"}
             </span>
@@ -207,7 +207,7 @@ export default function ChatGitPanel({
             </span>
           )}
           <span className={styles.gitToolsStat} data-testid="git-tools-changes">
-            <FileDiff size={13} aria-hidden />
+            <File size={13} aria-hidden />
             <span>{t("git.tools.changes", "Changes")}</span>
             <span className={styles.gitCommitTotals}>
               <span className={styles.gitRowAdded}>+{status?.added ?? 0}</span>{" "}
@@ -228,7 +228,7 @@ export default function ChatGitPanel({
                 streaming ? t("git.writeDisabledWhileStreaming") : undefined
               }
               data-testid="git-commit-open"
-              icon={<GitCommitHorizontal size={14} />}
+              icon={<GitFork size={14} />}
             />
           </Tooltip>
           <Tooltip title={t("git.tools.history", "History")}>
@@ -238,14 +238,14 @@ export default function ChatGitPanel({
               onClick={() => onOpenHistory?.()}
               aria-label={t("git.tools.history", "History")}
               data-testid="git-history-open"
-              icon={<History size={14} />}
+              icon={<Circle size={14} />}
             />
           </Tooltip>
           <Tooltip title={t("common.refresh")}>
             <Button
               size="small"
               icon={
-                <RefreshCw
+                <RefreshCcw
                   size={13}
                   className={loading ? styles.gitSpin : undefined}
                 />
@@ -288,9 +288,9 @@ export default function ChatGitPanel({
             data-testid="git-log-toggle"
           >
             {logOpen ? (
-              <ChevronDown size={12} strokeWidth={2} aria-hidden />
+              <ChevronsDown size={12} strokeWidth={2} aria-hidden />
             ) : (
-              <ChevronRight size={12} strokeWidth={2} aria-hidden />
+              <ChevronsRight size={12} strokeWidth={2} aria-hidden />
             )}
             {t("git.recentCommits", "最近提交")}
           </button>

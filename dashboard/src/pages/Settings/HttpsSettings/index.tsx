@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert, Button, Input, Spin, Steps, Switch, Table } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { Lock, Power, RefreshCw, ShieldCheck } from "lucide-react";
+import { LockKeyhole, PowerCircle, RefreshCcw, ShieldPlus } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   tlsApi,
@@ -207,7 +207,7 @@ export function HttpsSettingsPanel() {
   return (
     <div className={styles.container}>
       <TabPanelHeader
-        icon={<Lock size={22} />}
+        icon={<LockKeyhole size={22} />}
         title={t("tls.title")}
         description={t("tls.subtitle")}
       />
@@ -223,7 +223,7 @@ export function HttpsSettingsPanel() {
               <Alert
                 type="success"
                 showIcon
-                icon={<ShieldCheck size={16} />}
+                icon={<ShieldPlus size={16} />}
                 message={t("tls.activeCert", {
                   expires: status.tls.expires_at,
                   httpPort: status.tls.http_port,
@@ -243,7 +243,7 @@ export function HttpsSettingsPanel() {
                       <span>
                         <Button
                           type="primary"
-                          icon={<Power size={14} />}
+                          icon={<PowerCircle size={14} />}
                           onClick={requestRestart}
                           disabled={
                             restartPhase !== "idle" &&
@@ -348,7 +348,7 @@ export function HttpsSettingsPanel() {
                 {renewal ? t("tls.renewCert") : t("tls.startIssue")}
               </Button>
               <Button
-                icon={<RefreshCw size={14} />}
+                icon={<RefreshCcw size={14} />}
                 onClick={() => void fetchStatus()}
               >
                 {t("tls.refresh")}

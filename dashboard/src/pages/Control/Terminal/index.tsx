@@ -3,13 +3,12 @@ import { useTranslation } from "react-i18next";
 import { Button, Dropdown, Tooltip } from "antd";
 import type { MenuProps } from "antd";
 import {
-  Plus,
-  SquareTerminal,
-  SquareDashedBottom,
-  Loader,
-  Palette,
-  Bot,
-  RefreshCw,
+  PlusCircle,
+  Square,
+  LoaderCircle,
+  SwatchBook,
+  BotMessageSquare,
+  RefreshCcw,
 } from "lucide-react";
 import cx from "classnames";
 import { ChromeTabBar } from "../../../components/ChromeTabBar";
@@ -54,7 +53,7 @@ function ConnBadge({ state }: { state: TerminalConnState }) {
   if (state === "connected") {
     return (
       <Tooltip title={t("terminal.connected")}>
-        <SquareTerminal {...iconProps} />
+        <Square {...iconProps} />
       </Tooltip>
     );
   }
@@ -67,7 +66,7 @@ function ConnBadge({ state }: { state: TerminalConnState }) {
             : "terminal.connecting",
         )}
       >
-        <Loader
+        <LoaderCircle
           {...iconProps}
           className={cx(styles.spinning, styles.tabLeadIcon)}
         />
@@ -76,7 +75,7 @@ function ConnBadge({ state }: { state: TerminalConnState }) {
   }
   return (
     <Tooltip title={t("terminal.disconnected")}>
-      <SquareDashedBottom {...iconProps} />
+      <Square {...iconProps} />
     </Tooltip>
   );
 }
@@ -217,14 +216,14 @@ const TerminalTab = memo(function TerminalTab({
       {needsReconnect && (
         <div className={styles.reconnectOverlay}>
           <div className={styles.reconnectCard}>
-            <RefreshCw size={22} />
+            <RefreshCcw size={22} />
             <span className={styles.reconnectTitle}>
               {t("terminal.connectionLost")}
             </span>
             <Button
               size="small"
               type="primary"
-              icon={<RefreshCw size={14} />}
+              icon={<RefreshCcw size={14} />}
               onClick={() => onReconnect(sessionId)}
             >
               {t("terminal.reconnect")}
@@ -433,7 +432,7 @@ export default function TerminalPage({
       <Tooltip title={t("terminal.ai.togglePanel")}>
         <Button
           type={isPanelOpen ? "primary" : "default"}
-          icon={<Bot size={14} />}
+          icon={<BotMessageSquare size={14} />}
           size="small"
           aria-pressed={isPanelOpen}
           onClick={() => setIsPanelOpen((v) => !v)}
@@ -448,7 +447,7 @@ export default function TerminalPage({
         trigger={["click"]}
       >
         <Tooltip title={t("terminal.themes.label")}>
-          <Button type="text" icon={<Palette size={14} />} size="small" />
+          <Button type="text" icon={<SwatchBook size={14} />} size="small" />
         </Tooltip>
       </Dropdown>
     </div>
@@ -482,7 +481,7 @@ export default function TerminalPage({
           <Button
             type={isPanelOpen ? "primary" : "default"}
             danger={!isPanelOpen}
-            icon={<Bot size={16} />}
+            icon={<BotMessageSquare size={16} />}
             className={
               isPanelOpen ? styles.headerAiBtnActive : styles.headerAiBtn
             }
@@ -513,7 +512,7 @@ export default function TerminalPage({
             <div className={styles.emptyState}>
               <Button
                 type="primary"
-                icon={<Plus size={14} />}
+                icon={<PlusCircle size={14} />}
                 onClick={handleAddTab}
               >
                 {t("terminal.newTab")}

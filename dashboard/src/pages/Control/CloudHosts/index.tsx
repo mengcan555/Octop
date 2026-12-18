@@ -16,16 +16,15 @@ import {
   Typography,
 } from "antd";
 import {
-  ExternalLink,
-  Info,
-  KeyRound,
-  LogIn,
-  PauseCircle,
-  PlayCircle,
-  RefreshCw,
-  RotateCcw,
-  Search,
-  Sparkles,
+  SquareArrowOutUpRight,
+  Circle,
+  KeySquare,
+  LogOut,
+  Pause,
+  Play,
+  RefreshCcw,
+  Rotate3D,
+  SearchCheck,
 } from "lucide-react";
 import { request } from "../../../api/request";
 import { OctopEmptyMascot } from "../../../components/EmptyState";
@@ -207,7 +206,7 @@ function CredentialBadge({
       <span>
         {t("cloud.authorized")} · {formatRemaining(remaining)}
       </span>
-      <RefreshCw
+      <RefreshCcw
         size={11}
         className={busy ? styles.credentialSpinning : styles.credentialIcon}
       />
@@ -916,7 +915,7 @@ export default function CloudHostsPage({
             </span>
           ) : null}
           <Button
-            icon={<RefreshCw size={14} />}
+            icon={<RefreshCcw size={14} />}
             loading={loading}
             disabled={!authorized}
             onClick={() => {
@@ -929,7 +928,7 @@ export default function CloudHostsPage({
         </Space>
         <Space>
           <Button
-            icon={<Sparkles size={14} />}
+            icon={<Circle size={14} />}
             type={aiOpen ? "primary" : "default"}
             onClick={() => setAiOpen((value) => !value)}
           >
@@ -937,7 +936,7 @@ export default function CloudHostsPage({
           </Button>
           {authorized ? (
             <Button
-              icon={<KeyRound size={14} />}
+              icon={<KeySquare size={14} />}
               onClick={() => setAuthOpen(true)}
             >
               {t("cloud.manageAuth")}
@@ -945,7 +944,7 @@ export default function CloudHostsPage({
           ) : (
             <Button
               type="primary"
-              icon={<LogIn size={14} />}
+              icon={<LogOut size={14} />}
               onClick={() => setAuthOpen(true)}
             >
               {t("cloud.authorize")}
@@ -979,14 +978,14 @@ export default function CloudHostsPage({
             ]}
             notice={
               <p className={styles.providerHint}>
-                <Info size={14} strokeWidth={2} />
+                <Circle size={14} strokeWidth={2} />
                 <span>{t("cloud.tencentOnlyHint")}</span>
               </p>
             }
             primaryAction={{
               label: t("cloud.authorize"),
               onClick: () => setAuthOpen(true),
-              icon: <LogIn size={14} />,
+              icon: <LogOut size={14} />,
             }}
           />
         </div>
@@ -1007,7 +1006,7 @@ export default function CloudHostsPage({
                   size="small"
                   allowClear
                   value={keyword}
-                  prefix={<Search size={13} />}
+                  prefix={<SearchCheck size={13} />}
                   placeholder={t("cloud.searchNode")}
                   onChange={(event) => setKeyword(event.target.value)}
                 />
@@ -1116,7 +1115,7 @@ export default function CloudHostsPage({
                 <div className={styles.main}>
                   {scopeFiltered ? (
                     <div className={styles.scopeBar}>
-                      <Search size={13} />
+                      <SearchCheck size={13} />
                       <span>
                         {t("cloud.scopeFiltered", {
                           keyword: keyword.trim(),
@@ -1257,7 +1256,7 @@ export default function CloudHostsPage({
                                     <Button
                                       size="small"
                                       type="text"
-                                      icon={<PlayCircle size={15} />}
+                                      icon={<Play size={15} />}
                                       disabled={row.state === "RUNNING"}
                                     />
                                   </Popconfirm>
@@ -1272,7 +1271,7 @@ export default function CloudHostsPage({
                                       size="small"
                                       type="text"
                                       danger
-                                      icon={<PauseCircle size={15} />}
+                                      icon={<Pause size={15} />}
                                       disabled={row.state === "STOPPED"}
                                     />
                                   </Popconfirm>
@@ -1285,7 +1284,7 @@ export default function CloudHostsPage({
                                     <Button
                                       size="small"
                                       type="text"
-                                      icon={<RotateCcw size={15} />}
+                                      icon={<Rotate3D size={15} />}
                                     />
                                   </Popconfirm>
                                 </Space>
@@ -1492,7 +1491,7 @@ export default function CloudHostsPage({
             ) : null}
             <Space>
               <Button
-                icon={<RefreshCw size={14} />}
+                icon={<RefreshCcw size={14} />}
                 loading={busy}
                 onClick={() => void refreshCredential()}
               >
@@ -1524,7 +1523,7 @@ export default function CloudHostsPage({
             <Space wrap>
               <Button
                 type="primary"
-                icon={<LogIn size={14} />}
+                icon={<LogOut size={14} />}
                 loading={busy}
                 onClick={() => void startAuth()}
               >
@@ -1541,7 +1540,7 @@ export default function CloudHostsPage({
                 </Typography.Text>
                 <Space wrap>
                   <Button
-                    icon={<ExternalLink size={14} />}
+                    icon={<SquareArrowOutUpRight size={14} />}
                     onClick={() =>
                       window.open(authUrl, "_blank", "noopener,noreferrer")
                     }

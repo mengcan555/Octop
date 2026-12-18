@@ -1,5 +1,5 @@
 import SectionIcon from "./shared/SectionIcon";
-import { ChartNoAxesColumn, TrendingUp } from "lucide-react";
+import { ChartBar, TrendingDown } from "lucide-react";
 import { useState, type CSSProperties } from "react";
 import { Empty, Skeleton } from "antd";
 import { useTranslation } from "react-i18next";
@@ -65,9 +65,9 @@ export default function WeeklyActivity({
         <figcaption>
           <h3>
             {turns ? (
-              <SectionIcon icon={ChartNoAxesColumn} />
+              <SectionIcon icon={ChartBar} />
             ) : (
-              <SectionIcon icon={TrendingUp} />
+              <SectionIcon icon={TrendingDown} />
             )}
             {title}
           </h3>

@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { Bot, Info } from "lucide-react";
+import { BotMessageSquare, Circle } from "lucide-react";
 import cx from "classnames";
 import SearchablePickerPanel, {
   pickerStyles,
@@ -45,9 +45,9 @@ export default function SubagentPickerPopover({
       width="compact"
       footerIcon={
         remoteManaged ? (
-          <Info size={15} aria-hidden />
+          <Circle size={15} aria-hidden />
         ) : (
-          <Bot size={15} aria-hidden />
+          <BotMessageSquare size={15} aria-hidden />
         )
       }
       footerLabel={

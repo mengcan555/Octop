@@ -1,5 +1,5 @@
 import { Checkbox, Button } from "antd";
-import { Trash2 } from "lucide-react";
+import { Trash } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import styles from "../index.module.less";
@@ -63,7 +63,7 @@ export function Toolbar({
           <Button
             danger
             size="small"
-            icon={<Trash2 size={14} />}
+            icon={<Trash size={14} />}
             onClick={onRemoveSelected}
             disabled={saving}
           >

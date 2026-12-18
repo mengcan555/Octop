@@ -2,7 +2,7 @@ import { useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { Switch } from "antd";
-import { Settings2 } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import cx from "classnames";
 import SearchablePickerPanel, {
   pickerStyles,
@@ -82,7 +82,7 @@ export default function ConnectorPickerPopover({
       searchPlaceholder={t("connectors.chatPickerSearch")}
       emptyMessage={t("connectors.chatEmptyHint")}
       width="narrow"
-      footerIcon={<Settings2 size={15} aria-hidden />}
+      footerIcon={<SlidersHorizontal size={15} aria-hidden />}
       footerLabel={t("connectors.manageConnectors")}
       onFooterClick={() => {
         onNavigateAway?.();

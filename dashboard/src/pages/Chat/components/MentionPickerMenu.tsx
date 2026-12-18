@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { FileText, Plug } from "lucide-react";
+import { FileType, Plug2 } from "lucide-react";
 import cx from "classnames";
 import {
   ConnectorFace,
@@ -206,10 +206,10 @@ export default function MentionPickerMenu({
                   size={16}
                 />
               ) : (
-                <Plug size={14} />
+                <Plug2 size={14} />
               );
             } else if (item.kind === "file") {
-              icon = <FileText size={14} />;
+              icon = <FileType size={14} />;
             } else if (item.kind === "subagent") {
               const sub = subagents.find((s) => s.slug === item.slug);
               icon = <span aria-hidden>{sub?.emoji || "🤖"}</span>;

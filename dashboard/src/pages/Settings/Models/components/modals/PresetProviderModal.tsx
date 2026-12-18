@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button, Divider, Drawer, Form, Input } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { Download, Zap } from "lucide-react";
+import { DownloadCloud, ZapOff } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request } from "../../../../../api/request";
 import { enrichWizardModel, inferInputModalities } from "../../wizardModelMeta";
@@ -455,14 +455,14 @@ export function PresetProviderModal({
 
           <div style={{ marginBottom: 16 }}>
             <Button
-              icon={<Zap size={14} />}
+              icon={<ZapOff size={14} />}
               loading={testing}
               onClick={() => void handleTest()}
             >
               {t("models.testConnection")}
             </Button>
             <Button
-              icon={<Download size={14} />}
+              icon={<DownloadCloud size={14} />}
               loading={fetchingModels}
               onClick={() => void handleFetchModels()}
               style={{ marginLeft: 8 }}

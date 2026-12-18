@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Alert, Button, Input, Select, Tag, Typography } from "antd";
-import { ArrowRight, Copy, RefreshCw, Terminal } from "lucide-react";
+import { ArrowRightCircle, CopyPlus, RefreshCcw, TerminalSquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   memoryMcpApi,
@@ -175,7 +175,7 @@ export default function CodexModelSetup({
         <div className={styles.codexField}>
           {view === "model" && (
             <Typography.Text type="secondary" className={styles.codexToken}>
-              <Terminal size={14} aria-hidden />
+              <TerminalSquare size={14} aria-hidden />
               {token.name}
             </Typography.Text>
           )}
@@ -249,7 +249,7 @@ export default function CodexModelSetup({
                   type="text"
                   size="small"
                   aria-label={t("memory.mcp.refreshStatus", "刷新终端状态")}
-                  icon={<RefreshCw size={14} />}
+                  icon={<RefreshCcw size={14} />}
                   loading={readingStatus}
                   onClick={() => refreshStatus((n) => n + 1)}
                 />
@@ -349,7 +349,7 @@ export default function CodexModelSetup({
           disabled={busy || loadError || dirty}
         >
           {t("memory.mcp.configureCodex", "配置本机 Codex")}{" "}
-          <ArrowRight size={14} aria-hidden />
+          <ArrowRightCircle size={14} aria-hidden />
         </Button>
       ) : (
         <>
@@ -362,7 +362,7 @@ export default function CodexModelSetup({
           <Button
             type="primary"
             className={styles.codexCopy}
-            icon={<Copy size={15} />}
+            icon={<CopyPlus size={15} />}
             disabled={!text}
             onClick={() => void copy(text)}
           >

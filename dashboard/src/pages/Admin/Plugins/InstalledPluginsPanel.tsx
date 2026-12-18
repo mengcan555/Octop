@@ -26,14 +26,14 @@ import { message } from "@/utils/antdMessage";
 import { modal } from "@/utils/antdModal";
 
 import {
-  BookOpen,
-  LayoutGrid,
-  List,
-  Package,
-  Plus,
-  Store,
-  Trash2,
-  Upload,
+  BookOpenText,
+  Layout,
+  ListTree,
+  Package2,
+  PlusCircle,
+  ShoppingBag,
+  Trash,
+  UploadCloud,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router-dom";
@@ -353,7 +353,7 @@ export function InstalledPluginsPanel() {
               danger
               size="small"
               className={styles.iconBtn}
-              icon={<Trash2 size={15} />}
+              icon={<Trash size={15} />}
               aria-label={t("plugins.uninstall")}
             />
           </Popconfirm>
@@ -371,7 +371,7 @@ export function InstalledPluginsPanel() {
             key: "guide",
             label: (
               <span className={styles.guideLabel}>
-                <BookOpen size={15} />
+                <BookOpenText size={15} />
                 {t("plugins.guideTitle")}
               </span>
             ),
@@ -423,7 +423,7 @@ export function InstalledPluginsPanel() {
                 value: "card",
                 label: (
                   <span className={styles.viewModeLabel}>
-                    <LayoutGrid size={14} />
+                    <Layout size={14} />
                     {t("plugins.viewCard")}
                   </span>
                 ),
@@ -432,7 +432,7 @@ export function InstalledPluginsPanel() {
                 value: "table",
                 label: (
                   <span className={styles.viewModeLabel}>
-                    <List size={14} />
+                    <ListTree size={14} />
                     {t("plugins.viewTable")}
                   </span>
                 ),
@@ -444,7 +444,7 @@ export function InstalledPluginsPanel() {
           </Button>
           <Button
             type="primary"
-            icon={<Plus size={16} />}
+            icon={<PlusCircle size={16} />}
             onClick={() => setInstallOpen(true)}
           >
             {t("plugins.install")}
@@ -469,7 +469,7 @@ export function InstalledPluginsPanel() {
                   </div>
                   <Button
                     type="primary"
-                    icon={<Store size={16} />}
+                    icon={<ShoppingBag size={16} />}
                     onClick={() =>
                       setSearchParams({ tab: "market" }, { replace: true })
                     }
@@ -540,7 +540,7 @@ export function InstalledPluginsPanel() {
                           onConfirm={() => void handleUninstall(row.id)}
                         >
                           <OctopCardIconBtn aria-label={t("plugins.uninstall")}>
-                            <Trash2 size={14} />
+                            <Trash size={14} />
                           </OctopCardIconBtn>
                         </Popconfirm>
                       </OctopCardFooterRight>
@@ -572,7 +572,7 @@ export function InstalledPluginsPanel() {
                       </div>
                       <Button
                         type="primary"
-                        icon={<Store size={16} />}
+                        icon={<ShoppingBag size={16} />}
                         onClick={() =>
                           setSearchParams({ tab: "market" }, { replace: true })
                         }
@@ -750,7 +750,7 @@ export function InstalledPluginsPanel() {
                     message={t("plugins.installUrlHint")}
                   />
                   <Input
-                    prefix={<Package size={16} />}
+                    prefix={<Package2 size={16} />}
                     placeholder={t("plugins.installUrlPlaceholder")}
                     value={installUrl}
                     onChange={(e) => setInstallUrl(e.target.value)}
@@ -768,7 +768,7 @@ export function InstalledPluginsPanel() {
                   className={styles.zipPicker}
                   onClick={() => fileInputRef.current?.click()}
                 >
-                  <Upload size={22} />
+                  <UploadCloud size={22} />
                   <span className={styles.zipPickerTitle}>
                     {selectedFile
                       ? selectedFile.name

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Button, Checkbox, Modal, Segmented } from "antd";
-import { Upload as UploadIcon } from "lucide-react";
+import { UploadCloud as UploadIcon } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import styles from "../index.module.less";

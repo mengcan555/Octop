@@ -4,13 +4,13 @@ import { Button, Drawer, Input, Result, Spin, Tag, Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
 
 import {
-  Bookmark,
-  CheckCircle,
-  Download,
-  Layers,
-  RefreshCw,
-  Search,
-  Zap,
+  BookmarkPlus,
+  CircleCheck,
+  DownloadCloud,
+  Layers2,
+  RefreshCcw,
+  SearchCheck,
+  ZapOff,
 } from "lucide-react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -305,7 +305,7 @@ export default function ExpertMarketTab({
           >
             <Input
               className={styles.marketSearch}
-              prefix={<Search size={14} />}
+              prefix={<SearchCheck size={14} />}
               allowClear
               value={keyword}
               placeholder={t("experts.marketSearchPlaceholder")}
@@ -320,7 +320,7 @@ export default function ExpertMarketTab({
               }}
               type="button"
             >
-              <RefreshCw
+              <RefreshCcw
                 size={14}
                 className={refreshing ? styles.spinning : undefined}
               />
@@ -398,7 +398,7 @@ export default function ExpertMarketTab({
             </div>
           ) : visibleItems.length === 0 ? (
             <div className={styles.emptyState}>
-              <Layers size={48} style={{ color: "var(--fn-text-tertiary)" }} />
+              <Layers2 size={48} style={{ color: "var(--fn-text-tertiary)" }} />
               <div className={styles.emptyTitle}>
                 {t("experts.emptyMarket")}
               </div>
@@ -431,7 +431,7 @@ export default function ExpertMarketTab({
                           className={styles.marketFeaturedMark}
                           aria-label={t("experts.sceneFeatured", "精选")}
                         >
-                          <Bookmark
+                          <BookmarkPlus
                             size={16}
                             fill="currentColor"
                             strokeWidth={1.75}
@@ -474,7 +474,7 @@ export default function ExpertMarketTab({
                     <div className={styles.agentCard2Footer}>
                       <div className={styles.agentCard2Chips}>
                         <span className={styles.marketMeta}>
-                          <Zap size={13} />
+                          <ZapOff size={13} />
                           {t("experts.marketSkillCount", {
                             count:
                               expert.skill_count ??
@@ -484,7 +484,7 @@ export default function ExpertMarketTab({
                         </span>
                         {installed ? (
                           <div className={styles.expertInstalledLabel}>
-                            <CheckCircle size={12} />
+                            <CircleCheck size={12} />
                             {t("experts.installedBadge")}
                           </div>
                         ) : null}
@@ -524,7 +524,7 @@ export default function ExpertMarketTab({
               type="primary"
               size="large"
               block
-              icon={<Download size={14} />}
+              icon={<DownloadCloud size={14} />}
               onClick={() => openCreate(selected)}
             >
               {installedExpertIds.has(selected.id)

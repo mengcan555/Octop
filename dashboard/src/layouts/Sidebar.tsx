@@ -12,7 +12,7 @@ import { useTranslation } from "react-i18next";
 import type { TFunction } from "i18next";
 import AvatarDropdown from "../components/AvatarDropdown";
 import CurrentVersionBadge from "../components/CurrentVersionBadge";
-import { ArrowLeftRight, ChevronDown, PanelLeftClose, X } from "lucide-react";
+import { ArrowRightLeft, ChevronsDown, PanelTop, XCircle } from "lucide-react";
 import cx from "classnames";
 import { useTheme } from "../context/ThemeContext";
 import { useLayoutMode } from "../context/LayoutModeContext";
@@ -276,7 +276,7 @@ function NavItemButton({
           aria-keyshortcuts={railShortcutAria("toggle-history")}
           title={railHint}
         >
-          <ArrowLeftRight size={14} strokeWidth={1.8} aria-hidden />
+          <ArrowRightLeft size={14} strokeWidth={1.8} aria-hidden />
         </button>
       ) : null}
     </div>
@@ -382,7 +382,7 @@ function NavList({
               <span className={styles.navGroupLabel}>
                 {navSectionLabel(section, t)}
               </span>
-              <ChevronDown
+              <ChevronsDown
                 size={12}
                 strokeWidth={2}
                 className={cx(
@@ -529,7 +529,7 @@ export default function Sidebar({
   const brandInner = (
     <>
       <img
-        src={isRailCollapsed ? publicUrl("logo_mark.svg") : wordmarkSrc}
+        src={isRailCollapsed ? publicUrl("logo_horizontal_white.png") : wordmarkSrc}
         alt="TeacherBuddy"
         className={isRailCollapsed ? styles.brandMarkCollapsed : undefined}
         style={{
@@ -797,7 +797,7 @@ export default function Sidebar({
               flexShrink: 0,
             }}
           >
-            <X size={16} strokeWidth={1.8} />
+            <XCircle size={16} strokeWidth={1.8} />
           </button>
         </div>
 
@@ -845,7 +845,7 @@ export default function Sidebar({
       aria-keyshortcuts={railShortcutAria("toggle-nav")}
       title={navFoldHint}
     >
-      <PanelLeftClose size={16} strokeWidth={1.8} aria-hidden />
+      <PanelTop size={16} strokeWidth={1.8} aria-hidden />
     </button>
   ) : null;
 

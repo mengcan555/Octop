@@ -10,7 +10,7 @@ import {
   Switch,
   Tooltip,
 } from "antd";
-import { MessageSquare } from "lucide-react";
+import { MessageSquareText } from "lucide-react";
 import type { FormInstance } from "antd";
 import cx from "classnames";
 import { useTranslation } from "react-i18next";
@@ -185,7 +185,7 @@ export function ACPDrawer({
             <div className={styles.drawerFooterActions}>
               <Tooltip title={t("acp.askHint")}>
                 <Button
-                  icon={<MessageSquare size={14} />}
+                  icon={<MessageSquareText size={14} />}
                   loading={asking}
                   onClick={() => void runAsk()}
                 >

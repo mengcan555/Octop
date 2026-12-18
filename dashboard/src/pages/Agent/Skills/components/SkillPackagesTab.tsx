@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Alert, Checkbox, Drawer, Empty, Modal, Spin, Switch } from "antd";
-import { Copy, Info, Plus } from "lucide-react";
+import { CopyPlus, Circle, PlusCircle } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { message } from "@/utils/antdMessage";
 import { useTranslation } from "react-i18next";
@@ -278,7 +278,7 @@ export default function SkillPackagesTab({
         primaryAction={{
           label: t("skills.openSkillPackages"),
           onClick: () => navigate("/skill-packages"),
-          icon: <Plus size={14} />,
+          icon: <PlusCircle size={14} />,
         }}
       />
     );
@@ -384,7 +384,7 @@ export default function SkillPackagesTab({
                       void openDetail(pack);
                     }}
                   >
-                    <Info size={12} />
+                    <Circle size={12} />
                     {t("common.viewDetail")}
                   </OctopCardChip>
                   {mounted ? <OctopCardEnabled /> : null}
@@ -399,7 +399,7 @@ export default function SkillPackagesTab({
                     }
                     onClick={() => void openCopyModal(pack)}
                   >
-                    <Copy size={12} />
+                    <CopyPlus size={12} />
                     {t("skills.copySkills")}
                   </OctopCardChip>
                 </OctopCardFooterRight>
@@ -456,7 +456,7 @@ export default function SkillPackagesTab({
                 primaryAction={{
                   label: t("skills.openSkillPackages"),
                   onClick: () => navigate("/skill-packages"),
-                  icon: <Plus size={14} />,
+                  icon: <PlusCircle size={14} />,
                 }}
               />
             ) : (

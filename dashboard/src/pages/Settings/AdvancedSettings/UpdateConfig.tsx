@@ -2,14 +2,13 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { App, Collapse, Switch } from "antd";
 import {
-  BookOpen,
-  CheckCircle,
-  Info,
-  RefreshCw,
-  XCircle,
-  AlertTriangle,
-  Power,
-  Sparkles,
+  BookOpenText,
+  CircleCheck,
+  Circle,
+  RefreshCcw,
+  X,
+  TriangleAlert,
+  PowerCircle,
 } from "lucide-react";
 import cx from "classnames";
 import {
@@ -118,7 +117,7 @@ function UpgradeGuide() {
     >
       <div className={styles.panelTitleRow}>
         <span className={styles.panelTitleIcon}>
-          <BookOpen size={16} />
+          <BookOpenText size={16} />
         </span>
         <h3 className={styles.panelTitle}>
           {t("advancedSettings.update.guideTitle")}
@@ -328,7 +327,7 @@ function ServerUpdateConfig() {
   return (
     <div className={styles.container}>
       <TabPanelHeader
-        icon={<RefreshCw size={22} />}
+        icon={<RefreshCcw size={22} />}
         title={t("advancedSettings.update.title")}
         description={t("advancedSettings.update.description")}
       />
@@ -341,7 +340,7 @@ function ServerUpdateConfig() {
         >
           <div className={styles.panelTitleRow}>
             <span className={styles.panelTitleIcon}>
-              <Sparkles size={16} />
+              <Circle size={16} />
             </span>
             <h3 className={styles.panelTitle}>
               {t("advancedSettings.update.panelTitle")}
@@ -404,7 +403,7 @@ function ServerUpdateConfig() {
 
           {status?.latest_is_prerelease && status.latest_version && (
             <div className={cx(styles.alert, styles.alertWarn)}>
-              <AlertTriangle size={15} />
+              <TriangleAlert size={15} />
               <span>
                 {t("advancedSettings.update.prereleaseHint", {
                   version: status.latest_version,
@@ -415,14 +414,14 @@ function ServerUpdateConfig() {
 
           {status?.is_editable && (
             <div className={cx(styles.alert, styles.alertWarn)}>
-              <AlertTriangle size={15} />
+              <TriangleAlert size={15} />
               <span>{t("advancedSettings.update.editableHint")}</span>
             </div>
           )}
 
           {status?.error && (
             <div className={cx(styles.alert, styles.alertError)}>
-              <XCircle size={15} />
+              <X size={15} />
               <span>
                 {status.error_code
                   ? t(`advancedSettings.update.errors.${status.error_code}`, {
@@ -435,7 +434,7 @@ function ServerUpdateConfig() {
 
           {status?.source && status.source !== "pypi.org" && !status.error && (
             <div className={cx(styles.alert, styles.alertInfo)}>
-              <Info size={15} />
+              <Circle size={15} />
               <span>
                 {t("advancedSettings.update.mirrorSource", {
                   source: status.source,
@@ -451,7 +450,7 @@ function ServerUpdateConfig() {
               onClick={handleCheck}
               disabled={checking || upgrading || restartUiLocked}
             >
-              <RefreshCw
+              <RefreshCcw
                 size={14}
                 className={checking ? styles.spinning : undefined}
               />
@@ -467,7 +466,7 @@ function ServerUpdateConfig() {
                 onClick={requestRestart}
                 disabled={checking || upgrading || restartUiLocked}
               >
-                <Power size={14} />
+                <PowerCircle size={14} />
                 {isRestarting
                   ? t("advancedSettings.update.restarting")
                   : t("advancedSettings.update.restartServiceBtn")}
@@ -493,7 +492,7 @@ function ServerUpdateConfig() {
               {progress.status === "running" && (
                 <>
                   <div className={styles.progressLabel}>
-                    <RefreshCw size={13} className={styles.spinning} />
+                    <RefreshCcw size={13} className={styles.spinning} />
                     <span>{stageLabel(progress.stage)}</span>
                   </div>
                   <div className={styles.progressBar}>
@@ -508,7 +507,7 @@ function ServerUpdateConfig() {
               {progress.status === "complete" && (
                 <>
                   <div className={cx(styles.alert, styles.alertSuccess)}>
-                    <CheckCircle size={15} />
+                    <CircleCheck size={15} />
                     <span>
                       {t("advancedSettings.update.upgradeSuccess")}
                       {progress.new_version && ` → v${progress.new_version}`}
@@ -519,7 +518,7 @@ function ServerUpdateConfig() {
                     !status?.desktop &&
                     (isServiceMode ? (
                       <div className={cx(styles.alert, styles.alertInfo)}>
-                        <AlertTriangle size={15} />
+                        <TriangleAlert size={15} />
                         <div className={styles.restartRow}>
                           <p>{t("advancedSettings.update.restartHint")}</p>
                           <button
@@ -527,14 +526,14 @@ function ServerUpdateConfig() {
                             className={styles.btnPrimary}
                             onClick={requestRestart}
                           >
-                            <Power size={14} />
+                            <PowerCircle size={14} />
                             {t("advancedSettings.update.restartServiceBtn")}
                           </button>
                         </div>
                       </div>
                     ) : (
                       <div className={cx(styles.alert, styles.alertInfo)}>
-                        <AlertTriangle size={15} />
+                        <TriangleAlert size={15} />
                         <div>
                           <p>{t("advancedSettings.update.restartHint")}</p>
                           <div className={styles.commandBlock}>
@@ -550,7 +549,7 @@ function ServerUpdateConfig() {
 
               {progress.status === "error" && (
                 <div className={cx(styles.alert, styles.alertError)}>
-                  <XCircle size={15} />
+                  <X size={15} />
                   <div>
                     <p>
                       {t("advancedSettings.update.upgradeFailed")}:{" "}

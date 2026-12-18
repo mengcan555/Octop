@@ -19,14 +19,14 @@ import {
 
 import type { ColumnsType } from "antd/es/table";
 import {
-  Archive,
-  CalendarClock,
-  Download,
-  Plus,
-  RefreshCw,
-  RotateCcw,
-  Trash2,
-  Upload as UploadIcon,
+  ArchiveRestore,
+  Calendar,
+  DownloadCloud,
+  PlusCircle,
+  RefreshCcw,
+  Rotate3D,
+  Trash,
+  UploadCloud as UploadIcon,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -138,7 +138,7 @@ function BackupFileCard({
       <div className={styles.backupCardActions}>
         <Button
           size="small"
-          icon={<Download size={14} />}
+          icon={<DownloadCloud size={14} />}
           loading={downloading}
           disabled={busy}
           onClick={() => void onDownload(row)}
@@ -147,7 +147,7 @@ function BackupFileCard({
         </Button>
         <Button
           size="small"
-          icon={<RotateCcw size={14} />}
+          icon={<Rotate3D size={14} />}
           loading={restoringThis}
           disabled={busy}
           onClick={() => onRestore(row)}
@@ -157,7 +157,7 @@ function BackupFileCard({
         <Button
           size="small"
           danger
-          icon={<Trash2 size={14} />}
+          icon={<Trash size={14} />}
           disabled={busy}
           onClick={() => onDelete(row)}
         >
@@ -493,7 +493,7 @@ export default function BackupRestorePanel() {
           <Button
             type="link"
             size="small"
-            icon={<Download size={14} />}
+            icon={<DownloadCloud size={14} />}
             loading={downloading === row.name}
             disabled={busy}
             onClick={() => void onDownload(row)}
@@ -503,7 +503,7 @@ export default function BackupRestorePanel() {
           <Button
             type="link"
             size="small"
-            icon={<RotateCcw size={14} />}
+            icon={<Rotate3D size={14} />}
             loading={restoringThisName === row.name}
             disabled={busy}
             onClick={() => {
@@ -520,7 +520,7 @@ export default function BackupRestorePanel() {
             type="link"
             size="small"
             danger
-            icon={<Trash2 size={14} />}
+            icon={<Trash size={14} />}
             disabled={busy}
             onClick={() => onDelete(row)}
           >
@@ -545,7 +545,7 @@ export default function BackupRestorePanel() {
       <Divider style={{ margin: "40px 0" }} />
 
       <TabPanelHeader
-        icon={<Archive size={22} />}
+        icon={<ArchiveRestore size={22} />}
         title={t(
           cloudDestination ? "backup.storedTitleRemote" : "backup.storedTitle",
         )}
@@ -569,7 +569,7 @@ export default function BackupRestorePanel() {
         <div className={styles.actions}>
           <Button
             type="primary"
-            icon={<Plus size={14} />}
+            icon={<PlusCircle size={14} />}
             loading={creating}
             disabled={busy && !creating}
             onClick={() => setCreateOpen(true)}
@@ -590,7 +590,7 @@ export default function BackupRestorePanel() {
             </Button>
           </Upload>
           <Button
-            icon={<RefreshCw size={14} />}
+            icon={<RefreshCcw size={14} />}
             disabled={busy}
             onClick={() => void refresh()}
           >
@@ -670,7 +670,7 @@ export default function BackupRestorePanel() {
           />
         )}
         <div className={styles.warning}>
-          <Archive
+          <ArchiveRestore
             size={14}
             style={{ verticalAlign: "middle", marginRight: 6 }}
           />
@@ -681,7 +681,7 @@ export default function BackupRestorePanel() {
       <Divider style={{ margin: "40px 0" }} />
 
       <TabPanelHeader
-        icon={<CalendarClock size={22} />}
+        icon={<Calendar size={22} />}
         title={t("backup.autoTitle")}
         description={t("backup.autoDesc")}
       />

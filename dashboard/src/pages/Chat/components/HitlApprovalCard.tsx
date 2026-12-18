@@ -1,4 +1,4 @@
-import { ShieldAlert } from "lucide-react";
+import { Shield } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import type { HitlActionRequest } from "../../../api/types/hitl";
@@ -71,7 +71,7 @@ export default function HitlApprovalCard({
     <div className={styles.card} role="status">
       <div className={styles.titleRow}>
         <span className={styles.iconWrap} aria-hidden="true">
-          <ShieldAlert size={18} strokeWidth={2} />
+          <Shield size={18} strokeWidth={2} />
         </span>
         <div className={styles.title}>
           {t("chat.hitl.title", "Confirm this action")}

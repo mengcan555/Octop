@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Image, Button } from "antd";
-import { ChevronRight } from "lucide-react";
+import { ChevronsRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { builtinToolIcon } from "../../../utils/builtinToolIcons";
@@ -180,7 +180,7 @@ export function DefaultToolRenderer({
         <span className={styles.inlineToolStatus} aria-live="polite">
           {statusLabel}
         </span>
-        <ChevronRight
+        <ChevronsRight
           size={14}
           className={cx(
             styles.inlineToolChevron,

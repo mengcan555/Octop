@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Drawer, Empty, Pagination, Spin } from "antd";
-import { History } from "lucide-react";
+import { Circle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import type { CronJobSpecOutput } from "../../../../api/types";
@@ -125,7 +125,7 @@ export function RunHistoryDrawer({
     <Drawer
       title={
         <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
-          <History size={16} />
+          <Circle size={16} />
           {t("cronJobs.runs.title")}
         </span>
       }

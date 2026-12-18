@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ShieldAlert, ShieldOff } from "lucide-react";
+import { Shield } from "lucide-react";
 import { Popover, Tooltip } from "antd";
 import cx from "classnames";
 import type { HitlSessionPolicy } from "../utils/hitlSessionPolicy";
@@ -50,7 +50,7 @@ export default function ManagedApprovalPicker({
             onClick={() => choose({ mode: "ask" })}
           >
             <span className={styles.modeMenuTitle}>
-              <ShieldAlert size={16} />
+              <Shield size={16} />
               {t("chat.managedApproval.ask")}
             </span>
             <span className={styles.modeMenuHint}>
@@ -66,7 +66,7 @@ export default function ManagedApprovalPicker({
             onClick={() => choose({ mode: "allow_all" })}
           >
             <span className={styles.modeMenuTitle}>
-              <ShieldOff size={16} />
+              <Shield size={16} />
               {t("chat.managedApproval.yolo")}
             </span>
             <span className={styles.modeMenuHint}>
@@ -89,7 +89,7 @@ export default function ManagedApprovalPicker({
           aria-label={`${t("chat.managedApproval.picker")}: ${triggerLabel}`}
           data-testid="managed-approval-picker"
         >
-          {yolo ? <ShieldOff size={16} /> : <ShieldAlert size={16} />}
+          {yolo ? <Shield size={16} /> : <Shield size={16} />}
         </button>
       </Tooltip>
     </Popover>

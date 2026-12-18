@@ -1,4 +1,4 @@
-import { ArrowLeftRight } from "lucide-react";
+import { ArrowRightLeft } from "lucide-react";
 import { Tooltip } from "antd";
 import { useTranslation } from "react-i18next";
 import type { MinimalNavPane } from "./layoutModeStorage";
@@ -33,7 +33,7 @@ export default function SidebarMinimalPaneToggle({
             onClick={() => onSelect(nextPane, { expand: true })}
             aria-label={nextLabel}
           >
-            <ArrowLeftRight size={16} strokeWidth={1.8} />
+            <ArrowRightLeft size={16} strokeWidth={1.8} />
           </button>
         </Tooltip>
       </div>
@@ -52,7 +52,7 @@ export default function SidebarMinimalPaneToggle({
           onClick={() => onSelect(nextPane)}
           aria-label={nextLabel}
         >
-          <ArrowLeftRight size={14} strokeWidth={1.8} aria-hidden />
+          <ArrowRightLeft size={14} strokeWidth={1.8} aria-hidden />
         </button>
       </Tooltip>
     </div>

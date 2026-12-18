@@ -1751,7 +1751,7 @@
     "processRunningTools": "正在调用工具",
     "processThinkingLive": "深度思考中",
     "points": {
-      "blocked": "积分不足"
+      "blocked": "您的使用积分不足"
     },
     "send": "发送",
     "sharedTurnBusy": "上一次对话尚未结束。",
@@ -2303,6 +2303,7 @@
     "total": "总计",
     "cacheHit": "缓存命中",
     "decisionSaved": "决策节省",
+    "points": "{{count}} 积分",
     "tool": "工具",
     "arguments": "参数",
     "result": "结果",

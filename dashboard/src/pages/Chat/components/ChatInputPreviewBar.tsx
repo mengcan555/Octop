@@ -1,5 +1,5 @@
 import { Image } from "antd";
-import { X, FileText, Cpu } from "lucide-react";
+import { XCircle, FileType, Microchip } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useAuthImageSrc } from "../../../hooks/useAuthImageSrc";
 import type { ChatAttachment } from "../hooks/useChat";
@@ -151,7 +151,7 @@ export default function ChatInputPreviewBar({
                   onClick={() => onRemoveAttachment(idx)}
                   type="button"
                 >
-                  <X size={12} />
+                  <XCircle size={12} />
                 </button>
               </div>
             ) : null,
@@ -188,7 +188,7 @@ export default function ChatInputPreviewBar({
                 onClick={() => onRemoveAttachment(idx)}
                 type="button"
               >
-                <X size={12} />
+                <XCircle size={12} />
               </button>
             </div>
           );
@@ -199,7 +199,7 @@ export default function ChatInputPreviewBar({
             className={styles.attachmentPreviewCard}
           >
             <div className={styles.attachmentPreviewMeta}>
-              <FileText size={14} className={styles.attachmentPreviewIcon} />
+              <FileType size={14} className={styles.attachmentPreviewIcon} />
               <span className={styles.attachmentPreviewName}>
                 {attachment.filename || attachment.url}
               </span>
@@ -209,7 +209,7 @@ export default function ChatInputPreviewBar({
               onClick={() => onRemoveAttachment(idx)}
               type="button"
             >
-              <X size={12} />
+              <XCircle size={12} />
             </button>
           </div>
         );
@@ -275,7 +275,7 @@ export default function ChatInputPreviewBar({
       {showModelChip && (
         <ContextChip
           variant="model"
-          icon={<Cpu size={12} strokeWidth={2.2} aria-hidden />}
+          icon={<Microchip size={12} strokeWidth={2.2} aria-hidden />}
           label={modelNameLabel(selectedModelValue, availableModels)}
           onRemove={() => onModelChange?.(null)}
         />

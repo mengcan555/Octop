@@ -9,14 +9,13 @@ import { Dropdown, Tooltip } from "antd";
 import type { MenuProps } from "antd";
 import { useTranslation } from "react-i18next";
 import {
-  Check,
-  Maximize2,
-  Minimize2,
-  MoreVertical,
-  PanelBottom,
-  PanelRight,
-  PictureInPicture2,
-  X,
+  CheckCheck,
+  Maximize,
+  Minimize,
+  EllipsisVertical,
+  PanelTop,
+  PictureInPicture,
+  XCircle,
 } from "lucide-react";
 import cx from "classnames";
 import { beginPointerDragSession } from "../../hooks/usePointerDragSession";
@@ -426,20 +425,20 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
       {
         key: "bottom",
         label: t("browserWorkspace.panelBottom"),
-        icon: <PanelBottom size={14} />,
-        extra: mode === "bottom" ? <Check size={14} /> : undefined,
+        icon: <PanelTop size={14} />,
+        extra: mode === "bottom" ? <CheckCheck size={14} /> : undefined,
       },
       {
         key: "right",
         label: t("browserWorkspace.panelRight"),
-        icon: <PanelRight size={14} />,
-        extra: mode === "right" ? <Check size={14} /> : undefined,
+        icon: <PanelTop size={14} />,
+        extra: mode === "right" ? <CheckCheck size={14} /> : undefined,
       },
       {
         key: "popup",
         label: t("browserWorkspace.panelPopup"),
-        icon: <PictureInPicture2 size={14} />,
-        extra: mode === "popup" ? <Check size={14} /> : undefined,
+        icon: <PictureInPicture size={14} />,
+        extra: mode === "popup" ? <CheckCheck size={14} /> : undefined,
       },
     ],
     [mode, t],
@@ -491,9 +490,9 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
                 aria-pressed={popupFullscreen}
               >
                 {popupFullscreen ? (
-                  <Minimize2 size={16} strokeWidth={1.8} />
+                  <Minimize size={16} strokeWidth={1.8} />
                 ) : (
-                  <Maximize2 size={16} strokeWidth={1.8} />
+                  <Maximize size={16} strokeWidth={1.8} />
                 )}
               </button>
             </Tooltip>
@@ -522,7 +521,7 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
               aria-label={t("browserWorkspace.panelLayout", "面板布局")}
               onPointerDown={(e) => e.stopPropagation()}
             >
-              <MoreVertical size={16} strokeWidth={1.8} />
+              <EllipsisVertical size={16} strokeWidth={1.8} />
             </button>
           </Dropdown>
           <button
@@ -532,7 +531,7 @@ const ChatDockPanelShell: React.FC<ChatDockPanelShellProps> = ({
             onPointerDown={(e) => e.stopPropagation()}
             aria-label={t("common.close", "关闭")}
           >
-            <X size={14} strokeWidth={1.8} />
+            <XCircle size={14} strokeWidth={1.8} />
           </button>
         </div>
         {windowControlsSpacerPx > 0 ? (

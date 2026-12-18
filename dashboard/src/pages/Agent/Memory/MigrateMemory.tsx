@@ -25,13 +25,12 @@ import {
 import { message } from "@/utils/antdMessage";
 
 import {
-  CheckCircle,
-  CloudDownload,
-  CloudUpload,
-  Download,
-  Stethoscope,
-  Upload as UploadIcon,
-  XCircle,
+  CircleCheck,
+  Cloud,
+  DownloadCloud,
+  HeartPulse,
+  UploadCloud as UploadIcon,
+  X,
 } from "lucide-react";
 import type { MenuProps } from "antd";
 import type { UploadFile } from "antd/es/upload/interface";
@@ -70,12 +69,12 @@ function DoctorCheckRow({ check }: { check: DoctorCheck }) {
       }}
     >
       {check.passed ? (
-        <CheckCircle
+        <CircleCheck
           size={14}
           style={{ color: "var(--fn-color-success)", marginTop: 2 }}
         />
       ) : (
-        <XCircle
+        <X
           size={14}
           style={{ color: "var(--fn-color-danger)", marginTop: 2 }}
         />
@@ -217,13 +216,13 @@ export default function MigrateMemory({ agentId }: Props) {
     },
     {
       key: "import",
-      icon: <Download size={14} />,
+      icon: <DownloadCloud size={14} />,
       label: t("memory.migrate.importLabel", "从文件导入"),
       onClick: () => openMode("import"),
     },
     {
       key: "doctor",
-      icon: <Stethoscope size={14} />,
+      icon: <HeartPulse size={14} />,
       label: t("memory.migrate.doctorLabel", "验证迁移"),
       onClick: () => openMode("doctor"),
     },
@@ -232,7 +231,7 @@ export default function MigrateMemory({ agentId }: Props) {
   return (
     <>
       <Dropdown menu={{ items: menuItems }} trigger={["click"]}>
-        <Button size="small" icon={<CloudUpload size={14} />}>
+        <Button size="small" icon={<Cloud size={14} />}>
           {t("memory.migrate.buttonLabel", "迁移记忆")} ▾
         </Button>
       </Dropdown>
@@ -242,7 +241,7 @@ export default function MigrateMemory({ agentId }: Props) {
         open={mode === "export"}
         title={
           <Space>
-            <CloudDownload size={14} />
+            <Cloud size={14} />
             {t("memory.migrate.exportTitle", "导出记忆到文件")}
           </Space>
         }
@@ -254,7 +253,7 @@ export default function MigrateMemory({ agentId }: Props) {
           <Button
             key="export"
             type="primary"
-            icon={<CloudDownload size={14} />}
+            icon={<Cloud size={14} />}
             loading={loading}
             onClick={handleExport}
           >
@@ -276,7 +275,7 @@ export default function MigrateMemory({ agentId }: Props) {
         open={mode === "import"}
         title={
           <Space>
-            <CloudUpload size={14} />
+            <Cloud size={14} />
             {t("memory.migrate.importTitle", "从文件导入记忆")}
           </Space>
         }
@@ -341,7 +340,7 @@ export default function MigrateMemory({ agentId }: Props) {
                     setImportFile(fileList[0] ?? null)
                   }
                 >
-                  <Button icon={<Download size={14} />}>
+                  <Button icon={<DownloadCloud size={14} />}>
                     {t("memory.migrate.chooseFile", "选择文件")}
                   </Button>
                 </Upload>
@@ -474,7 +473,7 @@ export default function MigrateMemory({ agentId }: Props) {
         open={mode === "doctor"}
         title={
           <Space>
-            <Stethoscope size={16} />
+            <HeartPulse size={16} />
             {t("memory.migrate.doctorTitle", "验证迁移健康状态")}
           </Space>
         }
@@ -494,7 +493,7 @@ export default function MigrateMemory({ agentId }: Props) {
                 <Button
                   key="run"
                   type="primary"
-                  icon={<Stethoscope size={14} />}
+                  icon={<HeartPulse size={14} />}
                   loading={loading}
                   onClick={handleDoctor}
                 >
@@ -528,7 +527,7 @@ export default function MigrateMemory({ agentId }: Props) {
                       setDoctorFile(fileList[0] ?? null)
                     }
                   >
-                    <Button icon={<Download size={14} />}>
+                    <Button icon={<DownloadCloud size={14} />}>
                       {t("memory.migrate.chooseFile", "选择文件")}
                     </Button>
                   </Upload>

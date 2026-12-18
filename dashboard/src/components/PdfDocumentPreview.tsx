@@ -20,12 +20,12 @@ import {
 } from "react";
 import { Button, Drawer, Tooltip } from "antd";
 import {
-  ListTree,
-  Maximize2,
-  Minus,
-  Plus,
-  RotateCcw,
-  Scan,
+  List,
+  Maximize,
+  MinusCircle,
+  PlusCircle,
+  Rotate3D,
+  ScanEye,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Document, Page, pdfjs } from "react-pdf";
@@ -736,7 +736,7 @@ export default function PdfDocumentPreview({
               <Button
                 type="text"
                 size="small"
-                icon={<ListTree size={14} />}
+                icon={<List size={14} />}
                 aria-label={t("workspace.pdfOutline", "Outline")}
                 disabled={!outline || outline.length === 0}
                 onClick={() => setOutlineOpen((v) => !v)}
@@ -780,7 +780,7 @@ export default function PdfDocumentPreview({
           <Button
             type="text"
             size="small"
-            icon={<Minus size={14} />}
+            icon={<MinusCircle size={14} />}
             aria-label={t("workspace.pdfZoomOut", "Zoom out")}
             disabled={zoom <= MIN_ZOOM || bootLoading}
             onClick={() => bumpZoom(zoom - ZOOM_STEP)}
@@ -789,7 +789,7 @@ export default function PdfDocumentPreview({
           <Button
             type="text"
             size="small"
-            icon={<Plus size={14} />}
+            icon={<PlusCircle size={14} />}
             aria-label={t("workspace.pdfZoomIn", "Zoom in")}
             disabled={zoom >= MAX_ZOOM || bootLoading}
             onClick={() => bumpZoom(zoom + ZOOM_STEP)}
@@ -797,7 +797,7 @@ export default function PdfDocumentPreview({
           <Button
             type="text"
             size="small"
-            icon={<RotateCcw size={14} />}
+            icon={<Rotate3D size={14} />}
             aria-label={t("workspace.pdfZoomReset", "Reset zoom")}
             disabled={zoom === 1 || bootLoading}
             onClick={() => {
@@ -813,7 +813,7 @@ export default function PdfDocumentPreview({
                 className={
                   fitMode === "width" ? styles.pdfFitActive : undefined
                 }
-                icon={<Scan size={14} />}
+                icon={<ScanEye size={14} />}
                 aria-label={t("workspace.pdfFitWidth", "Fit width")}
                 aria-pressed={fitMode === "width"}
                 disabled={bootLoading}
@@ -828,7 +828,7 @@ export default function PdfDocumentPreview({
                 type="text"
                 size="small"
                 className={fitMode === "page" ? styles.pdfFitActive : undefined}
-                icon={<Maximize2 size={14} />}
+                icon={<Maximize size={14} />}
                 aria-label={t("workspace.pdfFitPage", "Fit page")}
                 aria-pressed={fitMode === "page"}
                 disabled={bootLoading}
