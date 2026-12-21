@@ -1751,7 +1751,8 @@
     "processRunningTools": "正在调用工具",
     "processThinkingLive": "深度思考中",
     "points": {
-      "blocked": "您的使用积分不足"
+      "blocked": "您的使用积分不足",
+      "noRights": "权益不足"
     },
     "send": "发送",
     "sharedTurnBusy": "上一次对话尚未结束。",
@@ -2297,6 +2298,16 @@
   "chatUsage": {
     "latestRun": "最近一次请求",
     "sessionTotal": "本会话累计",
+    "floatToggle": "会话统计",
+    "floatTitle": "本次会话统计",
+    "floatSubtitle": "内容处理情况，一眼看清",
+    "readIn": "读入",
+    "reused": "复用",
+    "generated": "新生成",
+    "processed": "合计处理",
+    "pointsSpent": "积分消耗",
+    "closeStats": "关闭详情",
+    "reuseHint": "约 {{percent}}% 的内容直接沿用之前的结果，减少了重复处理，让对话更快、更省。",
     "elapsed": "{{seconds}} 秒",
     "input": "输入",
     "output": "输出",
