@@ -15,7 +15,7 @@ import {
   Info,
   Power,
   Save,
-  ChevronsLeft, ChevronsRight, FileJson2, PowerCircle, SaveAll
+  FileJson2
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { message } from "@/utils/antdMessage";
