@@ -2137,7 +2137,7 @@ function ChatPageInner() {
                 </div>
               </div>
             ) : null}
-            <ChatComposerChrome sessionUsageLabel={sessionUsageLabel} />
+            {/* <ChatComposerChrome sessionUsageLabel={sessionUsageLabel} /> */}
             <ChatInput
               ref={chatInputRef}
               leading={
