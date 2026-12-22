@@ -5,6 +5,7 @@ import type {
   UsageSourceFilter,
 } from "../../../../api/types/usage";
 import { formatCompactCount, formatExactCount } from "../formatUsageCount";
+import { UsagePointsHairline } from "../ScopePoints";
 import {
   buildSeriesPalette,
   formatDurationMs,
@@ -14,6 +15,7 @@ import { ActivityCalendar } from "./ActivityCalendar";
 import { SourceScopeStrip } from "./SourceScopeStrip";
 import { TokenAnatomyBar } from "./TokenAnatomyBar";
 import styles from "../index.module.less";
+import pointsBar from "./overviewPoints.module.less";
 
 interface OverviewViewProps {
   data: UsageOverviewResponse;
@@ -92,7 +94,8 @@ export function OverviewView({
   return (
     <div className={styles.viewStack}>
       {/* Codex 5-cell hairline KPI bar */}
-      <div className={styles.hairlineKpiBar}>
+      <div className={`${styles.hairlineKpiBar} ${pointsBar.bar}`}>
+        <UsagePointsHairline />
         {kpiCells.map((cell) => (
           <div
             key={cell.label}
