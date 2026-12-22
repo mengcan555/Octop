@@ -39,6 +39,7 @@ import type {
   UsageUserOption,
   UsageViewTab,
 } from "../../../api/types/usage";
+import { UsagePointsProvider } from "./ScopePoints";
 import { ContextView } from "./components/ContextView";
 import { OverviewView } from "./components/OverviewView";
 import { RequestsView } from "./components/RequestsView";
@@ -338,6 +339,14 @@ export default function TokenUsagePage() {
   };
 
   return (
+    <UsagePointsProvider
+      scope={scope}
+      page={{
+        limit: ledgerPageSize,
+        offset: (ledgerPage - 1) * ledgerPageSize,
+        query: ledgerSearch || undefined,
+      }}
+    >
     <PageShell
       title={t("tokenUsage.title")}
       subtitle={t("tokenUsage.studio.pageSubtitle")}
@@ -535,5 +544,6 @@ export default function TokenUsagePage() {
         </div>
       </div>
     </PageShell>
+    </UsagePointsProvider>
   );
 }

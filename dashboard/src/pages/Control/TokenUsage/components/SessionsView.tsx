@@ -11,6 +11,7 @@ import { useServerTimezone } from "../../../../hooks/useServerTimezone";
 import { formatServerDateTimeSeconds } from "../../../../utils/formatMessageTime";
 import { useToolDisplayNames } from "../../../Chat/hooks/toolDisplayNames";
 import { formatCompactCount, formatExactCount } from "../formatUsageCount";
+import { SessionPointsCell, UsagePointsHero } from "../ScopePoints";
 import {
   buildSeriesPalette,
   formatDurationMs,
@@ -136,6 +137,7 @@ export function SessionsView({
           </div>
         </div>
 
+        <UsagePointsHero />
         <div className={styles.heroCard}>
           <div className={styles.kpiLabel}>
             {t("tokenUsage.studio.sessions.sessionTokens")}
@@ -487,6 +489,7 @@ export function SessionsView({
                   </th>
                   <th className={styles.numCol}>{t("tokenUsage.cacheHit")}</th>
                   <th className={styles.numCol}>{t("tokenUsage.total")}</th>
+                  <th className={styles.numCol}>{t("tokenUsage.points")}</th>
                   <th>{t("tokenUsage.studio.sessions.lastActive")}</th>
                 </tr>
               </thead>
@@ -529,6 +532,9 @@ export function SessionsView({
                     </td>
                     <td className={`${styles.numCol} ${styles.monoNumStrong}`}>
                       {formatCompactCount(s.total_tokens, locale)}
+                    </td>
+                    <td className={`${styles.numCol} ${styles.monoNumStrong}`}>
+                      <SessionPointsCell threadId={s.thread_id} />
                     </td>
                     <td className={styles.monoMuted}>
                       {formatServerDateTimeSeconds(
