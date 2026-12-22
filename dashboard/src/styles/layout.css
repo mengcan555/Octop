@@ -464,6 +464,15 @@ html[data-theme="dark"] .octop-ant-empty-description {
   color: var(--fn-text-tertiary) !important;
 }
 
+/* Shared empty artwork keeps its own aspect inside the antd image slot. */
+.octop-empty-image img,
+.ant-empty-image img {
+  width: auto;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
 /* Fallback dark tones for any explicit Empty.PRESENTED_IMAGE_DEFAULT SVG. */
 html[data-theme="dark"] .octop-empty-image svg [fill="#F5F5F7"],
 html[data-theme="dark"] .ant-empty-image svg [fill="#F5F5F7"] {

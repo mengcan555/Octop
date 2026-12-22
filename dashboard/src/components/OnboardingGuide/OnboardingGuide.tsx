@@ -28,7 +28,7 @@ import { preferencesApi } from "../../api/modules/preferences";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { navAllowed } from "../../utils/permissions";
-import { publicUrl } from "../../utils/publicUrl";
+import { OCTOP_WELCOME_MASCOT_SRC } from "../../assets/mascot";
 import {
   buildOnboardingSteps,
   type OnboardingStep,
@@ -200,7 +200,7 @@ export default function OnboardingGuide({
       >
         <div className={styles.intro}>
           <img
-            src={publicUrl("octop-mascot-peek.webp")}
+            src={OCTOP_WELCOME_MASCOT_SRC}
             alt=""
             className={styles.mascot}
             draggable={false}

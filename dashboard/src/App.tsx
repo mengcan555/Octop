@@ -1,4 +1,5 @@
-import { ConfigProvider, Empty, theme as antdTheme } from "antd";
+import { ConfigProvider, theme as antdTheme } from "antd";
+import { OCTOP_EMPTY_STATE_SRC } from "./assets/emptyState";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   applyDayjsLocale,
@@ -41,7 +42,7 @@ const SetupPage = lazy(() => import("./pages/Setup"));
 const InvitePage = lazy(() => import("./pages/Invite"));
 const SharePage = lazy(() => import("./pages/Share"));
 
-const EMPTY_CONFIG = { image: Empty.PRESENTED_IMAGE_SIMPLE };
+const EMPTY_CONFIG = { image: OCTOP_EMPTY_STATE_SRC };
 
 function ThemedApp() {
   const { isDark, palette, customColor } = useTheme();
