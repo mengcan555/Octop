@@ -8,7 +8,7 @@ import {
   CircleQuestionMark,
   Clock3,
   Code,
-  EyeOff,
+  ScanEye,
   FileKey2,
   File,
   FileSearch2,
@@ -19,7 +19,7 @@ import {
   ImagePlus,
   LibraryBig,
   List,
-  MessageCircleOff,
+  MessageCircleMore,
   MonitorSmartphone,
   Mouse,
   Move3d,
@@ -33,7 +33,7 @@ import {
   TerminalSquare,
   Trash,
   UsersRound,
-  VideoOff,
+  Videotape,
   Hammer,
 } from "lucide-react";
 
@@ -64,13 +64,13 @@ export const BUILTIN_TOOL_ICONS: Record<string, LucideIcon> = {
   yuanbao_search: Globe2,
   searchfree_search: Globe2,
   generate_image: ImagePlus,
-  generate_video: VideoOff,
+  generate_video: Videotape,
   generate_3d: BoxSelect,
   memory_search: BrainCircuit,
   memory_get: BookOpenText,
   acp_runner: Plug2,
   cronjob_list: List,
-  cronjob_get: EyeOff,
+  cronjob_get: ScanEye,
   cronjob_create: PlusCircle,
   cronjob_update: Calendar,
   cronjob_delete: Trash,
@@ -83,7 +83,7 @@ export const BUILTIN_TOOL_ICONS: Record<string, LucideIcon> = {
   mobile_ui_dump: Code,
   mobile_handoff_to_user: HeartHandshake,
   agent_list: UsersRound,
-  ask_agent: MessageCircleOff,
+  ask_agent: MessageCircleMore,
 };
 
 function toolNameBase(name: string): string {

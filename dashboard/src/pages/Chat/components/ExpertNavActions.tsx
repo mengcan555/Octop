@@ -2,12 +2,12 @@ import { useTranslation } from "react-i18next";
 import { Dropdown } from "antd";
 import type { MenuProps } from "antd";
 import {
-  EyeOff,
+  EyeClosed,
   ScanEye,
   MessageSquare,
   EllipsisVertical,
   PenLine,
-  PinOff,
+  MapPin,
   Pin,
 } from "lucide-react";
 import styles from "../index.module.less";
@@ -18,7 +18,7 @@ export function ExpertPinMark({ pinned }: { pinned: boolean }) {
   if (!pinned) return null;
   return (
     <span className={styles.sessionRowPinIndicator} title={t("chat.expertPin")}>
-      <PinOff size={12} strokeWidth={2} aria-hidden />
+      <MapPin size={12} strokeWidth={2} aria-hidden />
     </span>
   );
 }
@@ -54,7 +54,7 @@ export default function ExpertNavActions({
   const items: NonNullable<MenuProps["items"]> = [
     {
       key: "pin",
-      icon: pinned ? <Pin size={14} /> : <PinOff size={14} />,
+      icon: pinned ? <Pin size={14} /> : <MapPin size={14} />,
       label: pinned ? t("chat.expertUnpin") : t("chat.expertPin"),
       onClick: ({ domEvent }) => {
         domEvent.stopPropagation();
@@ -89,7 +89,7 @@ export default function ExpertNavActions({
   if (onUnhide) {
     items.push({
       key: "unhide",
-      icon: <EyeOff size={14} />,
+      icon: <EyeClosed size={14} />,
       label: t("chat.expertUnhide"),
       onClick: ({ domEvent }) => {
         domEvent.stopPropagation();

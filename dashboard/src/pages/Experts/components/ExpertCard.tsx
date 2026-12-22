@@ -19,6 +19,8 @@ export interface ExpertSummary {
   icon_url?: string | null;
   color?: string | null;
   scene?: string | null;
+  /** Shown on the TeacherBuddy official-template tab. */
+  official?: boolean;
   files?: string[];
   task_examples?: { zh?: string[]; en?: string[] } | null;
 }

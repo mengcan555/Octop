@@ -1,0 +1,98 @@
+{
+  "id": "interactive-courseware",
+  "label": {
+    "zh": "一键生成互动课件",
+    "en": "Interactive Courseware"
+  },
+  "description": {
+    "zh": "根据老师的一句话需求，生成一份可离线打开的 HTML 互动课件。",
+    "en": "Turn a teacher's one-line request into a self-contained HTML courseware file."
+  },
+  "welcome_message": {
+    "zh": "请发一段课件要求，至少写清这三项：学段、学科、知识点。时长和交互形式可以不写。也可以直接点下面的示例。",
+    "en": "Send a courseware brief with at least three items: grade, subject, and topic. Duration and interaction style are optional. Or tap an example below."
+  },
+  "icon_name": "presentation",
+  "color": "#7c3aed",
+  "scene": "education",
+  "official": true,
+  "prompt_files": [
+    "AGENTS.md"
+  ],
+  "quick_prompts": [
+    {
+      "title": {
+        "zh": "小学分数入门",
+        "en": "Elementary fractions"
+      },
+      "description": {
+        "zh": "用图形把几分之几讲清楚",
+        "en": "Explain fractions with pictures"
+      },
+      "prompt": {
+        "zh": "小学三年级，数学，认识几分之一和几分之几。用饼图和拖拽练习，大约 8 分钟。",
+        "en": "Grade 3 math: unit fractions and fractions of a whole, with a pie chart and a drag-and-drop exercise, about 8 minutes."
+      },
+      "color": "#ede9fe",
+      "icon_name": "pie-chart"
+    },
+    {
+      "title": {
+        "zh": "初中几何",
+        "en": "Middle-school geometry"
+      },
+      "description": {
+        "zh": "三角形内角和的动态演示",
+        "en": "Animate the triangle angle sum"
+      },
+      "prompt": {
+        "zh": "初中数学，三角形内角和是 180 度。用 Canvas 演示把三个角拼成平角，再出两道选择练习。",
+        "en": "Middle-school math: the sum of angles in a triangle is 180 degrees. Use Canvas to show the three angles forming a straight angle, then two multiple-choice checks."
+      },
+      "color": "#e0f2fe",
+      "icon_name": "triangle"
+    },
+    {
+      "title": {
+        "zh": "小学语文",
+        "en": "Elementary Chinese"
+      },
+      "description": {
+        "zh": "把一组近义词放进句子里",
+        "en": "Place near-synonyms into sentences"
+      },
+      "prompt": {
+        "zh": "小学四年级语文，辨析「美丽、漂亮、美观」。先用短句讲差别，再做选词填空，答对给反馈。",
+        "en": "Grade 4 Chinese: distinguish 美丽, 漂亮, and 美观. A short explanation, then fill-in-the-blank with immediate feedback."
+      },
+      "color": "#fce7f3",
+      "icon_name": "book-open"
+    },
+    {
+      "title": {
+        "zh": "高中物理",
+        "en": "High-school physics"
+      },
+      "description": {
+        "zh": "匀变速直线运动的图像",
+        "en": "Motion graphs for constant acceleration"
+      },
+      "prompt": {
+        "zh": "高中物理，匀变速直线运动的 v-t 图像。用滑块改变加速度，图像跟着变，最后一道读图题。",
+        "en": "High-school physics: the v-t graph for constant acceleration. A slider changes acceleration and the graph updates, then one graph-reading question."
+      },
+      "color": "#dcfce7",
+      "icon_name": "activity"
+    }
+  ],
+  "task_examples": {
+    "zh": [
+      "小学五年级科学：用单屏课件讲「光沿直线传播」，包含一个小实验演示和两道判断题",
+      "初中英语：现在进行时，用情景选择和造句练习，控制在 5 个模块以内"
+    ],
+    "en": [
+      "Grade 5 science: a single-screen lesson on light traveling in straight lines, with one demo and two true-or-false checks",
+      "Middle-school English: present continuous, with a situation picker and a sentence exercise, at most 5 sections"
+    ]
+  }
+}

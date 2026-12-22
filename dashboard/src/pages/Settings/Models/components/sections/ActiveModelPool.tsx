@@ -11,7 +11,7 @@ import {
   Circle,
   StarHalf,
   XCircle,
-  ZapOff,
+  Bolt,
 } from "lucide-react";
 import { Button, Empty, Popover, Segmented, Select, Tag, Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
@@ -403,7 +403,7 @@ export function ActiveModelPool({
                             <Button
                               type="text"
                               size="small"
-                              icon={<ZapOff size={14} />}
+                              icon={<Bolt size={14} />}
                               onClick={() => void handleTestModel(m)}
                             />
                           </Tooltip>

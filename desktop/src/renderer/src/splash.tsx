@@ -1,5 +1,4 @@
-import logoDarkUrl from "./assets/logo_horizontal_dark.png";
-import logoWhiteUrl from "./assets/logo_horizontal_white.png";
+import logoUrl from "./assets/logo.svg";
 import { LinuxWindowControls } from "./linux-window-controls";
 import { mount } from "./mount";
 import "./base.less";
@@ -24,18 +23,7 @@ function Splash() {
     <main className={styles.splash} role="status" aria-live="polite">
       <LinuxWindowControls />
       <div className={styles.stack}>
-        <img
-          className={`${styles.logo} ${styles.logoLight}`}
-          src={logoDarkUrl}
-          alt="Octop"
-          height={72}
-        />
-        <img
-          className={`${styles.logo} ${styles.logoDark}`}
-          src={logoWhiteUrl}
-          alt="Octop"
-          height={72}
-        />
+        <img className={styles.logo} src={logoUrl} alt="Octop" height={72} />
         <p className={styles.status}>
           <span className={styles.spinner} aria-hidden="true">
             <span className={styles.track} />

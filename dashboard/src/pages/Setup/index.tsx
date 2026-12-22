@@ -17,7 +17,6 @@ import { storeUiLocale, type UiLocale } from "../../utils/locale";
 import { authApi } from "../../api/modules/auth";
 import { preferencesApi } from "../../api/modules/preferences";
 import BootOfflinePanel from "../../components/BootOfflinePanel";
-import { useTheme } from "../../context/ThemeContext";
 import { isNetworkFetchError } from "../../utils/networkError";
 import { publicUrl } from "../../utils/publicUrl";
 import { isDesktopShell } from "../../utils/desktopBridge";
@@ -43,7 +42,6 @@ const { Text } = Typography;
 
 export default function SetupPage() {
   const { t, i18n } = useTranslation();
-  const { isDark } = useTheme();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const localAccount =
@@ -274,11 +272,7 @@ export default function SetupPage() {
           <div className={styles.wizardHeaderTop}>
             <div className={styles.wizardHeaderBrand}>
               <img
-                src={
-                  isDark
-                    ? publicUrl("logo_horizontal_white.png")
-                    : publicUrl("logo_horizontal_dark.png")
-                }
+                src={publicUrl("logo.svg")}
                 alt="TeacherBuddy"
                 className={styles.wizardHeaderLogo}
               />

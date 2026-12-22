@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button, Drawer, Form, Input, Segmented, Select } from "antd";
-import { EyeOff, PenLine } from "lucide-react";
+import { ScanEye, PenLine } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import DocumentPreviewLoading from "../../components/DocumentPreviewLoading";
@@ -230,7 +230,7 @@ export default function TextDocumentEditorModal({
                     },
                     {
                       value: "preview",
-                      icon: <EyeOff size={12} />,
+                      icon: <ScanEye size={12} />,
                       label: t("common.preview"),
                     },
                   ]}

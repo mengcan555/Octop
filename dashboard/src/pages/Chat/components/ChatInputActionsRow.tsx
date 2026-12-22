@@ -8,7 +8,7 @@ import {
   Link,
   File,
   Folder,
-  ZapOff,
+  Bolt,
   Circle,
   Wand,
   Mic2,
@@ -23,7 +23,7 @@ import {
   CheckCheck,
   ChevronsLeft,
   ChevronsRight,
-  RouteOff,
+  Navigation,
   SearchCheck,
   StarHalf,
 } from "lucide-react";
@@ -698,7 +698,7 @@ export default function ChatInputActionsRow({
                 }}
               >
                 <span className={styles.modelMenuTitle}>
-                  <RouteOff size={16} aria-hidden />
+                  <Navigation size={16} aria-hidden />
                   <span className={styles.modelMenuLabel}>{autoLabel}</span>
                 </span>
                 <span className={styles.modelMenuHint}>{autoHint}</span>
@@ -1028,7 +1028,7 @@ export default function ChatInputActionsRow({
           onClick={() => openCompactPicker("shortcut")}
         >
           <span className={styles.mobileOverflowItemMain}>
-            <ZapOff size={16} />
+            <Bolt size={16} />
             <span>{t("shortcut.title", "快捷指令")}</span>
           </span>
           <span className={styles.mobileOverflowItemMeta}>
@@ -1290,7 +1290,7 @@ export default function ChatInputActionsRow({
         case "subagent":
           return <BotMessageSquare size={16} />;
         case "shortcut":
-          return <ZapOff size={16} />;
+          return <Bolt size={16} />;
         case "upload":
           return <Link size={16} />;
       }
@@ -1419,7 +1419,7 @@ export default function ChatInputActionsRow({
                 type="button"
                 aria-label={t("shortcut.title", "快捷指令")}
               >
-                <ZapOff size={18} strokeWidth={1.5} />
+                <Bolt size={18} strokeWidth={1.5} />
               </button>
             </Tooltip>
           </Popover>

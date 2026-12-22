@@ -6,7 +6,7 @@ import { useTranslation } from "react-i18next";
 import {
   EllipsisVertical,
   PanelTop,
-  PinOff,
+  MapPin,
   Pin,
   PenLine,
   Trash,
@@ -179,7 +179,7 @@ export default function ChatTitleBar({
         label: session.pinned
           ? t("chat.unpin", "取消置顶")
           : t("chat.pin", "置顶"),
-        icon: session.pinned ? <Pin size={14} /> : <PinOff size={14} />,
+        icon: session.pinned ? <Pin size={14} /> : <MapPin size={14} />,
         onClick: () => onPin(session.id, !session.pinned),
       },
       {
@@ -264,7 +264,7 @@ export default function ChatTitleBar({
               <TeamChatBadge show={isTeam} />
               <RemoteExpertHint agent={agent} />
               {session.pinned ? (
-                <PinOff
+                <MapPin
                   size={13}
                   strokeWidth={2}
                   className={styles.chatTitlePinMark}

@@ -16,7 +16,7 @@ import {
   Circle,
   Cpu,
   ChartNetwork,
-  ServerOff,
+  ServerCog,
   ShieldCheck,
 } from "lucide-react";
 
@@ -613,7 +613,7 @@ export default function NodeDetailView({
           <div>
             <div className={styles.identityName}>
               <span className={styles.titleIcon}>
-                <ServerOff size={20} />
+                <ServerCog size={20} />
               </span>
               <h1 className={styles.title}>{instance.name}</h1>
               <span className={styles.badge} data-tone={statusTone.key}>

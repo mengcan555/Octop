@@ -49,6 +49,7 @@ describe("sidebarNav", () => {
     const keys = buildNavSections(adminUser, { mobileEnabled: true }).flatMap(
       (section) => section.items.map((item) => item.key),
     );
+    expect(keys.slice(0, 2)).toEqual(["experts", "chat"]);
     expect(new Set(keys)).toEqual(new Set(SIDEBAR_NAV_KEYS));
     const grouped = buildNavSections(adminUser, { mobileEnabled: true }).filter(
       (section) => section.id,

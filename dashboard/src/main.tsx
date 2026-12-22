@@ -2,6 +2,7 @@
 // registered synchronously before Chrome fires the event (which can happen
 // before React mounts and useEffect runs).
 import "./pwa-prompt";
+import "./assets/emptyState";
 
 import { createRoot } from "react-dom/client";
 import App from "./App.tsx";

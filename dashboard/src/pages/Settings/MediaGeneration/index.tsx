@@ -22,8 +22,8 @@ import {
   PlusCircle,
   RefreshCcw,
   Trash,
-  VideoOff,
-  ZapOff,
+  Videotape,
+  Bolt,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -684,7 +684,7 @@ export function MediaGenerationSettingsPanel() {
           </div>
           <div className={styles.routeField}>
             <div className={styles.routeFieldLabel}>
-              <VideoOff size={14} />
+              <Videotape size={14} />
               <span>{t("mediaGeneration.defaultVideoRoute")}</span>
             </div>
             <Select
@@ -844,7 +844,7 @@ export function MediaGenerationSettingsPanel() {
                   {provider.video_enabled && (
                     <div className={styles.detailRow}>
                       <span className={styles.detailLabel}>
-                        <VideoOff size={13} />
+                        <Videotape size={13} />
                         {t("mediaGeneration.video")}
                       </span>
                       <span
@@ -887,7 +887,7 @@ export function MediaGenerationSettingsPanel() {
                         type="text"
                         size="small"
                         className={styles.iconButton}
-                        icon={<ZapOff size={14} />}
+                        icon={<Bolt size={14} />}
                         loading={testing === `${provider.id}:credentials`}
                         disabled={!statusReady}
                         onClick={(event) => {
@@ -988,7 +988,7 @@ export function MediaGenerationSettingsPanel() {
                   </div>
                   <div className={styles.detailRow}>
                     <span className={styles.detailLabel}>
-                      <VideoOff size={13} />
+                      <Videotape size={13} />
                       {t("mediaGeneration.video")}
                     </span>
                     <span
@@ -1245,7 +1245,7 @@ export function MediaGenerationSettingsPanel() {
               {t("mediaGeneration.fetchModels")}
             </Button>
             <Button
-              icon={<ZapOff size={14} />}
+              icon={<Bolt size={14} />}
               loading={
                 editingProvider != null &&
                 testing === `${editingProvider.id}:credentials`

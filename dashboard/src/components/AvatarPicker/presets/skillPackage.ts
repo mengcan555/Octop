@@ -9,7 +9,7 @@ import {
   Circle,
   TerminalSquare,
   Hammer,
-  ZapOff,
+  Bolt,
 } from "lucide-react";
 
 import type { AvatarPreset } from "../types";
@@ -31,7 +31,7 @@ export const SKILL_PACKAGE_AVATAR_PRESETS: AvatarPreset[] = [
   {
     id: "zap",
     labelKey: "experts.iconLabels.zap",
-    Icon: ZapOff,
+    Icon: Bolt,
     tone: "plain",
   },
   {

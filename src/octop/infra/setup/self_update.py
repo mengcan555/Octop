@@ -142,6 +142,18 @@ def find_uv_executable() -> str:
     return "uv"
 
 
+def _running_package_version() -> str | None:
+    """Version of the ``octop`` module this process actually imported."""
+    try:
+        from octop import __version__
+    except Exception:
+        return None
+    text = str(__version__ or "").strip()
+    if not text or text == "0.0.0":
+        return None
+    return text
+
+
 def get_local_version() -> str:
     try:
         import importlib
@@ -159,14 +171,19 @@ def get_local_version() -> str:
             # Desktop dev shell: the runtime points the green target at an empty
             # ``packages/`` because octop comes from the editable venv instead.
             # Report the install we are actually running rather than claiming an
-            # unknown ``0.0.0``; a real green install with a broken target still
-            # has no editable metadata and keeps ``0.0.0`` below.
+            # unknown ``0.0.0``. A broken target with no editable metadata still
+            # uses the imported module version; ``0.0.0`` remains only when that
+            # version is missing too.
             if get_editable_path() is not None:
                 return version(_PACKAGE_NAME)
-            return "0.0.0"
+            return _running_package_version() or "0.0.0"
         return version(_PACKAGE_NAME)
     except Exception:
-        return "0.0.0"
+        logger.warning(
+            "octop version lookup failed; using the imported package version",
+            exc_info=True,
+        )
+        return _running_package_version() or "0.0.0"
 
 
 @dataclass

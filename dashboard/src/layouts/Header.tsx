@@ -3,7 +3,6 @@ import { Menu as MenuIcon } from "lucide-react";
 import PwaInstallPrompt from "../components/PwaInstallPrompt";
 import AppVersionBadge from "../components/AppVersionBadge";
 import CurrentVersionBadge from "../components/CurrentVersionBadge";
-import { useTheme } from "../context/ThemeContext";
 import { typeSize } from "../utils/mobileTypeScale";
 import { publicUrl } from "../utils/publicUrl";
 
@@ -21,10 +20,7 @@ interface HeaderProps {
  * Desktop GitHub / theme controls moved into the account popover.
  */
 export default function Header({ onToggle, isMobile }: HeaderProps) {
-  const { isDark } = useTheme();
-  const mobileLogoSrc = isDark
-    ? publicUrl("logo_horizontal_white.png")
-    : publicUrl("logo_horizontal_dark.png");
+  const mobileLogoSrc = publicUrl("logo.svg");
 
   if (!isMobile) return null;
 
@@ -93,14 +89,32 @@ export default function Header({ onToggle, isMobile }: HeaderProps) {
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: 4,
+            flexDirection: "column",
+            alignItems: "flex-start",
+            justifyContent: "center",
+            gap: 2,
             minWidth: 0,
             flexShrink: 1,
           }}
         >
-          <CurrentVersionBadge isMobile />
-          <AppVersionBadge isMobile />
+          <span
+            style={{
+              maxWidth: "100%",
+              overflow: "hidden",
+              color: "var(--fn-text-primary)",
+              fontSize: 13,
+              fontWeight: 600,
+              lineHeight: 1.15,
+              whiteSpace: "nowrap",
+              textOverflow: "ellipsis",
+            }}
+          >
+            TeacherBuddy
+          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+            <CurrentVersionBadge isMobile />
+            <AppVersionBadge isMobile />
+          </div>
         </div>
       </div>
 

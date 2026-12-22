@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { Button, Form, Input, Select, Spin, Switch, Tag } from "antd";
-import { FlaskConicalOff, LockKeyhole, SaveAll } from "lucide-react";
+import { FlaskRound, LockKeyhole, SaveAll } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { message } from "@/utils/antdMessage";
 import {
@@ -469,7 +469,7 @@ function OauthProviderCardLive({
                 {t("adminSso.save")}
               </Button>
               <Button
-                icon={<FlaskConicalOff size={15} />}
+                icon={<FlaskRound size={15} />}
                 loading={testing}
                 disabled={dirty}
                 onClick={() => void testConnection()}

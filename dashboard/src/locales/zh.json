@@ -1227,6 +1227,9 @@
     "marketUnavailable": "专家市场暂时不可用，请稍后重试。",
     "marketSearchPlaceholder": "搜索",
     "marketSourceRemote": "专家市场",
+    "marketSourceOfficial": "TeacherBuddy官方模板",
+    "officialEmpty": "暂无官方模板",
+    "officialEmptyHint": "TeacherBuddy 提供的专家模板会显示在这里。",
     "marketScenePrev": "向左滚动",
     "marketSceneNext": "向右滚动",
     "sceneAll": "全部",
@@ -2459,12 +2462,12 @@
     "latestRun": "最近一次请求",
     "sessionTotal": "本会话累计",
     "floatToggle": "会话统计",
-    "floatTitle": "本次会话统计",
+    "floatTitle": "本会话统计",
     "floatSubtitle": "内容处理情况，一眼看清",
-    "readIn": "读入",
-    "reused": "复用",
-    "generated": "新生成",
-    "processed": "合计处理",
+    "readIn": "读入 Token",
+    "reused": "复用 Token",
+    "generated": "新生成 Token",
+    "processed": "合计处理 Token",
     "pointsSpent": "积分消耗",
     "closeStats": "关闭详情",
     "reuseHint": "约 {{percent}}% 的内容直接沿用之前的结果，减少了重复处理，让对话更快、更省。",
@@ -3640,7 +3643,7 @@
     "pointsGrand": "总积分",
     "pointsTotal": "{{count}} 积分",
     "pointsWithMedia": "{{count}} 积分 · 图 {{image}} · 视频 {{video}}",
-    "pointsMediaSub": "图 {{image}} · 视频 {{video}}",
+    "pointsMediaSub": "图片 {{image}} / 视频 {{video}}",
     "pointsPartial": "{{count}} 积分 · 最近 {{scanned}} 条",
     "pointsFailed": "积分没查到",
     "pointsHint": "按当前时间、用户、专家、模型回读已扣积分。合计含生图、生视频。明细列只标对得上的对话用量。来源选成团队、定时或后台时不含生图、生视频。",
@@ -5397,7 +5400,7 @@
     "keyboardHint": "← → 切换，Esc 退出",
     "intro": {
       "title": "欢迎使用 TeacherBuddy",
-      "body": "跟着导览打开下面这些页面。随时可以退出，之后从左下角头像菜单的「新手引导」再看一遍。",
+      "body": "尘明学堂 AI Deer 是专为教师打造的智能教学助手。平台提供了多种教学专家Agent，并配合知识库、技能包与模型配置，让教学更省心、更专业。教师使用时只需在对话中按需调用合适的教学专家Agent，结合校本知识库并装载技能包，即可完成日常教学辅助。",
       "duration": "共 {{count}} 步，约 1 分钟"
     },
     "done": {
@@ -5414,7 +5417,7 @@
       },
       "experts": {
         "title": "专家",
-        "body": "用场景模板一键创建专家，模板预置了身份、人设和系统提示词；也可以从零开始配置。",
+        "body": "平台内置多领域教学专家，开箱即用；支持场景模板一键创建专属专家（预置身份、人设和系统提示词），也可从零配置。",
         "tip": "新建专家后，回到「对话」页就能和它聊天。"
       },
       "models": {

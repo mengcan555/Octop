@@ -14,7 +14,6 @@ import AvatarDropdown from "../components/AvatarDropdown";
 import CurrentVersionBadge from "../components/CurrentVersionBadge";
 import { ArrowRightLeft, ChevronsDown, PanelTop, XCircle } from "lucide-react";
 import cx from "classnames";
-import { useTheme } from "../context/ThemeContext";
 import { useLayoutMode } from "../context/LayoutModeContext";
 import { useDesktopChromeStyle } from "../hooks/useDesktopChrome";
 import { useUserRole } from "../hooks/useUserRole";
@@ -434,7 +433,6 @@ export default function Sidebar({
   const navigate = useNavigate();
   const location = useLocation();
   const { t, i18n } = useTranslation();
-  const { isDark } = useTheme();
   const role = useUserRole();
   const user = useCurrentUser();
   const setUser = useSetCurrentUser();
@@ -521,9 +519,7 @@ export default function Sidebar({
   // macOS traffic lights sit above the brand; Windows already has its own
   // caption row, so the logo starts at the top of the rail.
   const reserveTrafficLightBand = desktopChrome === "mac";
-  const wordmarkSrc = isDark
-    ? publicUrl("logo_horizontal_white.png")
-    : publicUrl("logo_horizontal_dark.png");
+  const wordmarkSrc = publicUrl("logo.svg");
 
   const selectMinimalPane = useCallback(
     (pane: MinimalNavPane, opts?: { expand?: boolean }) => {
@@ -565,9 +561,8 @@ export default function Sidebar({
   const brandInner = (
     <>
       <img
-        src={isRailCollapsed ? publicUrl("logo_horizontal_white.png") : wordmarkSrc}
+        src={wordmarkSrc}
         alt="TeacherBuddy"
-        className={isRailCollapsed ? styles.brandMarkCollapsed : undefined}
         style={{
           height: isRailCollapsed ? 26 : isMobile ? 38 : 36,
           width: "auto",
@@ -580,6 +575,7 @@ export default function Sidebar({
       {!isRailCollapsed && !isMobile && (
         /* Let the version badges shrink without squeezing the wordmark. */
         <div className={styles.brandMeta}>
+          <span className={styles.brandName}>TeacherBuddy</span>
           <CurrentVersionBadge isMobile={isMobile} />
         </div>
       )}

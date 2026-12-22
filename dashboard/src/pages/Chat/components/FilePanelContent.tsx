@@ -15,7 +15,7 @@ import {
   Download,
   RefreshCcw,
   FileX2,
-  EyeOff,
+  ScanEye,
   Code,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -257,7 +257,7 @@ export default function FilePanelContent({
               {previewMode ? (
                 <Code size={16} strokeWidth={2} />
               ) : (
-                <EyeOff size={16} strokeWidth={2} />
+                <ScanEye size={16} strokeWidth={2} />
               )}
             </button>
           </Tooltip>

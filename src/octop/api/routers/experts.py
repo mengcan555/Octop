@@ -497,6 +497,8 @@ def _summary_dict(s: Any) -> dict[str, Any]:
         "icon_url": getattr(s, "icon_url", None),
         "color": s.color,
         "scene": getattr(s, "scene", "") or "",
+        # 2026-12-22 17:03 把官方模板标记交给发现专家页筛选
+        "official": bool(getattr(s, "official", False)),
         "quick_prompts": [_quick_prompt_dict(p) for p in getattr(s, "quick_prompts", ())],
         "task_examples": getattr(s, "task_examples", None),
     }

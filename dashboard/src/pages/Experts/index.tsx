@@ -796,6 +796,10 @@ export default function ExpertsPage() {
         onRequestCreate={(expert) =>
           setCreateSource({ kind: "market", expert })
         }
+        onRequestBuiltin={(expert) => {
+          // 2026-12-22 17:03 官方模板按内置专家创建，不走专家市场安装
+          setCreateSource({ kind: "builtin", expert });
+        }}
       />
     ),
     [

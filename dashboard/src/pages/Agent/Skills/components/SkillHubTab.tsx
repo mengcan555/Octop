@@ -3,7 +3,7 @@ import { useState, useEffect, useCallback, useRef, useMemo } from "react";
 import { Button, Input, Spin } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { CircleCheckBig, DownloadCloud, Link2, RefreshCcw, ZapOff } from "lucide-react";
+import { CircleCheckBig, DownloadCloud, Link2, RefreshCcw, Bolt } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import PillScroller from "../../../../components/PillScroller";
 import { request } from "../../../../api/request";
@@ -473,7 +473,7 @@ export default function SkillHubTab({
                         }}
                       />
                     ) : (
-                      <ZapOff size={26} fill="currentColor" />
+                      <Bolt size={26} fill="currentColor" />
                     )}
                   </OctopCardIcon>
                   <OctopCardTitleBlock>

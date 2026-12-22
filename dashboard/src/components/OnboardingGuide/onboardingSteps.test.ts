@@ -9,8 +9,8 @@ describe("buildOnboardingSteps", () => {
   it("tours admins through every page, models included", () => {
     const steps = buildOnboardingSteps({ role: "admin", permissions: [] });
     expect(keys(steps)).toEqual([
-      "chat",
       "experts",
+      "chat",
       "models",
       "channels",
       "knowledgeBases",
@@ -24,8 +24,8 @@ describe("buildOnboardingSteps", () => {
     });
     // Every step spotlights a real sidebar entry on the page it opens.
     expect(steps.map((s) => s.navKey)).toEqual([
-      "chat",
       "experts",
+      "chat",
       "models",
       "channels",
       "knowledge-bases",
@@ -39,8 +39,8 @@ describe("buildOnboardingSteps", () => {
       permissions: ["experts", "channels", "knowledge_bases", "skill_packages"],
     });
     expect(keys(steps)).toEqual([
-      "chat",
       "experts",
+      "chat",
       "channels",
       "knowledgeBases",
       "skillPackages",

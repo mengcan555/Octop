@@ -13,7 +13,7 @@ import {
 import {
   CheckCheck,
   CircleCheckBig,
-  FlaskConicalOff,
+  FlaskRound,
   LockKeyhole,
   SaveAll,
   X,
@@ -785,7 +785,7 @@ export default function LdapPanel() {
                       {t("adminSso.ldap.save")}
                     </Button>
                     <Button
-                      icon={<FlaskConicalOff size={15} />}
+                      icon={<FlaskRound size={15} />}
                       loading={testing}
                       disabled={dirty}
                       onClick={() => void testConnection()}

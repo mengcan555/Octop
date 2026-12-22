@@ -2,8 +2,8 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="%BASE_URL%favicon.ico" />
-    <link rel="apple-touch-icon" href="%BASE_URL%apple-touch-icon.png" />
+    <link rel="icon" href="%BASE_URL%logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%BASE_URL%logo.svg" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
@@ -179,22 +179,12 @@
         align-items: center;
         animation: octop-boot-in 420ms ease-out both;
       }
-      /* Horizontal lockup: dark wordmark on light, white on dark. */
       .octop-boot-logo {
         display: block;
         height: 72px;
         width: auto;
         max-width: min(260px, 75vw);
         object-fit: contain;
-      }
-      .octop-boot-logo-dark {
-        display: none;
-      }
-      html[data-theme="dark"] .octop-boot-logo-light {
-        display: none;
-      }
-      html[data-theme="dark"] .octop-boot-logo-dark {
-        display: block;
       }
       /* Arc + status: same composition as BrandLoading / shell splash. */
       .octop-boot-status {
@@ -368,14 +358,8 @@
         <div id="octop-boot" role="status" aria-live="polite">
           <div class="octop-boot-stack">
             <img
-              class="octop-boot-logo octop-boot-logo-light"
-              src="%BASE_URL%logo_horizontal_dark.png"
-              alt="TeacherBuddy"
-              height="72"
-            />
-            <img
-              class="octop-boot-logo octop-boot-logo-dark"
-              src="%BASE_URL%logo_horizontal_white.png"
+              class="octop-boot-logo"
+              src="%BASE_URL%logo.svg"
               alt="TeacherBuddy"
               height="72"
             />

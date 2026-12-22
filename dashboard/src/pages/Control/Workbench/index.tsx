@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { Globe2, ServerOff, Terminal } from "lucide-react";
+import { Globe2, ServerCog, Terminal } from "lucide-react";
 import PageShell from "../../../layouts/PageShell";
 import { usePathTabs } from "../../../hooks/usePathTabs";
 import { useCurrentUser } from "../../../hooks/useCurrentUser";
@@ -21,7 +21,7 @@ const WORKBENCH_TABS = [
 const TAB_ICONS = {
   browser: Globe2,
   terminal: Terminal,
-  cloud: ServerOff,
+  cloud: ServerCog,
 } as const;
 
 interface WorkbenchPageProps {

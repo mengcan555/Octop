@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Checkbox, Input } from "antd";
-import { PlusCircle, Trash, EyeOff, ScanEye } from "lucide-react";
+import { PlusCircle, Trash, EyeClosed, ScanEye } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { isSensitiveKey } from "../utils";
@@ -78,7 +78,7 @@ export function EnvRow({
                     : t("environments.showValue")
                 }
               >
-                {isValueVisible ? <EyeOff size={16} /> : <ScanEye size={16} />}
+                {isValueVisible ? <EyeClosed size={16} /> : <ScanEye size={16} />}
               </button>
             )}
           </div>

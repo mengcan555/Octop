@@ -26,7 +26,7 @@ import {
   LoaderCircle,
   Trash,
   XCircle,
-  ZapOff,
+  Bolt,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request } from "../../../../../api/request";
@@ -1313,7 +1313,7 @@ export function ProviderConfigModal({
       <div style={{ marginBottom: 16 }}>
         <Button
           size="small"
-          icon={<ZapOff size={12} />}
+          icon={<Bolt size={12} />}
           loading={testing}
           disabled={needsOAuth || (isCodexOAuth && !draftModels.length)}
           onClick={handleTest}

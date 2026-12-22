@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import {
   MonitorSmartphone,
   MessageCircle,
-  TimerOff,
+  TimerReset,
   Sliders,
   Route,
   Link,
@@ -184,8 +184,8 @@ export interface NavSection {
 
 /** Every nav item key the sidebar can show. Keep in sync with `SIDEBAR_NAV_KEYS` in `octop.infra.users.preferences`. */
 export const SIDEBAR_NAV_KEYS = [
-  "chat",
   "experts",
+  "chat",
   "tasks",
   "token-usage",
   "personalization",
@@ -280,14 +280,7 @@ export function buildNavSections(
     locale?: string;
   },
 ): NavSection[] {
-  const topItems: NavItem[] = [
-    {
-      key: "chat",
-      path: "/chat",
-      icon: <MessageCircle size={iconSize} strokeWidth={iconStroke} />,
-      labelKey: "nav.chat",
-    },
-  ];
+  const topItems: NavItem[] = [];
   if (navAllowed(user, "experts")) {
     topItems.push({
       key: "experts",
@@ -296,11 +289,17 @@ export function buildNavSections(
       labelKey: "nav.experts",
     });
   }
+  topItems.push({
+    key: "chat",
+    path: "/chat",
+    icon: <MessageCircle size={iconSize} strokeWidth={iconStroke} />,
+    labelKey: "nav.chat",
+  });
   if (navAllowed(user, "tasks")) {
     topItems.push({
       key: "tasks",
       path: "/tasks",
-      icon: <TimerOff size={iconSize} strokeWidth={iconStroke} />,
+      icon: <TimerReset size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.tasks",
     });
   }

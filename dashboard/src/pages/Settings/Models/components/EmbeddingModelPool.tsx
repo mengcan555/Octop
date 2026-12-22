@@ -2,7 +2,7 @@
  * EmbeddingModelPool — list all enabled embedding models (no preferred/default).
  */
 import { useMemo, useState } from "react";
-import { CheckCheck, Circle, XCircle, ZapOff } from "lucide-react";
+import { CheckCheck, Circle, XCircle, Bolt } from "lucide-react";
 import { Button, Empty, Space, Tag, Tooltip } from "antd";
 import { Link } from "react-router-dom";
 import { message } from "@/utils/antdMessage";
@@ -257,7 +257,7 @@ export function EmbeddingModelPool({
                           <Button
                             type="text"
                             size="small"
-                            icon={<ZapOff size={14} />}
+                            icon={<Bolt size={14} />}
                             onClick={() =>
                               void handleTest({
                                 providerId: group.providerId,

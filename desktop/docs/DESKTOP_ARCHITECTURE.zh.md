@@ -523,7 +523,7 @@ Octop/
           splash.module.less
           error.module.less
           linux-window-controls.module.less
-          assets/octop-mark.svg
+          assets/logo.svg
       shared/
         ipc-contract.ts
         shell-error.ts

@@ -489,15 +489,31 @@ def test_get_local_version_falls_back_to_editable_install(
     assert self_update.get_local_version() == dist_version("octop")
 
 
-def test_get_local_version_stays_zero_for_broken_green_target(
+def test_get_local_version_uses_imported_version_when_green_target_is_empty(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """A green install with an empty target and no editable metadata is unknown."""
+    """Empty green target still reports the octop module this process loaded."""
+    import octop
     from octop.infra.setup import self_update
 
     monkeypatch.delenv("OCTOP_FPK_SITE_PACKAGES", raising=False)
     monkeypatch.setenv("OCTOP_GREEN_PACKAGES", str(tmp_path))
     monkeypatch.setattr(self_update, "get_editable_path", lambda: None)
+
+    assert self_update.get_local_version() == octop.__version__
+
+
+def test_get_local_version_stays_zero_for_broken_green_target(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Unknown only when the green target and the imported module both have no version."""
+    import octop
+    from octop.infra.setup import self_update
+
+    monkeypatch.delenv("OCTOP_FPK_SITE_PACKAGES", raising=False)
+    monkeypatch.setenv("OCTOP_GREEN_PACKAGES", str(tmp_path))
+    monkeypatch.setattr(self_update, "get_editable_path", lambda: None)
+    monkeypatch.setattr(octop, "__version__", "0.0.0")
 
     assert self_update.get_local_version() == "0.0.0"
 

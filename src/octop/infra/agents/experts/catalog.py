@@ -187,6 +187,7 @@ class ExpertSummary:
     quick_prompts: tuple[ExpertQuickPrompt, ...] = ()
     task_examples: dict[str, list[str]] | None = None
     scene: str = ""
+    official: bool = False
 
 
 @dataclass(frozen=True)
@@ -901,6 +902,8 @@ class ExpertCatalog:
                     quick_prompts=_parse_quick_prompts(data),
                     task_examples=normalize_task_examples_for_display(parse_task_examples(data)),
                     scene=_catalog_scene(data),
+                    # 2026-12-22 17:03 只有清单写明 official 的模板进入官方模板页
+                    official=data.get("official") is True,
                 )
                 # Primary library wins on id collision; market cache fills gaps.
                 if ex_id in out and not from_primary:
