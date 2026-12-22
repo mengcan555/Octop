@@ -61,6 +61,7 @@ import {
   ProfileAvatar,
   ProfileAvatarPicker,
 } from "../pages/Admin/Users/ProfileAvatar";
+// import { GITHUB_URL } from "../utils/projectUrl";
 import styles from "./AvatarDropdown.module.less";
 
 const AccountSecurityDrawer = lazy(() => import("./AccountSecurityDrawer"));

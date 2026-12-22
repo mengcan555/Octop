@@ -99,6 +99,7 @@ interface ProviderConfigModalProps {
   open: boolean;
   onClose: () => void;
   onSaved: () => void | Promise<void>;
+  onOnnxDepsChange?: (available: boolean) => void;
   /** API path prefix for PATCH/test. Defaults to "/providers". */
   apiPrefix?: string;
 }
@@ -115,6 +116,7 @@ export function ProviderConfigModal({
   open,
   onClose,
   onSaved,
+  onOnnxDepsChange,
   apiPrefix = "/providers",
 }: ProviderConfigModalProps) {
   const { t } = useTranslation();
@@ -191,13 +193,6 @@ export function ProviderConfigModal({
             model: defaultModel,
           }),
         });
-        if (isOnnx) {
-          await onnxModelApi.updateConfig({
-            enabled: true,
-            model: modelId,
-            download_if_missing: false,
-          });
-        }
         await onSaved();
       } catch (err) {
         message.warning(
@@ -442,6 +437,7 @@ export function ProviderConfigModal({
       } else if (isOnnx) {
         const st = await onnxModelApi.getStatus();
         setDownloadedIds(st.local_models || []);
+        onOnnxDepsChange?.(st.deps_available !== false);
       }
     } catch (err) {
       if (isOllama) {
@@ -458,7 +454,7 @@ export function ProviderConfigModal({
         setDownloadedIds([]);
       }
     }
-  }, [isOllama, isOnnx]);
+  }, [isOllama, isOnnx, onOnnxDepsChange]);
 
   const formatSizeGb = useCallback(
     (sizeGb?: number | null) => {

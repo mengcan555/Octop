@@ -154,6 +154,7 @@ interface ChatInputActionsRowProps {
   contextUsedTokens?: number | null;
   contextMaxTokens?: number;
   decisionSaved?: number;
+  onCompact?: () => void;
   availableModels?: ResolvedModel[];
   selectedModel?: string | null;
   defaultModel?: string | null;
@@ -229,6 +230,7 @@ export default function ChatInputActionsRow({
   contextUsedTokens = null,
   decisionSaved = 0,
   contextMaxTokens = 128_000,
+  onCompact,
   availableModels,
   selectedModel,
   onModelChange,
@@ -1477,6 +1479,8 @@ export default function ChatInputActionsRow({
             selectedConnectors={selectedConnectors}
             isMobile={isMobile}
             decisionSaved={decisionSaved}
+            onCompact={onCompact}
+            compactDisabled={isStreaming || disabled}
           />
         )}
         {/* Desktop: dedicated newChatBtn; mobile: replace polish with new-chat */}
@@ -1487,7 +1491,7 @@ export default function ChatInputActionsRow({
               onClick={onNewChat}
               type="button"
             >
-              <MessageSquare size={18} strokeWidth={1.5} />
+              <MessageSquare size={15} strokeWidth={1.6} />
             </button>
           </Tooltip>
         ) : (
@@ -1498,7 +1502,7 @@ export default function ChatInputActionsRow({
                 onClick={onNewChat}
                 type="button"
               >
-                <MessageSquare size={18} strokeWidth={1.5} />
+                <MessageSquare size={15} strokeWidth={1.6} />
               </button>
             </Tooltip>
             <Tooltip title={t("chat.polish.tooltip")} mouseEnterDelay={0.4}>
@@ -1509,7 +1513,8 @@ export default function ChatInputActionsRow({
                 disabled={polishDisabled}
               >
                 <Wand
-                  size={16}
+                  size={15}
+                  strokeWidth={1.6}
                   className={polishing ? styles.spinIcon : undefined}
                 />
               </button>
@@ -1589,9 +1594,9 @@ export default function ChatInputActionsRow({
                 }
               >
                 {browserRecording ? (
-                  <SquareCheck size={15} />
+                  <SquareCheck size={14} strokeWidth={1.6} />
                 ) : (
-                  <Circle size={16} />
+                  <Circle size={17} strokeWidth={1.5} />
                 )}
               </button>
             </Tooltip>
@@ -1624,9 +1629,13 @@ export default function ChatInputActionsRow({
                 onClick={onReplayBrowserRecording}
               >
                 {browserReplayBusy ? (
-                  <LoaderCircle size={16} className={styles.spinIcon} />
+                  <LoaderCircle
+                    size={17}
+                    strokeWidth={1.5}
+                    className={styles.spinIcon}
+                  />
                 ) : (
-                  <PlayCircle size={16} />
+                  <PlayCircle size={17} strokeWidth={1.5} />
                 )}
               </button>
             </Tooltip>
@@ -1642,7 +1651,11 @@ export default function ChatInputActionsRow({
                 type="button"
                 aria-label={t("chat.queue.action")}
               >
-                <SendHorizontal size={18} />
+                <SendHorizontal
+                  size={15}
+                  strokeWidth={1.8}
+                  style={{ transform: "translate(-0.5px, 0.5px)" }}
+                />
               </button>
             </Tooltip>
           ) : (
@@ -1671,7 +1684,7 @@ export default function ChatInputActionsRow({
                 type="button"
                 aria-label={t("chat.stop", "Stop")}
               >
-                <SquareCheck size={18} />
+                <SquareCheck size={13} strokeWidth={2} />
               </button>
             </Tooltip>
           )
@@ -1683,7 +1696,11 @@ export default function ChatInputActionsRow({
             title={t("chat.send", "Send")}
             type="button"
           >
-            <SendHorizontal size={18} />
+            <SendHorizontal
+              size={15}
+              strokeWidth={1.8}
+              style={{ transform: "translate(-0.5px, 0.5px)" }}
+            />
           </button>
         )}
       </div>
