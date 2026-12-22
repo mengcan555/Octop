@@ -1,11 +1,11 @@
 # =============================================================================
-# Octop — Remote Phone (mobile) compose overlay for local / DinD testing
+# teacherbuddy — Remote Phone (mobile) compose overlay for local / DinD testing
 #
 # Usage (from repo root):
 #   # once: download platform-tools next to the repo
 #   mkdir -p .tools && cd /tmp && curl -fsSL -o pt.zip \
 #     https://dl.google.com/android/repository/platform-tools-latest-linux.zip \
-#     && unzip -qo pt.zip -d /workspace/Octop/.tools
+#     && unzip -qo pt.zip -d /workspace/teacherbuddy/.tools
 #
 #   docker compose -f deploy/docker/docker-compose.mobile.yml up -d --build
 #

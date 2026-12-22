@@ -1,24 +1,24 @@
 # =============================================================================
-# Octop — Docker Compose
+# teacherbuddy — Docker Compose
 #
 # From the repository root:
 #   docker compose -f deploy/docker/docker-compose.yml up -d
-#   OCTOP_PORT=9090 docker compose -f deploy/docker/docker-compose.yml up -d
-#   OCTOP_DEFAULT_PASSWORD=<your-strong-password> docker compose -f deploy/docker/docker-compose.yml up -d
+#   teacherbuddy_PORT=9090 docker compose -f deploy/docker/docker-compose.yml up -d
+#   teacherbuddy_DEFAULT_PASSWORD=<your-strong-password> docker compose -f deploy/docker/docker-compose.yml up -d
 #
 # Optional deploy/docker/.env (Compose interpolation only), for example:
-#   OCTOP_PORT=9090
-#   OCTOP_DEFAULT_PASSWORD=<your-strong-password>
-#   OCTOP_ADMIN_USERNAME=admin
-#   OCTOP_DATABASE_DRIVER=postgresql
-#   OCTOP_DATABASE_URL=postgresql://octop:octop@host.docker.internal:5432/octop
+#   teacherbuddy_PORT=9090
+#   teacherbuddy_DEFAULT_PASSWORD=<your-strong-password>
+#   teacherbuddy_ADMIN_USERNAME=admin
+#   teacherbuddy_DATABASE_DRIVER=postgresql
+#   teacherbuddy_DATABASE_URL=postgresql://teacherbuddy:teacherbuddy@host.docker.internal:5432/teacherbuddy
 #
 # A key in deploy/docker/.env reaches the container only when listed under
-# environment below. The same keys can also live in ~/.octop/env on the
+# environment below. The same keys can also live in ~/.teacherbuddy/env on the
 # mounted data directory.
 # The password must be at least 8 characters and contain both letters and
 # digits. If it is unset or rejected, no admin is created and the setup
-# wizard starts (unlock password in /data/.octop/octop-login.txt).
+# wizard starts (unlock password in /data/.teacherbuddy/teacherbuddy-login.txt).
 # =============================================================================
 
 services:

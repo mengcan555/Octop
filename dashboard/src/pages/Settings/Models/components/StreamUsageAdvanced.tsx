@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Button, Form, Switch } from "antd";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronsDown, ChevronsUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 /** Provider compatibility: live token counts via stream_options.include_usage. */
@@ -22,7 +22,7 @@ export function StreamUsageAdvanced() {
           type="link"
           size="small"
           style={{ padding: 0 }}
-          icon={open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+          icon={open ? <ChevronsUp size={14} /> : <ChevronsDown size={14} />}
           onClick={() => setOpen(!open)}
         >
           {open ? t("models.hideCompatibility") : t("models.compatibility")}

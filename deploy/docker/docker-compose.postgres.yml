@@ -1,21 +1,21 @@
 # =============================================================================
-# Local PostgreSQL (+ pgvector) for Octop dual-backend development / tests
+# Local PostgreSQL (+ pgvector) for teacherbuddy dual-backend development / tests
 #
 # From repo root:
 #   docker compose -f deploy/docker/docker-compose.postgres.yml up -d
 #   docker compose -f deploy/docker/docker-compose.postgres.yml down
 #
 # Connection (default):
-#   postgresql://octop:octop@127.0.0.1:5432/octop
+#   postgresql://teacherbuddy:teacherbuddy@127.0.0.1:5432/teacherbuddy
 #
-# For pytest / Octop:
-#   export OCTOP_TEST_DATABASE_URL='postgresql://octop:octop@127.0.0.1:5432/octop'
-#   export OCTOP_DATABASE_URL='postgresql://octop:octop@127.0.0.1:5432/octop'
+# For pytest / teacherbuddy:
+#   export teacherbuddy_TEST_DATABASE_URL='postgresql://teacherbuddy:teacherbuddy@127.0.0.1:5432/teacherbuddy'
+#   export teacherbuddy_DATABASE_URL='postgresql://teacherbuddy:teacherbuddy@127.0.0.1:5432/teacherbuddy'
 #
 # Init layers (ADR 002):
-#   - Control-plane schema → Octop migrate (NNN_*.pg.sql), not this compose
+#   - Control-plane schema → teacherbuddy migrate (NNN_*.pg.sql), not this compose
 #   - CREATE EXTENSION vector → postgres/init-vector.sql (initdb.d only)
-#   - Agent memory tables → octop-memory at runtime
+#   - Agent memory tables → teacherbuddy-memory at runtime
 # =============================================================================
 
 services:

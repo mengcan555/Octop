@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { App, Dropdown, Tooltip } from "antd";
-import { Upload } from "lucide-react";
+import { UploadCloud } from "lucide-react";
 import {
   publishedExpertsApi,
   type PublishedExpert,
@@ -79,7 +79,7 @@ export default function PublishTemplateButton({
           : t("experts.published.cardPublish")
       }
     >
-      <Upload size={12} />
+      <UploadCloud size={12} />
     </button>
   );
 

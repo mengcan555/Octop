@@ -8,16 +8,16 @@ import {
 } from "react";
 import { Button, Modal, Tour, theme, type TourStepProps } from "antd";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  Cpu,
-  Database,
-  GraduationCap,
-  Lightbulb,
-  MessageSquareText,
-  Package,
-  Waypoints,
+  ArrowLeftCircle,
+  ArrowRightCircle,
+  CheckCheck,
+  Microchip,
+  DatabaseZap,
+  School,
+  LightbulbOff,
+  MessageCircle,
+  Package2,
+  Route,
   type LucideProps,
 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -37,12 +37,12 @@ import {
 import styles from "./OnboardingGuide.module.less";
 
 const STEP_ICONS: Record<OnboardingStepKey, ComponentType<LucideProps>> = {
-  chat: MessageSquareText,
-  experts: GraduationCap,
-  models: Cpu,
-  channels: Waypoints,
-  knowledgeBases: Database,
-  skillPackages: Package,
+  chat: MessageCircle,
+  experts: School,
+  models: Microchip,
+  channels: Route,
+  knowledgeBases: DatabaseZap,
+  skillPackages: Package2,
 };
 
 /** Set on the spotlighted sidebar item so CSS can pulse it. */
@@ -169,7 +169,7 @@ export default function OnboardingGuide({
             {t(`onboarding.steps.${s.key}.${member ? "bodyMember" : "body"}`)}
           </p>
           <p className={styles.stepTip}>
-            <Lightbulb size={14} strokeWidth={1.8} aria-hidden />
+            <LightbulbOff size={14} strokeWidth={1.8} aria-hidden />
             <span>
               {t(`onboarding.steps.${s.key}.${member ? "tipMember" : "tip"}`)}
             </span>
@@ -229,7 +229,7 @@ export default function OnboardingGuide({
               onClick={() => setPhase("tour")}
             >
               {t("onboarding.start")}
-              <ArrowRight size={16} strokeWidth={2} />
+              <ArrowRightCircle size={16} strokeWidth={2} />
             </Button>
             <Button type="text" onClick={() => finish()}>
               {t("onboarding.later")}
@@ -283,7 +283,7 @@ export default function OnboardingGuide({
               <Button
                 size="small"
                 onClick={goBack}
-                icon={<ArrowLeft size={14} />}
+                icon={<ArrowLeftCircle size={14} />}
               >
                 {t("onboarding.back")}
               </Button>
@@ -318,7 +318,7 @@ export default function OnboardingGuide({
               />
             ))}
             <span className={styles.doneCheck}>
-              <Check size={30} strokeWidth={2.4} />
+              <CheckCheck size={30} strokeWidth={2.4} />
             </span>
           </div>
           <h3 className={styles.heroTitle}>{t("onboarding.done.title")}</h3>

@@ -29,6 +29,9 @@ CREATE TABLE IF NOT EXISTS chenming_usage_deduct_pending (
 
 def request_usage_deduct(usage_repo: Any, usage_log_id: int) -> None:
     """待扣先落库，再 POST 密文。地址或公钥空着时什么都不做。"""
+    from octop.infra.chenming_billing.media import flush_failed_media
+
+    flush_failed_media()
     try:
         _deduct_one(usage_repo, int(usage_log_id))
     except Exception:
@@ -143,6 +146,19 @@ def _login_name(conn: Any, user_id: int) -> str:
 
 def _payload(usage: dict[str, Any]) -> str:
     return json.dumps(usage, ensure_ascii=False, separators=(",", ":"))
+
+
+def post_cipher_payload(payload: str) -> bool:
+    """把一段 JSON 加密后 POST。地址或公钥空着、加密失败、HTTP 非 2xx 都返回 False。"""
+    url, public_key = _settings()
+    if not url or not public_key:
+        return False
+    try:
+        cipher = encrypt_for_chenming(payload, public_key)
+    except Exception:
+        logger.exception("chenming usage cipher failed")
+        return False
+    return _post(url, cipher)
 
 
 def _post(url: str, cipher: str) -> bool:

@@ -1,4 +1,4 @@
-import { Clock, Search, SquareMinus, SquarePlus } from "lucide-react";
+import { Clock3, SearchCheck, Square } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import styles from "./TrajectoryToolbar.module.less";
 
@@ -39,7 +39,7 @@ export default function TrajectoryToolbar({
           aria-label={durationLabel}
           onClick={() => onDurationOnChange(!durationOn)}
         >
-          <Clock
+          <Clock3
             size={12}
             strokeWidth={1.75}
             aria-hidden
@@ -62,14 +62,14 @@ export default function TrajectoryToolbar({
           onClick={onToggleAllTurns}
         >
           {allTurnsCollapsed ? (
-            <SquarePlus
+            <Square
               size={12}
               strokeWidth={1.75}
               aria-hidden
               className={styles.icon}
             />
           ) : (
-            <SquareMinus
+            <Square
               size={12}
               strokeWidth={1.75}
               aria-hidden
@@ -86,14 +86,14 @@ export default function TrajectoryToolbar({
           onClick={onToggleAllCalls}
         >
           {allCallsCollapsed ? (
-            <SquarePlus
+            <Square
               size={12}
               strokeWidth={1.75}
               aria-hidden
               className={styles.icon}
             />
           ) : (
-            <SquareMinus
+            <Square
               size={12}
               strokeWidth={1.75}
               aria-hidden
@@ -104,7 +104,7 @@ export default function TrajectoryToolbar({
         </button>
       </div>
       <label className={styles.search}>
-        <Search
+        <SearchCheck
           size={12}
           strokeWidth={2}
           aria-hidden

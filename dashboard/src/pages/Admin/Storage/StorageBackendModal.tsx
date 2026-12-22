@@ -13,7 +13,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button, Collapse, Drawer, Form, Input, Select } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { Activity } from "lucide-react";
+import { ActivitySquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request } from "../../../api/request";
 import type { ResourceVisibilityMode } from "../../../api/modules/userGroups";
@@ -471,7 +471,7 @@ export function StorageBackendDrawer({
         <div style={{ display: "flex", justifyContent: "flex-end", gap: 8 }}>
           <Button onClick={onClose}>{t("common.cancel")}</Button>
           <Button
-            icon={<Activity size={14} />}
+            icon={<ActivitySquare size={14} />}
             loading={probing}
             onClick={() => void handleProbe()}
           >

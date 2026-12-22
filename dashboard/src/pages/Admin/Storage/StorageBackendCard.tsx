@@ -6,7 +6,7 @@
  */
 import { useState, type CSSProperties } from "react";
 import { App, Switch, Tooltip } from "antd";
-import { Activity, FolderOpen, Pencil, Trash2 } from "lucide-react";
+import { ActivitySquare, FolderOpenDot, PenLine, Trash } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request } from "../../../api/request";
 import { apiErrorMessage, parseApiError } from "../../../utils/apiError";
@@ -270,7 +270,7 @@ export function StorageBackendCard({
                 disabled={backend.previewable === false}
                 onClick={() => setBrowseOpen(true)}
               >
-                <FolderOpen size={14} />
+                <FolderOpenDot size={14} />
               </OctopCardIconBtn>
             </Tooltip>
             <Tooltip title={t("storage.testAvailability")}>
@@ -279,7 +279,7 @@ export function StorageBackendCard({
                 disabled={testing}
                 onClick={() => void handleTest()}
               >
-                <Activity size={14} />
+                <ActivitySquare size={14} />
               </OctopCardIconBtn>
             </Tooltip>
             <Tooltip title={t("common.edit")}>
@@ -287,7 +287,7 @@ export function StorageBackendCard({
                 aria-label={t("common.edit")}
                 onClick={() => setEditOpen(true)}
               >
-                <Pencil size={14} />
+                <PenLine size={14} />
               </OctopCardIconBtn>
             </Tooltip>
             <Tooltip title={t("common.delete")}>
@@ -295,7 +295,7 @@ export function StorageBackendCard({
                 aria-label={t("common.delete")}
                 onClick={handleDelete}
               >
-                <Trash2 size={14} />
+                <Trash size={14} />
               </OctopCardIconBtn>
             </Tooltip>
           </OctopCardFooterRight>

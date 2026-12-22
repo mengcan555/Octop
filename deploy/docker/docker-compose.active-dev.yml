@@ -29,7 +29,7 @@ services:
   teacherbuddy:
     build:
       context: ../..
-      dockerfile: deploy/docker/Dockerfile_active
+      dockerfile: deploy/docker/Dockerfile_active_dev
     image: 172.18.190.33:8000/agent/teacherbuddy:20261210
     container_name: teacherbuddy
     restart: unless-stopped
@@ -69,4 +69,6 @@ services:
       - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
       - LANGFUSE_BASE_URL=${LANGFUSE_BASE_URL:-}
       - TeacherBuddy_CHENMING_USAGE_DEDUCT_URL=https://teacher-dev.chenmingedu.com/serverapi/businessService/priceProvider/usage-deduct
+      - TeacherBuddy_CHENMING_POINT_QUERY_URL=https://teacher-dev.chenmingedu.com/serverapi/businessService/priceProvider/point-query
+      - TeacherBuddy_CHENMING_POINT_SPEND_URL=https://teacher-dev.chenmingedu.com/serverapi/businessService/priceProvider/point-spend
       - TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY=${TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY:-}

@@ -1,11 +1,11 @@
 # Install sample. Copy it, change the hostname, image, and resources, then:
-#   helm upgrade --install octop oci://ghcr.io/tencentcloud/octop/charts/octop \
-#     --version 1.0.3-b12 -n octop -f my-values.yaml
+#   helm upgrade --install teacherbuddy oci://ghcr.io/tencentcloud/teacherbuddy/charts/teacherbuddy \
+#     --version 1.0.3-b12 -n teacherbuddy -f my-values.yaml
 #
 # Do not put passwords in this file. Create Secrets before install. See secrets.example.yaml.
-#   octop-admin  username / password     console login; used only on first init
-#   octop-pg     user / password / database   PostgreSQL login, not the console password
-#   octop-tls    hostname certificate. Required when ingress.tls.enabled is true
+#   teacherbuddy-admin  username / password     console login; used only on first init
+#   teacherbuddy-pg     user / password / database   PostgreSQL login, not the console password
+#   teacherbuddy-tls    hostname certificate. Required when ingress.tls.enabled is true
 
 # Replica count. There is no HPA. Change this value and upgrade.
 replicaCount: 2
@@ -35,7 +35,7 @@ secrets:
   database: octop-pg
   admin: octop-admin
 
-# Use an already deployed CubeSandbox. Pick an Octop release that includes
+# Use an already deployed CubeSandbox. Pick an teacherbuddy release that includes
 # CubeSandbox support. Credentials stay in a Secret created beforehand. This
 # field is only that Secret's name and stays empty by default. See the README
 # for an example name.
@@ -108,7 +108,7 @@ database:
   host: ""
   port: 5432
 
-# Usually leave these empty. With release name octop, resource names are octop
-# and octop-pgvector.
+# Usually leave these empty. With release name teacherbuddy, resource names are teacherbuddy
+# and teacherbuddy-pgvector.
 nameOverride: ""
 fullnameOverride: ""

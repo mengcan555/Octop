@@ -1,5 +1,5 @@
 import { Button, Result } from "antd";
-import { ShieldOff } from "lucide-react";
+import { Shield } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -19,7 +19,7 @@ export default function ForbiddenPage() {
       }}
     >
       <Result
-        icon={<ShieldOff size={48} strokeWidth={1.5} />}
+        icon={<Shield size={48} strokeWidth={1.5} />}
         title={t("common.noPermission")}
         subTitle={t("common.noPermissionHint")}
         extra={

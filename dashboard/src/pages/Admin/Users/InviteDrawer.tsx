@@ -15,7 +15,7 @@ import {
   Tag,
   Typography,
 } from "antd";
-import { Copy, Link2, Plus } from "lucide-react";
+import { CopyPlus, Link, PlusCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   SEEDED_USER_ROLE_ID,
@@ -329,7 +329,7 @@ export default function InviteDrawer({ open, onClose }: InviteDrawerProps) {
         <Button
           type="primary"
           htmlType="submit"
-          icon={<Plus size={14} />}
+          icon={<PlusCircle size={14} />}
           loading={creating}
           block
         >
@@ -376,7 +376,7 @@ export default function InviteDrawer({ open, onClose }: InviteDrawerProps) {
                       <Button
                         type="text"
                         size="small"
-                        icon={<Copy size={14} />}
+                        icon={<CopyPlus size={14} />}
                         onClick={() => void onCopy(row)}
                         title={t("adminUsers.inviteCopyUrl")}
                       />
@@ -391,7 +391,7 @@ export default function InviteDrawer({ open, onClose }: InviteDrawerProps) {
                     </Space>
                   </div>
                   <div className={styles.inviteUrlRow}>
-                    <Link2 size={12} />
+                    <Link size={12} />
                     <Text
                       ellipsis
                       className={styles.inviteUrl}

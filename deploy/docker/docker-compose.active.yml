@@ -20,7 +20,7 @@ services:
       POSTGRES_PASSWORD: ${TeacherBuddy_DATABASE_PASSWORD:-TeacherBuddy}
       POSTGRES_DB: ${TeacherBuddy_DATABASE_NAME:-TeacherBuddy}
     volumes:
-      - ${TeacherBuddy_DATA}/postgre:/var/lib/postgresql/data
+      - ${TeacherBuddy_DATA}/postgres:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
       interval: 5s
@@ -69,4 +69,6 @@ services:
       - LANGFUSE_SECRET_KEY=${LANGFUSE_SECRET_KEY:-}
       - LANGFUSE_BASE_URL=${LANGFUSE_BASE_URL:-}
       - TeacherBuddy_CHENMING_USAGE_DEDUCT_URL=https://teacher.chenmingedu.com/serverapi/businessService/priceProvider/usage-deduct
+      - TeacherBuddy_CHENMING_POINT_QUERY_URL=https://teacher.chenmingedu.com/serverapi/businessService/priceProvider/point-query
+      - TeacherBuddy_CHENMING_POINT_SPEND_URL=https://teacher.chenmingedu.com/serverapi/businessService/priceProvider/point-spend
       - TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY=${TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY:-}

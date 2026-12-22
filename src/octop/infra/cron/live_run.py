@@ -302,6 +302,9 @@ async def _run_agent(
     from octop.infra.history.projection import TurnHistoryTracker
     from octop.infra.utils.turn_failure import log_failed_tool_results
 
+    from octop.infra.chenming_billing.media import remember_billing_user
+
+    remember_billing_user(command.user_id, command.agent_id)
     request = await service._build_agent_request(command, session)
     if command.allow_all:
         stamp_managed_allow_all(service._agent_manager, command.agent_id, request)

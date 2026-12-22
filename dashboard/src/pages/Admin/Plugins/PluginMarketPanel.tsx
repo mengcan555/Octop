@@ -2,11 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Button, Drawer, Empty, Input, Result, Tag } from "antd";
 import { message } from "@/utils/antdMessage";
 import {
-  ArrowUpCircle,
-  Check,
-  Download,
-  RefreshCw,
-  Search,
+  CircleArrowUp,
+  CheckCheck,
+  DownloadCloud,
+  RefreshCcw,
+  SearchCheck,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -184,7 +184,7 @@ export function PluginMarketPanel() {
           <div className={cx(styles.toolbarRight, styles.marketToolbarRight)}>
             <Input
               className={styles.marketSearch}
-              prefix={<Search size={14} />}
+              prefix={<SearchCheck size={14} />}
               allowClear
               value={keyword}
               placeholder={t("plugins.marketSearchPlaceholder")}
@@ -193,7 +193,7 @@ export function PluginMarketPanel() {
             <Button
               aria-label={t("plugins.marketRefresh")}
               title={t("plugins.marketRefresh")}
-              icon={<RefreshCw size={14} />}
+              icon={<RefreshCcw size={14} />}
               loading={refreshing}
               onClick={() => void fetchMarket(true)}
             />
@@ -313,14 +313,14 @@ export function PluginMarketPanel() {
                           disabled={installingId === row.id}
                           onClick={() => void handleInstall(row)}
                         >
-                          <ArrowUpCircle size={13} />
+                          <CircleArrowUp size={13} />
                           {installingId === row.id
                             ? t("common.loading")
                             : t("plugins.marketUpdate")}
                         </OctopCardOutlineBtn>
                       ) : installed ? (
                         <OctopCardOutlineBtn disabled>
-                          <Check size={13} />
+                          <CheckCheck size={13} />
                           {t("plugins.marketInstalled")}
                         </OctopCardOutlineBtn>
                       ) : (
@@ -328,7 +328,7 @@ export function PluginMarketPanel() {
                           disabled={installingId === row.id}
                           onClick={() => void handleInstall(row)}
                         >
-                          <Download size={13} />
+                          <DownloadCloud size={13} />
                           {installingId === row.id
                             ? t("common.loading")
                             : t("plugins.marketInstall")}

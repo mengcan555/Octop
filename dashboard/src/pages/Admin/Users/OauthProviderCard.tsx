@@ -6,7 +6,7 @@ import {
   type ReactNode,
 } from "react";
 import { Button, Form, Input, Select, Spin, Switch, Tag } from "antd";
-import { FlaskConical, Lock, Save } from "lucide-react";
+import { FlaskConicalOff, LockKeyhole, SaveAll } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { message } from "@/utils/antdMessage";
 import {
@@ -433,7 +433,7 @@ function OauthProviderCardLive({
                     {t(provider.clientSecretKey ?? "adminSso.oauthAppSecret")}
                     {hasClientSecret && (
                       <Tag className={styles.ssoSecretTag}>
-                        <Lock size={11} />
+                        <LockKeyhole size={11} />
                         {t("adminSso.clientSecretConfiguredTag")}
                       </Tag>
                     )}
@@ -463,13 +463,13 @@ function OauthProviderCardLive({
               <Button
                 type="primary"
                 htmlType="submit"
-                icon={<Save size={15} />}
+                icon={<SaveAll size={15} />}
                 loading={saving}
               >
                 {t("adminSso.save")}
               </Button>
               <Button
-                icon={<FlaskConical size={15} />}
+                icon={<FlaskConicalOff size={15} />}
                 loading={testing}
                 disabled={dirty}
                 onClick={() => void testConnection()}

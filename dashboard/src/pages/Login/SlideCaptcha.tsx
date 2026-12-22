@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, ChevronRight } from "lucide-react";
+import { CheckCheck, ChevronsRight } from "lucide-react";
 
 const THUMB_SIZE = 40;
 const COMPLETE_RATIO = 0.92;
@@ -236,9 +236,9 @@ export default function SlideCaptcha({
         }}
       >
         {verified ? (
-          <Check size={18} strokeWidth={2.5} />
+          <CheckCheck size={18} strokeWidth={2.5} />
         ) : (
-          <ChevronRight size={18} />
+          <ChevronsRight size={18} />
         )}
       </div>
     </div>

@@ -1,7 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Segmented, Steps, Typography } from "antd";
-import { Lock, UserCog, Cpu, CheckCircle, Wand2, Database } from "lucide-react";
+import {
+  LockKeyhole,
+  UserCog2,
+  Microchip,
+  CircleCheck,
+  Wand,
+  DatabaseZap,
+} from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { ensureLocaleBundle } from "../../i18n";
@@ -233,17 +240,17 @@ export default function SetupPage() {
 
   const stepItems = passwordRequired
     ? [
-        { title: t("wizard.steps.password"), icon: <Lock size={22} /> },
-        { title: t("wizard.steps.database"), icon: <Database size={22} /> },
-        { title: t("wizard.steps.admin"), icon: <UserCog size={22} /> },
-        { title: t("wizard.steps.model"), icon: <Cpu size={22} /> },
-        { title: t("common.done"), icon: <CheckCircle size={22} /> },
+        { title: t("wizard.steps.password"), icon: <LockKeyhole size={22} /> },
+        { title: t("wizard.steps.database"), icon: <DatabaseZap size={22} /> },
+        { title: t("wizard.steps.admin"), icon: <UserCog2 size={22} /> },
+        { title: t("wizard.steps.model"), icon: <Microchip size={22} /> },
+        { title: t("common.done"), icon: <CircleCheck size={22} /> },
       ]
     : [
-        { title: t("wizard.steps.database"), icon: <Database size={22} /> },
-        { title: t("wizard.steps.admin"), icon: <UserCog size={22} /> },
-        { title: t("wizard.steps.model"), icon: <Cpu size={22} /> },
-        { title: t("common.done"), icon: <CheckCircle size={22} /> },
+        { title: t("wizard.steps.database"), icon: <DatabaseZap size={22} /> },
+        { title: t("wizard.steps.admin"), icon: <UserCog2 size={22} /> },
+        { title: t("wizard.steps.model"), icon: <Microchip size={22} /> },
+        { title: t("common.done"), icon: <CircleCheck size={22} /> },
       ];
 
   const stepIndex = (() => {
@@ -277,7 +284,7 @@ export default function SetupPage() {
               />
               <div className={styles.wizardHeaderBrandText}>
                 <Text type="secondary" className={styles.wizardHeaderSubtitle}>
-                  <Wand2 size={11} /> {t("wizard.title")}
+                  <Wand size={11} /> {t("wizard.title")}
                 </Text>
               </div>
             </div>

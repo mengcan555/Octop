@@ -1,4 +1,4 @@
-import { Wrench } from "lucide-react";
+import { Hammer } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import type { InstalledPlugin } from "../../../api/modules/plugins";
@@ -41,7 +41,7 @@ export function PluginCapabilities({
           {listed.map((tool) => (
             <div key={tool.name} className={styles.detailToolItem}>
               <span className={styles.detailToolIcon} aria-hidden>
-                <Wrench size={15} />
+                <Hammer size={15} />
               </span>
               <div className={styles.detailToolMeta}>
                 <div className={styles.detailToolName}>{tool.name}</div>

@@ -4,7 +4,7 @@ import { message } from "@/utils/antdMessage";
 
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { ChevronLeft, ChevronRight, AlertTriangle } from "lucide-react";
+import { ChevronsLeft, ChevronsRight, TriangleAlert } from "lucide-react";
 import cx from "classnames";
 import api from "../../../../api";
 import type { MBTITestQuestion, MBTIType } from "../../../../api/types";
@@ -91,7 +91,7 @@ function ResultCard({
       </div>
 
       <div className={styles.disclaimer}>
-        <AlertTriangle size={14} />
+        <TriangleAlert size={14} />
         <span>{t("personalization.mbti.disclaimer")}</span>
       </div>
 
@@ -242,7 +242,7 @@ export default function MBTITest({
             {t("personalization.mbti.testIntro")}
           </p>
           <div className={styles.disclaimer}>
-            <AlertTriangle size={14} />
+            <TriangleAlert size={14} />
             <span>{t("personalization.mbti.disclaimer")}</span>
           </div>
           <button
@@ -336,7 +336,7 @@ export default function MBTITest({
               onClick={() => setCurrentIdx((i) => Math.max(0, i - 1))}
               disabled={currentIdx === 0}
             >
-              <ChevronLeft size={16} />
+              <ChevronsLeft size={16} />
               {t("personalization.mbti.prev")}
             </button>
 
@@ -380,7 +380,7 @@ export default function MBTITest({
               disabled={currentIdx === questions.length - 1}
             >
               {t("personalization.mbti.next")}
-              <ChevronRight size={16} />
+              <ChevronsRight size={16} />
             </button>
           </div>
         </div>

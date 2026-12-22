@@ -3,7 +3,7 @@ import type { DefaultOptionType } from "antd/es/select";
 import type { MenuProps } from "antd";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { ChevronDown } from "lucide-react";
+import { ChevronsDown } from "lucide-react";
 import cx from "classnames";
 import { useAgent, type OctopAgent } from "../context/AgentContext";
 import { ownedSoloExperts, ownedTeamAgents } from "../utils/sharedExpert";
@@ -412,7 +412,7 @@ export default function AgentSelector({
                   tabIndex={-1}
                 >
                   {moreLabel}
-                  <ChevronDown size={12} aria-hidden />
+                  <ChevronsDown size={12} aria-hidden />
                 </button>
               </div>
               <div data-testid="agent-selector-chips" className={styles.track}>
@@ -429,7 +429,7 @@ export default function AgentSelector({
                 >
                   <button type="button" className={styles.moreBtn}>
                     {moreLabel}
-                    <ChevronDown size={12} aria-hidden />
+                    <ChevronsDown size={12} aria-hidden />
                   </button>
                 </Dropdown>
               ) : null}

@@ -222,6 +222,9 @@ class UsageTracker:
     _seen_snapshot: bool = field(default=False, init=False)
 
     def observe(self, chunk: dict[str, Any]) -> None:
+        from octop.infra.chenming_billing.media import observe_media_chunk
+
+        observe_media_chunk(chunk)
         if not isinstance(chunk, dict):
             return
         is_explicit = isinstance(chunk.get("usage"), dict)

@@ -1,4 +1,4 @@
-import { Share2 } from "lucide-react";
+import { Forward } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import styles from "../index.module.less";
 
@@ -24,7 +24,7 @@ export default function SessionShareMark({
       title={label}
       aria-label={label}
     >
-      <Share2 size={12} strokeWidth={2} aria-hidden />
+      <Forward size={12} strokeWidth={2} aria-hidden />
     </span>
   );
 }

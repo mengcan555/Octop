@@ -9,7 +9,7 @@ import {
   Space,
 } from "antd";
 import { showConfirmModal } from "@/utils/confirmModal";
-import { Database, ChevronDown, ChevronUp } from "lucide-react";
+import { DatabaseZap, ChevronsDown, ChevronsUp } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 import { authApi } from "../../../api/modules/auth";
@@ -252,7 +252,7 @@ export default function DatabaseStep({ onContinue, onAdopted, onBack }: Props) {
           ]}
           extra={t("wizard.database.sqlitePathHint")}
         >
-          <Input prefix={<Database size={14} />} placeholder="octop.db" />
+          <Input prefix={<DatabaseZap size={14} />} placeholder="octop.db" />
         </Form.Item>
 
         <Button
@@ -269,7 +269,7 @@ export default function DatabaseStep({ onContinue, onAdopted, onBack }: Props) {
             {showAdvanced
               ? t("wizard.database.hideAdvanced")
               : t("wizard.database.showAdvanced")}
-            {showAdvanced ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
+            {showAdvanced ? <ChevronsUp size={14} /> : <ChevronsDown size={14} />}
           </span>
         </Button>
 

@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
-  Check,
-  ChevronDown,
-  CloudCog,
-  Folder,
-  MonitorCog,
-  Plus,
-  X,
+  CheckCheck,
+  ChevronsDown,
+  Cloud,
+  FolderOpen,
+  Monitor,
+  PlusCircle,
+  XCircle,
 } from "lucide-react";
 import { Popover } from "antd";
 import cx from "classnames";
@@ -142,11 +142,11 @@ export default function LocalExecutionBar({
         aria-label={`${t("chat.remoteExpert.executionLabel")}: ${modeLabel}`}
       >
         <span className={styles.executionStatus}>
-          {local ? <MonitorCog size={15} /> : <CloudCog size={15} />}
+          {local ? <Monitor size={15} /> : <Cloud size={15} />}
           <span>{modeLabel}</span>
         </span>
         <span className={styles.executionStatus} title={location}>
-          {local ? <Folder size={15} /> : <CloudCog size={15} />}
+          {local ? <FolderOpen size={15} /> : <Cloud size={15} />}
           <span>{location}</span>
         </span>
       </div>
@@ -175,7 +175,7 @@ export default function LocalExecutionBar({
               }}
             >
               <span className={styles.modeMenuTitle}>
-                <CloudCog size={16} />
+                <Cloud size={16} />
                 {t("chat.remoteExpert.executionCloud")}
               </span>
               <span className={styles.modeMenuHint}>
@@ -198,7 +198,7 @@ export default function LocalExecutionBar({
               }}
             >
               <span className={styles.modeMenuTitle}>
-                <MonitorCog size={16} />
+                <Monitor size={16} />
                 {t("chat.remoteExpert.executionLocal")}
               </span>
               <span className={styles.modeMenuHint}>
@@ -213,9 +213,9 @@ export default function LocalExecutionBar({
           className={styles.executionChip}
           aria-label={`${t("chat.remoteExpert.executionLabel")}: ${modeLabel}`}
         >
-          {local ? <MonitorCog size={15} /> : <CloudCog size={15} />}
+          {local ? <Monitor size={15} /> : <Cloud size={15} />}
           <span>{modeLabel}</span>
-          <ChevronDown size={14} />
+          <ChevronsDown size={14} />
         </button>
       </Popover>
       {local ? (
@@ -272,7 +272,7 @@ export default function LocalExecutionBar({
                     if (home) selectDirectory(home);
                   }}
                 >
-                  <Folder size={15} />
+                  <FolderOpen size={15} />
                   <span
                     className={styles.workspaceItemLabel}
                     title={home || undefined}
@@ -281,7 +281,7 @@ export default function LocalExecutionBar({
                       ? pathTail(home)
                       : t("chat.remoteExpert.defaultWorkspace")}
                   </span>
-                  {usingDefault ? <Check size={15} /> : null}
+                  {usingDefault ? <CheckCheck size={15} /> : null}
                 </button>
                 {extraWorkspaces.map((path) => {
                   const active = samePath(choice.directory, path);
@@ -296,11 +296,11 @@ export default function LocalExecutionBar({
                       title={path}
                       onClick={() => selectDirectory(path)}
                     >
-                      <Folder size={15} />
+                      <FolderOpen size={15} />
                       <span className={styles.workspaceItemLabel}>
                         {pathTail(path)}
                       </span>
-                      {active ? <Check size={15} /> : null}
+                      {active ? <CheckCheck size={15} /> : null}
                       <span
                         role="button"
                         tabIndex={0}
@@ -319,7 +319,7 @@ export default function LocalExecutionBar({
                           }
                         }}
                       >
-                        <X size={14} />
+                        <XCircle size={14} />
                       </span>
                     </button>
                   );
@@ -329,7 +329,7 @@ export default function LocalExecutionBar({
                   className={styles.workspaceItem}
                   onClick={() => setAdding(true)}
                 >
-                  <Plus size={15} />
+                  <PlusCircle size={15} />
                   <span className={styles.workspaceItemLabel}>
                     {t("chat.remoteExpert.addWorkspace")}
                   </span>
@@ -344,9 +344,9 @@ export default function LocalExecutionBar({
             aria-label={`${t("chat.remoteExpert.executionLabel")}: ${dirLabel}`}
             title={fullDirectory || undefined}
           >
-            <Folder size={15} />
+            <FolderOpen size={15} />
             <span>{dirLabel}</span>
-            <ChevronDown size={14} />
+            <ChevronsDown size={14} />
           </button>
         </Popover>
       ) : null}

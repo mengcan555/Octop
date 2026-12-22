@@ -1,6 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { Tooltip } from "antd";
-import { Users } from "lucide-react";
+import { UsersRound } from "lucide-react";
 import cx from "classnames";
 import { isTeamAgent } from "../../../utils/teamAgent";
 import styles from "../index.module.less";
@@ -30,7 +30,7 @@ export default function TeamChatBadge({
       aria-label={label}
       onClick={(event) => event.stopPropagation()}
     >
-      <Users size={compact ? 11 : 10} strokeWidth={2.4} aria-hidden />
+      <UsersRound size={compact ? 11 : 10} strokeWidth={2.4} aria-hidden />
       {compact ? null : label}
     </span>
   );

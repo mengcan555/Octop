@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Empty } from "antd";
-import { Layers } from "lucide-react";
+import { Layers2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { UsageContextResponse } from "../../../../api/types/usage";
 import { useServerTimezone } from "../../../../hooks/useServerTimezone";
@@ -91,7 +91,7 @@ export function ContextView({
         <div className={styles.cardHeader}>
           <div>
             <h3 className={styles.cardTitle}>
-              <Layers size={14} className={styles.inlineIcon} />
+              <Layers2 size={14} className={styles.inlineIcon} />
               {t("tokenUsage.studio.context.expertsTitle")}
             </h3>
             <p className={styles.cardSub}>

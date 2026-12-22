@@ -9,7 +9,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import cx from "classnames";
 import { Button, Input, Spin, Segmented } from "antd";
-import { SquareTerminal, Send, Square } from "lucide-react";
+import { Square, SendHorizontal, SquareCheck } from "lucide-react";
 import AssistantFrame, {
   type AssistantPlacement,
 } from "../../../../components/AssistantFrame/AssistantFrame";
@@ -109,7 +109,7 @@ function GateView({
 
   return (
     <div className={styles.gate}>
-      <SquareTerminal size={32} color="var(--fn-text-quaternary, #9ca3af)" />
+      <Square size={32} color="var(--fn-text-quaternary, #9ca3af)" />
       <div className={styles.gateTitle}>
         {missingModel
           ? t("terminal.ai.gateNoProvider")
@@ -457,7 +457,7 @@ export default function AiPanel({
                       <Button
                         size="small"
                         danger
-                        icon={<Square size={13} />}
+                        icon={<SquareCheck size={13} />}
                         disabled={booting || !threadId}
                         onClick={cancelStream}
                       >
@@ -467,7 +467,7 @@ export default function AiPanel({
                       <Button
                         size="small"
                         type="primary"
-                        icon={<Send size={13} />}
+                        icon={<SendHorizontal size={13} />}
                         disabled={!inputValue.trim() || inputDisabled}
                         onClick={handleSend}
                       >

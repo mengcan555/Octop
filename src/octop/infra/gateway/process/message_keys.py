@@ -109,6 +109,12 @@ def user_id_from_message(msg: InboundMessage) -> int:
     return resolve_user_id_for_message(msg, agent_owner_id=None)
 
 
+def _remember_billing_user(user_id: int, agent_id: str = "") -> None:
+    from octop.infra.chenming_billing.media import remember_billing_user
+
+    remember_billing_user(user_id, agent_id)
+
+
 def resolve_user_id_for_message(
     msg: InboundMessage,
     *,
@@ -131,10 +137,12 @@ def resolve_user_id_for_message(
         try:
             uid = int(sid)
             if uid > 0:
+                _remember_billing_user(uid, str(getattr(msg, "tenant_id", "") or ""))
                 return uid
         except (ValueError, TypeError):
             pass
     if agent_owner_id is not None and agent_owner_id > 0:
+        _remember_billing_user(agent_owner_id, str(getattr(msg, "tenant_id", "") or ""))
         return agent_owner_id
     return 0
 

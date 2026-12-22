@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Switch } from "antd";
-import { RefreshCw, Sparkles } from "lucide-react";
+import { RefreshCcw, Circle } from "lucide-react";
 import { modal } from "../../../utils/antdModal";
 import {
   getDesktopBridge,
@@ -143,7 +143,7 @@ export default function DesktopUpdatePanel() {
   return (
     <div className={styles.container}>
       <TabPanelHeader
-        icon={<RefreshCw size={22} />}
+        icon={<RefreshCcw size={22} />}
         title={t("advancedSettings.update.title")}
         description={t("advancedSettings.update.shellManaged")}
       />
@@ -154,7 +154,7 @@ export default function DesktopUpdatePanel() {
       >
         <div className={styles.panelTitleRow}>
           <span className={styles.panelTitleIcon}>
-            <Sparkles size={16} />
+            <Circle size={16} />
           </span>
           <h3 className={styles.panelTitle}>
             {t("advancedSettings.update.panelTitle")}
@@ -220,7 +220,7 @@ export default function DesktopUpdatePanel() {
             onClick={() => void handleCheck()}
             disabled={checking || upgrading}
           >
-            <RefreshCw
+            <RefreshCcw
               size={14}
               className={checking ? styles.spinning : undefined}
             />
@@ -252,7 +252,7 @@ export default function DesktopUpdatePanel() {
         {progress && progress.phase !== "error" && (
           <div className={styles.progressSection}>
             <div className={styles.progressLabel}>
-              <RefreshCw size={13} className={styles.spinning} />
+              <RefreshCcw size={13} className={styles.spinning} />
               <span>{progressLabel}</span>
             </div>
             <div

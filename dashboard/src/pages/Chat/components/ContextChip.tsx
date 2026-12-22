@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { X } from "lucide-react";
+import { XCircle } from "lucide-react";
 import cx from "classnames";
 import styles from "../index.module.less";
 
@@ -51,7 +51,7 @@ export default function ContextChip({
           onClick={onRemove}
           aria-label={label}
         >
-          <X size={12} />
+          <XCircle size={12} />
         </button>
       ) : null}
     </div>

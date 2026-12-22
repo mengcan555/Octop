@@ -2,12 +2,12 @@
 import type { ReactNode } from "react";
 import { Drawer, Button, Tag, Empty } from "antd";
 import {
-  CircleCheck,
-  Download,
-  LayoutGrid,
-  RefreshCw,
-  Star,
-  Zap,
+  CircleCheckBig,
+  DownloadCloud,
+  Layout,
+  RefreshCcw,
+  StarHalf,
+  ZapOff,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -169,7 +169,7 @@ export function SkillHubDetailDrawer({
                 fontSize: 18,
               }}
             >
-              <Zap size={18} fill="currentColor" />
+              <ZapOff size={18} fill="currentColor" />
             </span>
           )}
           <span
@@ -184,7 +184,7 @@ export function SkillHubDetailDrawer({
             {skill.name}
           </span>
           {skill.verified && (
-            <CircleCheck
+            <CircleCheckBig
               size={15}
               style={{ color: "var(--fn-text-brand)", flexShrink: 0 }}
             />
@@ -196,7 +196,7 @@ export function SkillHubDetailDrawer({
         <Button
           type={isInstalled ? "default" : "primary"}
           size="large"
-          icon={isInstalled ? <RefreshCw size={14} /> : <Download size={14} />}
+          icon={isInstalled ? <RefreshCcw size={14} /> : <DownloadCloud size={14} />}
           loading={installing}
           disabled={installing}
           onClick={() => onInstall(skill)}
@@ -242,7 +242,7 @@ export function SkillHubDetailDrawer({
             }}
           >
             <Stat
-              icon={<Download size={14} />}
+              icon={<DownloadCloud size={14} />}
               value={fmt(skill.downloads)}
               label={t("skills.downloads")}
             />
@@ -250,7 +250,7 @@ export function SkillHubDetailDrawer({
               style={{ width: 1, background: "var(--fn-card-border-normal)" }}
             />
             <Stat
-              icon={<LayoutGrid size={14} fill="currentColor" />}
+              icon={<Layout size={14} fill="currentColor" />}
               value={fmt(skill.installs)}
               label={t("skills.installs")}
             />
@@ -258,7 +258,7 @@ export function SkillHubDetailDrawer({
               style={{ width: 1, background: "var(--fn-card-border-normal)" }}
             />
             <Stat
-              icon={<Star size={14} fill="currentColor" />}
+              icon={<StarHalf size={14} fill="currentColor" />}
               value={fmt(skill.stars)}
               label={t("skills.stars")}
             />

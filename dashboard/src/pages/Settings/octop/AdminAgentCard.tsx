@@ -3,13 +3,13 @@ import { Popconfirm, Tag, Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
 import { useTranslation } from "react-i18next";
 import {
-  AlertCircle,
-  Cpu,
-  Play,
-  RefreshCw,
-  Square,
-  Trash2,
-  User,
+  CircleAlert,
+  Microchip,
+  PlayCircle,
+  RefreshCcw,
+  SquareCheck,
+  Trash,
+  UserRound,
 } from "lucide-react";
 import {
   OctopCard,
@@ -129,11 +129,11 @@ export const AdminAgentCard = memo(function AdminAgentCard({
           />
           <div className={styles.agentCardMeta}>
             {agent.owner_username ? (
-              <Tag icon={<User size={11} />} className={styles.ownerTag}>
+              <Tag icon={<UserRound size={11} />} className={styles.ownerTag}>
                 {agent.owner_username}
               </Tag>
             ) : agent.user_id != null ? (
-              <Tag icon={<User size={11} />} className={styles.ownerTag}>
+              <Tag icon={<UserRound size={11} />} className={styles.ownerTag}>
                 #{agent.user_id}
               </Tag>
             ) : null}
@@ -149,7 +149,7 @@ export const AdminAgentCard = memo(function AdminAgentCard({
 
       {agent.default_model ? (
         <div className={styles.agentCardModel}>
-          <Cpu size={12} style={{ marginRight: 4, verticalAlign: -2 }} />
+          <Microchip size={12} style={{ marginRight: 4, verticalAlign: -2 }} />
           {agent.default_model}
         </div>
       ) : null}
@@ -158,7 +158,7 @@ export const AdminAgentCard = memo(function AdminAgentCard({
         <OctopCardFooterStart>
           {agent.last_error ? (
             <Tooltip title={formatAgentError(agent.last_error, t)}>
-              <Tag color="error" icon={<AlertCircle size={12} />}>
+              <Tag color="error" icon={<CircleAlert size={12} />}>
                 {t("adminAgents.hasError")}
               </Tag>
             </Tooltip>
@@ -172,7 +172,7 @@ export const AdminAgentCard = memo(function AdminAgentCard({
                 onClick={() => void onAct("start")}
                 aria-label={t("adminAgents.action.start")}
               >
-                <Play size={14} />
+                <PlayCircle size={14} />
               </OctopCardIconBtn>
             </Tooltip>
           ) : null}
@@ -183,7 +183,7 @@ export const AdminAgentCard = memo(function AdminAgentCard({
                 onClick={() => void onAct("stop")}
                 aria-label={t("adminAgents.action.stop")}
               >
-                <Square size={14} />
+                <SquareCheck size={14} />
               </OctopCardIconBtn>
             </Tooltip>
           ) : null}
@@ -193,7 +193,7 @@ export const AdminAgentCard = memo(function AdminAgentCard({
               onClick={() => void onAct("reload")}
               aria-label={t("adminAgents.action.reload")}
             >
-              <RefreshCw
+              <RefreshCcw
                 size={14}
                 className={loading ? styles.spinIcon : undefined}
               />
@@ -211,7 +211,7 @@ export const AdminAgentCard = memo(function AdminAgentCard({
                 disabled={loading}
                 aria-label={t("common.delete")}
               >
-                <Trash2 size={14} />
+                <Trash size={14} />
               </OctopCardIconBtn>
             </Tooltip>
           </Popconfirm>

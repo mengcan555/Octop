@@ -1,25 +1,25 @@
 import { memoryPaths } from "../routes/memoryPaths";
 import type { ReactNode } from "react";
 import {
-  Monitor,
-  MessageSquareText,
-  Timer,
-  SlidersHorizontal,
-  Waypoints,
-  Link2,
-  ChartNetwork,
-  Cpu,
-  Users as UsersIcon,
-  Activity,
-  Share2,
-  Cloudy,
-  Sparkles,
-  Puzzle,
-  Package,
-  HardDrive,
-  GraduationCap,
-  Shield,
-  PanelsTopLeft,
+  MonitorSmartphone,
+  MessageCircle,
+  TimerOff,
+  Sliders,
+  Route,
+  Link,
+  ChartBar,
+  Microchip,
+  UsersRound as UsersIcon,
+  ActivitySquare,
+  Forward,
+  Cloud,
+  Circle,
+  Blocks,
+  Package2,
+  HardHat,
+  School,
+  ShieldCheck,
+  PanelsLeftRight,
 } from "lucide-react";
 import type { OctopUser } from "../api/modules/auth";
 import { navAllowed, userCan } from "../utils/permissions";
@@ -157,7 +157,7 @@ export function buildNavSections(
     {
       key: "chat",
       path: "/chat",
-      icon: <MessageSquareText size={iconSize} strokeWidth={iconStroke} />,
+      icon: <MessageCircle size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.chat",
     },
   ];
@@ -165,7 +165,7 @@ export function buildNavSections(
     topItems.push({
       key: "experts",
       path: "/experts",
-      icon: <GraduationCap size={iconSize} strokeWidth={iconStroke} />,
+      icon: <School size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.experts",
     });
   }
@@ -173,7 +173,7 @@ export function buildNavSections(
     topItems.push({
       key: "tasks",
       path: "/tasks",
-      icon: <Timer size={iconSize} strokeWidth={iconStroke} />,
+      icon: <TimerOff size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.tasks",
     });
   }
@@ -181,7 +181,7 @@ export function buildNavSections(
     topItems.push({
       key: "token-usage",
       path: "/token-usage",
-      icon: <Activity size={iconSize} strokeWidth={iconStroke} />,
+      icon: <ActivitySquare size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.tokenUsage",
     });
   }
@@ -192,7 +192,7 @@ export function buildNavSections(
     settingsItems.push({
       key: "personalization",
       path: personalizationNavPath(user),
-      icon: <Sparkles size={iconSize} strokeWidth={iconStroke} />,
+      icon: <Circle size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.personalization",
     });
   }
@@ -200,7 +200,7 @@ export function buildNavSections(
     settingsItems.push({
       key: "channels",
       path: "/personalization/channels",
-      icon: <Waypoints size={iconSize} strokeWidth={iconStroke} />,
+      icon: <Route size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.channels",
     });
   }
@@ -208,7 +208,7 @@ export function buildNavSections(
     settingsItems.push({
       key: "connectors",
       path: "/connectors",
-      icon: <Link2 size={iconSize} strokeWidth={iconStroke} />,
+      icon: <Link size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.connectors",
     });
   }
@@ -216,7 +216,7 @@ export function buildNavSections(
     settingsItems.push({
       key: "knowledge-bases",
       path: "/knowledge-bases",
-      icon: <ChartNetwork size={iconSize} strokeWidth={iconStroke} />,
+      icon: <ChartBar size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.knowledgeBases",
     });
   }
@@ -224,7 +224,7 @@ export function buildNavSections(
     settingsItems.push({
       key: "skill-packages",
       path: "/skill-packages",
-      icon: <Package size={iconSize} strokeWidth={iconStroke} />,
+      icon: <Package2 size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.skillPackages",
     });
   }
@@ -232,7 +232,7 @@ export function buildNavSections(
     settingsItems.push({
       key: "bridge",
       path: "/bridge",
-      icon: <Cloudy size={iconSize} strokeWidth={iconStroke} />,
+      icon: <Cloud size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.bridge",
     });
   }
@@ -249,7 +249,7 @@ export function buildNavSections(
     controlItems.push({
       key: "workbench",
       path: "/workbench",
-      icon: <PanelsTopLeft size={iconSize} strokeWidth={iconStroke} />,
+      icon: <PanelsLeftRight size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.workbench",
     });
   }
@@ -261,7 +261,7 @@ export function buildNavSections(
     controlItems.push({
       key: "remote-desktop",
       path: "/remote-desktop",
-      icon: <Monitor size={iconSize} strokeWidth={iconStroke} />,
+      icon: <MonitorSmartphone size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.remoteDesktop",
     });
   }
@@ -270,7 +270,7 @@ export function buildNavSections(
     controlItems.push({
       key: "acp",
       path: "/acp",
-      icon: <Share2 size={iconSize} strokeWidth={iconStroke} />,
+      icon: <Forward size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.acp",
     });
   }
@@ -295,7 +295,7 @@ export function buildNavSections(
     adminItems.push({
       key: "models",
       path: "/admin/models",
-      icon: <Cpu size={iconSize} strokeWidth={iconStroke} />,
+      icon: <Microchip size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.models",
     });
   }
@@ -303,7 +303,7 @@ export function buildNavSections(
     adminItems.push({
       key: "admin-storage",
       path: "/admin/backend",
-      icon: <HardDrive size={iconSize} strokeWidth={iconStroke} />,
+      icon: <HardHat size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.adminStorage",
     });
   }
@@ -311,7 +311,7 @@ export function buildNavSections(
     adminItems.push({
       key: "admin-plugins",
       path: "/admin/plugins",
-      icon: <Puzzle size={iconSize} strokeWidth={iconStroke} />,
+      icon: <Blocks size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.adminPlugins",
     });
   }
@@ -319,7 +319,7 @@ export function buildNavSections(
     adminItems.push({
       key: "admin-security",
       path: "/admin/security",
-      icon: <Shield size={iconSize} strokeWidth={iconStroke} />,
+      icon: <ShieldCheck size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.security",
     });
   }
@@ -327,7 +327,7 @@ export function buildNavSections(
     adminItems.push({
       key: "admin-advanced",
       path: "/admin/advanced",
-      icon: <SlidersHorizontal size={iconSize} strokeWidth={iconStroke} />,
+      icon: <Sliders size={iconSize} strokeWidth={iconStroke} />,
       labelKey: "nav.adminAdvanced",
     });
   }

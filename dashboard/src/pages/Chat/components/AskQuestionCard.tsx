@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Input } from "antd";
-import { X } from "lucide-react";
+import { XCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import type { AskQuestion } from "../../../api/types/hitl";
@@ -264,7 +264,7 @@ function AskQuestionCard({
               title={t("chat.ask.dismiss")}
               aria-label={t("chat.ask.dismiss")}
             >
-              <X size={15} />
+              <XCircle size={15} />
             </button>
           ) : null}
         </span>

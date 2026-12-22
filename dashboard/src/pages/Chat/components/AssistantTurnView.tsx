@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { ChevronRight, Globe } from "lucide-react";
+import { ChevronsRight, Globe2 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import type { HitlDecisionHandler } from "../../../api/types/hitl";
@@ -344,14 +344,14 @@ export default function AssistantTurnView({
             onClick={onOpenBrowser}
             aria-label={t("chat.openBrowser")}
           >
-            <Globe
+            <Globe2
               size={16}
               strokeWidth={2}
               className={styles.openBrowserPromptIcon}
               aria-hidden="true"
             />
             <span>{t("chat.openBrowser")}</span>
-            <ChevronRight
+            <ChevronsRight
               size={14}
               className={styles.openBrowserPromptArrow}
               aria-hidden="true"

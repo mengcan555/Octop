@@ -1,4 +1,4 @@
-import { Loader2, Clock } from "lucide-react";
+import { LoaderCircle, Clock3 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { SessionWorkStatus } from "../utils/sessionWorkStatus";
 import styles from "../index.module.less";
@@ -18,7 +18,7 @@ export default function SessionWorkStatusIcon({
         title={label}
         aria-label={label}
       >
-        <Clock size={12} strokeWidth={2.25} aria-hidden />
+        <Clock3 size={12} strokeWidth={2.25} aria-hidden />
       </span>
     );
   }
@@ -29,7 +29,7 @@ export default function SessionWorkStatusIcon({
       title={label}
       aria-label={label}
     >
-      <Loader2 size={12} strokeWidth={2.25} aria-hidden />
+      <LoaderCircle size={12} strokeWidth={2.25} aria-hidden />
     </span>
   );
 }

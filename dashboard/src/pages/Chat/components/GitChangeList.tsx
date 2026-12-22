@@ -5,7 +5,7 @@
  */
 
 import { Popconfirm, Tooltip } from "antd";
-import { Plus, RotateCcw, Undo2 } from "lucide-react";
+import { PlusCircle, Rotate3D, Undo } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { GitFileChange, GitStatus } from "../../../api/modules/git";
 import { GIT_STATUS_LETTER } from "../../Agent/Workspace/components/gitStatus";
@@ -112,7 +112,7 @@ function ChangeRow({
                 onUnstage(change.path);
               }}
             >
-              <RotateCcw size={12} strokeWidth={2} />
+              <Rotate3D size={12} strokeWidth={2} />
             </button>
           </Tooltip>
         ) : (
@@ -126,7 +126,7 @@ function ChangeRow({
                 onStage(change.path);
               }}
             >
-              <Plus size={12} strokeWidth={2} />
+              <PlusCircle size={12} strokeWidth={2} />
             </button>
           </Tooltip>
         )}
@@ -156,7 +156,7 @@ function ChangeRow({
                 aria-label={t("git.discard", "放弃更改")}
                 onClick={(e) => e.stopPropagation()}
               >
-                <Undo2 size={12} strokeWidth={2} />
+                <Undo size={12} strokeWidth={2} />
               </button>
             </Tooltip>
           </Popconfirm>

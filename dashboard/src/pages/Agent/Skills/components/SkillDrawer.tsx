@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Drawer, Form, Input, Button, Segmented, Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { MinusCircle, PanelLeftOpen, Plus, Upload } from "lucide-react";
+import { Minus, PanelTop, PlusCircle, UploadCloud } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { FormInstance } from "antd";
 import cx from "classnames";
@@ -741,7 +741,7 @@ export function SkillDrawer({
                 <Button
                   type="dashed"
                   size="small"
-                  icon={<Plus size={14} />}
+                  icon={<PlusCircle size={14} />}
                   onClick={() => add({ key: "", value: "" })}
                 >
                   {t("skills.addMetadata")}
@@ -766,7 +766,7 @@ export function SkillDrawer({
                   <Button
                     type="text"
                     danger
-                    icon={<MinusCircle size={14} />}
+                    icon={<Minus size={14} />}
                     onClick={() => remove(field.name)}
                     aria-label={t("common.delete")}
                   />
@@ -1052,7 +1052,7 @@ export function SkillDrawer({
                   onClick={toggleFileTreeCollapsed}
                   aria-label={t("skills.fileTreeShow")}
                 >
-                  <PanelLeftOpen size={16} strokeWidth={1.8} />
+                  <PanelTop size={16} strokeWidth={1.8} />
                 </button>
               </Tooltip>
             ) : null}
@@ -1082,7 +1082,7 @@ export function SkillDrawer({
                 <>
                   {onPushToPackage && editingSkill.kind === "workspace" ? (
                     <Button
-                      icon={<Upload size={14} />}
+                      icon={<UploadCloud size={14} />}
                       onClick={() => onPushToPackage(editingSkill)}
                     >
                       {t("skills.pushToSkillPackage")}

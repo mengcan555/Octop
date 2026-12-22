@@ -1,10 +1,10 @@
-# Recommended install name is "octop" in the namespace "octop":
-#   helm upgrade --install octop deploy/helm/octop -n octop --create-namespace
+# Recommended install name is "teacherbuddy" in the namespace "teacherbuddy":
+#   helm upgrade --install teacherbuddy deploy/helm/teacherbuddy -n teacherbuddy --create-namespace
 #
 # Create these Secrets first. The chart does not render passwords.
-#   octop-admin  username, password     console login; used only on first init
-#   octop-pg     user, password, database   PostgreSQL login, not the console password
-#   octop-tls    TLS secret when ingress.tls.enabled (default)
+#   teacherbuddy-admin  username, password     console login; used only on first init
+#   teacherbuddy-pg     user, password, database   PostgreSQL login, not the console password
+#   teacherbuddy-tls    TLS secret when ingress.tls.enabled (default)
 # See README.md "What you set" for the full list.
 
 replicaCount: 2
@@ -30,7 +30,7 @@ secrets:
   database: octop-pg
   admin: octop-admin
 
-# Connect Octop replicas to an existing CubeSandbox service.
+# Connect teacherbuddy replicas to an existing CubeSandbox service.
 cubeSandbox:
   enabled: false
   apiUrl: ""

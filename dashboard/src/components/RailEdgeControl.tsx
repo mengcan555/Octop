@@ -1,5 +1,5 @@
 import type { PointerEvent } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import styles from "./RailEdgeControl.module.less";
 
@@ -103,9 +103,9 @@ export default function RailEdgeControl({
           title={hint ?? ariaLabel}
         >
           {expanded ? (
-            <ChevronLeft size={14} strokeWidth={1.6} aria-hidden />
+            <ChevronsLeft size={14} strokeWidth={1.6} aria-hidden />
           ) : (
-            <ChevronRight size={14} strokeWidth={1.6} aria-hidden />
+            <ChevronsRight size={14} strokeWidth={1.6} aria-hidden />
           )}
         </button>
       ) : null}

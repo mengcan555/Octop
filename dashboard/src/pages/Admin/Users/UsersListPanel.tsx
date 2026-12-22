@@ -41,31 +41,31 @@ import { showConfirmModal } from "@/utils/confirmModal";
 import { ResizableTable } from "@/components/ResizableTable";
 
 import {
-  Bot,
-  Check,
-  ChevronDown,
-  ChevronRight,
-  CircleHelp,
-  Coins,
-  IdCard,
-  KeyRound,
-  LayoutGrid,
-  Link2,
-  List,
+  BotMessageSquare,
+  CheckCheck,
+  ChevronsDown,
+  ChevronsRight,
+  CircleQuestionMark,
+  HandCoins,
+  IdCardLanyard,
+  KeySquare,
+  Layout,
+  Link,
+  ListTree,
+  LockKeyhole,
   Lock,
-  LockOpen,
-  Pencil,
-  Plus,
+  PenLine,
+  PlusCircle,
+  PowerCircle,
   Power,
-  PowerOff,
-  RefreshCw,
-  Search,
-  ShieldCheck,
-  Trash2,
-  User,
-  Mail,
-  Monitor,
-  X,
+  RefreshCcw,
+  SearchCheck,
+  ShieldPlus,
+  Trash,
+  UserRound,
+  MailPlus,
+  MonitorSmartphone,
+  XCircle,
 } from "lucide-react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -241,7 +241,7 @@ function ExpertTemplatePicker({
       <Input
         allowClear
         value={query}
-        prefix={<Search size={14} />}
+        prefix={<SearchCheck size={14} />}
         placeholder={t("experts.searchPlaceholder")}
         onChange={(event) => setQuery(event.target.value)}
       />
@@ -288,7 +288,7 @@ function ExpertTemplatePicker({
                   ) : null}
                 </span>
                 {selected ? (
-                  <Check
+                  <CheckCheck
                     size={16}
                     strokeWidth={2.5}
                     className={styles.expertTemplateCheck}
@@ -859,7 +859,7 @@ function BackendTypeOptionLabel({
             draggable={false}
           />
         ) : (
-          <Monitor size={14} strokeWidth={1.75} />
+          <MonitorSmartphone size={14} strokeWidth={1.75} />
         )}
       </span>
       <span>{text}</span>
@@ -1150,9 +1150,9 @@ function PermFoldHeader({
       >
         <span className={styles.permChevron} aria-hidden>
           {open ? (
-            <ChevronDown size={14} strokeWidth={2} />
+            <ChevronsDown size={14} strokeWidth={2} />
           ) : (
-            <ChevronRight size={14} strokeWidth={2} />
+            <ChevronsRight size={14} strokeWidth={2} />
           )}
         </span>
         <span className={titleClassName}>{title}</span>
@@ -1294,7 +1294,7 @@ export function PermissionCheckboxPicker({
                   onClick={() => toggle(item.key, !checked)}
                 >
                   <span className={styles.permChipCheck} aria-hidden>
-                    {checked ? <Check size={12} strokeWidth={2.5} /> : null}
+                    {checked ? <CheckCheck size={12} strokeWidth={2.5} /> : null}
                   </span>
                   <span className={styles.permChipLabel}>{item.label}</span>
                 </button>
@@ -1406,9 +1406,9 @@ export function CollapsiblePermissionsField({
         >
           <span className={styles.permChevron} aria-hidden>
             {open ? (
-              <ChevronDown size={14} strokeWidth={2} />
+              <ChevronsDown size={14} strokeWidth={2} />
             ) : (
-              <ChevronRight size={14} strokeWidth={2} />
+              <ChevronsRight size={14} strokeWidth={2} />
             )}
           </span>
           <span className={styles.permGroupTitle}>
@@ -1627,12 +1627,12 @@ function UserCardGrid({
             <OctopCardFooter>
               <OctopCardFooterStart>
                 <OctopCardChip onClick={() => onShowAgents(row)}>
-                  <Bot size={12} />
+                  <BotMessageSquare size={12} />
                   {t("adminUsers.colAgents")} {agentsLoading ? "…" : agentCount}
                 </OctopCardChip>
                 {isLocked ? (
                   <OctopCardChip onClick={() => void onUnlockLogin(row)}>
-                    <Lock size={12} />
+                    <LockKeyhole size={12} />
                     {t("adminUsers.unlockLogin")}
                   </OctopCardChip>
                 ) : null}
@@ -1643,7 +1643,7 @@ function UserCardGrid({
                     onClick={() => onEdit(row)}
                     aria-label={t("common.edit")}
                   >
-                    <Pencil size={14} />
+                    <PenLine size={14} />
                   </OctopCardIconBtn>
                 </Tooltip>
                 <Tooltip
@@ -1654,7 +1654,7 @@ function UserCardGrid({
                     onClick={() => onResetPassword(row)}
                     aria-label={t("adminUsers.resetPassword")}
                   >
-                    <KeyRound size={14} />
+                    <KeySquare size={14} />
                   </OctopCardIconBtn>
                 </Tooltip>
                 <Popconfirm
@@ -1668,7 +1668,7 @@ function UserCardGrid({
                     mouseEnterDelay={0.5}
                   >
                     <OctopCardIconBtn aria-label={t("adminUsers.mfaReset")}>
-                      <ShieldCheck size={14} />
+                      <ShieldPlus size={14} />
                     </OctopCardIconBtn>
                   </Tooltip>
                 </Popconfirm>
@@ -1689,7 +1689,7 @@ function UserCardGrid({
                       disabled={isSelf}
                       aria-label={t("common.delete")}
                     >
-                      <Trash2 size={14} />
+                      <Trash size={14} />
                     </OctopCardIconBtn>
                   </Tooltip>
                 </Popconfirm>
@@ -2453,7 +2453,7 @@ export default function UsersListPanel() {
             ) : null}
             <Input
               allowClear
-              prefix={<Search size={14} />}
+              prefix={<SearchCheck size={14} />}
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder={t("adminUsers.searchPlaceholder")}
@@ -2470,7 +2470,7 @@ export default function UsersListPanel() {
                   value: "card",
                   label: (
                     <span className={expertStyles.viewModeLabel}>
-                      <LayoutGrid size={14} />
+                      <Layout size={14} />
                       {t("adminUsers.viewCard", "卡片")}
                     </span>
                   ),
@@ -2479,7 +2479,7 @@ export default function UsersListPanel() {
                   value: "table",
                   label: (
                     <span className={expertStyles.viewModeLabel}>
-                      <List size={14} />
+                      <ListTree size={14} />
                       {t("adminUsers.viewTable", "表格")}
                     </span>
                   ),
@@ -2487,20 +2487,20 @@ export default function UsersListPanel() {
               ]}
             />
             <Button
-              icon={<RefreshCw size={14} />}
+              icon={<RefreshCcw size={14} />}
               onClick={() => void refreshAll()}
             >
               {t("common.refresh")}
             </Button>
             <Button
-              icon={<Link2 size={14} />}
+              icon={<Link size={14} />}
               onClick={() => setInviteOpen(true)}
             >
               {t("adminUsers.inviteUsers")}
             </Button>
             <Button
               type="primary"
-              icon={<Plus size={14} />}
+              icon={<PlusCircle size={14} />}
               onClick={openCreate}
             >
               {t("adminUsers.newUser")}
@@ -2517,7 +2517,7 @@ export default function UsersListPanel() {
           <div className={styles.batchBarActions}>
             <Button
               size="small"
-              icon={<Power size={14} />}
+              icon={<PowerCircle size={14} />}
               loading={batchSubmitting}
               onClick={() => confirmBatchAction("enable")}
             >
@@ -2525,7 +2525,7 @@ export default function UsersListPanel() {
             </Button>
             <Button
               size="small"
-              icon={<PowerOff size={14} />}
+              icon={<Power size={14} />}
               loading={batchSubmitting}
               onClick={() => confirmBatchAction("disable")}
             >
@@ -2533,7 +2533,7 @@ export default function UsersListPanel() {
             </Button>
             <Button
               size="small"
-              icon={<Coins size={14} />}
+              icon={<HandCoins size={14} />}
               loading={batchSubmitting}
               onClick={openBatchToken}
             >
@@ -2541,7 +2541,7 @@ export default function UsersListPanel() {
             </Button>
             <Button
               size="small"
-              icon={<Bot size={14} />}
+              icon={<BotMessageSquare size={14} />}
               loading={batchSubmitting}
               onClick={openBatchMaxAgents}
             >
@@ -2550,7 +2550,7 @@ export default function UsersListPanel() {
             <Button
               size="small"
               danger
-              icon={<Trash2 size={14} />}
+              icon={<Trash size={14} />}
               loading={batchSubmitting}
               onClick={() => confirmBatchAction("delete")}
             >
@@ -2559,7 +2559,7 @@ export default function UsersListPanel() {
             <Button
               size="small"
               type="text"
-              icon={<X size={14} />}
+              icon={<XCircle size={14} />}
               onClick={clearSelection}
               aria-label={t("adminUsers.batchClear")}
             >
@@ -2686,7 +2686,7 @@ export default function UsersListPanel() {
                     className={styles.userCellLink}
                     onClick={() => setAgentDrawerUser(row)}
                   >
-                    <Bot size={13} />
+                    <BotMessageSquare size={13} />
                     {agentsLoading ? "…" : count}
                   </button>
                 );
@@ -2769,7 +2769,7 @@ export default function UsersListPanel() {
                       onClick={() => openEdit(row)}
                       aria-label={t("common.edit")}
                     >
-                      <Pencil size={14} />
+                      <PenLine size={14} />
                     </button>
                   </Tooltip>
                   <Tooltip title={t("adminUsers.resetPassword")}>
@@ -2782,7 +2782,7 @@ export default function UsersListPanel() {
                       }}
                       aria-label={t("adminUsers.resetPassword")}
                     >
-                      <KeyRound size={14} />
+                      <KeySquare size={14} />
                     </button>
                   </Tooltip>
                   <Popconfirm
@@ -2797,7 +2797,7 @@ export default function UsersListPanel() {
                         className={styles.userCardIconBtn}
                         aria-label={t("adminUsers.mfaReset")}
                       >
-                        <ShieldCheck size={14} />
+                        <ShieldPlus size={14} />
                       </button>
                     </Tooltip>
                   </Popconfirm>
@@ -2824,7 +2824,7 @@ export default function UsersListPanel() {
                         disabled={row.id === currentUserId}
                         aria-label={t("common.delete")}
                       >
-                        <Trash2 size={14} />
+                        <Trash size={14} />
                       </button>
                     </Tooltip>
                   </Popconfirm>
@@ -2969,13 +2969,13 @@ export default function UsersListPanel() {
                 },
               ]}
             >
-              <Input prefix={<User {...FIELD_ICON_PROPS} />} autoFocus />
+              <Input prefix={<UserRound {...FIELD_ICON_PROPS} />} autoFocus />
             </Form.Item>
             <Form.Item
               label={t("adminUsers.formDisplayName")}
               name="display_name"
             >
-              <Input prefix={<IdCard {...FIELD_ICON_PROPS} />} />
+              <Input prefix={<IdCardLanyard {...FIELD_ICON_PROPS} />} />
             </Form.Item>
             <Form.Item
               label={t("adminUsers.formEmail")}
@@ -2988,7 +2988,7 @@ export default function UsersListPanel() {
               ]}
             >
               <Input
-                prefix={<Mail {...FIELD_ICON_PROPS} />}
+                prefix={<MailPlus {...FIELD_ICON_PROPS} />}
                 type="email"
                 autoComplete="email"
               />
@@ -3013,7 +3013,7 @@ export default function UsersListPanel() {
                   ]}
                 >
                   <Input.Password
-                    prefix={<Lock {...FIELD_ICON_PROPS} />}
+                    prefix={<LockKeyhole {...FIELD_ICON_PROPS} />}
                     autoComplete="new-password"
                   />
                 </Form.Item>
@@ -3039,7 +3039,7 @@ export default function UsersListPanel() {
                   ]}
                 >
                   <Input.Password
-                    prefix={<LockOpen {...FIELD_ICON_PROPS} />}
+                    prefix={<Lock {...FIELD_ICON_PROPS} />}
                     autoComplete="new-password"
                   />
                 </Form.Item>
@@ -3052,7 +3052,7 @@ export default function UsersListPanel() {
               {t("adminUsers.createSectionAccess")}
             </div>
             <div className={cx(styles.permAdminHint, styles.permSectionHint)}>
-              <CircleHelp size={15} strokeWidth={2} />
+              <CircleQuestionMark size={15} strokeWidth={2} />
               <span>{t("adminUsers.permEditHint")}</span>
             </div>
             <UserRoleField
@@ -3069,7 +3069,7 @@ export default function UsersListPanel() {
                 if (isAdminRole) {
                   return (
                     <div className={styles.permAdminHint}>
-                      <ShieldCheck size={15} strokeWidth={2} />
+                      <ShieldPlus size={15} strokeWidth={2} />
                       <span>{t("adminUsers.permAllHint")}</span>
                     </div>
                   );
@@ -3244,7 +3244,7 @@ export default function UsersListPanel() {
               label={t("adminUsers.formDisplayName")}
               name="display_name"
             >
-              <Input prefix={<IdCard {...FIELD_ICON_PROPS} />} />
+              <Input prefix={<IdCardLanyard {...FIELD_ICON_PROPS} />} />
             </Form.Item>
             <Form.Item
               label={t("adminUsers.formEmail")}
@@ -3257,7 +3257,7 @@ export default function UsersListPanel() {
               ]}
             >
               <Input
-                prefix={<Mail {...FIELD_ICON_PROPS} />}
+                prefix={<MailPlus {...FIELD_ICON_PROPS} />}
                 type="email"
                 autoComplete="email"
               />
@@ -3269,7 +3269,7 @@ export default function UsersListPanel() {
               {t("adminUsers.createSectionAccess")}
             </div>
             <div className={cx(styles.permAdminHint, styles.permSectionHint)}>
-              <CircleHelp size={15} strokeWidth={2} />
+              <CircleQuestionMark size={15} strokeWidth={2} />
               <span>{t("adminUsers.permEditHint")}</span>
             </div>
             <UserRoleField
@@ -3308,7 +3308,7 @@ export default function UsersListPanel() {
                 if (isAdminRole) {
                   return (
                     <div className={styles.permAdminHint}>
-                      <ShieldCheck size={15} strokeWidth={2} />
+                      <ShieldPlus size={15} strokeWidth={2} />
                       <span>{t("adminUsers.permAllHint")}</span>
                     </div>
                   );
@@ -3361,7 +3361,7 @@ export default function UsersListPanel() {
             <Input.Password
               autoComplete="new-password"
               prefix={
-                <Lock size={14} style={{ color: "var(--fn-text-tertiary)" }} />
+                <LockKeyhole size={14} style={{ color: "var(--fn-text-tertiary)" }} />
               }
             />
           </Form.Item>
@@ -3386,7 +3386,7 @@ export default function UsersListPanel() {
             <Input.Password
               autoComplete="new-password"
               prefix={
-                <LockOpen
+                <Lock
                   size={14}
                   style={{ color: "var(--fn-text-tertiary)" }}
                 />

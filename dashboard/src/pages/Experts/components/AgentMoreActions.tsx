@@ -1,14 +1,14 @@
 import { Dropdown, Tooltip } from "antd";
 import type { MenuProps } from "antd";
 import {
-  Bot,
-  Brain,
-  MoreHorizontal,
-  Notebook,
-  Puzzle,
-  Sparkles,
-  Waypoints,
-  Wrench,
+  BotMessageSquare,
+  BrainCircuit,
+  Ellipsis,
+  NotebookPen,
+  Blocks,
+  Circle,
+  Route,
+  Hammer,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -48,25 +48,25 @@ export default function AgentMoreActions({
       : []),
     {
       key: "skills",
-      icon: <Sparkles size={14} />,
+      icon: <Circle size={14} />,
       label: t("experts.skillsBtn"),
       onClick: onSkills,
     },
     {
       key: "subagents",
-      icon: <Bot size={14} />,
+      icon: <BotMessageSquare size={14} />,
       label: t("experts.subagentsBtn"),
       onClick: onSubagents,
     },
     {
       key: "tools",
-      icon: <Wrench size={14} />,
+      icon: <Hammer size={14} />,
       label: t("experts.toolsBtn"),
       onClick: onTools,
     },
     {
       key: "plugins",
-      icon: <Puzzle size={14} />,
+      icon: <Blocks size={14} />,
       label: t("experts.pluginsBtn"),
       onClick: onPlugins,
     },
@@ -75,20 +75,20 @@ export default function AgentMoreActions({
       : [
           {
             key: "mbti",
-            icon: <Brain size={14} />,
+            icon: <BrainCircuit size={14} />,
             label: t("experts.mbtiBtn"),
             onClick: onMbti,
           },
         ]),
     {
       key: "memory",
-      icon: <Notebook size={14} />,
+      icon: <NotebookPen size={14} />,
       label: t("experts.memoryBtn"),
       onClick: onMemory,
     },
     {
       key: "channels",
-      icon: <Waypoints size={14} />,
+      icon: <Route size={14} />,
       label: t("experts.channelsBtn"),
       onClick: onChannels,
     },
@@ -102,7 +102,7 @@ export default function AgentMoreActions({
           className={buttonClassName}
           aria-label={t("common.more")}
         >
-          <MoreHorizontal size={13} />
+          <Ellipsis size={13} />
         </button>
       </Tooltip>
     </Dropdown>

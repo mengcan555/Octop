@@ -6,6 +6,7 @@ import type {
   UsageSplitBy,
 } from "../../../../api/types/usage";
 import { formatCompactCount, formatExactCount } from "../formatUsageCount";
+import { UsagePointsHero } from "../ScopePoints";
 import { ActivityCalendar } from "./ActivityCalendar";
 import { LedgerTable } from "./LedgerTable";
 import { SourceScopeStrip } from "./SourceScopeStrip";
@@ -57,6 +58,7 @@ export function RequestsView({
     <div className={styles.viewStack}>
       {/* 4 Hero KPI Cards */}
       <div className={styles.heroKpiGrid}>
+        <UsagePointsHero />
         <div
           className={styles.heroCard}
           title={formatExactCount(totals.total_tokens, locale)}

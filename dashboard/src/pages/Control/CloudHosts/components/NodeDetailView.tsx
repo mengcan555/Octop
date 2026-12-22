@@ -6,19 +6,18 @@ import {
   type CSSProperties,
 } from "react";
 import {
-  Activity,
-  ArrowLeft,
-  Check,
-  Clock,
-  Copy,
+  ActivitySquare,
+  ArrowLeftCircle,
+  CheckCheck,
+  Clock3,
+  CopyPlus,
+  Microchip,
+  HardHat,
+  Circle,
   Cpu,
-  HardDrive,
-  Info,
-  MemoryStick,
-  Network,
-  Server,
-  Shield,
-  Sparkles,
+  ChartNetwork,
+  ServerOff,
+  ShieldCheck,
 } from "lucide-react";
 
 import { useServerTimezone } from "@/hooks/useServerTimezone";
@@ -605,7 +604,7 @@ export default function NodeDetailView({
             <span>节点监控</span>
           </div>
           <button type="button" className={styles.backLink} onClick={onBack}>
-            <ArrowLeft size={13} />
+            <ArrowLeftCircle size={13} />
             返回节点总览
           </button>
         </div>
@@ -614,7 +613,7 @@ export default function NodeDetailView({
           <div>
             <div className={styles.identityName}>
               <span className={styles.titleIcon}>
-                <Server size={20} />
+                <ServerOff size={20} />
               </span>
               <h1 className={styles.title}>{instance.name}</h1>
               <span className={styles.badge} data-tone={statusTone.key}>
@@ -631,7 +630,7 @@ export default function NodeDetailView({
                   title={`复制私网 IP ${privateIp || "—"}`}
                 >
                   <span>{privateIp || "—"}</span>
-                  {copied === "ip" ? <Check size={12} /> : <Copy size={12} />}
+                  {copied === "ip" ? <CheckCheck size={12} /> : <CopyPlus size={12} />}
                 </button>
                 <span className={styles.sep}>·</span>
                 <button
@@ -641,7 +640,7 @@ export default function NodeDetailView({
                   title={`复制实例 ID ${instance.instance_id}`}
                 >
                   <span>{instance.instance_id}</span>
-                  {copied === "id" ? <Check size={12} /> : <Copy size={12} />}
+                  {copied === "id" ? <CheckCheck size={12} /> : <CopyPlus size={12} />}
                 </button>
               </div>
               <div className={styles.identityLine}>
@@ -694,7 +693,7 @@ export default function NodeDetailView({
       </section>
 
       <div className={styles.summaryBand} data-tone={statusTone.key}>
-        <Shield size={15} />
+        <ShieldCheck size={15} />
         <strong>
           {status === "offline"
             ? "节点离线"
@@ -739,7 +738,7 @@ export default function NodeDetailView({
         >
           <div className={styles.kpiHead}>
             <span>CPU 使用率</span>
-            <Cpu size={15} />
+            <Microchip size={15} />
           </div>
           <div className={styles.resourceBody}>
             {ringBlock(
@@ -772,7 +771,7 @@ export default function NodeDetailView({
         >
           <div className={styles.kpiHead}>
             <span>内存使用率</span>
-            <MemoryStick size={15} />
+            <Cpu size={15} />
           </div>
           <div className={styles.resourceBody}>
             {ringBlock(
@@ -807,7 +806,7 @@ export default function NodeDetailView({
         >
           <div className={styles.kpiHead}>
             <span>磁盘使用率</span>
-            <HardDrive size={15} />
+            <HardHat size={15} />
           </div>
           <div className={styles.resourceBody}>
             {ringBlock(
@@ -846,7 +845,7 @@ export default function NodeDetailView({
         <article className={`${styles.kpi} ${styles.networkCard}`}>
           <div className={styles.kpiHead}>
             <span>网络吞吐</span>
-            <Network size={15} />
+            <ChartNetwork size={15} />
           </div>
           <div className={styles.networkMain}>
             <div>
@@ -1225,7 +1224,7 @@ export default function NodeDetailView({
 
               {!windowRows.length && !loading ? (
                 <div className={styles.chartEmpty}>
-                  <Activity size={24} />
+                  <ActivitySquare size={24} />
                   <span>
                     {status === "offline"
                       ? "节点离线 · 暂无历史采样"
@@ -1322,7 +1321,7 @@ export default function NodeDetailView({
         <aside className={styles.panel}>
           <div className={styles.panelHead}>
             <h2 className={styles.panelTitle}>节点信息与负载</h2>
-            <Info size={15} />
+            <Circle size={15} />
           </div>
 
           <div
@@ -1382,7 +1381,7 @@ export default function NodeDetailView({
 
           <div className={styles.observations}>
             <h3>
-              <Sparkles size={14} />
+              <Circle size={14} />
               监控观察
               <span className={styles.muted}>· 规则计算</span>
             </h3>
@@ -1404,7 +1403,7 @@ export default function NodeDetailView({
         <section className={`${styles.panel} ${styles.miniPanel}`}>
           <div className={styles.miniHead}>
             <span>磁盘使用情况</span>
-            <HardDrive size={14} />
+            <HardHat size={14} />
           </div>
           <div className={styles.miniMain}>
             <strong>{diskUsage === null ? "—" : `${fmt(diskUsage)}%`}</strong>
@@ -1430,7 +1429,7 @@ export default function NodeDetailView({
         <section className={`${styles.panel} ${styles.miniPanel}`}>
           <div className={styles.miniHead}>
             <span>采样与统计口径</span>
-            <Clock size={14} />
+            <Clock3 size={14} />
           </div>
           <div className={styles.miniMain}>
             <strong>
@@ -1487,7 +1486,7 @@ export default function NodeDetailView({
           {range} / {rows.length} 个端点
         </span>
         <span className={styles.footerRight}>
-          <Copy size={11} /> 数据来自腾讯云监控
+          <CopyPlus size={11} /> 数据来自腾讯云监控
         </span>
       </footer>
     </div>
