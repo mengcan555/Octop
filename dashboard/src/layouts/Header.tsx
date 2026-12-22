@@ -89,14 +89,32 @@ export default function Header({ onToggle, isMobile }: HeaderProps) {
         <div
           style={{
             display: "flex",
-            alignItems: "center",
-            gap: 4,
+            flexDirection: "column",
+            alignItems: "flex-start",
+            justifyContent: "center",
+            gap: 2,
             minWidth: 0,
             flexShrink: 1,
           }}
         >
-          <CurrentVersionBadge isMobile />
-          <AppVersionBadge isMobile />
+          <span
+            style={{
+              maxWidth: "100%",
+              overflow: "hidden",
+              color: "var(--fn-text-primary)",
+              fontSize: 13,
+              fontWeight: 600,
+              lineHeight: 1.15,
+              whiteSpace: "nowrap",
+              textOverflow: "ellipsis",
+            }}
+          >
+            TeacherBuddy
+          </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 4 }}>
+            <CurrentVersionBadge isMobile />
+            <AppVersionBadge isMobile />
+          </div>
         </div>
       </div>
 

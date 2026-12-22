@@ -1,4 +1,4 @@
-import { useEffect, useSyncExternalStore, useState } from "react";
+import { useSyncExternalStore, useState } from "react";
 import { createPortal } from "react-dom";
 import { Tooltip } from "antd";
 import { useTranslation } from "react-i18next";
@@ -14,7 +14,6 @@ import { isDesktopShell } from "../../utils/desktopBridge";
 import styles from "./index.module.less";
 
 const DISMISSED_KEY = "pwa:install-dismissed";
-const IOS_SHOWN_KEY = "pwa:ios-guide-shown";
 
 /** Any iOS browser — all support "Add to Home Screen" via the share sheet. */
 function isIosDevice(): boolean {
@@ -22,6 +21,10 @@ function isIosDevice(): boolean {
   const ipadOs =
     navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
   return /iphone|ipad|ipod/i.test(ua) || ipadOs;
+}
+
+function isAndroidDevice(): boolean {
+  return /android/i.test(navigator.userAgent);
 }
 
 function isStandalone(): boolean {
@@ -169,7 +172,7 @@ interface PwaInstallPromptProps {
  * (pwa-prompt.ts) via useSyncExternalStore, so it correctly reflects the event
  * even when it fires before React mounts.
  *
- * iOS: shows an install button that opens the step-by-step guide sheet.
+ * Phones and tablets (iPhone, iPad, Android) do not show an install button.
  */
 export default function PwaInstallPrompt({
   compact,
@@ -184,16 +187,25 @@ export default function PwaInstallPrompt({
   const [showDesktopGuide, setShowDesktopGuide] = useState(false);
   const [installing, setInstalling] = useState(false);
   const [ios] = useState(() => isIosDevice());
+  const [android] = useState(() => isAndroidDevice());
   const [dismissed, setDismissed] = useState(
     () => !!localStorage.getItem(DISMISSED_KEY),
   );
 
-  if (isStandalone() || isDesktopShell() || installState.installed) return null;
+  // Phones and tablets: no install button and no install guide.
+  if (
+    ios ||
+    android ||
+    isStandalone() ||
+    isDesktopShell() ||
+    installState.installed
+  )
+    return null;
 
   // Chat right float: always expose the install entry until the app is
   // installed (ignore Header dismiss + beforeinstallprompt lag). Dev has no
   // SW, so the old swReady gate hid the button entirely on localhost Vite.
-  // Header compact still requires readiness (or iOS) and honors dismiss.
+  // Header compact still requires readiness and honors dismiss.
   const chatFloat = appearance === "chatFloat";
   const browserInstallReady =
     ios || installState.prompt || installState.swReady;
@@ -277,31 +289,10 @@ export default function PwaInstallPrompt({
   );
 }
 
-// ─── Auto-prompt for iOS (mounted in MainLayout) ──────────────────────────────
-
 /**
- * On iOS, automatically shows the guide sheet after a short delay on
- * the first visit. Covers Chat mobile where the global Header is hidden.
+ * Previously auto-opened the iOS "Add to Home Screen" sheet. That prompt is
+ * disabled; the export stays so MainLayout can keep mounting it.
  */
 export function PwaAutoPrompt() {
-  const [show, setShow] = useState(false);
-
-  useEffect(() => {
-    if (!isIosDevice() || isStandalone() || isDesktopShell()) return;
-    if (
-      localStorage.getItem(DISMISSED_KEY) ||
-      localStorage.getItem(IOS_SHOWN_KEY)
-    )
-      return;
-    const t = setTimeout(() => setShow(true), 4000);
-    return () => clearTimeout(t);
-  }, []);
-
-  const handleClose = () => {
-    localStorage.setItem(IOS_SHOWN_KEY, "1");
-    setShow(false);
-  };
-
-  if (!show) return null;
-  return <IosGuide onClose={handleClose} />;
+  return null;
 }

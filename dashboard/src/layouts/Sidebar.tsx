@@ -539,6 +539,7 @@ export default function Sidebar({
       {!isRailCollapsed && !isMobile && (
         /* Let the version badges shrink without squeezing the wordmark. */
         <div className={styles.brandMeta}>
+          <span className={styles.brandName}>TeacherBuddy</span>
           <CurrentVersionBadge isMobile={isMobile} />
         </div>
       )}
