@@ -39,7 +39,7 @@ import {
   ChevronsLeft,
   ChevronsRight,
   DownloadCloud,
-  EyeOff,
+  ScanEye,
   FilePlus2,
   File,
   FolderOpen,
@@ -2439,7 +2439,7 @@ export default function KnowledgeBasesPage() {
                 if (canPreview) void openDocumentPreview(document);
               }}
             >
-              <EyeOff size={12} />
+              <ScanEye size={12} />
               {t("knowledgeBases.previewDocument")}
             </OctopCardChip>
           </span>

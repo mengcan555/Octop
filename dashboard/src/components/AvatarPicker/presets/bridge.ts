@@ -4,12 +4,12 @@ import {
   Globe2,
   House,
   Laptop2,
-  MapPinOff,
+  MapPinned,
   MonitorSmartphone,
   Radio,
   SatelliteDish,
-  ServerOff,
-  WifiOff,
+  ServerCog,
+  WifiHigh,
 } from "lucide-react";
 
 import type { AvatarPreset } from "../types";
@@ -61,7 +61,7 @@ export const BRIDGE_AVATAR_PRESETS: AvatarPreset[] = [
   {
     id: "server",
     labelKey: "advancedSettings.bridge.iconLabels.server",
-    Icon: ServerOff,
+    Icon: ServerCog,
     tone: "plain",
   },
   {
@@ -73,7 +73,7 @@ export const BRIDGE_AVATAR_PRESETS: AvatarPreset[] = [
   {
     id: "wifi",
     labelKey: "advancedSettings.bridge.iconLabels.wifi",
-    Icon: WifiOff,
+    Icon: WifiHigh,
     tone: "plain",
   },
   {
@@ -85,7 +85,7 @@ export const BRIDGE_AVATAR_PRESETS: AvatarPreset[] = [
   {
     id: "map-pin",
     labelKey: "advancedSettings.bridge.iconLabels.map-pin",
-    Icon: MapPinOff,
+    Icon: MapPinned,
     tone: "plain",
   },
 ];

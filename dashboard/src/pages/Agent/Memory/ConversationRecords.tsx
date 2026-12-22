@@ -25,7 +25,7 @@ import { message } from "@/utils/antdMessage";
 import type { ColumnsType } from "antd/es/table";
 import {
   Clock,
-  EyeOff,
+  ScanEye,
   MessageSquareText,
   MessageSquare,
   RefreshCcw,
@@ -179,7 +179,7 @@ function ConversationThreadCard({
         <Button
           type="default"
           size="small"
-          icon={<EyeOff size={15} />}
+          icon={<ScanEye size={15} />}
           onClick={() => void onView(thread)}
         >
           {t("common.view")}
@@ -517,7 +517,7 @@ export default function ConversationRecords({
               <Button
                 type="text"
                 size="small"
-                icon={<EyeOff size={15} />}
+                icon={<ScanEye size={15} />}
                 aria-label={t("common.view")}
                 onClick={() => void openThread(row)}
               />

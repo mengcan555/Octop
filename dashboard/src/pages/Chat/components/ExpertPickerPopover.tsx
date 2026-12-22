@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { EyeOff, ScanEye, School, Circle } from "lucide-react";
+import { EyeClosed, ScanEye, School, Circle } from "lucide-react";
 import cx from "classnames";
 import SearchablePickerPanel, {
   pickerStyles,
@@ -193,7 +193,7 @@ export default function ExpertPickerPopover({
                   else hide(agent.agent_id);
                 }}
               >
-                {viewingHidden ? <EyeOff size={15} /> : <ScanEye size={15} />}
+                {viewingHidden ? <EyeClosed size={15} /> : <ScanEye size={15} />}
               </button>
             ) : null}
           </div>

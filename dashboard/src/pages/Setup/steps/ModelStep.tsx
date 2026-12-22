@@ -17,7 +17,7 @@ import {
 } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { PlusCircle, Trash, ZapOff } from "lucide-react";
+import { PlusCircle, Trash, Bolt } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { request } from "../../../api/request";
@@ -579,7 +579,7 @@ export default function ModelStep({ onBack, onSkip, onContinue }: Props) {
       <Space>
         <Button
           htmlType="button"
-          icon={<ZapOff size={14} />}
+          icon={<Bolt size={14} />}
           loading={testing}
           onClick={() => void handleTest()}
         >

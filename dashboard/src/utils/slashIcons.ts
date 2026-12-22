@@ -10,7 +10,7 @@ import {
   HandCoins,
   Microchip,
   ListTree,
-  PinOff,
+  MapPin,
   Pin,
   RefreshCcw,
   Circle,
@@ -18,7 +18,7 @@ import {
   Trash,
   TypeOutline,
   Undo,
-  ZapOff,
+  Bolt,
 } from "lucide-react";
 
 export const SLASH_ICONS: Record<string, LucideIcon> = {
@@ -32,7 +32,7 @@ export const SLASH_ICONS: Record<string, LucideIcon> = {
   HandCoins,
   Microchip,
   ListTree,
-  PinOff,
+  PinOff: MapPin,
   Pin,
   RefreshCcw,
   Circle,
@@ -40,9 +40,9 @@ export const SLASH_ICONS: Record<string, LucideIcon> = {
   Trash,
   TypeOutline,
   Undo,
-  ZapOff,
+  ZapOff: Bolt,
 };
 
 export function resolveSlashIcon(name: string): LucideIcon {
-  return SLASH_ICONS[name] ?? ZapOff;
+  return SLASH_ICONS[name] ?? Bolt;
 }

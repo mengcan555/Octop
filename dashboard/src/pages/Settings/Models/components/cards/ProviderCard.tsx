@@ -6,7 +6,7 @@
 import { useEffect, useState } from "react";
 import { App, Button, Card, Switch, Tooltip } from "antd";
 
-import { PenLine, Trash, ZapOff } from "lucide-react";
+import { PenLine, Trash, Bolt } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { request } from "../../../../../api/request";
@@ -413,7 +413,7 @@ export function ProviderCard({
                     disabled={testing}
                     onClick={(event) => void handleTestConnection(event)}
                   >
-                    <ZapOff size={14} />
+                    <Bolt size={14} />
                   </OctopCardIconBtn>
                 </Tooltip>
               ) : null}
@@ -553,7 +553,7 @@ export function ProviderCard({
                   loading={testing}
                   onClick={handleTestConnection}
                   className={styles.cardActionBtn}
-                  icon={<ZapOff size={14} />}
+                  icon={<Bolt size={14} />}
                 />
               </Tooltip>
             )}

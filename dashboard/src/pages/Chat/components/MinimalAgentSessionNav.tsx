@@ -17,7 +17,7 @@ import {
   Link,
   Ellipsis,
   PenLine,
-  PinOff,
+  MapPin,
   Pin,
   SearchCheck,
   Forward,
@@ -251,7 +251,7 @@ const PreviewSessionRow = memo(function PreviewSessionRow({
           label: session.pinned
             ? t("chat.unpin", "取消置顶")
             : t("chat.pin", "置顶"),
-          icon: session.pinned ? <Pin size={14} /> : <PinOff size={14} />,
+          icon: session.pinned ? <Pin size={14} /> : <MapPin size={14} />,
           onClick: ({ domEvent }) => {
             domEvent.stopPropagation();
             onPin(session.id, !session.pinned);
@@ -343,7 +343,7 @@ const PreviewSessionRow = memo(function PreviewSessionRow({
               className={styles.sessionRowPinIndicator}
               title={t("chat.unpin")}
             >
-              <PinOff size={12} strokeWidth={2} />
+              <MapPin size={12} strokeWidth={2} />
             </span>
           ) : null}
           {menuItems && menuItems.length > 0 ? (

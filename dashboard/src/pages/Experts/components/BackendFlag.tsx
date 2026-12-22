@@ -2,7 +2,7 @@ import { Tooltip } from "antd";
 import {
   ArchiveRestore,
   BoxSelect,
-  CircleOff,
+  CircleDot,
   DatabaseZap,
   FolderOpen,
   HardHat,
@@ -33,7 +33,7 @@ const FAMILY_ICON: Record<BackendFlagIcon, LucideIcon> = {
   storage: ArchiveRestore,
   sandbox: BoxSelect,
   composite: Layers2,
-  state: CircleOff,
+  state: CircleDot,
   generic: HardHat,
 };
 

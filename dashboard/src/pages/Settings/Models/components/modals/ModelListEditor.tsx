@@ -17,7 +17,7 @@ import {
   SearchCheck,
   Trash,
   XCircle,
-  ZapOff,
+  Bolt,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
@@ -632,7 +632,7 @@ export function ModelListEditor({
                       <Button
                         type="text"
                         size="small"
-                        icon={<ZapOff size={14} />}
+                        icon={<Bolt size={14} />}
                         onClick={() => handleTestModel(m.id, m.name)}
                         title={t("models.testConnection")}
                         style={{ marginRight: 4 }}
@@ -1069,7 +1069,7 @@ export function ModelListEditor({
               {hasApiKey && (
                 <Button
                   size="small"
-                  icon={<ZapOff size={14} />}
+                  icon={<Bolt size={14} />}
                   loading={testingForm}
                   onClick={() => void handleTestFormModel()}
                 >

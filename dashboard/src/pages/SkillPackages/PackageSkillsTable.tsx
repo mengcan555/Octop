@@ -1,6 +1,6 @@
 import { Popconfirm, Tooltip } from "antd";
 import type { ColumnsType } from "antd/es/table";
-import { EyeOff, Trash } from "lucide-react";
+import { ScanEye, Trash } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import type { SkillPackageSkill } from "../../api/types/skillPackage";
@@ -58,7 +58,7 @@ export default function PackageSkillsTable({
                 onView(row);
               }}
             >
-              <EyeOff size={14} />
+              <ScanEye size={14} />
             </button>
           </Tooltip>
           {canMutate && onDelete ? (

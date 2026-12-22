@@ -7,7 +7,7 @@ import {
   Layout,
   RefreshCcw,
   StarHalf,
-  ZapOff,
+  Bolt,
 } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
@@ -169,7 +169,7 @@ export function SkillHubDetailDrawer({
                 fontSize: 18,
               }}
             >
-              <ZapOff size={18} fill="currentColor" />
+              <Bolt size={18} fill="currentColor" />
             </span>
           )}
           <span

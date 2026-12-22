@@ -14,7 +14,7 @@ import {
   Microchip,
   DatabaseZap,
   School,
-  LightbulbOff,
+  Lamp,
   MessageCircle,
   Package2,
   Route,
@@ -169,7 +169,7 @@ export default function OnboardingGuide({
             {t(`onboarding.steps.${s.key}.${member ? "bodyMember" : "body"}`)}
           </p>
           <p className={styles.stepTip}>
-            <LightbulbOff size={14} strokeWidth={1.8} aria-hidden />
+            <Lamp size={14} strokeWidth={1.8} aria-hidden />
             <span>
               {t(`onboarding.steps.${s.key}.${member ? "tipMember" : "tip"}`)}
             </span>
@@ -324,14 +324,22 @@ export default function OnboardingGuide({
           <h3 className={styles.heroTitle}>{t("onboarding.done.title")}</h3>
           <p className={styles.heroText}>{t("onboarding.done.body")}</p>
           <div className={cx(styles.introActions, styles.doneActions)}>
-            <Button type="primary" size="large" onClick={() => finish("/chat")}>
-              {t("onboarding.done.chat")}
-            </Button>
             {navAllowed(user, "experts") && (
-              <Button size="large" onClick={() => finish("/experts")}>
+              <Button
+                type="primary"
+                size="large"
+                onClick={() => finish("/experts")}
+              >
                 {t("onboarding.done.experts")}
               </Button>
             )}
+            <Button
+              type={navAllowed(user, "experts") ? "default" : "primary"}
+              size="large"
+              onClick={() => finish("/chat")}
+            >
+              {t("onboarding.done.chat")}
+            </Button>
           </div>
         </div>
       </Modal>

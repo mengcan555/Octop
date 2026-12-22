@@ -643,8 +643,8 @@ export function builtinDesc(
   };
   if (!keys[mode]) return null;
   const result: { text: string; warning?: string } = { text: t(keys[mode]) };
-  if (mode === "local_shell") {
-    result.warning = t("experts.backendModes.localShellWarning");
-  }
+  // if (mode === "local_shell") {
+  //   result.warning = t("experts.backendModes.localShellWarning");
+  // }
   return result;
 }

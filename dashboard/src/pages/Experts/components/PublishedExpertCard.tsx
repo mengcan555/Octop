@@ -1,7 +1,7 @@
 import { memo } from "react";
 import { useTranslation } from "react-i18next";
 import { Button, Modal, Tooltip, message } from "antd";
-import { DownloadCloud, Trash, ZapOff } from "lucide-react";
+import { DownloadCloud, Trash, Bolt } from "lucide-react";
 import cx from "classnames";
 import { ExpertIcon } from "./iconForName";
 import {
@@ -88,7 +88,7 @@ export const PublishedExpertCard = memo(function PublishedExpertCard({
       <div className={styles.agentCard2Footer}>
         <div className={styles.agentCard2Chips}>
           <span className={styles.marketMeta}>
-            <ZapOff size={13} />
+            <Bolt size={13} />
             {t("experts.marketSkillCount", { count: expert.skill_count ?? 0 })}
           </span>
         </div>

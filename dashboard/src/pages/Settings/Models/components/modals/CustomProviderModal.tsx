@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button, Divider, Drawer, Form, Input, Select } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { DownloadCloud, ZapOff } from "lucide-react";
+import { DownloadCloud, Bolt } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request } from "../../../../../api/request";
 import type { ProviderModel, ProviderRow } from "../../useProviders";
@@ -386,7 +386,7 @@ export function CustomProviderModal({
       <div style={{ marginBottom: 16 }}>
         <Button
           size="small"
-          icon={<ZapOff size={12} />}
+          icon={<Bolt size={12} />}
           loading={testing}
           onClick={async () => {
             try {

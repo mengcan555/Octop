@@ -52,11 +52,10 @@ describe("index.html boot theme", () => {
     );
   });
 
-  it("paints the horizontal lockup for both themes, not the framed favicon", () => {
-    expect(INDEX_HTML).toContain('src="%BASE_URL%logo_horizontal_dark.png"');
-    expect(INDEX_HTML).toContain('src="%BASE_URL%logo_horizontal_white.png"');
-    expect(INDEX_HTML).not.toContain('src="%BASE_URL%favico.svg"');
-    expect(INDEX_HTML).not.toContain("logo_vertical_white.svg");
+  it("paints the product logo on the boot screen", () => {
+    expect(INDEX_HTML).toContain('src="%BASE_URL%logo.svg"');
+    expect(INDEX_HTML).not.toContain("logo_horizontal_dark.png");
+    expect(INDEX_HTML).not.toContain("favico.svg");
   });
 
   it("shows the shared arc beside the status line", () => {

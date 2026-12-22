@@ -10,7 +10,7 @@ import {
   Layers2,
   RefreshCcw,
   SearchCheck,
-  ZapOff,
+  Bolt,
 } from "lucide-react";
 import type { TFunction } from "i18next";
 import { useTranslation } from "react-i18next";
@@ -474,7 +474,7 @@ export default function ExpertMarketTab({
                     <div className={styles.agentCard2Footer}>
                       <div className={styles.agentCard2Chips}>
                         <span className={styles.marketMeta}>
-                          <ZapOff size={13} />
+                          <Bolt size={13} />
                           {t("experts.marketSkillCount", {
                             count:
                               expert.skill_count ??

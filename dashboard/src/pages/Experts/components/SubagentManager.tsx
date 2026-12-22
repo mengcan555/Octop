@@ -13,7 +13,7 @@ import { Alert, App, Empty, Form, Input, Spin, Tabs } from "antd";
 
 import {
   DownloadCloud,
-  EyeOff,
+  ScanEye,
   PenLine,
   PlusCircle,
   RefreshCcw,
@@ -438,7 +438,7 @@ export default function SubagentManager({
               <OctopCardFooter>
                 <OctopCardFooterRight>
                   <OctopCardOutlineBtn onClick={() => setPreviewItem(item)}>
-                    <EyeOff size={13} />
+                    <ScanEye size={13} />
                     {t("common.view")}
                   </OctopCardOutlineBtn>
                   <OctopCardOutlineBtn

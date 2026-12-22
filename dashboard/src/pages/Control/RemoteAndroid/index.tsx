@@ -15,7 +15,7 @@ import { Alert, Button, Select, Space, Spin, Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
 import {
   BotMessageSquare,
-  CameraOff,
+  SwitchCamera,
   CircleDot,
   Microchip,
   DownloadCloud,
@@ -870,7 +870,7 @@ export default function RemoteAndroidPage({
     {
       key: "screenshot",
       label: t("remoteAndroid.railScreenshot", "Screenshot"),
-      icon: <CameraOff size={15} />,
+      icon: <SwitchCamera size={15} />,
       onClick: handleScreenshot,
       dividerAfter: true,
     },

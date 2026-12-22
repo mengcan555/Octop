@@ -5,7 +5,7 @@ import {
   Circle,
   PlusCircle,
   SendHorizontal,
-  ServerOff,
+  ServerCog,
   SquareCheck,
   Hammer,
 } from "lucide-react";
@@ -743,7 +743,7 @@ export default function CloudAiPanel({
                   {ctx ? (
                     <div className={styles.ctxQuote}>
                       <div className={styles.ctxQuoteHead}>
-                        <ServerOff size={11} aria-hidden />
+                        <ServerCog size={11} aria-hidden />
                         <span className={styles.ctxQuoteName}>{ctx.name}</span>
                         {ctx.state ? (
                           <span
