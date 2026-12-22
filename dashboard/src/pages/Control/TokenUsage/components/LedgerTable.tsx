@@ -6,6 +6,7 @@ import type { UsageLedgerResponse } from "../../../../api/types/usage";
 import { useServerTimezone } from "../../../../hooks/useServerTimezone";
 import { formatServerDateTimeSeconds } from "../../../../utils/formatMessageTime";
 import { formatCompactCount, formatExactCount } from "../formatUsageCount";
+import { useUsagePoint } from "../ScopePoints";
 import styles from "../index.module.less";
 
 interface LedgerTableProps {
@@ -18,6 +19,12 @@ interface LedgerTableProps {
   locale: string;
   onSearchChange: (q: string) => void;
   onPageChange: (page: number, pageSize: number) => void;
+}
+
+function LedgerPoints({ id }: { id: number }) {
+  const points = useUsagePoint(id);
+  if (points == null) return null;
+  return <>{points}</>;
 }
 
 function sourceBadgeClass(sourceGroup: string): string {
@@ -99,6 +106,7 @@ export function LedgerTable({
                   <th className={styles.numCol}>{t("tokenUsage.output")}</th>
                   <th className={styles.numCol}>{t("tokenUsage.cacheHit")}</th>
                   <th className={styles.numCol}>{t("tokenUsage.total")}</th>
+                  <th className={styles.numCol}>{t("tokenUsage.points")}</th>
                 </tr>
               </thead>
               <tbody>
@@ -192,6 +200,9 @@ export function LedgerTable({
                       title={formatExactCount(row.total_tokens, locale)}
                     >
                       {formatCompactCount(row.total_tokens, locale)}
+                    </td>
+                    <td className={`${styles.numCol} ${styles.monoNumStrong}`}>
+                      <LedgerPoints id={row.id} />
                     </td>
                   </tr>
                 ))}

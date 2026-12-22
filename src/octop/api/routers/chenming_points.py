@@ -12,6 +12,7 @@ from octop.api.deps import current_user, get_server
 from octop.infra.chenming_billing.point_query import query_points
 from octop.infra.chenming_billing.point_spend import query_spend
 from octop.infra.chenming_billing.thread_media_ids import media_call_ids
+from octop.infra.chenming_billing.usage_scope_points import points_for_usage_scope
 from octop.infra.users.identity import User
 
 router = APIRouter()
@@ -90,3 +91,46 @@ async def chenming_point_spend(
         tool_call_ids,
     )
     return PointSpendResponse(**result)
+
+
+class UsagePointsResponse(BaseModel):
+    total: int = 0
+    image: int = 0
+    video: int = 0
+    query_failed: bool = False
+    points: dict[str, int] = Field(default_factory=dict)
+    sessions: dict[str, int] = Field(default_factory=dict)
+
+
+@router.get(
+    "/chenming/usage-points",
+    response_model=UsagePointsResponse,
+    summary="按 Token 统计的筛选回读已扣积分",
+    description="条件和用量账本相同，页码也相同。合计逐页加完，不另设条数上限。不扣分。",
+)
+async def chenming_usage_points(
+    window: str = "last_30d",
+    user_id: int | None = None,
+    agent_id: str | None = None,
+    source: str | None = None,
+    model: str | None = None,
+    limit: int = 10,
+    offset: int = 0,
+    q: str | None = None,
+    user: User = Depends(current_user),
+    server: Any = Depends(get_server),
+) -> UsagePointsResponse:
+    scoped_user = user_id if user.is_admin else int(user.id)
+    result = await asyncio.to_thread(
+        points_for_usage_scope,
+        server,
+        user_id=scoped_user,
+        agent_id=agent_id,
+        window=window,
+        source=source,
+        model=model,
+        limit=limit,
+        offset=offset,
+        query=q,
+    )
+    return UsagePointsResponse(**result)
