@@ -18,7 +18,7 @@ from octop.infra.utils.accept_errors import coalesce_accept_errors
 
 logger = logging.getLogger(__name__)
 
-# uvicorn's default ping_timeout is 20s. A busy peer — demo.octop.chat runs
+# uvicorn's default ping_timeout is 20s. A busy peer — demo.teacherbuddy.chat runs
 # dozens of agents on one event loop — often reads the pong later than that
 # and then closes the socket with 1011 "keepalive ping timeout". The dialer
 # redials at once, so cloud collab looks like it is flapping. Keep sending

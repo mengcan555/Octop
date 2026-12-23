@@ -111,7 +111,7 @@ OPENAPI_TAGS: list[dict[str, str]] = [
     },
     {
         "name": "envs",
-        "description": "Global environment variables (~/.octop/env) inherited by every agent.",
+        "description": "Global environment variables (~/.teacherbuddy/env) inherited by every agent.",
     },
     {
         "name": "search",

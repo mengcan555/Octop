@@ -31,7 +31,7 @@ COMMANDS: dict[str, tuple[str, str, str]] = {
     "version": (".commands.version", "version", "Show the installed octop version."),
     "completion": (".commands.completion", "completion", "Shell completion utilities."),
     "update": (".commands.update", "update", "Check for and install a newer Octop release."),
-    "clean": (".commands.clean", "clean", "Remove CLI state or wipe all of ~/.octop."),
+    "clean": (".commands.clean", "clean", "Remove CLI state or wipe all of ~/.teacherbuddy."),
     "backup": (".commands.backup", "backup", "Export and restore Octop backups."),
     "doctor": (".commands.doctor", "doctor", "Offline health checks."),
     "bridge": (".commands.bridge", "bridge", "Manage remote Octop bridge peers."),
