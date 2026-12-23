@@ -23,6 +23,13 @@ import {
 } from "../../../api/modules/expertMarket";
 import type { PublishedExpert } from "../../../api/modules/publishedExperts";
 import { PublishedExpertCard } from "./PublishedExpertCard";
+import TeacherBuddyExpertPanel, {
+  TEACHERBUDDY_SHARE_SOURCE,
+  TEACHERBUDDY_SOURCE,
+  TeacherBuddySourceTabs,
+  isTeacherBuddySource,
+} from "./TeacherBuddyExpertPanel";
+import type { ExpertSummary } from "./ExpertCard";
 import { OctopEmptyMascot } from "../../../components/EmptyState";
 import { CardSkeleton } from "../../../components/Skeleton";
 import Markdown from "../../../components/Markdown/LazyMarkdown";
@@ -47,6 +54,7 @@ interface ExpertMarketTabProps {
   publishedLoading: boolean;
   onInstallPublished: (expert: PublishedExpert) => void;
   onPublishedChanged: () => void;
+  onCreateTeacherBuddy: (expert: ExpertSummary) => void;
 }
 
 const SCENE_ALL = "";
@@ -91,13 +99,17 @@ export default function ExpertMarketTab({
   publishedLoading,
   onInstallPublished,
   onPublishedChanged,
+  onCreateTeacherBuddy,
 }: ExpertMarketTabProps) {
   const { t } = useTranslation();
   const [items, setItems] = useState<MarketExpert[]>([]);
   const [scenes, setScenes] = useState<string[]>([]);
   const [activeScene, setActiveScene] = useState(MARKET_SCENE_FEATURED);
   const [source, setSource] = useState<
-    typeof SOURCE_REMOTE | typeof SOURCE_PUBLISHED
+    | typeof SOURCE_REMOTE
+    | typeof SOURCE_PUBLISHED
+    | typeof TEACHERBUDDY_SOURCE
+    | typeof TEACHERBUDDY_SHARE_SOURCE
   >(SOURCE_REMOTE);
   const [keyword, setKeyword] = useState("");
   const [loading, setLoading] = useState(true);
@@ -299,6 +311,7 @@ export default function ExpertMarketTab({
             >
               {t("experts.published.scene")}
             </button>
+            <TeacherBuddySourceTabs source={source} onSelect={setSource} />
           </div>
           <div
             className={cx(styles.gridToolbarRight, styles.marketToolbarRight)}
@@ -339,7 +352,14 @@ export default function ExpertMarketTab({
         />
       ) : null}
 
-      {initialLoading ? (
+      {isTeacherBuddySource(source) ? (
+        <TeacherBuddyExpertPanel
+          source={source}
+          lang={lang}
+          installedExpertIds={installedExpertIds}
+          onCreate={onCreateTeacherBuddy}
+        />
+      ) : initialLoading ? (
         <div className={styles.marketStage}>
           <Spin />
         </div>
