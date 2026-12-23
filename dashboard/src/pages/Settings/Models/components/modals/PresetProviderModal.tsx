@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Button, Divider, Drawer, Form, Input } from "antd";
 import { message } from "@/utils/antdMessage";
 
-import { DownloadCloud, ZapOff } from "lucide-react";
+import { DownloadCloud, Bolt } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { request } from "../../../../../api/request";
 import { enrichWizardModel, inferInputModalities } from "../../wizardModelMeta";
@@ -455,7 +455,7 @@ export function PresetProviderModal({
 
           <div style={{ marginBottom: 16 }}>
             <Button
-              icon={<ZapOff size={14} />}
+              icon={<Bolt size={14} />}
               loading={testing}
               onClick={() => void handleTest()}
             >

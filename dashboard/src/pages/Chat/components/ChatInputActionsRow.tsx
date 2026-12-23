@@ -8,7 +8,7 @@ import {
   Link,
   File,
   Folder,
-  ZapOff,
+  Bolt,
   Circle,
   Wand,
   Mic2,
@@ -23,7 +23,7 @@ import {
   CheckCheck,
   ChevronsLeft,
   ChevronsRight,
-  RouteOff,
+  Navigation,
   SearchCheck,
   StarHalf,
 } from "lucide-react";
@@ -154,6 +154,7 @@ interface ChatInputActionsRowProps {
   contextUsedTokens?: number | null;
   contextMaxTokens?: number;
   decisionSaved?: number;
+  onCompact?: () => void;
   availableModels?: ResolvedModel[];
   selectedModel?: string | null;
   defaultModel?: string | null;
@@ -229,6 +230,7 @@ export default function ChatInputActionsRow({
   contextUsedTokens = null,
   decisionSaved = 0,
   contextMaxTokens = 128_000,
+  onCompact,
   availableModels,
   selectedModel,
   onModelChange,
@@ -696,7 +698,7 @@ export default function ChatInputActionsRow({
                 }}
               >
                 <span className={styles.modelMenuTitle}>
-                  <RouteOff size={16} aria-hidden />
+                  <Navigation size={16} aria-hidden />
                   <span className={styles.modelMenuLabel}>{autoLabel}</span>
                 </span>
                 <span className={styles.modelMenuHint}>{autoHint}</span>
@@ -1026,7 +1028,7 @@ export default function ChatInputActionsRow({
           onClick={() => openCompactPicker("shortcut")}
         >
           <span className={styles.mobileOverflowItemMain}>
-            <ZapOff size={16} />
+            <Bolt size={16} />
             <span>{t("shortcut.title", "快捷指令")}</span>
           </span>
           <span className={styles.mobileOverflowItemMeta}>
@@ -1288,7 +1290,7 @@ export default function ChatInputActionsRow({
         case "subagent":
           return <BotMessageSquare size={16} />;
         case "shortcut":
-          return <ZapOff size={16} />;
+          return <Bolt size={16} />;
         case "upload":
           return <Link size={16} />;
       }
@@ -1417,7 +1419,7 @@ export default function ChatInputActionsRow({
                 type="button"
                 aria-label={t("shortcut.title", "快捷指令")}
               >
-                <ZapOff size={18} strokeWidth={1.5} />
+                <Bolt size={18} strokeWidth={1.5} />
               </button>
             </Tooltip>
           </Popover>
@@ -1477,6 +1479,8 @@ export default function ChatInputActionsRow({
             selectedConnectors={selectedConnectors}
             isMobile={isMobile}
             decisionSaved={decisionSaved}
+            onCompact={onCompact}
+            compactDisabled={isStreaming || disabled}
           />
         )}
         {/* Desktop: dedicated newChatBtn; mobile: replace polish with new-chat */}
@@ -1487,7 +1491,7 @@ export default function ChatInputActionsRow({
               onClick={onNewChat}
               type="button"
             >
-              <MessageSquare size={18} strokeWidth={1.5} />
+              <MessageSquare size={15} strokeWidth={1.6} />
             </button>
           </Tooltip>
         ) : (
@@ -1498,7 +1502,7 @@ export default function ChatInputActionsRow({
                 onClick={onNewChat}
                 type="button"
               >
-                <MessageSquare size={18} strokeWidth={1.5} />
+                <MessageSquare size={15} strokeWidth={1.6} />
               </button>
             </Tooltip>
             <Tooltip title={t("chat.polish.tooltip")} mouseEnterDelay={0.4}>
@@ -1509,7 +1513,8 @@ export default function ChatInputActionsRow({
                 disabled={polishDisabled}
               >
                 <Wand
-                  size={16}
+                  size={15}
+                  strokeWidth={1.6}
                   className={polishing ? styles.spinIcon : undefined}
                 />
               </button>
@@ -1589,9 +1594,9 @@ export default function ChatInputActionsRow({
                 }
               >
                 {browserRecording ? (
-                  <SquareCheck size={15} />
+                  <SquareCheck size={14} strokeWidth={1.6} />
                 ) : (
-                  <Circle size={16} />
+                  <Circle size={17} strokeWidth={1.5} />
                 )}
               </button>
             </Tooltip>
@@ -1624,9 +1629,13 @@ export default function ChatInputActionsRow({
                 onClick={onReplayBrowserRecording}
               >
                 {browserReplayBusy ? (
-                  <LoaderCircle size={16} className={styles.spinIcon} />
+                  <LoaderCircle
+                    size={17}
+                    strokeWidth={1.5}
+                    className={styles.spinIcon}
+                  />
                 ) : (
-                  <PlayCircle size={16} />
+                  <PlayCircle size={17} strokeWidth={1.5} />
                 )}
               </button>
             </Tooltip>
@@ -1642,7 +1651,11 @@ export default function ChatInputActionsRow({
                 type="button"
                 aria-label={t("chat.queue.action")}
               >
-                <SendHorizontal size={18} />
+                <SendHorizontal
+                  size={15}
+                  strokeWidth={1.8}
+                  style={{ transform: "translate(-0.5px, 0.5px)" }}
+                />
               </button>
             </Tooltip>
           ) : (
@@ -1671,7 +1684,7 @@ export default function ChatInputActionsRow({
                 type="button"
                 aria-label={t("chat.stop", "Stop")}
               >
-                <SquareCheck size={18} />
+                <SquareCheck size={13} strokeWidth={2} />
               </button>
             </Tooltip>
           )
@@ -1683,7 +1696,11 @@ export default function ChatInputActionsRow({
             title={t("chat.send", "Send")}
             type="button"
           >
-            <SendHorizontal size={18} />
+            <SendHorizontal
+              size={15}
+              strokeWidth={1.8}
+              style={{ transform: "translate(-0.5px, 0.5px)" }}
+            />
           </button>
         )}
       </div>

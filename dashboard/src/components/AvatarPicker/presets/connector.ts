@@ -4,7 +4,7 @@ import {
   Microchip,
   Globe2,
   Plug2,
-  ServerOff,
+  ServerCog,
   Circle,
   TerminalSquare,
   Hammer,
@@ -35,7 +35,7 @@ export const CONNECTOR_AVATAR_PRESETS: AvatarPreset[] = [
   {
     id: "server",
     labelKey: "experts.iconLabels.server",
-    Icon: ServerOff,
+    Icon: ServerCog,
     tone: "plain",
   },
   {

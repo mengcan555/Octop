@@ -1,5 +1,5 @@
 import { Drawer, Button, Input, Switch, Spin } from "antd";
-import { CopyPlus, EyeOff, PenLine, SaveAll, Undo } from "lucide-react";
+import { CopyPlus, ScanEye, PenLine, SaveAll, Undo } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import Markdown from "../../../../components/Markdown/LazyMarkdown";
 import { stripFrontmatter } from "../../../../utils/markdown";
@@ -80,7 +80,7 @@ export default function EditDrawer({
           /* Read-only mode */
           <div className={styles.readOnlyContent}>
             <div className={styles.readOnlyBanner}>
-              <EyeOff size={14} />
+              <ScanEye size={14} />
               <span>{t("scenes.readOnlyHint")}</span>
             </div>
             <Markdown

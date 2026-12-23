@@ -1,4 +1,5 @@
-import { ConfigProvider, Empty, theme as antdTheme } from "antd";
+import { ConfigProvider, theme as antdTheme } from "antd";
+import { OCTOP_EMPTY_STATE_SRC } from "./assets/emptyState";
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   applyDayjsLocale,
@@ -41,7 +42,7 @@ const SetupPage = lazy(() => import("./pages/Setup"));
 const InvitePage = lazy(() => import("./pages/Invite"));
 const SharePage = lazy(() => import("./pages/Share"));
 
-const EMPTY_CONFIG = { image: Empty.PRESENTED_IMAGE_SIMPLE };
+const EMPTY_CONFIG = { image: OCTOP_EMPTY_STATE_SRC };
 
 function ThemedApp() {
   const { isDark, palette, customColor } = useTheme();
@@ -206,6 +207,10 @@ function ThemedApp() {
               fontSize: 13,
               marginXS: 4,
               marginSM: 10,
+              colorInfoBg: "#f5f8ff",
+              colorInfoBorder: "rgba(59, 130, 246, 0.22)",
+              colorWarningBg: "#fffbeb",
+              colorWarningBorder: "rgba(245, 158, 11, 0.28)",
             },
             Button: {
               colorPrimary: "#000000",
@@ -230,6 +235,7 @@ function ThemedApp() {
       prefixCls="octop"
       locale={antdLocale}
       empty={EMPTY_CONFIG}
+      button={{ autoInsertSpace: false }}
       getPopupContainer={popupLayer}
       spin={{ indicator: <OctopSpinner /> }}
     >

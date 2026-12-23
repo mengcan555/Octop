@@ -2,7 +2,7 @@
  * EmbeddingModelPool — list all enabled embedding models (no preferred/default).
  */
 import { useMemo, useState } from "react";
-import { CheckCheck, Circle, XCircle, ZapOff } from "lucide-react";
+import { CheckCheck, Circle, XCircle, Bolt } from "lucide-react";
 import { Button, Empty, Space, Tag, Tooltip } from "antd";
 import { Link } from "react-router-dom";
 import { message } from "@/utils/antdMessage";
@@ -53,8 +53,11 @@ export function EmbeddingModelPool({
   const entries = useMemo(() => {
     const out: PoolEntry[] = [];
     for (const provider of providers) {
-      if (!provider.enabled || !providerHasCredential(provider)) continue;
+      if (!providerHasCredential(provider)) continue;
       const onnx = isOnnxProviderRow(provider);
+      // ONNX has no service switch. A downloaded model that is turned on in
+      // the catalog is enough; knowledge bases pick the model separately.
+      if (!onnx && !provider.enabled) continue;
       if (!onnx && !provider.base_url) continue;
       const embeddingLane = onnx || provider.purpose === "embedding";
       for (const model of provider.models ?? []) {
@@ -254,7 +257,7 @@ export function EmbeddingModelPool({
                           <Button
                             type="text"
                             size="small"
-                            icon={<ZapOff size={14} />}
+                            icon={<Bolt size={14} />}
                             onClick={() =>
                               void handleTest({
                                 providerId: group.providerId,

@@ -12,6 +12,7 @@ from octop_harness.slash import SlashCommand, SlashSink, thread_message_count
 
 from octop.i18n.domains.agents import agent_error_message
 from octop.i18n.domains.slash import localized_rows, tr
+from octop.infra.agents.threads.context_breakdown import seed_and_shrink_snapshot
 from octop.infra.gateway.slash.ctx import SlashCtx, ensure_thread_id, lang_of
 from octop.infra.gateway.slash.formatting import (
     format_duration,
@@ -139,6 +140,17 @@ async def cmd_compact(
             logger.warning("compact failed thread=%s reason=%s err=%s", tid, reason, err)
             await sink.text(tr("compact.failed", lang))
         return
+
+    removed_tokens = int(getattr(result, "removed_tokens", 0) or 0)
+    if removed_tokens > 0:
+        max_tokens = ctx.agent_manager.resolve_context_max_tokens(ctx.agent_id)
+        seed_and_shrink_snapshot(
+            harness,
+            thread_id=tid,
+            removed_tokens=removed_tokens,
+            max_tokens=max_tokens,
+            message_repo=ctx.message_repo,
+        )
 
     count = int(getattr(result, "summarized_count", 0) or 0)
     raw_path = getattr(result, "file_path", None) or ""
@@ -356,6 +368,20 @@ async def cmd_model(d: SlashDispatcher, cmd: SlashCommand, ctx: SlashCtx, sink: 
     await sink.text(tr("model.set", lang, model=name))
 
 
+def _fixed_agent_mode(ctx: SlashCtx) -> str | None:
+    from octop.infra.agents.conversation_mode import fixed_template_conversation_mode
+
+    manager = ctx.agent_manager
+    getter = getattr(manager, "get_row", None)
+    if not callable(getter) or not ctx.agent_id:
+        return None
+    try:
+        row = getter(ctx.agent_id)
+    except Exception:
+        return None
+    return fixed_template_conversation_mode(getattr(row, "template_name", None))
+
+
 async def cmd_mode(d: SlashDispatcher, cmd: SlashCommand, ctx: SlashCtx, sink: SlashSink) -> None:
     from octop.infra.agents.conversation_mode import parse_conversation_mode
 
@@ -364,13 +390,18 @@ async def cmd_mode(d: SlashDispatcher, cmd: SlashCommand, ctx: SlashCtx, sink: S
     raw = cmd.args.strip().lower()
     if cmd.name in ("ask", "plan", "craft"):
         raw = cmd.name
+    fixed = _fixed_agent_mode(ctx)
     if not raw:
         row = ctx.thread_registry.get_thread(tid)
-        mode = parse_conversation_mode(row.conversation_mode if row is not None else None)
+        mode = fixed or parse_conversation_mode(row.conversation_mode if row is not None else None)
         await sink.text(tr("mode.current", lang, mode=tr(f"mode.labels.{mode}", lang)))
         return
     if raw not in ("ask", "plan", "craft"):
         await sink.text(tr("mode.usage", lang))
+        return
+    # 2026-12-23 10:40 固定模式专家拒绝 /ask /plan /craft 切到别的模式
+    if fixed and raw != fixed:
+        await sink.text(tr("mode.locked", lang, mode=tr(f"mode.labels.{fixed}", lang)))
         return
     ctx.thread_registry.update_composer(
         tid,

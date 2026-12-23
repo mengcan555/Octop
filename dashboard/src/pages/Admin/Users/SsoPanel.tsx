@@ -23,7 +23,7 @@ import {
   CheckCheck,
   CircleCheckBig,
   CopyPlus,
-  FlaskConicalOff,
+  FlaskRound,
   LockKeyhole,
   SaveAll,
   X,
@@ -650,7 +650,7 @@ export default function SsoPanel() {
                       {t("adminSso.save")}
                     </Button>
                     <Button
-                      icon={<FlaskConicalOff size={15} />}
+                      icon={<FlaskRound size={15} />}
                       loading={testing}
                       disabled={dirty}
                       onClick={() => void testConnection()}

@@ -50,7 +50,7 @@ function browserStorage(): Storage | null {
 }
 
 function notificationIcon(): string {
-  return new URL(publicUrl("pwa-192.png"), window.location.href).href;
+  return new URL(publicUrl("logo.svg"), window.location.href).href;
 }
 
 function pushChatPath(parsed: DashboardPushEvent): string {

@@ -4,7 +4,7 @@ import {
   Gem,
   PenLine,
   School,
-  MegaphoneOff,
+  Podcast,
   ChartPie,
   UsersRound,
 } from "lucide-react";
@@ -46,7 +46,7 @@ export const ROLE_AVATAR_PRESETS: AvatarPreset[] = [
   {
     id: "headset",
     labelKey: "adminUsers.avatarIconHeadset",
-    Icon: MegaphoneOff,
+    Icon: Podcast,
     tone: "plain",
   },
   {

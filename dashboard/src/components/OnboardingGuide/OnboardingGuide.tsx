@@ -14,7 +14,7 @@ import {
   Microchip,
   DatabaseZap,
   School,
-  LightbulbOff,
+  Lamp,
   MessageCircle,
   Package2,
   Route,
@@ -28,7 +28,7 @@ import { preferencesApi } from "../../api/modules/preferences";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import { useIsMobile } from "../../hooks/useIsMobile";
 import { navAllowed } from "../../utils/permissions";
-import { publicUrl } from "../../utils/publicUrl";
+import { OCTOP_WELCOME_MASCOT_SRC } from "../../assets/mascot";
 import {
   buildOnboardingSteps,
   type OnboardingStep,
@@ -51,6 +51,7 @@ const ACTIVE_ATTR = "data-onboarding-active";
 type Phase = "intro" | "tour" | "done";
 
 interface OnboardingGuideProps {
+  onCompleted?: () => void;
   open: boolean;
   onClose: () => void;
 }
@@ -81,6 +82,7 @@ function sidePlacement(step: OnboardingStep): TourStepProps["placement"] {
  * user on the server, so it does not open by itself again.
  */
 export default function OnboardingGuide({
+  onCompleted,
   open,
   onClose,
 }: OnboardingGuideProps) {
@@ -107,9 +109,10 @@ export default function OnboardingGuide({
       if (path) navigate(path);
       void preferencesApi
         .patch({ onboarding_completed: true })
+        .then(() => onCompleted?.())
         .catch(() => undefined);
     },
-    [navigate, onClose],
+    [navigate, onClose, onCompleted],
   );
 
   const touring = open && phase === "tour";
@@ -169,7 +172,7 @@ export default function OnboardingGuide({
             {t(`onboarding.steps.${s.key}.${member ? "bodyMember" : "body"}`)}
           </p>
           <p className={styles.stepTip}>
-            <LightbulbOff size={14} strokeWidth={1.8} aria-hidden />
+            <Lamp size={14} strokeWidth={1.8} aria-hidden />
             <span>
               {t(`onboarding.steps.${s.key}.${member ? "tipMember" : "tip"}`)}
             </span>
@@ -200,7 +203,7 @@ export default function OnboardingGuide({
       >
         <div className={styles.intro}>
           <img
-            src={publicUrl("octop-mascot-peek.webp")}
+            src={OCTOP_WELCOME_MASCOT_SRC}
             alt=""
             className={styles.mascot}
             draggable={false}
@@ -324,14 +327,22 @@ export default function OnboardingGuide({
           <h3 className={styles.heroTitle}>{t("onboarding.done.title")}</h3>
           <p className={styles.heroText}>{t("onboarding.done.body")}</p>
           <div className={cx(styles.introActions, styles.doneActions)}>
-            <Button type="primary" size="large" onClick={() => finish("/chat")}>
-              {t("onboarding.done.chat")}
-            </Button>
             {navAllowed(user, "experts") && (
-              <Button size="large" onClick={() => finish("/experts")}>
+              <Button
+                type="primary"
+                size="large"
+                onClick={() => finish("/experts")}
+              >
                 {t("onboarding.done.experts")}
               </Button>
             )}
+            <Button
+              type={navAllowed(user, "experts") ? "default" : "primary"}
+              size="large"
+              onClick={() => finish("/chat")}
+            >
+              {t("onboarding.done.chat")}
+            </Button>
           </div>
         </div>
       </Modal>

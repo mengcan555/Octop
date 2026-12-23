@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import { Button, Drawer, Input, Popconfirm } from "antd";
 import { useTranslation } from "react-i18next";
-import { EyeOff, ScanEye, Grip, PlusCircle, Trash } from "lucide-react";
+import { EyeClosed, ScanEye, Grip, PlusCircle, Trash } from "lucide-react";
 import { message } from "../utils/antdMessage";
 import { apiErrorMessage } from "../utils/apiError";
 import { preferencesApi } from "../api/modules/preferences";
 import {
   builtinNavGroupLabelKey,
+  navItemLabel,
   type NavItem,
   type NavSection,
 } from "./sidebarNav";
@@ -342,12 +343,12 @@ function ItemList({
               <Grip size={14} />
             </span>
             <span className={styles.itemIcon}>{item.icon}</span>
-            <span className={styles.itemLabel}>{t(item.labelKey)}</span>
+            <span className={styles.itemLabel}>{navItemLabel(item, t)}</span>
             <Button
               type="text"
               size="small"
               aria-label={hidden ? t("nav.showInNav") : t("nav.hideFromNav")}
-              icon={hidden ? <EyeOff size={14} /> : <ScanEye size={14} />}
+              icon={hidden ? <EyeClosed size={14} /> : <ScanEye size={14} />}
               onClick={() =>
                 onMove(key, hidden ? { kind: "ungrouped" } : { kind: "hidden" })
               }

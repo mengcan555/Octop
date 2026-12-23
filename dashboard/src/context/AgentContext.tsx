@@ -51,6 +51,8 @@ export interface OctopAgent extends AgentRuntimeApiFields {
   default_model: string | null;
   system_prompt: string | null;
   template_name: string | null;
+  /** Set when this expert's template locks Ask / Plan / Craft. */
+  fixed_conversation_mode?: "ask" | "plan" | "craft" | null;
   state: "running" | "stopped" | "failed" | "starting" | "stopping" | string;
   last_error: string | null;
   icon: string | null;

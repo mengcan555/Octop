@@ -3,7 +3,7 @@ import {
   BookOpenText,
   BriefcaseMedical,
   Microchip,
-  FlaskConicalOff,
+  FlaskRound,
   School,
   Globe,
   SwatchBook,
@@ -44,7 +44,7 @@ export const KNOWLEDGE_AVATAR_PRESETS: AvatarPreset[] = [
   {
     id: "flask-conical",
     labelKey: "knowledgeBases.iconLabels.flask-conical",
-    Icon: FlaskConicalOff,
+    Icon: FlaskRound,
     tone: "plain",
   },
   {

@@ -17,7 +17,7 @@ import {
   Link,
   Ellipsis,
   PenLine,
-  PinOff,
+  MapPin,
   Pin,
   SearchCheck,
   Forward,
@@ -188,7 +188,7 @@ const SessionItem = memo(function SessionItem({
           label: session.pinned
             ? t("chat.unpin", "取消置顶")
             : t("chat.pin", "置顶"),
-          icon: session.pinned ? <Pin size={14} /> : <PinOff size={14} />,
+          icon: session.pinned ? <Pin size={14} /> : <MapPin size={14} />,
           onClick: ({ domEvent }) => {
             domEvent.stopPropagation();
             onPin(session.id, !session.pinned);
@@ -276,6 +276,15 @@ const SessionItem = memo(function SessionItem({
       ) : (
         <>
           <span className={styles.sessionRowTitleGroup}>
+            {session.lastTurn &&
+              !session.turnActive &&
+              ["failed", "aborted", "limit_reached"].includes(
+                session.lastTurn.status,
+              ) && (
+                <span className={styles.turnResult}>
+                  {t("chat.turn." + session.lastTurn.status)}
+                </span>
+              )}
             <span className={styles.sessionRowTitle}>{session.name}</span>
             <SessionShareMark
               contributed={session.contributed}
@@ -287,7 +296,7 @@ const SessionItem = memo(function SessionItem({
               className={styles.sessionRowPinIndicator}
               title={t("chat.unpin")}
             >
-              <PinOff size={12} strokeWidth={2} />
+              <MapPin size={12} strokeWidth={2} />
             </span>
           ) : null}
           {menuItems && menuItems.length > 0 ? (

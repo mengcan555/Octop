@@ -216,6 +216,9 @@ def extract_usage_from_chunk(chunk: dict[str, Any]) -> dict[str, Any] | None:
 class UsageTracker:
     """Accumulate model calls while replacing stream replays by stable call id."""
 
+    # A manual continuation starts from the failed turn's messages. They
+    # already have a ledger row, so accept only fresh model samples.
+    explicit_only: bool = False
     _samples: dict[str, dict[str, Any]] = field(default_factory=dict, init=False)
     _last_key: str | None = field(default=None, init=False)
     _has_explicit_usage: bool = field(default=False, init=False)
@@ -228,7 +231,7 @@ class UsageTracker:
         if not isinstance(chunk, dict):
             return
         is_explicit = isinstance(chunk.get("usage"), dict)
-        if self._has_explicit_usage and not is_explicit:
+        if (self.explicit_only or self._has_explicit_usage) and not is_explicit:
             return
         if is_explicit and not self._has_explicit_usage:
             self._samples.clear()
@@ -308,6 +311,8 @@ def record_turn_usage(
     model_ref: str | None = None,
     agent_name: str = "",
     username: str = "",
+    outcome: dict[str, Any] | None = None,
+    expected_turn: str | None = None,
 ) -> None:
     """Append one cache-aware turn row without allowing ledger errors to break chat."""
     normalized = normalize_usage(usage)
@@ -332,6 +337,14 @@ def record_turn_usage(
             kwargs["agent_name"] = agent_name
             kwargs["username"] = username
         usage_log_id = usage_repo.record(**kwargs)
+        if outcome is not None:
+            kwargs.update(
+                turn_id=outcome["id"],
+                outcome_json=json.dumps(outcome),
+                expected_turn=expected_turn,
+                model_calls=_token_int(usage.get("model_calls")),
+            )
+        usage_repo.record(**kwargs)
     except Exception:
         logger.exception(
             "failed to record usage agent=%s user=%s thread=%s source=%s model=%s",

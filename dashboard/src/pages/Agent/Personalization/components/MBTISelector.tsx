@@ -4,7 +4,7 @@ import { message } from "@/utils/antdMessage";
 
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { FlaskConicalOff, Circle, CheckCheck } from "lucide-react";
+import { FlaskRound, Circle, CheckCheck } from "lucide-react";
 import cx from "classnames";
 import api from "../../../../api";
 import type { MBTIType } from "../../../../api/types";
@@ -399,7 +399,7 @@ export default function MBTISelector({
             className={styles.testButton}
             onClick={() => setTestOpen(true)}
           >
-            <FlaskConicalOff size={14} />
+            <FlaskRound size={14} />
             {t("personalization.mbti.takeTest")}
           </button>
         </div>
@@ -424,7 +424,7 @@ export default function MBTISelector({
             className={styles.testButton}
             onClick={() => setTestOpen(true)}
           >
-            <FlaskConicalOff size={14} />
+            <FlaskRound size={14} />
             {t("personalization.mbti.takeTest")}
           </button>
         )}

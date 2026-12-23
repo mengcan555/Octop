@@ -41,6 +41,27 @@ def _agent_is_busy(server: Any, agent_id: str) -> bool:
     return callable(checker) and checker(agent_id) is True
 
 
+def _fixed_agent_conversation_mode(server: Any, agent_id: str) -> str | None:
+    from octop.infra.agents.conversation_mode import fixed_template_conversation_mode
+
+    registry = getattr(getattr(server, "app_runtime", None), "agent_registry", None)
+    getter = getattr(registry, "get_row", None)
+    if not callable(getter):
+        return None
+    try:
+        row = getter(agent_id)
+    except Exception:
+        return None
+    return fixed_template_conversation_mode(getattr(row, "template_name", None))
+
+
+def _visible_conversation_mode(server: Any, agent_id: str, stored: object) -> str:
+    # 2026-12-23 10:40 固定模式专家读会话时返回指定模式，不沿用以前记下的模式
+    return _fixed_agent_conversation_mode(server, agent_id) or (
+        stored if isinstance(stored, str) and stored else "craft"
+    )
+
+
 def _agent_config(server: Any, agent_id: str) -> dict[str, Any]:
     repo = getattr(getattr(server, "services", None), "agent_repo", None)
     get = getattr(repo, "get", None)
@@ -282,10 +303,13 @@ async def list_threads(
             "model_ref": r.model_ref,
             "reasoning_mode": r.reasoning_mode,
             "reasoning_effort": r.reasoning_effort,
-            "conversation_mode": r.conversation_mode or "craft",
+            "conversation_mode": _visible_conversation_mode(
+                server, agent_id, r.conversation_mode
+            ),
             "session_mode": _listed_session_mode(agent_config, r),
             "pending_plan_path": r.pending_plan_path,
             "hitl_policy": _hitl_policy_payload(r, default_yolo=default_yolo),
+            "last_turn": getattr(r, "last_turn", None),
             "turn_active": hub.is_turn_active(r.thread_id),
             "awaiting_user": r.thread_id
             in (shared_awaiting_ids if r.contributed else awaiting_ids),
@@ -527,6 +551,7 @@ async def get_thread_history(
         "history_loading": history_loading,
         "history_status": projection_status,
         "history_retry_after_ms": 1500 if history_loading else 0,
+        "last_turn": getattr(row, "last_turn", None),
         "turn_active": server.app_runtime.gateway.ws_hub.is_turn_active(thread_id),
         "hitl_pending": hitl_pending,
         **thread_artifacts_payload(
@@ -534,7 +559,9 @@ async def get_thread_history(
             workspace_dir,
             default_agent_id=agent_id,
         ),
-        "conversation_mode": row.conversation_mode or "craft",
+        "conversation_mode": _visible_conversation_mode(
+            server, agent_id, row.conversation_mode
+        ),
         "session_mode": _session_mode_payload(server, agent_id, row),
         "pending_plan_path": row.pending_plan_path,
         "hitl_policy": _hitl_policy_payload(
@@ -614,6 +641,9 @@ async def cancel_thread_turn(
             steer.mark_cancelling(thread_id)
         with contextlib.suppress(Exception):
             steer.discard(thread_id, reason="turn_cancelled")
+    mark = getattr(getattr(gateway, "processor", None), "mark_turn_stopped", None)
+    if callable(mark):
+        mark(thread_id)
     server.app_runtime.agent_registry.cancel_stream(agent_id, thread_id)
     executions = getattr(gateway, "session_executions", None)
     cancel = getattr(executions, "cancel", None)
@@ -720,7 +750,9 @@ async def patch_thread(
             "model_ref": row.model_ref,
             "reasoning_mode": row.reasoning_mode,
             "reasoning_effort": row.reasoning_effort,
-            "conversation_mode": row.conversation_mode or "craft",
+            "conversation_mode": _visible_conversation_mode(
+                server, agent_id, row.conversation_mode
+            ),
             "session_mode": _session_mode_payload(server, agent_id, row),
             "pending_plan_path": row.pending_plan_path,
             "hitl_policy": _hitl_policy_payload(row, default_yolo=default_yolo),
@@ -771,7 +803,10 @@ async def patch_thread(
 
         conversation_mode = resolve_managed_session_mode(explicit=body.session_mode) or None
     elif "conversation_mode" in body.model_fields_set:
-        conversation_mode = body.conversation_mode or "craft"
+        # 2026-12-23 10:40 固定模式专家改会话模式时仍写回指定模式
+        conversation_mode = (
+            _fixed_agent_conversation_mode(server, agent_id) or body.conversation_mode or "craft"
+        )
     if "hitl_policy" in body.model_fields_set:
         policy = parse_hitl_session_policy(
             body.hitl_policy.model_dump() if body.hitl_policy is not None else None
@@ -799,7 +834,9 @@ async def patch_thread(
         "model_ref": updated.model_ref,
         "reasoning_mode": updated.reasoning_mode,
         "reasoning_effort": updated.reasoning_effort,
-        "conversation_mode": updated.conversation_mode or "craft",
+        "conversation_mode": _visible_conversation_mode(
+            server, agent_id, updated.conversation_mode
+        ),
         "session_mode": _session_mode_payload(server, agent_id, updated),
         "pending_plan_path": updated.pending_plan_path,
         "hitl_policy": _hitl_policy_payload(updated, default_yolo=default_yolo),

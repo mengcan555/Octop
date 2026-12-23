@@ -1,5 +1,5 @@
 import { useCallback, useState } from "react";
-import { DownloadCloud, EyeOff, Link } from "lucide-react";
+import { DownloadCloud, ScanEye, Link } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { downloadAuthFile } from "../../../components/AuthFileDownloadLink";
 import { saveBlobAsFile } from "../../../utils/saveBlobAsFile";
@@ -114,7 +114,7 @@ export function MessageFileCard({
           title={t("common.preview")}
           aria-label={t("common.preview")}
         >
-          <EyeOff size={15} strokeWidth={2} />
+          <ScanEye size={15} strokeWidth={2} />
         </button>
       )}
       <button

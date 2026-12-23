@@ -22,14 +22,12 @@ export interface OnboardingStep {
  * Tour steps, filtered to the pages this user can open.
  *
  * A step is omitted when the user cannot open that page. Chat stays, because
- * it has no separate permission gate.
+ * it has no separate permission gate. Experts comes first, matching the sidebar.
  */
 export function buildOnboardingSteps(
   user: PermissionHolder | null | undefined,
 ): OnboardingStep[] {
-  const steps: OnboardingStep[] = [
-    { key: "chat", path: "/chat", navKey: "chat", variant: "default" },
-  ];
+  const steps: OnboardingStep[] = [];
   if (navAllowed(user, "experts")) {
     steps.push({
       key: "experts",
@@ -38,6 +36,12 @@ export function buildOnboardingSteps(
       variant: "default",
     });
   }
+  steps.push({
+    key: "chat",
+    path: "/chat",
+    navKey: "chat",
+    variant: "default",
+  });
   if (navAllowed(user, "models")) {
     steps.push({
       key: "models",

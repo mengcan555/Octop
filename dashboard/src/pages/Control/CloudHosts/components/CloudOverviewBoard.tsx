@@ -4,7 +4,7 @@ import {
   CloudSun,
   Microchip,
   ChartNetwork,
-  ServerOff,
+  ServerCog,
   ShieldCheck,
   Shield,
 } from "lucide-react";
@@ -391,7 +391,7 @@ export default function CloudOverviewBoard({
           <div className={styles.kpiHead}>
             <span>在线节点</span>
             <span className={styles.kpiIcon}>
-              <ServerOff size={13} />
+              <ServerCog size={13} />
             </span>
           </div>
           <div className={styles.kpiValue}>
