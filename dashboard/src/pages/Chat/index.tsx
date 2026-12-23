@@ -61,6 +61,7 @@ import {
 } from "./utils/chromeInstallGate";
 import { isFileToolName } from "./constants";
 import { browserApi } from "../../api/modules/browser";
+import { chenmingPointsAllowSend } from "../../api/modules/chenmingPoints";
 import { octopThreadsApi } from "../../api/modules/octopThreads";
 import type { TokenUsage } from "../../api/types";
 import type { ChatAttachment } from "./hooks/useChat";
@@ -1110,18 +1111,35 @@ function ChatPageInner() {
     });
   }, [navigateToAgent, handleConversationModeChange]);
 
+  const promptPointsCheckRef = useRef(false);
   const handlePromptClick = useCallback(
     (text: string, options?: { prefill?: boolean }) => {
       const trimmed = text.trim();
-      if (!trimmed) return;
-      if (options?.prefill || promptNeedsUserInput(text)) {
-        prefillInputRef.current = trimmed;
-        chatInputRef.current?.setPrefillText(trimmed);
-        return;
-      }
-      wrappedHandleSend(trimmed);
+      if (!trimmed || promptPointsCheckRef.current) return;
+      // 2026-12-23 16:09 快速开始卡片先校验权益和积分，与发送、回车同一套
+      promptPointsCheckRef.current = true;
+      void chenmingPointsAllowSend()
+        .then((points) => {
+          if (!points.allow) {
+            const blocked =
+              points.message === "权益不足"
+                ? t("chat.points.noRights", "权益不足")
+                : t("chat.points.blocked", "您的使用积分不足");
+            antMessage.warning(blocked);
+            return;
+          }
+          if (options?.prefill || promptNeedsUserInput(text)) {
+            prefillInputRef.current = trimmed;
+            chatInputRef.current?.setPrefillText(trimmed);
+            return;
+          }
+          wrappedHandleSend(trimmed);
+        })
+        .finally(() => {
+          promptPointsCheckRef.current = false;
+        });
     },
-    [wrappedHandleSend],
+    [t, wrappedHandleSend],
   );
 
   const handleAcpPermissionSelect = useCallback(
