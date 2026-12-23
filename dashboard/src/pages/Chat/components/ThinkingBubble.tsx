@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { OCTOP_WELCOME_MASCOT_SRC } from "../../../assets/mascot";
 import { useElapsedSince } from "../../../hooks/useElapsedSeconds";
 import styles from "../index.module.less";
 
@@ -12,14 +13,18 @@ export default function ThinkingBubble({
   startedAt,
 }: ThinkingBubbleProps) {
   const { t } = useTranslation();
-  const typingSrc = `${import.meta.env.BASE_URL}octop-mascot-type.webp`;
   const elapsed = useElapsedSince(startedAt);
 
   return (
     <div className={styles.thinkingBubble}>
       <div className={styles.avatarCol}>
         <div className={styles.botAvatar}>
-          <img src={typingSrc} alt="" aria-hidden draggable={false} />
+          <img
+            src={OCTOP_WELCOME_MASCOT_SRC}
+            alt=""
+            aria-hidden
+            draggable={false}
+          />
         </div>
       </div>
       <div className={styles.thinkingContent}>
