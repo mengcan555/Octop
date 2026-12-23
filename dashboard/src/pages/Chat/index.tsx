@@ -2092,7 +2092,11 @@ function ChatPageInner() {
               reasoningEffort={reasoningEffort}
               onReasoningChange={handleReasoningChange}
               conversationMode={conversationMode}
-              onConversationModeChange={handleConversationModeChange}
+              onConversationModeChange={
+                activeAgent?.fixed_conversation_mode
+                  ? undefined // 2026-12-23 10:40 固定模式专家不提供对话模式选择
+                  : handleConversationModeChange
+              }
               sessionModes={sessionModes}
               sessionMode={sessionMode}
               onSessionModeChange={handleSessionModeChange}

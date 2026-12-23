@@ -1242,6 +1242,7 @@
     "defaultModelPlaceholder": "选择一个模型",
     "defaultModeLabel": "默认对话模式",
     "defaultModeHint": "新建对话时使用的 Ask / Plan / Craft 模式；Craft 为完整执行模式。已有对话不受影响。",
+    "defaultModeLocked": "这个专家固定使用该模式，对话时也不能切换。",
     "skillPackagesLabel": "可选技能包",
     "skillPackagesHint": "创建时挂载选中的技能包（需本地存储，且根目录为 /）。",
     "managedSkillPackagesHint": "选中的技能包会放进这个智能体的技能目录。同名技能以先选中的包为准。",

@@ -40,6 +40,7 @@ import { isTeamAgent } from "../../../utils/teamAgent";
 import * as chatStore from "./chatStore";
 import {
   DEFAULT_CONVERSATION_MODE,
+  fixedConversationMode,
   parseConversationMode,
   type ConversationMode,
 } from "../utils/conversationMode";
@@ -92,9 +93,11 @@ export function useChatComposerResources(
   const currentUserId = user?.id ?? null;
   const { agents, loading: agentsLoading } = useAgent();
   const expert = agents.find((item) => item.agent_id === resolvedAgentId);
-  const expertDefaultMode = parseConversationMode(
-    expert?.config?.conversation_mode,
-  );
+  // 2026-12-23 10:40 固定模式专家的对话模式不跟会话里以前选的走
+  const fixedMode = fixedConversationMode(expert?.fixed_conversation_mode);
+  const expertDefaultMode =
+    fixedMode ??
+    parseConversationMode(expert?.config?.conversation_mode);
   const expertYolo =
     expert?.kind === "managed" &&
     expert.config?.managed_permission_mode === "yolo";
@@ -326,6 +329,11 @@ export function useChatComposerResources(
   ]);
 
   useEffect(() => {
+    // 2026-12-23 10:40 固定模式专家打开对话时直接用指定模式
+    if (fixedMode) {
+      setConversationMode(fixedMode);
+      return;
+    }
     if (!activeThreadId) {
       setConversationMode(activeDraft?.conversationMode ?? expertDefaultMode);
       return;
@@ -338,6 +346,7 @@ export function useChatComposerResources(
       isNewSession ? expertDefaultMode : DEFAULT_CONVERSATION_MODE,
     );
   }, [
+    fixedMode,
     isNewSession,
     stickyConversationMode,
     activeThreadId,
@@ -821,6 +830,11 @@ export function useChatComposerResources(
 
   const handleConversationModeChange = useCallback(
     (mode: ConversationMode, options?: { persist?: boolean }) => {
+      // 2026-12-23 10:40 固定模式专家忽略切换，保持指定模式
+      if (fixedMode) {
+        setConversationMode(fixedMode);
+        return;
+      }
       setConversationMode(mode);
       if (activeThreadId) {
         syncSessionConversationMode(
@@ -845,6 +859,7 @@ export function useChatComposerResources(
     },
     [
       activeThreadId,
+      fixedMode,
       persistThreadSettings,
       resolvedAgentId,
       updateNewChatDraft,

@@ -209,6 +209,7 @@
       "current": "当前模式：{mode}",
       "set": "此话题模式 → {mode}。",
       "usage": "用法：/mode ask | plan | craft（别名：/ask /plan /craft）",
+      "locked": "这个专家固定为{mode}，不能切换。",
       "labels": {
         "ask": "Ask模式（只读）",
         "plan": "Plan模式",

@@ -18,6 +18,7 @@ from octop.api.common.agent_runtime import AgentRuntimeFields, persisted_agent_s
 from octop.api.common.validators import assert_user_backend_root_dirs
 from octop.api.common.workspace import require_agent_workspace
 from octop.api.deps import current_user, get_server
+from octop.infra.agents.conversation_mode import fixed_template_conversation_mode
 from octop.infra.agents.experts.avatar import (
     agent_avatar_api_path,
     avatar_etag,
@@ -202,6 +203,10 @@ def _row_dict(
         for key, value in strip_profile_config(cfg).items()
         if key not in AGENT_RUNTIME_CONFIG_KEYS and key != COMPACTION_CONFIG_KEY
     }
+    # 2026-12-23 10:40 固定模式专家对外始终返回指定模式，编辑页不能改成别的
+    fixed_mode = fixed_template_conversation_mode(row.template_name)
+    if fixed_mode:
+        public_cfg["conversation_mode"] = fixed_mode
     is_owner = _same_user_id(row.user_id, viewer_user_id)
     redact_shared_prompt = viewer_user_id is not None and not viewer_is_admin and not is_owner
     if redact_shared_prompt:
@@ -228,6 +233,7 @@ def _row_dict(
         "config": public_cfg,
         "icon": row.icon,
         "template_name": row.template_name,
+        "fixed_conversation_mode": fixed_mode,
         "icon_name": row.icon_name or cfg.get("icon_name"),
         "icon_url": display_agent_icon_url(
             agent_id=row.agent_id,

@@ -14,6 +14,12 @@ export function parseConversationMode(value: unknown): ConversationMode {
   return DEFAULT_CONVERSATION_MODE;
 }
 
+// 2026-12-23 10:40 只认接口给出的固定模式，没有则表示用户还能自己选
+export function fixedConversationMode(value: unknown): ConversationMode | null {
+  if (value === "ask" || value === "plan" || value === "craft") return value;
+  return null;
+}
+
 export function isRestrictedConversationMode(mode: ConversationMode): boolean {
   return mode === "ask" || mode === "plan";
 }

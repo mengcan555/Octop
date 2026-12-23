@@ -41,6 +41,7 @@ import { octopAgentsApi } from "../../../api/modules/octopAgents";
 import { useAgent, type OctopAgent } from "../../../context/AgentContext";
 import {
   CONVERSATION_MODES,
+  fixedConversationMode,
   parseConversationMode,
   type ConversationMode,
 } from "../../Chat/utils/conversationMode";
@@ -136,6 +137,7 @@ interface AgentDetail extends AgentRuntimeApiFields {
   mcp_servers?: string[];
   skill_package_ids?: string[];
   config?: Record<string, unknown>;
+  fixed_conversation_mode?: ConversationMode | null;
 }
 
 interface SkillSummary {
@@ -305,6 +307,7 @@ function EditAgentDrawerBody({
   const [loading, setLoading] = useState(false);
   const [filesLoading, setFilesLoading] = useState(false);
   const [saving, setSaving] = useState(false);
+  const [lockedMode, setLockedMode] = useState<ConversationMode | null>(null);
   const [expertVisibility, setExpertVisibility] =
     useState<ResourceVisibilityMode>(agent.is_shared ? "all" : "owner");
   const [expertGroupIds, setExpertGroupIds] = useState<string[]>([]);
@@ -356,6 +359,7 @@ function EditAgentDrawerBody({
     setLoading(true);
     setPathMappings([]);
     setAgentConfig({});
+    setLockedMode(null);
 
     const load = async () => {
       try {
@@ -364,6 +368,9 @@ function EditAgentDrawerBody({
 
         const cfg = ag.config ?? {};
         setAgentConfig(cfg);
+        // 2026-12-23 10:40 编辑固定模式专家时记下模式，表单和保存都用它
+        const nextLocked = fixedConversationMode(ag.fixed_conversation_mode);
+        setLockedMode(nextLocked);
         const colorFromRow =
           typeof ag.color === "string"
             ? ag.color
@@ -385,7 +392,8 @@ function EditAgentDrawerBody({
           welcome_message:
             typeof ag.welcome_message === "string" ? ag.welcome_message : "",
           default_model: defaultModelToForm(ag.default_model),
-          conversation_mode: parseConversationMode(cfg.conversation_mode),
+          conversation_mode:
+            nextLocked ?? parseConversationMode(cfg.conversation_mode),
           backend_choice: parsedBackend.backendChoice,
           composite_default: parsedBackend.compositeDefault,
           root_dir: parsedBackend.rootDir,
@@ -587,7 +595,7 @@ function EditAgentDrawerBody({
       const configPatch: Record<string, unknown> =
         agent.kind === "managed"
           ? {}
-          : { conversation_mode: values.conversation_mode };
+          : { conversation_mode: lockedMode ?? values.conversation_mode };
       const managedRunner = values.runner?.trim();
       if (agent.kind === "managed" && managedRunner) {
         configPatch.managed_runner = managedRunner;
@@ -1042,9 +1050,15 @@ function EditAgentDrawerBody({
                   <Form.Item
                     name="conversation_mode"
                     label={t("experts.defaultModeLabel")}
-                    tooltip={t("experts.defaultModeHint")}
+                    tooltip={
+                      lockedMode
+                        ? t("experts.defaultModeLocked")
+                        : t("experts.defaultModeHint")
+                    }
                   >
                     <Select
+                      // 2026-12-23 10:40 固定模式时禁用下拉框
+                      disabled={lockedMode != null}
                       options={CONVERSATION_MODES.map((mode) => ({
                         value: mode,
                         label: t(`chat.conversationMode.${mode}`),
