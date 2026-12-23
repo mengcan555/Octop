@@ -225,6 +225,7 @@ async def dashboard_chat_ws(
                     agent_id=agent_id,
                     user=user,
                     turn=turn,
+                    access_token=token,
                 )
             except OctopError as exc:
                 await send_frame(_prepare_error_frame(exc))

@@ -1587,6 +1587,19 @@ class GlobalProcessor:
         IM channels use :meth:`__call__` → ``project_stream`` → ``MessageEvent``
         (e.g. DingTalk ``BaseChannel.handle_inbound``).
         """
+        from octop.infra.connectors.tb_access_token import (  # noqa: PLC0415
+            bind_tb_access_token_from_metadata,
+            reset_tb_access_token,
+        )
+
+        marker = bind_tb_access_token_from_metadata(getattr(msg, "metadata", None))
+        try:
+            async for chunk in self._iter_turn_chunks(msg):
+                yield chunk
+        finally:
+            reset_tb_access_token(marker)
+
+    async def _iter_turn_chunks(self, msg: InboundMessage) -> AsyncIterator[dict[str, Any]]:
         from octop.infra.metrics import METRICS  # noqa: PLC0415
 
         METRICS.inc("messages_total")

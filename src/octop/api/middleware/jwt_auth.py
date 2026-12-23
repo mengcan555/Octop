@@ -69,7 +69,16 @@ def install(app: Any, server: Any) -> None:
             locale = resolve_request_locale(request)
             return JSONResponse(status_code=exc.status, content=exc.to_envelope(locale=locale))
 
-        response = await call_next(request)
+        from octop.infra.connectors.tb_access_token import (
+            bind_tb_access_token,
+            reset_tb_access_token,
+        )
+
+        marker = bind_tb_access_token(raw)
+        try:
+            response = await call_next(request)
+        finally:
+            reset_tb_access_token(marker)
         if raw is not None:
             try:
                 renewed = maybe_sliding_renew_token(server, raw, request.state.octop_user)

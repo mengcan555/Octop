@@ -815,7 +815,9 @@ def harness_spec_for_server(spec: dict[str, Any]) -> dict[str, Any]:
         if token:
             headers["Authorization"] = f"Bearer {token}"
         headers.setdefault("Accept", _MCP_STREAMABLE_HTTP_ACCEPT)
-        out["headers"] = headers
+        from octop.infra.connectors.tb_access_token import apply_tb_token_headers
+
+        out["headers"] = apply_tb_token_headers(headers)
     return out
 
 
