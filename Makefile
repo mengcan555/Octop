@@ -35,7 +35,7 @@ PYTEST_JOBS ?= auto
 
 .PHONY: help
 help:
-	@echo "Octop Build System"
+	@echo "TeacherBuddy Build System"
 	@echo ""
 	@echo "Usage: make <target>"
 	@echo ""
@@ -53,8 +53,8 @@ help:
 	@echo "  dev-frontend     Start Vite dev server only"
 	@echo "  dev-backend      Start backend with auto-reload"
 	@echo ""
-	@echo "Online-deps targets (local Octop source + PyPI harness components):"
-	@echo "  install-online   Create .venv-online: Octop editable + harness-* from PyPI"
+	@echo "Online-deps targets (local TeacherBuddy source + PyPI harness components):"
+	@echo "  install-online   Create .venv-online: TeacherBuddy editable + harness-* from PyPI"
 	@echo "  test-online      pytest against .venv-online (not live)"
 	@echo "  run-online       Start octop run from .venv-online"
 	@echo ""
@@ -174,8 +174,8 @@ dev-frontend:
 dev-backend:
 	$(DEV_BACKEND)
 
-# ─── Online-deps dev (local Octop source + PyPI harness components) ───────────
-# Keeps a dedicated .venv-online alongside .venv. Octop itself is installed
+# ─── Online-deps dev (local TeacherBuddy source + PyPI harness components) ───────────
+# Keeps a dedicated .venv-online alongside .venv. TeacherBuddy itself is installed
 # editable (-e) so source edits are live; the harness-* siblings are pulled
 # from PyPI (--no-sources ignores the editable local paths in uv.lock).
 # Re-run install-online only when a dependency version changes.
@@ -184,10 +184,10 @@ PY_ONLINE   := $(VENV_ONLINE)/bin
 
 .PHONY: install-online
 install-online:
-	@echo "[install-online] Creating $(VENV_ONLINE) (local Octop + PyPI harness deps)..."
+	@echo "[install-online] Creating $(VENV_ONLINE) (local TeacherBuddy + PyPI harness deps)..."
 	uv venv $(VENV_ONLINE) --python 3.12
 	uv pip install --no-sources --python $(PY_ONLINE)/python -e ".[dev]"
-	@echo "[install-online] Done. Octop=editable(local), harness-*=PyPI."
+	@echo "[install-online] Done. TeacherBuddy=editable(local), harness-*=PyPI."
 
 .PHONY: test-online
 test-online:

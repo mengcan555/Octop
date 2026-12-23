@@ -10,25 +10,25 @@ English guide: [themes.md](themes.md).
 
 打开 **应用设置 → 主题**（`/admin/advanced?tab=themes`）。
 
-- **使用** 会把 `~/.octop/config.json` 里的 `theme` 写成所选 id，刷新页面即生效，不用重启进程。
+- **使用** 会把 `~/.teacherBuddy/config.json` 里的 `theme` 写成所选 id，刷新页面即生效，不用重启进程。
 - **上传** 安装 `.zip`。
 - **应用设置 → 应用配置** 里仍保留 `theme` 字段。保存不存在或不可用的 id 会被拒绝，打错字不会把正在使用的主题换掉。
 - `OCTOP_THEME` 覆盖本次进程读到的文件值。设置了该变量时，主题页会提示并禁止在页面上切换。
 
-内置主题 id 是 `default`，也就是随 Octop 发布的控制台。它不能删除，也不能被上传覆盖。
+内置主题 id 是 `default`，也就是随 teacherBuddy 发布的控制台。它不能删除，也不能被上传覆盖。
 
 ## 主题不可用时
 
-配置的主题缺失、`theme.json` 或 `index.html` 不可用、或 `min_octop_version` 高于当前 Octop 时，**不会**悄悄退回 `default`。`theme` 保持原值，访问 `/` 得到说明原因的 503 页面。
+配置的主题缺失、`theme.json` 或 `index.html` 不可用、或 `min_teacherBuddy_version` 高于当前 teacherBuddy 时，**不会**悄悄退回 `default`。`theme` 保持原值，访问 `/` 得到说明原因的 503 页面。
 
 恢复方式：把 `config.json` 的 `theme` 改回 `default`，或用 `OCTOP_THEME=default` 启动。没有可以绕过当前主题的公开地址。
 
 ## 安装位置
 
-自定义主题放在 `~/.octop/themes/<id>/`（设置了 `OCTOP_HOME` 时用该目录）。目录名必须等于 `theme.json` 的 `id`。
+自定义主题放在 `~/.teacherBuddy/themes/<id>/`（设置了 `OCTOP_HOME` 时用该目录）。目录名必须等于 `theme.json` 的 `id`。
 
 ```text
-~/.octop/themes/my-theme/
+~/.teacherBuddy/themes/my-theme/
 ├── theme.json
 ├── preview.png          # 可选
 └── dist/
@@ -47,7 +47,7 @@ ZIP 打的是主题根目录（要带上 `theme.json`，不要只压 `dist/`）�
 | `entry` | 是 | 含有 `index.html` 的相对目录。不能含 `..` 或绝对路径。可以是 `.` |
 | `author` | 否 | 卡片上的作者 |
 | `description` | 否 | 卡片上的简介 |
-| `min_octop_version` | 否 | 当前 Octop 版本更低时拒绝加载 |
+| `min_teacherBuddy_version` | 否 | 当前 teacherBuddy 版本更低时拒绝加载 |
 | `preview` | 否 | 相对**主题根目录**（不是 `entry`）的图片：png、jpg、webp、gif、svg，最大 8 MB |
 
 ```json
@@ -57,8 +57,8 @@ ZIP 打的是主题根目录（要带上 `theme.json`，不要只压 `dist/`）�
   "version": "1.0.0",
   "entry": "dist",
   "author": "Your Name",
-  "description": "自定义 Octop 前端。",
-  "min_octop_version": "0.1.0",
+  "description": "自定义 teacherBuddy 前端。",
+  "min_teacherBuddy_version": "0.1.0",
   "preview": "preview.png"
 }
 ```
@@ -81,23 +81,23 @@ export default {
 };
 ```
 
-把主题根目录拷到 `~/.octop/themes/<id>/`，或把这个根目录打成 zip 后在主题页上传。
+把主题根目录拷到 `~/.teacherBuddy/themes/<id>/`，或把这个根目录打成 zip 后在主题页上传。
 
-Vite 开发服务器（默认 `:5173`）托管的是源码，不读 `config.json`。装好的主题要到 `octop run` 提供的 `http://127.0.0.1:8088/` 上看。
+Vite 开发服务器（默认 `:5173`）托管的是源码，不读 `config.json`。装好的主题要到 `teacherBuddy run` 提供的 `http://127.0.0.1:8088/` 上看。
 
 ## 与后端的约定
 
-下面这些前缀留给 Octop。其余路径如果不是真实文件，会回退到 `entry/index.html`，前端路由可以照常使用。
+下面这些前缀留给 teacherBuddy。其余路径如果不是真实文件，会回退到 `entry/index.html`，前端路由可以照常使用。
 
 | 前缀 | 归属 |
 |------|------|
-| `/api/` | Octop HTTP API |
-| `/ws` | Octop WebSocket |
-| `/.well-known/` | Octop |
+| `/api/` | teacherBuddy HTTP API |
+| `/ws` | teacherBuddy WebSocket |
+| `/.well-known/` | teacherBuddy |
 
-在 `config.json` 里打开 `"enable_api_docs": true` 后，用 `/api/docs` 看当前接口。需要登录的请求带 `Authorization: Bearer <token>`。内置控制台把令牌存在 `localStorage` 或 `sessionStorage` 的 `auth_token`。响应头里若有 `X-Octop-Access-Token`，用它替换本地令牌。
+在 `config.json` 里打开 `"enable_api_docs": true` 后，用 `/api/docs` 看当前接口。需要登录的请求带 `Authorization: Bearer <token>`。内置控制台把令牌存在 `localStorage` 或 `sessionStorage` 的 `auth_token`。响应头里若有 `X-teacherBuddy-Access-Token`，用它替换本地令牌。
 
-不要注册接管全站的 Service Worker。内置控制台会注册，缓存的 `index.html` 会让切换看起来没有生效。当前主题不是 `default` 且自己没有 `sw.js` 时，Octop 对 `/sw.js` 返回一段脚本：清掉 Cache Storage 并注销自己，其他浏览器下次请求 `/sw.js` 也会丢掉旧缓存。主题自带 `sw.js` 时仍使用主题自己的文件。
+不要注册接管全站的 Service Worker。内置控制台会注册，缓存的 `index.html` 会让切换看起来没有生效。当前主题不是 `default` 且自己没有 `sw.js` 时，teacherBuddy 对 `/sw.js` 返回一段脚本：清掉 Cache Storage 并注销自己，其他浏览器下次请求 `/sw.js` 也会丢掉旧缓存。主题自带 `sw.js` 时仍使用主题自己的文件。
 
 `index.html` 的 `Cache-Control` 是 `no-cache`。`assets/` 下带内容哈希的文件按不可变资源缓存。同级的 `.br` / `.gz` 会按 `Accept-Encoding` 协商。
 

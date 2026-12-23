@@ -5,7 +5,7 @@ export type ComputerUsePermission = "accessibility" | "screenRecording";
 export type ComputerUseTarget = "local" | "remote";
 
 export interface ComputerUseDesktop {
-  /** local: the session Octop runs in. remote: Octop's virtual remote desktop. */
+  /** local: the session TeacherBuddy runs in. remote: TeacherBuddy's virtual remote desktop. */
   id: ComputerUseTarget;
   display: string;
   /** Someone is viewing it on the remote desktop page now. */
@@ -18,13 +18,13 @@ export interface ComputerUseStatus {
   ready: boolean;
   binary?: string | null;
   version?: string | null;
-  /** macOS only: granted to the app that runs Octop. */
+  /** macOS only: granted to the app that runs TeacherBuddy. */
   accessibility?: boolean | null;
   screen_recording?: boolean | null;
   missing_permissions: string[];
   /** Linux only: the X display computer use operates. */
   display?: string | null;
-  /** Linux only: true when that display is Octop's virtual remote desktop. */
+  /** Linux only: true when that display is TeacherBuddy's virtual remote desktop. */
   remote_desktop?: boolean | null;
   /** Linux only: desktops it can reach; two mean the user picks one. */
   desktops?: ComputerUseDesktop[];
