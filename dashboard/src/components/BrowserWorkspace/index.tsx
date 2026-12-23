@@ -40,7 +40,7 @@ import styles from "./index.module.less";
 
 export type PanelMode = "hidden" | "bottom" | "right" | "popup";
 
-const DEFAULT_URL = "https://teacher.chenmingedu.com/";
+const DEFAULT_URL = "https://chenmingedu.com/";
 
 interface BrowserWorkspaceProps {
   /** Harness profile for the current user. Server enforces the same mapping. */

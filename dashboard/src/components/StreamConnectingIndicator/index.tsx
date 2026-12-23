@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
 import cx from "classnames";
+import { OCTOP_WELCOME_MASCOT_SRC } from "../../assets/mascot";
 import styles from "./StreamConnectingIndicator.module.less";
-
-const MASCOT_TYPE = `${import.meta.env.BASE_URL}octop-mascot-type.webp`;
 
 interface StreamConnectingIndicatorProps {
   /** Status line under the animation (e.g. 「连接中」). */
@@ -17,7 +16,7 @@ interface StreamConnectingIndicatorProps {
 
 /**
  * Shared connecting / waiting-frame indicator for remote browser & desktop.
- * Uses the same Octop mascot loop as chat thinking bubbles.
+ * Uses the same welcome artwork as chat thinking bubbles.
  */
 export default function StreamConnectingIndicator({
   label,
@@ -35,7 +34,7 @@ export default function StreamConnectingIndicator({
     <div className={rootClass}>
       <img
         className={styles.mascot}
-        src={MASCOT_TYPE}
+        src={OCTOP_WELCOME_MASCOT_SRC}
         alt=""
         aria-hidden
         draggable={false}
