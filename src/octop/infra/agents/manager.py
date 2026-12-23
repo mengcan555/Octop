@@ -3422,11 +3422,24 @@ class AgentManager:
         tool_set: frozenset[str] = getattr(agent, "_mcp_tool_name_set", frozenset())
         attached_raw = getattr(agent, "_mcp_attached_user", None)
         attached: dict[str, int] = attached_raw if isinstance(attached_raw, dict) else {}
+        stored_raw = getattr(getattr(agent, "config", None), "mcp_server_configs", None)
+        stored_configs: dict[str, Any] = stored_raw if isinstance(stored_raw, dict) else {}
         missing_tools: list[str] = []
         for name in names:
             has_tools = any(tool_name.startswith(f"{name}_") for tool_name in tool_set)
             expected = load_user.get(name)
-            if has_tools and (expected is None or attached.get(name) == expected):
+            spec_changed = False
+            current_spec = custom_configs.get(name)
+            stored_spec = stored_configs.get(name)
+            if isinstance(current_spec, dict) and isinstance(stored_spec, dict):
+                from octop.infra.connectors.mcp_tool_cache import fingerprint_mcp_spec
+
+                spec_changed = fingerprint_mcp_spec(current_spec) != fingerprint_mcp_spec(stored_spec)
+            if (
+                has_tools
+                and (expected is None or attached.get(name) == expected)
+                and not spec_changed
+            ):
                 continue
             missing_tools.append(name)
         logger.info(

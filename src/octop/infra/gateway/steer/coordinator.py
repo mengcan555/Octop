@@ -56,6 +56,7 @@ _CONTINUATION_META_KEYS = frozenset(
         "hitl_policy",
         "target_agent_ids",
         COMPOSER_CTX_KEY,
+        "octop_tb_access_token",
     }
 )
 

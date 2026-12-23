@@ -56,6 +56,7 @@ class PreparedDashboardTurn:
     inbound_content: list[ContentPart]
     composer_context: dict[str, Any] | None
     inbound_attachments: list[dict[str, str]]
+    access_token: str | None = None
 
 
 async def resolve_thread_id(
@@ -257,8 +258,29 @@ async def prepare_dashboard_turn(
     agent_id: str,
     user: Any,
     turn: ChatTurnBody,
+    access_token: str | None = None,
 ) -> PreparedDashboardTurn:
     """Validate MCP/skills, resolve thread, return data for gateway enqueue."""
+    from octop.infra.connectors.tb_access_token import tb_access_token_scope
+
+    with tb_access_token_scope(access_token) as bound_token:
+        return await _prepare_dashboard_turn(
+            server,
+            agent_id=agent_id,
+            user=user,
+            turn=turn,
+            access_token=bound_token or None,
+        )
+
+
+async def _prepare_dashboard_turn(
+    server: Any,
+    *,
+    agent_id: str,
+    user: Any,
+    turn: ChatTurnBody,
+    access_token: str | None,
+) -> PreparedDashboardTurn:
     row = require_agent_row(agent_id, user=user, as_user=None, server=server)
     default_model = (row.default_model or "").strip() or None
 
@@ -349,6 +371,7 @@ async def prepare_dashboard_turn(
         inbound_content=inbound_content,
         composer_context=composer_ctx,
         inbound_attachments=inbound_attachments,
+        access_token=access_token,
     )
 
 
@@ -391,6 +414,9 @@ def build_dashboard_inbound(
         metadata[COMPOSER_CTX_KEY] = prepared.composer_context
     if prepared.inbound_attachments:
         metadata[INBOUND_ATTACHMENTS_KEY] = prepared.inbound_attachments
+    from octop.infra.connectors.tb_access_token import attach_tb_access_token
+
+    metadata = attach_tb_access_token(metadata, prepared.access_token)
     client_message_id = client_message_id_from_turn(turn)
     if client_message_id:
         metadata["client_message_id"] = client_message_id
