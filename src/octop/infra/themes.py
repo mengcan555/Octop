@@ -285,8 +285,8 @@ def render_theme_preview_svg(name: str, theme_id: str) -> str:
 
 
 def bundled_default_theme_preview() -> Path:
-    """Schematic preview with official Octop logo and mascot for the built-in theme."""
-    return Path(__file__).resolve().parent / "default_theme_preview.png"
+    """Schematic preview with the TeacherBuddy logo for the built-in theme."""
+    return Path(__file__).resolve().parent / "teacherbuddy_default_theme_preview.png"
 
 
 def render_default_theme_preview_svg() -> str:
@@ -432,14 +432,14 @@ def builtin_theme_info(builtin_dashboard_dir: Path) -> ThemeInfo:
     has_index = (builtin_dashboard_dir / "index.html").is_file()
     return ThemeInfo(
         id=DEFAULT_THEME,
-        name="Octop Default",
+        name="TeacherBuddy Default",
         version=OCTOP_VERSION,
         entry=".",
         builtin=True,
         valid=has_index,
         error=None if has_index else "built-in dashboard index.html not found",
-        author="Octop",
-        description="Built-in Octop web dashboard.",
+        author="TeacherBuddy",
+        description="Built-in TeacherBuddy web dashboard.",
         path=str(builtin_dashboard_dir),
         has_preview=True,
     )

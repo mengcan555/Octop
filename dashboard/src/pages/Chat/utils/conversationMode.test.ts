@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  fixedConversationMode,
   isRestrictedConversationMode,
   parseConversationMode,
 } from "./conversationMode";
@@ -9,6 +10,14 @@ describe("conversationMode", () => {
     expect(parseConversationMode(undefined)).toBe("craft");
     expect(parseConversationMode("nope")).toBe("craft");
     expect(parseConversationMode("plan")).toBe("plan");
+  });
+
+  it("recognizes a pinned mode", () => {
+    expect(fixedConversationMode("craft")).toBe("craft");
+    expect(fixedConversationMode("ask")).toBe("ask");
+    expect(fixedConversationMode("plan")).toBe("plan");
+    expect(fixedConversationMode(undefined)).toBeNull();
+    expect(fixedConversationMode("nope")).toBeNull();
   });
 
   it("treats ask and plan as restricted", () => {

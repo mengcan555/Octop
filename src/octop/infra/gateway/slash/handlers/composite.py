@@ -368,6 +368,20 @@ async def cmd_model(d: SlashDispatcher, cmd: SlashCommand, ctx: SlashCtx, sink: 
     await sink.text(tr("model.set", lang, model=name))
 
 
+def _fixed_agent_mode(ctx: SlashCtx) -> str | None:
+    from octop.infra.agents.conversation_mode import fixed_template_conversation_mode
+
+    manager = ctx.agent_manager
+    getter = getattr(manager, "get_row", None)
+    if not callable(getter) or not ctx.agent_id:
+        return None
+    try:
+        row = getter(ctx.agent_id)
+    except Exception:
+        return None
+    return fixed_template_conversation_mode(getattr(row, "template_name", None))
+
+
 async def cmd_mode(d: SlashDispatcher, cmd: SlashCommand, ctx: SlashCtx, sink: SlashSink) -> None:
     from octop.infra.agents.conversation_mode import parse_conversation_mode
 
@@ -376,13 +390,18 @@ async def cmd_mode(d: SlashDispatcher, cmd: SlashCommand, ctx: SlashCtx, sink: S
     raw = cmd.args.strip().lower()
     if cmd.name in ("ask", "plan", "craft"):
         raw = cmd.name
+    fixed = _fixed_agent_mode(ctx)
     if not raw:
         row = ctx.thread_registry.get_thread(tid)
-        mode = parse_conversation_mode(row.conversation_mode if row is not None else None)
+        mode = fixed or parse_conversation_mode(row.conversation_mode if row is not None else None)
         await sink.text(tr("mode.current", lang, mode=tr(f"mode.labels.{mode}", lang)))
         return
     if raw not in ("ask", "plan", "craft"):
         await sink.text(tr("mode.usage", lang))
+        return
+    # 2026-12-23 10:40 固定模式专家拒绝 /ask /plan /craft 切到别的模式
+    if fixed and raw != fixed:
+        await sink.text(tr("mode.locked", lang, mode=tr(f"mode.labels.{fixed}", lang)))
         return
     ctx.thread_registry.update_composer(
         tid,

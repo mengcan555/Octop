@@ -1443,6 +1443,15 @@ class AgentManager:
                     named_kind=self._named_storage_kind,
                     previous=previous_cfg.get("backend"),
                 )
+            if owner_row is not None:
+                from octop.infra.agents.conversation_mode import (
+                    fixed_template_conversation_mode,
+                )
+
+                # 2026-12-23 10:40 保存专家时把固定模式写回去，避免请求改掉它
+                fixed_mode = fixed_template_conversation_mode(owner_row.template_name)
+                if fixed_mode:
+                    parsed_profile_cfg["conversation_mode"] = fixed_mode
             lifted = extract_profile_from_config(parsed_profile_cfg)
             kwargs["config_json"] = dumps_config(parsed_profile_cfg)
             for key, value in lifted.items():

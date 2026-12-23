@@ -1328,6 +1328,7 @@
     "defaultModelPlaceholder": "Select a model",
     "defaultModeLabel": "Default Conversation Mode",
     "defaultModeHint": "Ask / Plan / Craft mode for new conversations; Craft is the full-execution mode. Existing conversations are unaffected.",
+    "defaultModeLocked": "This expert is locked to this mode. Conversations cannot switch it.",
     "skillPackagesLabel": "Optional Skill Packages",
     "skillPackagesHint": "Mount packages at create time (local storage with root /).",
     "managedSkillPackagesHint": "Selected packages are linked into this agent's skill directory. If two packages share a skill name, the first one is kept.",

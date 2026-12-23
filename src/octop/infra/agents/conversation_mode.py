@@ -48,6 +48,20 @@ _DASHBOARD_EXECUTE_RES = (
 _PUNCT_RE = re.compile(r"[\s，。！？、,.!?;:'\"“”‘’]+")
 
 
+# 2026-12-23 10:40 模板固定对话模式；后续专家在这里加一行，创建、编辑、对话都不能改
+FIXED_TEMPLATE_CONVERSATION_MODES: dict[str, ConversationMode] = {
+    "interactive-courseware": "craft",
+}
+
+
+def fixed_template_conversation_mode(template_name: object | None) -> ConversationMode | None:
+    """Return the mode pinned for *template_name*, or ``None`` when it is free."""
+    mode = FIXED_TEMPLATE_CONVERSATION_MODES.get(str(template_name or "").strip())
+    if mode in {"ask", "plan", "craft"}:
+        return mode
+    return None
+
+
 def resolve_conversation_mode(
     *,
     explicit: object | None = None,
@@ -157,7 +171,9 @@ __all__ = [
     "DEFAULT_CONVERSATION_MODE",
     "HOST_READ_TOOLS",
     "ConversationMode",
+    "FIXED_TEMPLATE_CONVERSATION_MODES",
     "execute_user_message",
+    "fixed_template_conversation_mode",
     "is_allowed_plan_path",
     "is_plan_execute_utterance",
     "parse_conversation_mode",

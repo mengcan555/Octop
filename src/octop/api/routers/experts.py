@@ -25,6 +25,7 @@ from octop.api.common.agent import apply_agent_audience, require_agent_owner_row
 from octop.api.common.agent_runtime import AgentRuntimeFields, persisted_agent_settings
 from octop.api.common.validators import assert_user_backend_root_dirs
 from octop.api.deps import current_user, get_server
+from octop.infra.agents.conversation_mode import fixed_template_conversation_mode
 from octop.infra.agents.experts.avatar import (
     avatar_etag,
     display_published_expert_icon_url,
@@ -499,6 +500,8 @@ def _summary_dict(s: Any) -> dict[str, Any]:
         "scene": getattr(s, "scene", "") or "",
         # 2026-12-22 17:03 把官方模板标记交给发现专家页筛选
         "official": bool(getattr(s, "official", False)),
+        # 2026-12-23 10:40 把模板固定模式交给创建表单，用来禁用模式下拉框
+        "fixed_conversation_mode": fixed_template_conversation_mode(s.id),
         "quick_prompts": [_quick_prompt_dict(p) for p in getattr(s, "quick_prompts", ())],
         "task_examples": getattr(s, "task_examples", None),
     }

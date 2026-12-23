@@ -48,6 +48,7 @@ import {
 import {
   CONVERSATION_MODES,
   DEFAULT_CONVERSATION_MODE,
+  fixedConversationMode,
   type ConversationMode,
 } from "../../Chat/utils/conversationMode";
 import type { ExpertSummary } from "./ExpertCard";
@@ -321,6 +322,11 @@ export default function CreateFromExpertDrawer({
     form.setFieldsValue({ skill_package_ids: [] });
   }, [skillPackagesSupported, form]);
 
+  // 2026-12-23 10:40 内置模板带固定模式时，创建表单不能改默认对话模式
+  const lockedMode =
+    source?.kind === "builtin"
+      ? fixedConversationMode(source.expert.fixed_conversation_mode)
+      : null;
   const sourceKey = useMemo(() => {
     if (!source) return "";
     if (source.kind === "builtin") return `builtin:${source.expert.id}`;
@@ -359,7 +365,7 @@ export default function CreateFromExpertDrawer({
       agent_id: undefined,
       welcome_message: defaults.welcome_message,
       default_model: MODEL_AUTO_VALUE,
-      conversation_mode: DEFAULT_CONVERSATION_MODE,
+      conversation_mode: lockedMode ?? DEFAULT_CONVERSATION_MODE,
       backend_choice: createBackendChoice,
       composite_default: DEFAULT_BACKEND,
       workspace_dir: "",
@@ -417,7 +423,7 @@ export default function CreateFromExpertDrawer({
     return () => {
       cancelled = true;
     };
-  }, [open, source, sourceKey, lang, form, createBackendChoice, t]);
+  }, [open, source, sourceKey, lang, form, createBackendChoice, lockedMode, t]);
 
   useEffect(() => {
     if (!open) return;
@@ -541,7 +547,7 @@ export default function CreateFromExpertDrawer({
         ...(welcomeText ? { welcome_message: welcomeText } : {}),
         ...buildAgentRuntimeRequest(values),
         enable_trajectory: values.enable_trajectory === true,
-        conversation_mode: values.conversation_mode,
+        conversation_mode: lockedMode ?? values.conversation_mode,
         visibility: expertVisibility,
         group_ids: expertVisibility === "groups" ? expertGroupIds : [],
         ...(composerPatch.file_overrides.length
@@ -905,10 +911,16 @@ export default function CreateFromExpertDrawer({
           <Form.Item
             name="conversation_mode"
             label={t("experts.defaultModeLabel")}
-            tooltip={t("experts.defaultModeHint")}
-            initialValue={DEFAULT_CONVERSATION_MODE}
+            tooltip={
+              lockedMode
+                ? t("experts.defaultModeLocked")
+                : t("experts.defaultModeHint")
+            }
+            initialValue={lockedMode ?? DEFAULT_CONVERSATION_MODE}
           >
             <Select
+              // 2026-12-23 10:40 固定模式时禁用下拉框
+              disabled={lockedMode != null}
               options={CONVERSATION_MODES.map((mode) => ({
                 value: mode,
                 label: t(`chat.conversationMode.${mode}`),
