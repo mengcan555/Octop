@@ -4198,7 +4198,7 @@ export default function KnowledgeBasesPage() {
           {t("knowledgeBases.addWebPageHint")}
         </p>
         <Button
-          icon={<EyeOff size={14} />}
+          icon={<ScanEye size={14} />}
           onClick={() => void addWebPage("preview")}
           loading={webAction === "preview"}
           disabled={!!webAction || !webUrl.trim()}
