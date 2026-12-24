@@ -34,7 +34,7 @@ dotenv() {
   if [ -z "${env_file}" ] || [ ! -f "$env_file" ]; then
     return 0
   fi
-  grep -E "^${key}=" "$env_file" | tail -n 1 | cut -d= -f2- | sed 's/[[:space:]]#.*$//; s/^["'\'']//; s/["'\'']$//; s/[[:space:]]*$//'
+  grep -E "^${key}=" "$env_file" | tail -n 1 | cut -d= -f2- | tr -d '\r' | sed 's/[[:space:]]#.*$//; s/^["'\'']//; s/["'\'']$//; s/[[:space:]]*$//'
 }
 
 token="${TeacherBuddy_CODEUP_TOKEN:-}"
