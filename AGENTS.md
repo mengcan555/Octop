@@ -45,10 +45,10 @@ TeacherBuddy hosts four libraries. Put the change in the library that owns the b
 
 | Change | Repository |
 |--------|------------|
-| Agent loop, tools, skills, backends, middleware; turn wiring for memory and `browser_use` | [TeacherBuddy-harness](https://github.com/TencentCloud/TeacherBuddy-harness) |
-| IM platform protocol, media upload, group activation | [TeacherBuddy-gateway](https://github.com/TencentCloud/TeacherBuddy-gateway) |
-| Memory capture, recall, ranking, schema, storage | [TeacherBuddy-memory](https://github.com/TencentCloud/TeacherBuddy-memory) |
-| Chrome CDP, profiles, DOM, `browser_tool` | [TeacherBuddy-browser](https://github.com/TencentCloud/TeacherBuddy-browser) |
+| Agent loop, tools, skills, backends, middleware; turn wiring for memory and `browser_use` | [TeacherBuddy-harness](https://github.com/qsaCloud/TeacherBuddy-harness) |
+| IM platform protocol, media upload, group activation | [TeacherBuddy-gateway](https://github.com/qsaCloud/TeacherBuddy-gateway) |
+| Memory capture, recall, ranking, schema, storage | [TeacherBuddy-memory](https://github.com/qsaCloud/TeacherBuddy-memory) |
+| Chrome CDP, profiles, DOM, `browser_tool` | [TeacherBuddy-browser](https://github.com/qsaCloud/TeacherBuddy-browser) |
 | Users, auth, threads, cron, experts, dashboard | this repo |
 
 Do not copy that behavior into `src/TeacherBuddy/`. Follow the library's `AGENTS.md`. When the library releases, bump its pin in `pyproject.toml`.
@@ -134,6 +134,7 @@ cli/ ──► launch.py ──► api/ + infra/
 | `infra/history/` | Versioned message archive, trajectory, turn projection (`projection.py`) | `gateway/`, `api/routers/chat`, `cron/`, `agents/teams` |
 | `infra/setup/` | First-run wizard, system service install, TLS / Let's Encrypt | `server.py`, `launch.py`, `api/routers/setup.py`, `api/routers/tls.py` |
 | `infra/skills/` | Skill packages, SkillHub HTTP client (`skillhub_market`, `skillhub_common`) | `api/routers/skills.py`, `agents/experts` |
+| `infra/tailscale/` | Instance Tailscale node: binary download, supervised `tailscaled`, login, single-owner lease | `server.py`, `api/routers/tailscale.py`, `api/routers/plugins.py` |
 | `infra/users/` | Users, roles, password hashing, `UserManager` | `server.py`, `api/routers/auth.py`, `users.py` |
 | `infra/errors.py` | `TeacherBuddyError`, `ErrorCode` — shared exception types | everywhere in `infra/` and `api/` |
 | `infra/metrics.py` | In-process counters (`METRICS`) | lazy-import inside hot paths |
@@ -259,7 +260,7 @@ New agents additionally keep system-scoped files under `{workspace}/.TeacherBudd
 
 **Database:** SQLite and PostgreSQL share one schema. Add or change tables via a numbered pair
 `infra/db/migrations/00N_description.sql` **and** `00N_description.pg.sql`, then bump the
-version assertion in `tests/unit/db/test_db_pool.py` (currently `v == 28`). Rebuilds that SQLite
+version assertion in `tests/unit/db/test_db_pool.py` (currently `v == 29`). Rebuilds that SQLite
 cannot express as `ALTER` live in `infra/db/migrate.py` helpers and must stay idempotent.
 
 Unreleased schema work on `develop` **folds into the current unreleased `00N`**, not a new
@@ -333,7 +334,7 @@ Do **not** use gettext (`.po` files). Do **not** embed user-visible English in `
 
 **Timezone (config.json):**
 
-User-facing datetime display and cron/scheduling defaults MUST use the server timezone from `config.json` → `default_timezone` (env override `OCTOP_DEFAULT_TIMEZONE`; legacy `cron_timezone` / `OCTOP_CRON_TIMEZONE` still accepted) — not the browser's local timezone.
+User-facing datetime display and cron/scheduling defaults MUST use the server timezone from `config.json` → `default_timezone` (env override `teacherbuddy_DEFAULT_TIMEZONE`; legacy `cron_timezone` / `teacherbuddy_CRON_TIMEZONE` still accepted) — not the browser's local timezone.
 
 | Layer | Entry |
 |-------|--------|
@@ -347,7 +348,7 @@ User-facing datetime display and cron/scheduling defaults MUST use the server ti
 
 **Workspace storage:** `infra/backend/resolver.py` resolves harness `BackendProtocol` from agent config; remote backends use `probe.py` for fast tree listing. Docker sandbox (`type: "docker"` / storage `kind=docker`) uses `sandbox_scope` + `sandbox_prefix` (TeacherBuddy default `teacherbuddy_sandbox`) — see `docs/agent-backend-file-io.md` §13.
 
-**Connectors:** `infra/connectors/catalog.json` is the only catalog source; `docs/connectors.md` must match it. Credentials are Fernet-encrypted with `secrets.connector_fernet` into `credential_blob`. Remote connectors and blob-only gateway connectors do not touch local files. CLI kinds (`feishu-cli`, `wecom-cli`, `dingtalk-cli`, `agently-cli`) keep login state under `OCTOP_HOME/connector-cli/<kind>/<cli_config_key|instance_id>/`. That directory is node-local: do not NFS-share `OCTOP_HOME` across writers. Feishu user-device tokens and Agently login sessions stay on the node that logged in until they are copied into `credential_blob`. WeCom can rebuild `bot.enc` from the bot id and secret already stored in the blob. In-process asyncio locks and login sessions are not cluster locks. OAuth `state` rows live in `connector_oauth_states`. An internal MCP URL is loopback on the process running the turn, which matches cookie affinity.
+**Connectors:** `infra/connectors/catalog.json` is the only catalog source; `docs/connectors.md` must match it. Credentials are Fernet-encrypted with `secrets.connector_fernet` into `credential_blob`. Remote connectors and blob-only gateway connectors do not touch local files. CLI kinds (`feishu-cli`, `wecom-cli`, `dingtalk-cli`, `agently-cli`) keep login state under `teacherbuddy_HOME/connector-cli/<kind>/<cli_config_key|instance_id>/`. That directory is node-local: do not NFS-share `teacherbuddy_HOME` across writers. Feishu user-device tokens and Agently login sessions stay on the node that logged in until they are copied into `credential_blob`. WeCom can rebuild `bot.enc` from the bot id and secret already stored in the blob. In-process asyncio locks and login sessions are not cluster locks. OAuth `state` rows live in `connector_oauth_states`. An internal MCP URL is loopback on the process running the turn, which matches cookie affinity.
 
 **Single-owner leases:** Channel runtime, cron runs, and connector credential rotation share `infra/db/lease.py` (`claim_lease_sql`, `renew_lease_sql`, `release_lease_sql`). One row, the database clock, a token fence, and a 90-second crash timeout (`LEASE_SECONDS`). Release when the work finishes. Renew every 30 seconds only for a long owner (an open channel connection or a cron run). Credential refresh claims, performs the provider call outside the transaction, writes the blob, then releases. A lost claim re-reads the stored credentials and does not call the provider. Do not add a second lock scheme for these rows.
 
@@ -389,7 +390,7 @@ User-facing datetime display and cron/scheduling defaults MUST use the server ti
 - Prefer `tmp_path` / `tmp_path_factory` and `pathlib.Path` over OS-specific literals; compare paths with `Path` equality (`tmp_path / "a" / "b"`), not string prefixes with `/`. Use `Path.as_posix()` / `os.sep` only when a serialized path string is part of the contract under test.
 - Do not assert `chmod` mode bits, symlink semantics, or Unix-only subprocess shells unless the test is marked `posix_only` (and production code short-circuits on non-POSIX the same way).
 - When a feature's semantics are inherently POSIX-only (e.g. the host root_dir denied prefixes in `infra/utils/host_dirs.py`), keep the source guards (`os.name != "posix"` short-circuit) and mirror them in the tests.
-- New connector/CLI/gateway tests that materialize files under `OCTOP_HOME` must set `monkeypatch.setenv("OCTOP_HOME", str(tmp_path))` and assert dirs with `Path` joins — never assume `~/.TeacherBuddy/...` string shape.
+- New connector/CLI/gateway tests that materialize files under `teacherbuddy_HOME` must set `monkeypatch.setenv("teacherbuddy_HOME", str(tmp_path))` and assert dirs with `Path` joins — never assume `~/.TeacherBuddy/...` string shape.
 
 ## 8. Do not
 
@@ -435,6 +436,7 @@ Boundary rules are in [§5](#5-module-boundaries). Additionally:
 | What is a Thread? | `infra/gateway/threads.py`, `infra/db/repos/threads.py` |
 | Workspace backend resolution | `infra/backend/resolver.py`, `infra/backend/adapter.py` |
 | Connectors & OAuth | `infra/connectors/catalog.json` (built-in metadata + i18n), `infra/connectors/`, `api/routers/connectors.py`; human list: `docs/connectors.md` |
+| Instance Tailscale (built-in plugin) | `infra/tailscale/`, `api/routers/tailscale.py`, `infra/agents/plugins/bundled/tailscale/`; guide: `docs/tailscale-plugin.md` |
 | OpenAPI tags and API intro | `api/openapi_meta.py` |
 | Human-readable API reference | `docs/api.md` |
 | SharedServices / RepoBundle | `infra/db/services.py` |

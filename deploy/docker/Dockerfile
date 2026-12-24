@@ -1,32 +1,32 @@
 # syntax=docker/dockerfile:1
 # =============================================================================
-# Octop — 多阶段 Docker 构建
+# teacherbuddy — 多阶段 Docker 构建
 #
 # 阶段 1: 构建 React/TypeScript 前端
 # 阶段 2: Python 运行时 + 预构建前端
 #
 # 用法（在仓库根目录执行，构建上下文为根目录）:
-#   docker build -f deploy/docker/Dockerfile -t octop:latest .
-#   docker run -d -p 8088:8088 --shm-size=1g -v octop-data:/data/.octop -e HOME=/data octop:latest
+#   docker build -f deploy/docker/Dockerfile -t teacherbuddy:latest .
+#   docker run -d -p 8088:8088 --shm-size=1g -v teacherbuddy-data:/data/.teacherbuddy -e HOME=/data teacherbuddy:latest
 #
 # --shm-size=1g 是启用远程桌面所必需的。Docker 默认 /dev/shm 只有 64MB，Xvnc 会起不来。
 # compose 文件里已经写了 shm_size: 1gb。
 #
 # 国内加速（可选，需 BuildKit，deploy/docker/docker_build.sh 默认已开启）:
-#   PIP_INDEX_URL=https://mirrors.cloud.tencent.com/pypi/simple \
-#   PIP_TRUSTED_HOST=mirrors.cloud.tencent.com \
-#   NPM_REGISTRY=https://mirrors.cloud.tencent.com/npm/ \
-#   APT_MIRROR=mirrors.cloud.tencent.com \
+#   PIP_INDEX_URL=https://mirrors.cloud.qsa.com/pypi/simple \
+#   PIP_TRUSTED_HOST=mirrors.cloud.qsa.com \
+#   NPM_REGISTRY=https://mirrors.cloud.qsa.com/npm/ \
+#   APT_MIRROR=mirrors.cloud.qsa.com \
 #   bash deploy/docker/docker_build.sh
 #
 # 或直接传 build-arg:
 #   docker build \
 #     -f deploy/docker/Dockerfile \
-#     --build-arg PIP_INDEX_URL=https://mirrors.cloud.tencent.com/pypi/simple \
-#     --build-arg PIP_TRUSTED_HOST=mirrors.cloud.tencent.com \
-#     --build-arg NPM_REGISTRY=https://mirrors.cloud.tencent.com/npm/ \
-#     --build-arg APT_MIRROR=mirrors.cloud.tencent.com \
-#     -t octop:latest .
+#     --build-arg PIP_INDEX_URL=https://mirrors.cloud.qsa.com/pypi/simple \
+#     --build-arg PIP_TRUSTED_HOST=mirrors.cloud.qsa.com \
+#     --build-arg NPM_REGISTRY=https://mirrors.cloud.qsa.com/npm/ \
+#     --build-arg APT_MIRROR=mirrors.cloud.qsa.com \
+#     -t teacherbuddy:latest .
 #
 # 内存不足 4GB 的构建机可以追加 --build-arg NODE_MAX_OLD_SPACE_SIZE=1024
 # （默认 4096，只是上限，不会预占）。
@@ -34,10 +34,11 @@
 # 或使用 Compose:
 #   docker compose -f deploy/docker/docker-compose.yml up -d
 #
-# 默认 OCTOP_IMAGE_VARIANT=full：虚拟桌面、系统浏览器、本地向量和 OCR 都在镜像里，
+# 默认 teacherbuddy_IMAGE_VARIANT=full：虚拟桌面、系统浏览器、本地向量和 OCR 都在镜像里，
 # 桌面不会启动，用户在控制台确认后才启用。桌面安装已经带上 Chromium，不再另下
 # Playwright 浏览器。lite 去掉这些重依赖，镜像更小，发布标签是 :<version>-lite。
 # 运行时带 Node.js 20（node / npm / npx），供依赖 Node 的技能使用。
+# 另装网络探测工具：ping、nc、telnet，以及 dnsutils（dig / nslookup / host）。
 # Laya 不打进镜像：CPU 版 PyTorch 加多语言检查点大约要 4 GB 磁盘、约 2 GB 内存。
 # =============================================================================
 
@@ -108,8 +109,15 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
         libglib2.0-0 \
         curl \
         git \
+        openssh-client \
         postgresql-client \
         ripgrep \
+        sshpass \
+        unzip \
+        dnsutils \
+        iputils-ping \
+        netcat-openbsd \
+        telnet \
     && rm -rf /var/lib/apt/lists/*
 
 # 技能和专家 shell 会调用 node / npm / npx。从前端构建阶段复用 Node 20。
@@ -182,7 +190,9 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     && rm -rf /var/lib/apt/lists/* /tmp/*
 
 # full 只装桌面包，不启动 Xvnc。lite 写明未捆绑桌面和浏览器。
+# full 同时装电脑操控运行时（open-computer-use），专家可在对话里操作远程桌面。
 ARG OCTOP_IMAGE_VARIANT=full
+ARG NPM_REGISTRY=
 RUN if [ "$OCTOP_IMAGE_VARIANT" = "lite" ]; then \
       mkdir -p /etc/octop \
       && printf '%s\n' '{"desktop": false, "browser": false, "laya": false}' \

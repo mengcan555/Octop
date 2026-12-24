@@ -190,7 +190,7 @@ def _install_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(OctopError)
     async def _octop(request: Request, exc: OctopError) -> JSONResponse:
         # Client responses are locale-localized; log the original English message
-        # so INTERNAL_ERROR (and other 5xx) remain diagnosable in ~/.octop/logs.
+        # so INTERNAL_ERROR (and other 5xx) remain diagnosable in ~/.teacherbuddy/logs.
         if exc.status >= 500:
             logger.error(
                 "OctopError %s in %s: %s",
@@ -248,7 +248,7 @@ def build_app(server: OctopServer) -> FastAPI:
 
     from octop.api.middleware.bridge_proxy import install as install_bridge_proxy
 
-    # Bridge proxy must sit inside JWT auth so ``request.state.octop_user`` is set
+    # Bridge proxy must sit inside JWT auth so ``request.state.teacherbuddy_user`` is set
     # (Starlette runs the last-added middleware first).
     install_bridge_proxy(app, server)
     install_jwt_auth(app, server)
@@ -299,6 +299,7 @@ def build_app(server: OctopServer) -> FastAPI:
         chenming_points,
         cloud,
         codex_memory_review,
+        computer_use,
         connectors,
         cron,
         desktop,
@@ -332,6 +333,7 @@ def build_app(server: OctopServer) -> FastAPI:
         skills,
         slash,
         subagents,
+        tailscale,
         teams,
         teacherbuddy_experts,
         teacherbuddy_skills,
@@ -445,9 +447,11 @@ def build_app(server: OctopServer) -> FastAPI:
             _RouterMount(update.router, "/api", ["update"]),
             _RouterMount(browser.router, "/api", ["browser"]),
             _RouterMount(desktop.router, "/api", ["desktop"]),
+            _RouterMount(computer_use.router, "/api", ["computer-use"]),
             _RouterMount(ollama_models.router, "/api", ["ollama"]),
             _RouterMount(onnx_models.router, "/api", ["onnx"]),
             _RouterMount(plugins.router, "/api", ["plugins"]),
+            _RouterMount(tailscale.router, "/api", ["tailscale"]),
         ],
     )
 

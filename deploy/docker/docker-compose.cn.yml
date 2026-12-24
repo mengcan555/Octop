@@ -1,14 +1,14 @@
 # =============================================================================
-# Octop — Docker Compose (China image mirror)
+# teacherbuddy — Docker Compose (China image mirror)
 #
-# Does not build locally. Use this when ghcr.io/tencentcloud/octop cannot be
+# Does not build locally. Use this when ghcr.io/qsacloud/teacherbuddy cannot be
 # pulled. The image comes from the NJU GHCR mirror:
-# ghcr.nju.edu.cn/tencentcloud/octop:latest
+# ghcr.nju.edu.cn/qsacloud/teacherbuddy:latest
 #
 # From the repository root:
 #   docker compose -f deploy/docker/docker-compose.cn.yml up -d
-#   OCTOP_PORT=9090 docker compose -f deploy/docker/docker-compose.cn.yml up -d
-#   OCTOP_DEFAULT_PASSWORD=<your-strong-password> docker compose -f deploy/docker/docker-compose.cn.yml up -d
+#   teacherbuddy_PORT=9090 docker compose -f deploy/docker/docker-compose.cn.yml up -d
+#   teacherbuddy_DEFAULT_PASSWORD=<your-strong-password> docker compose -f deploy/docker/docker-compose.cn.yml up -d
 #
 # Environment keys match docker-compose.yml. deploy/docker/.env is Compose
 # interpolation only; a key enters the container only if listed under
@@ -16,9 +16,9 @@
 # =============================================================================
 
 services:
-  octop:
-    image: ghcr.nju.edu.cn/tencentcloud/octop:latest
-    container_name: octop
+  teacherbuddy:
+    image: ghcr.nju.edu.cn/qsacloud/teacherbuddy:latest
+    container_name: teacherbuddy
     restart: unless-stopped
     ulimits:
       nofile:
@@ -29,8 +29,8 @@ services:
     ports:
       - "${OCTOP_PORT:-8088}:${OCTOP_PORT:-8088}"
     volumes:
-      # 默认仍是宿主机 ~/.octop（${HOME}，未设置时 /root）。不要写字面 ~。
-      - ${OCTOP_DATA:-${HOME:-/root}/.octop}:/data/.octop
+      # 默认仍是宿主机 ~/.teacherbuddy（${HOME}，未设置时 /root）。不要写字面 ~。
+      - ${OCTOP_DATA:-${HOME:-/root}/.teacherbuddy}:/data/.teacherbuddy
     environment:
       - HOME=/data
       - OCTOP_BIND_HOST=0.0.0.0

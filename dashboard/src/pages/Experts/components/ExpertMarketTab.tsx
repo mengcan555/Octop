@@ -344,6 +344,7 @@ export default function ExpertMarketTab({
 
       {showSceneTabs ? (
         <PillScroller
+          className={styles.marketSceneScroller}
           options={sceneOptions}
           active={activeScene}
           onSelect={setActiveScene}
