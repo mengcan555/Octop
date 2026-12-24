@@ -10,6 +10,7 @@ import pytest
 from octop.infra.agents.conversation_mode import (
     HOST_READ_TOOLS,
     execute_user_message,
+    fixed_template_conversation_mode,
     is_allowed_plan_path,
     is_plan_execute_utterance,
     plan_relpath_from_artifact,
@@ -17,6 +18,32 @@ from octop.infra.agents.conversation_mode import (
     stamp_conversation_mode,
     workspace_plan_path,
 )
+
+
+def test_fixed_template_conversation_mode() -> None:
+    assert fixed_template_conversation_mode("interactive-courseware") == "craft"
+    assert fixed_template_conversation_mode("general-assistant") is None
+    assert fixed_template_conversation_mode(None) is None
+
+
+def test_courseware_create_spec_pins_craft() -> None:
+    from octop.infra.agents.experts.catalog import (
+        ExpertCatalog,
+        build_create_spec_from_expert,
+        default_library_root,
+    )
+
+    catalog = ExpertCatalog(default_library_root())
+    catalog.refresh()
+    expert = catalog.get("interactive-courseware")
+    assert expert is not None
+    spec = build_create_spec_from_expert(
+        expert_id="interactive-courseware",
+        expert=expert,
+        user_id=1,
+        config_extra={"conversation_mode": "ask"},
+    )
+    assert spec.config["conversation_mode"] == "craft"
 
 
 def test_resolve_explicit_wins() -> None:

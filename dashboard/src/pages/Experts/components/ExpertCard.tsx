@@ -19,6 +19,10 @@ export interface ExpertSummary {
   icon_url?: string | null;
   color?: string | null;
   scene?: string | null;
+  /** Shown on the TeacherBuddy official-template tab. */
+  official?: boolean;
+  /** When set, create/edit/chat stay on this Ask, Plan, or Craft mode. */
+  fixed_conversation_mode?: "ask" | "plan" | "craft" | null;
   files?: string[];
   task_examples?: { zh?: string[]; en?: string[] } | null;
 }

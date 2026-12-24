@@ -2233,6 +2233,15 @@ class GlobalProcessor:
             resolve_conversation_mode,
         )
 
+        # 2026-12-23 10:40 固定模式专家每轮都用指定模式，忽略对话里切换的请求
+        fixed = self._fixed_agent_conversation_mode(agent_id)
+        if fixed:
+            self._thread_registry.update_composer(
+                thread_id,
+                conversation_mode=fixed,
+                pending_plan_path=None,
+            )
+            return fixed, None
         thread = self._thread_registry.get_thread(thread_id)
         thread_mode = thread.conversation_mode if thread is not None else None
         pending = (thread.pending_plan_path if thread is not None else None) or ""
@@ -2286,6 +2295,18 @@ class GlobalProcessor:
         elif mcp_servers:
             request["mcp_servers"] = mcp_servers
         return request
+
+    def _fixed_agent_conversation_mode(self, agent_id: str) -> str | None:
+        from octop.infra.agents.conversation_mode import fixed_template_conversation_mode
+
+        getter = getattr(self._agent_manager, "get_row", None)
+        if not callable(getter):
+            return None
+        try:
+            row = getter(agent_id)
+        except Exception:
+            return None
+        return fixed_template_conversation_mode(getattr(row, "template_name", None))
 
     def _is_managed_agent(self, agent_id: str) -> bool:
         getter = getattr(self._agent_manager, "get_row", None)

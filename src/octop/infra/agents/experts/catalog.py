@@ -188,6 +188,7 @@ class ExpertSummary:
     quick_prompts: tuple[ExpertQuickPrompt, ...] = ()
     task_examples: dict[str, list[str]] | None = None
     scene: str = ""
+    official: bool = False
 
 
 @dataclass(frozen=True)
@@ -902,6 +903,8 @@ class ExpertCatalog:
                     quick_prompts=_parse_quick_prompts(data),
                     task_examples=normalize_task_examples_for_display(parse_task_examples(data)),
                     scene=_catalog_scene(data),
+                    # 2026-12-22 17:03 只有清单写明 official 的模板进入官方模板页
+                    official=data.get("official") is True,
                 )
                 # Primary library wins on id collision; market cache fills gaps.
                 if ex_id in out and not from_primary:
@@ -1051,7 +1054,13 @@ def build_create_spec_from_expert(
             or expert.summary.description_zh
             or expert.summary.label_zh
         )
+    from octop.infra.agents.conversation_mode import fixed_template_conversation_mode
+
     extra = dict(config_extra or {})
+    # 2026-12-23 10:40 固定模式的模板忽略请求里的模式，创建时写入指定模式
+    fixed_mode = fixed_template_conversation_mode(expert_id)
+    if fixed_mode:
+        extra["conversation_mode"] = fixed_mode
     extra_color = extra.pop("color", None)
     extra_icon_url = extra.pop("icon_url", None)
     extra_icon_name = extra.pop("icon_name", None)

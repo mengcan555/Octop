@@ -209,6 +209,7 @@
       "current": "Current mode: {mode}",
       "set": "Mode for this thread → {mode}.",
       "usage": "Usage: /mode ask | plan | craft  (aliases: /ask /plan /craft)",
+      "locked": "This expert is locked to {mode}.",
       "labels": {
         "ask": "Ask mode (read-only)",
         "plan": "Plan mode",
