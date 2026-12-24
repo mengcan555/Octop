@@ -21,6 +21,7 @@ from octop_harness.plugins.registry import PluginRegistry
 
 from octop.config import OctopConfig, load_config
 from octop.infra.agents.experts.catalog import ExpertCatalog, default_library_root
+from octop.infra.agents.experts.teacherbuddy_catalog import catalog_extra_roots
 from octop.infra.agents.manager import AgentManager
 from octop.infra.agents.plugins.manager import PluginManager
 from octop.infra.agents.providers.store import sync_provider_preset_models
@@ -426,7 +427,7 @@ class OctopServer:
 
         self.expert_catalog = ExpertCatalog(
             default_library_root(),
-            extra_roots=[self.paths.expert_market_dir],
+            extra_roots=catalog_extra_roots(self.paths.expert_market_dir),
         )
         self.expert_catalog.refresh()
         self.subagent_catalog = SubagentCatalog(default_package_root())
@@ -936,7 +937,7 @@ class OctopServer:
         log_dir.mkdir(parents=True, exist_ok=True)
         log_path = self.paths.log
 
-        # Migrate the legacy single-file log (~/.octop/octop.log) into the new logs dir.
+        # Migrate the legacy single-file log (~/.teacherbuddy/octop.log) into the new logs dir.
         legacy = self.paths.root / "octop.log"
         if legacy.exists() and not log_path.exists():
             with suppress(OSError):

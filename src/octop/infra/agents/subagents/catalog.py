@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, cast
 
+from octop.infra.catalog_cache import lookup_cached
 from octop.infra.utils.frontmatter import is_agent_file, parse_frontmatter
 from octop.infra.utils.locale import DEFAULT_LOCALE, SUPPORTED_LOCALES, Locale, normalize_locale
 
@@ -546,7 +547,7 @@ class SubagentCatalog:
         return out
 
     def get(self, slug: str) -> SubagentDefinition | None:
-        return self._subagents.get(slug)
+        return lookup_cached(lambda: self._subagents, slug, self.refresh)
 
     def get_division(self, division_id: str) -> DivisionMeta | None:
         return self._divisions.get(division_id)

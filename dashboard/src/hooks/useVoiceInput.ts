@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { getWsUrl } from "../api/config";
 import { voiceApi, type ActiveVoice } from "../api/modules/voice";
@@ -47,7 +47,7 @@ interface BrowserSpeechRecognition {
 }
 
 type SpeechRecognitionCtor = new () => BrowserSpeechRecognition;
-const BROWSER_STT_TIMEOUT_MS = 15000;
+const BROWSER_STT_RESTART_MS = 250;
 
 function getSpeechRecognition(): SpeechRecognitionCtor | null {
   const w = window as Window & {
@@ -135,103 +135,150 @@ function pickRecorderMimeType(): string {
   return "";
 }
 
-/**
- * Native Web Speech API transcription.
- *
- * Important: settle only on `onend` / error / timeout. Resolving in `onresult`
- * races Chrome's `onend` and often yields empty text for Chinese utterances.
- */
-async function transcribeWithBrowser(language: string): Promise<string> {
+interface BrowserDictationHandlers {
+  /** Cumulative transcript, including text Chrome has not finalized yet. */
+  onUpdate: (text: string) => void;
+  /** User stopped, or Chrome ended the session with text already captured. */
+  onStop: (text: string) => void;
+  onError: (kind: "network" | "failed") => void;
+}
+
+interface BrowserDictation {
+  stop: (silent?: boolean) => void;
+}
+
+// 2026-12-23 16:09 浏览器原生语音改为持续听写，停顿后继续听，后面的句子也能进输入框
+function startBrowserDictation(
+  language: string,
+  handlers: BrowserDictationHandlers,
+): BrowserDictation {
   const Ctor = getSpeechRecognition();
   if (!Ctor) {
-    throw new Error("SpeechRecognition not supported");
+    handlers.onError("failed");
+    return { stop: () => undefined };
   }
-  return new Promise((resolve, reject) => {
-    const rec = new Ctor();
-    let settled = false;
-    let finalText = "";
-    let interimText = "";
-    let timer = 0;
-    let lastError: string | undefined;
+  const rec = new Ctor();
+  let stopped = false;
+  let notifyStop = true;
+  let settled = false;
+  let restartTimer = 0;
+  let committed = "";
+  let sessionFinals = "";
+  let interim = "";
+  let networkFails = 0;
+  let lastError: string | undefined;
 
-    const settle = (fn: () => void) => {
-      if (settled) return;
-      settled = true;
-      if (timer) window.clearTimeout(timer);
-      rec.onresult = null;
-      rec.onerror = null;
-      rec.onend = null;
-      fn();
-    };
+  const fullText = () => (committed + sessionFinals + interim).trim();
 
-    rec.lang = language;
-    rec.continuous = false;
-    rec.interimResults = true;
-    rec.maxAlternatives = 1;
+  const publish = () => {
+    const text = fullText();
+    if (text) handlers.onUpdate(text);
+  };
 
-    rec.onresult = (event) => {
-      let finals = "";
-      let interim = "";
-      for (let i = event.resultIndex; i < event.results.length; i++) {
-        const result = event.results[i];
-        const piece = result?.[0]?.transcript ?? "";
-        if (result?.isFinal) finals += piece;
-        else interim += piece;
-      }
-      if (finals) finalText += finals;
-      interimText = interim;
-    };
+  const finish = (fn: () => void) => {
+    if (settled) return;
+    settled = true;
+    stopped = true;
+    if (restartTimer) window.clearTimeout(restartTimer);
+    rec.onresult = null;
+    rec.onerror = null;
+    rec.onend = null;
+    fn();
+  };
 
-    rec.onerror = (event) => {
-      lastError = event.error;
-      // no-speech / aborted: let onend resolve with whatever we have.
-      if (event.error === "no-speech" || event.error === "aborted") return;
-      settle(() => {
-        if (event.error === "network") {
-          reject(new Error("browser STT network"));
-          return;
-        }
-        reject(new Error(`browser STT failed: ${event.error ?? "unknown"}`));
-      });
-    };
+  rec.lang = language;
+  rec.continuous = true;
+  rec.interimResults = true;
+  rec.maxAlternatives = 1;
 
-    rec.onend = () => {
-      const text = (finalText || interimText).trim();
-      settle(() => {
-        if (
-          !text &&
-          lastError &&
-          lastError !== "no-speech" &&
-          lastError !== "aborted"
-        ) {
-          reject(new Error(`browser STT failed: ${lastError}`));
-          return;
-        }
-        resolve(text);
-      });
-    };
-
-    timer = window.setTimeout(() => {
-      try {
-        rec.stop?.();
-      } catch {
-        // Browser implementations differ; the timeout still settles below.
-      }
-      settle(() => {
-        const text = (finalText || interimText).trim();
-        if (text) resolve(text);
-        else reject(new Error("browser STT timed out"));
-      });
-    }, BROWSER_STT_TIMEOUT_MS);
-
-    try {
-      rec.start();
-    } catch (err) {
-      settle(() =>
-        reject(err instanceof Error ? err : new Error("browser STT failed")),
-      );
+  rec.onresult = (event) => {
+    networkFails = 0;
+    lastError = undefined;
+    let finals = "";
+    let pending = "";
+    for (let i = 0; i < event.results.length; i++) {
+      const result = event.results[i];
+      const piece = result?.[0]?.transcript ?? "";
+      if (result?.isFinal) finals += piece;
+      else pending += piece;
     }
-  });
+    sessionFinals = finals;
+    interim = pending;
+    publish();
+  };
+
+  rec.onerror = (event) => {
+    lastError = event.error;
+    if (event.error === "network") networkFails += 1;
+  };
+
+  rec.onend = () => {
+    committed += sessionFinals;
+    sessionFinals = "";
+    interim = "";
+    if (stopped) {
+      finish(() => {
+        if (notifyStop) handlers.onStop(fullText());
+      });
+      return;
+    }
+    const fatal =
+      lastError === "not-allowed" ||
+      lastError === "service-not-allowed" ||
+      lastError === "audio-capture";
+    if (fatal) {
+      finish(() => handlers.onError("failed"));
+      return;
+    }
+    // Chrome's recognizer talks to Google. Two failures with nothing heard
+    // means this network cannot use Browser Native right now.
+    if (networkFails >= 2 && !fullText()) {
+      finish(() => handlers.onError("network"));
+      return;
+    }
+    if (networkFails >= 2) {
+      finish(() => handlers.onStop(fullText()));
+      return;
+    }
+    lastError = undefined;
+    // 2026-12-23 16:09 Chrome 说完一句会自己结束，未手动停止时重新开始
+    restartTimer = window.setTimeout(() => {
+      if (stopped) return;
+      try {
+        rec.start();
+      } catch {
+        finish(() =>
+          fullText() ? handlers.onStop(fullText()) : handlers.onError("failed"),
+        );
+      }
+    }, BROWSER_STT_RESTART_MS);
+  };
+
+  try {
+    rec.start();
+  } catch {
+    finish(() => handlers.onError("failed"));
+  }
+
+  return {
+    stop: (silent = false) => {
+      stopped = true;
+      notifyStop = !silent;
+      if (restartTimer) window.clearTimeout(restartTimer);
+      try {
+        rec.abort?.();
+      } catch {
+        try {
+          rec.stop?.();
+        } catch {
+          // Already ended.
+        }
+      }
+      finish(() => {
+        if (!silent) handlers.onStop(fullText());
+      });
+    },
+  };
 }
 
 /** Check whether the browser can record audio (requires secure context). */
@@ -289,6 +336,7 @@ export function useVoiceInput(options: VoiceInputOptions) {
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
   const chunksRef = useRef<Blob[]>([]);
   const captureRef = useRef<RealtimeCapture | null>(null);
+  const browserDictationRef = useRef<BrowserDictation | null>(null);
   // A press-and-hold release can land while `startRealtime` is still awaiting
   // getUserMedia; remember it so the capture is not left running.
   const pendingStopRef = useRef(false);
@@ -382,6 +430,13 @@ export function useVoiceInput(options: VoiceInputOptions) {
 
   const stopRecording = useCallback(async () => {
     pendingStopRef.current = true;
+    const browser = browserDictationRef.current;
+    // 2026-12-23 16:09 再点一次麦克风才结束浏览器听写
+    if (browser) {
+      browserDictationRef.current = null;
+      browser.stop();
+      return;
+    }
     if (captureRef.current) {
       stopRealtime();
       return;
@@ -450,22 +505,28 @@ export function useVoiceInput(options: VoiceInputOptions) {
     }
 
     if ((active?.stt ?? "browser") === "browser" && browserSttAvailable()) {
-      // Browser STT: use the native SpeechRecognition API directly.
-      setTranscribing(true);
-      try {
-        const text = await transcribeWithBrowser(language);
-        if (text) optionsRef.current.onText(text);
-        else antMessage.info(t("voice.sttEmpty"));
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : "";
-        if (msg.includes("network")) {
-          antMessage.error(t("voice.sttNetworkFailed"));
-        } else {
-          antMessage.error(t("voice.sttFailed"));
-        }
-      } finally {
-        setTranscribing(false);
-      }
+      // 2026-12-23 16:09 听写期间用录音状态，麦克风按钮保持可点，便于停止
+      setRecording(true);
+      const dictation = startBrowserDictation(language, {
+        onUpdate: (text) => optionsRef.current.onInterim?.(text),
+        onStop: (text) => {
+          browserDictationRef.current = null;
+          setRecording(false);
+          if (text) optionsRef.current.onText(text);
+          else antMessage.info(t("voice.sttEmpty"));
+        },
+        onError: (kind) => {
+          browserDictationRef.current = null;
+          setRecording(false);
+          antMessage.error(
+            kind === "network"
+              ? t("voice.sttNetworkFailed")
+              : t("voice.sttFailed"),
+          );
+        },
+      });
+      browserDictationRef.current = dictation;
+      if (pendingStopRef.current) dictation.stop();
       return;
     }
 
@@ -495,6 +556,15 @@ export function useVoiceInput(options: VoiceInputOptions) {
       antMessage.error(t("voice.micDenied"));
     }
   }, [t, language, startRealtime, stopRealtime]);
+
+  // 2026-12-23 16:09 离开对话页时停掉浏览器听写，不弹出未识别提示
+  useEffect(
+    () => () => {
+      browserDictationRef.current?.stop(true);
+      browserDictationRef.current = null;
+    },
+    [],
+  );
 
   const toggle = useCallback(() => {
     if (transcribing) return;

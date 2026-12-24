@@ -134,7 +134,7 @@ async def delete_search_provider_settings(
         "GOOGLE_API_KEY + GOOGLE_CSE_ID, MOONSHOT_API_KEY, or "
         "TENCENTCLOUD_WSA_APIKEY) and optional non-secret settings (falls back to "
         "persisted SQLite settings such as search.kimi when omitted). "
-        "Credentials are not written to ~/.octop/env."
+        "Credentials are not written to ~/.teacherbuddy/env."
     ),
 )
 async def test_search_provider(

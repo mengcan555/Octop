@@ -69,14 +69,15 @@ import {
 import { ResourceAudienceFilter } from "../../components/ResourceAudienceFilter";
 import { apiErrorMessage } from "../../utils/apiError";
 import { navAllowed } from "../../utils/permissions";
+import TeacherBuddyTeamPanel from "./components/TeacherBuddyTeamPanel";
 import styles from "./index.module.less";
 
-type TabKey = "my" | "teams" | "market";
+type TabKey = "my" | "teams" | "market" | "discover-teams";
 
 function tabFromQuery(raw: string | null): TabKey | null {
   if (raw === "library" || raw === "market") return "market";
   if (raw === "managed") return "my";
-  if (raw === "my" || raw === "teams") return raw;
+  if (raw === "my" || raw === "teams" || raw === "discover-teams") return raw;
   return null;
 }
 
@@ -796,10 +797,9 @@ export default function ExpertsPage() {
         onRequestCreate={(expert) =>
           setCreateSource({ kind: "market", expert })
         }
-        onRequestBuiltin={(expert) => {
-          // 2026-12-22 17:03 官方模板按内置专家创建，不走专家市场安装
-          setCreateSource({ kind: "builtin", expert });
-        }}
+        onCreateTeacherBuddy={(expert) =>
+          setCreateSource({ kind: "builtin", expert })
+        }
       />
     ),
     [
@@ -835,6 +835,19 @@ export default function ExpertsPage() {
             key: "market",
             label: <TabLabel>{t("experts.expertMarket")}</TabLabel>,
             children: marketContent,
+          },
+          {
+            key: "discover-teams",
+            label: <TabLabel>{t("experts.discoverTeams")}</TabLabel>,
+            children: (
+              <TeacherBuddyTeamPanel
+                onCreated={() => {
+                  setActiveTab("teams");
+                  void refreshAgents();
+                  message.success(t("experts.teams.created"));
+                }}
+              />
+            ),
           },
         ]}
       />

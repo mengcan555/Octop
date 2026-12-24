@@ -22,9 +22,14 @@ import {
   type MarketExpert,
 } from "../../../api/modules/expertMarket";
 import type { PublishedExpert } from "../../../api/modules/publishedExperts";
-import { request } from "../../../api/request";
-import { ExpertCard, type ExpertSummary } from "./ExpertCard";
 import { PublishedExpertCard } from "./PublishedExpertCard";
+import TeacherBuddyExpertPanel, {
+  TEACHERBUDDY_SHARE_SOURCE,
+  TEACHERBUDDY_SOURCE,
+  TeacherBuddySourceTabs,
+  isTeacherBuddySource,
+} from "./TeacherBuddyExpertPanel";
+import type { ExpertSummary } from "./ExpertCard";
 import { OctopEmptyMascot } from "../../../components/EmptyState";
 import { CardSkeleton } from "../../../components/Skeleton";
 import Markdown from "../../../components/Markdown/LazyMarkdown";
@@ -45,16 +50,15 @@ interface ExpertMarketTabProps {
   lang: "zh" | "en";
   installedExpertIds: Set<string>;
   onRequestCreate: (expert: MarketExpert) => void;
-  onRequestBuiltin: (expert: ExpertSummary) => void;
   publishedExperts: PublishedExpert[];
   publishedLoading: boolean;
   onInstallPublished: (expert: PublishedExpert) => void;
   onPublishedChanged: () => void;
+  onCreateTeacherBuddy: (expert: ExpertSummary) => void;
 }
 
 const SCENE_ALL = "";
 const SOURCE_REMOTE = "remote";
-const SOURCE_OFFICIAL = "official";
 const SOURCE_PUBLISHED = "published";
 
 function descOf(expert: MarketExpert, lang: "zh" | "en"): string {
@@ -91,25 +95,22 @@ export default function ExpertMarketTab({
   lang,
   installedExpertIds,
   onRequestCreate,
-  onRequestBuiltin,
   publishedExperts,
   publishedLoading,
   onInstallPublished,
   onPublishedChanged,
+  onCreateTeacherBuddy,
 }: ExpertMarketTabProps) {
   const { t } = useTranslation();
   const [items, setItems] = useState<MarketExpert[]>([]);
   const [scenes, setScenes] = useState<string[]>([]);
   const [activeScene, setActiveScene] = useState(MARKET_SCENE_FEATURED);
   const [source, setSource] = useState<
-    typeof SOURCE_REMOTE | typeof SOURCE_OFFICIAL | typeof SOURCE_PUBLISHED
-  >(
-    // 2026-12-22 17:03 打开发现专家时停在官方模板
-    SOURCE_OFFICIAL,
-  );
-  const [officialItems, setOfficialItems] = useState<ExpertSummary[]>([]);
-  const [officialLoading, setOfficialLoading] = useState(true);
-  const [officialFailed, setOfficialFailed] = useState(false);
+    | typeof SOURCE_REMOTE
+    | typeof SOURCE_PUBLISHED
+    | typeof TEACHERBUDDY_SOURCE
+    | typeof TEACHERBUDDY_SHARE_SOURCE
+  >(SOURCE_REMOTE);
   const [keyword, setKeyword] = useState("");
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -162,24 +163,6 @@ export default function ExpertMarketTab({
     },
     [t],
   );
-
-  const loadOfficial = useCallback(async () => {
-    setOfficialLoading(true);
-    try {
-      const rows = await request<ExpertSummary[]>("/experts");
-      // 2026-12-22 17:03 官方模板页只保留清单标记了 official 的专家
-      setOfficialItems((rows ?? []).filter((item) => item.official === true));
-      setOfficialFailed(false);
-    } catch {
-      setOfficialFailed(true);
-    } finally {
-      setOfficialLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    void loadOfficial();
-  }, [loadOfficial]);
 
   useEffect(() => {
     const gen = ++reqGen.current;
@@ -277,18 +260,6 @@ export default function ExpertMarketTab({
       ),
     );
   }, [publishedExperts, queryText]);
-  const officialOnly = source === SOURCE_OFFICIAL;
-  const visibleOfficial = useMemo(() => {
-    const query = queryText.toLowerCase();
-    if (!query) return officialItems;
-    return officialItems.filter((expert) => {
-      const label = pickLocale(expert.label, lang);
-      const desc = pickLocale(expert.description, lang);
-      return [label, desc, expert.id].some((part) =>
-        (part ?? "").toLowerCase().includes(query),
-      );
-    });
-  }, [officialItems, queryText, lang]);
   const publishedOnly = source === SOURCE_PUBLISHED;
   const publishedCards =
     visiblePublished.length > 0 ? (
@@ -313,23 +284,9 @@ export default function ExpertMarketTab({
 
   return (
     <div className={styles.marketContainer}>
-      {/* 2026-12-22 17:03 官方模板不依赖专家市场目录，目录未返回时也先显示 */}
-      {(!initialLoading || officialOnly) && (
+      {!initialLoading && (
         <div className={cx(styles.gridToolbar, styles.marketSourceRow)}>
           <div className={styles.marketSourceTabs} role="tablist">
-            {/* 2026-12-22 17:03 官方模板固定排在来源标签第一位 */}
-            <button
-              type="button"
-              role="tab"
-              aria-selected={source === SOURCE_OFFICIAL}
-              className={cx(
-                styles.marketSourceTab,
-                source === SOURCE_OFFICIAL && styles.marketSourceTabActive,
-              )}
-              onClick={() => setSource(SOURCE_OFFICIAL)}
-            >
-              {t("experts.marketSourceOfficial")}
-            </button>
             <button
               type="button"
               role="tab"
@@ -354,6 +311,7 @@ export default function ExpertMarketTab({
             >
               {t("experts.published.scene")}
             </button>
+            <TeacherBuddySourceTabs source={source} onSelect={setSource} />
           </div>
           <div
             className={cx(styles.gridToolbarRight, styles.marketToolbarRight)}
@@ -372,7 +330,6 @@ export default function ExpertMarketTab({
               onClick={() => {
                 onPublishedChanged();
                 reloadMarket();
-                void loadOfficial();
               }}
               type="button"
             >
@@ -396,50 +353,17 @@ export default function ExpertMarketTab({
         />
       ) : null}
 
-      {/* 2026-12-22 17:03 选中官方模板时不等待专家市场加载 */}
-      {initialLoading && !officialOnly ? (
+      {isTeacherBuddySource(source) ? (
+        <TeacherBuddyExpertPanel
+          source={source}
+          lang={lang}
+          installedExpertIds={installedExpertIds}
+          onCreate={onCreateTeacherBuddy}
+        />
+      ) : initialLoading ? (
         <div className={styles.marketStage}>
           <Spin />
         </div>
-      ) : officialOnly ? (
-        officialLoading ? (
-          <div className={styles.marketStage}>
-            <Spin />
-          </div>
-        ) : officialFailed ? (
-          <div className={styles.marketStage}>
-            <Result
-              className={styles.marketLoadResult}
-              icon={<OctopEmptyMascot size={120} />}
-              title={t("experts.officialEmpty")}
-              extra={
-                <Button type="primary" onClick={() => void loadOfficial()}>
-                  {t("common.retry")}
-                </Button>
-              }
-            />
-          </div>
-        ) : visibleOfficial.length === 0 ? (
-          <div className={styles.emptyState}>
-            <div className={styles.emptyHint}>
-              {queryText
-                ? t("experts.filterEmpty")
-                : t("experts.officialEmptyHint")}
-            </div>
-          </div>
-        ) : (
-          <div className={styles.cardGrid}>
-            {visibleOfficial.map((expert) => (
-              <ExpertCard
-                key={expert.id}
-                expert={expert}
-                lang={lang}
-                isInstalled={installedExpertIds.has(expert.id)}
-                onCreate={onRequestBuiltin}
-              />
-            ))}
-          </div>
-        )
       ) : publishedOnly ? (
         publishedCards ?? (
           <div className={styles.emptyState}>

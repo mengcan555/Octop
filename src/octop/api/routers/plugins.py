@@ -223,7 +223,7 @@ async def reload_plugins(
     server: OctopServer = Depends(get_server),
     _user: Any = Depends(require_permission("plugins")),
 ) -> dict[str, Any]:
-    """Re-read ``~/.octop/plugins`` into the process registry and reload agents.
+    """Re-read ``~/.teacherbuddy/plugins`` into the process registry and reload agents.
 
     Use after a CLI ``octop plugin install`` while ``octop run`` is already up —
     disk install does not update the running server until reload or restart.
@@ -361,7 +361,7 @@ async def install_market_plugin(
     server: OctopServer = Depends(get_server),
     _user: Any = Depends(require_permission("plugin_market")),
 ) -> dict[str, Any]:
-    """Download one catalog release into ``~/.octop/plugins``."""
+    """Download one catalog release into ``~/.teacherbuddy/plugins``."""
     mgr = _plugin_manager(server)
     try:
         loaded = await mgr.install_async(
@@ -539,7 +539,7 @@ async def get_plugin_ui_asset(
     request: Request,
     server: OctopServer = Depends(get_server),
 ) -> Response:
-    """Read-only static files from ``~/.octop/plugins/<id>/`` (typically ``ui/dist/``).
+    """Read-only static files from ``~/.teacherbuddy/plugins/<id>/`` (typically ``ui/dist/``).
 
     Authenticated users (Bearer JWT) or iframe sessions with a valid
     ``octop_plugin_app_session`` cookie only. Paths are traversal-checked in

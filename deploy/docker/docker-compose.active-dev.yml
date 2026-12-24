@@ -43,6 +43,7 @@ services:
       - "8088:8088"
     volumes:
       - ${TeacherBuddy_DATA:-}:/data/.teacherbuddy
+      - ${TeacherBuddy_CODEUP:-/opt/teacherbuddy/codeup}:/opt/teacherbuddy-official
     environment:
       - TeacherBuddyEnv=dev
       - HOME=/data
@@ -72,3 +73,9 @@ services:
       - TeacherBuddy_CHENMING_POINT_QUERY_URL=https://teacher-dev.chenmingedu.com/serverapi/businessService/priceProvider/point-query
       - TeacherBuddy_CHENMING_POINT_SPEND_URL=https://teacher-dev.chenmingedu.com/serverapi/businessService/priceProvider/point-spend
       - TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY=${TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY:-}
+      - TeacherBuddy_EXPERT_DIR=/opt/teacherbuddy-official/catalog
+      - TeacherBuddy_EXPERT_SHARE_DIR=/opt/teacherbuddy-official/catalog-user
+      - TeacherBuddy_SKILL_DIR=/opt/teacherbuddy-official/skillslog
+      - TeacherBuddy_SKILL_SHARE_DIR=/opt/teacherbuddy-official/skillslog-user
+      - TeacherBuddy_TEAM_DIR=/opt/teacherbuddy-official/teamlog
+      - TeacherBuddy_TEAM_SHARE_DIR=/opt/teacherbuddy-official/teamlog-user

@@ -29,6 +29,7 @@ import { request } from "../../../api/request";
 import type { OctopAgent } from "../../../context/AgentContext";
 import { useAgent } from "../../../context/AgentContext";
 import { ExpertIcon } from "./iconForName";
+import { TeacherBuddyUpdateButton } from "./TeacherBuddyUpdateButton";
 import { ManagedAvatarMark } from "./ManagedAvatarMark";
 import {
   formatAgentError,
@@ -494,6 +495,10 @@ export const AgentCard = memo(function AgentCard({
             </button>
           </div>
           <div className={styles.agentCard2FooterRight}>
+            <TeacherBuddyUpdateButton
+              agentId={agent.agent_id}
+              templateName={agent.template_name}
+            />
             {chatReady ? (
               <button
                 type="button"

@@ -297,7 +297,7 @@ export default function FilePanelContent({
                   }}
                   aria-label={t("common.preview")}
                 >
-                  <EyeOff size={16} strokeWidth={2} />
+                  <ScanEye size={16} strokeWidth={2} />
                 </button>
               </Tooltip>
               <Tooltip title={t("common.save")}>

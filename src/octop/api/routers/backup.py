@@ -332,7 +332,7 @@ async def list_backups(
     """List backup archives for the active destination.
 
     When remote backup is enabled, the cloud catalog is authoritative (local
-    disk is only a cache). Otherwise list ``~/.octop/backups/``.
+    disk is only a cache). Otherwise list ``~/.teacherbuddy/backups/``.
     """
     engine = _remote_engine_or_none(server)
     if engine is not None:

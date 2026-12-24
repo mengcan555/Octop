@@ -10,7 +10,7 @@ from octop.infra.chenming_billing.point_query import _post, _query_url
 
 _PUBLIC_KEY_ENV = "TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY"
 _URL_ENV = "TeacherBuddy_CHENMING_POINT_SPEND_URL"
-_LIMIT = 200
+_BATCH = 200
 
 
 def spend_url() -> str:
@@ -30,12 +30,41 @@ def query_spend(
     usage_rows: list[tuple[int, int]],
     tool_call_ids: list[str],
 ) -> dict[str, Any]:
-    """usage_rows 是 (usage_log.id, ts)。只带回已扣的积分。"""
+    """usage_rows 是 (usage_log.id, ts)。只带回已扣的积分。尘明一次收 200 个 id，这里分批查完。"""
     public_key = os.environ.get(_PUBLIC_KEY_ENV, "").strip()
-    chats = [{"id": int(row_id), "ts": int(ts)} for row_id, ts in usage_rows[:_LIMIT]]
+    chats = [{"id": int(row_id), "ts": int(ts)} for row_id, ts in usage_rows]
     media_ids = _clean_ids(tool_call_ids)
     if not public_key:
         return _empty(query_failed=False)
+    chat_batches = _chunks(chats, _BATCH) or [[]]
+    media_batches = _chunks(media_ids, _BATCH) or [[]]
+    steps = max(len(chat_batches), len(media_batches))
+    chat_lines: list[dict[str, int]] = []
+    media_lines: list[dict[str, Any]] = []
+    for index in range(steps):
+        batch_chats = chat_batches[index] if index < len(chat_batches) else []
+        batch_media = media_batches[index] if index < len(media_batches) else []
+        picked = _query_batch(user_id, username, public_key, batch_chats, batch_media)
+        if picked is None:
+            return _empty(query_failed=True)
+        chat_lines.extend(picked["chats"])
+        media_lines.extend(picked["media"])
+    total = sum(row["points"] for row in chat_lines) + sum(row["points"] for row in media_lines)
+    return {
+        "chats": chat_lines,
+        "media": media_lines,
+        "total": total,
+        "query_failed": False,
+    }
+
+
+def _query_batch(
+    user_id: int,
+    username: str,
+    public_key: str,
+    chats: list[dict[str, int]],
+    media_ids: list[str],
+) -> dict[str, Any] | None:
     plain = json.dumps(
         {
             "userId": int(user_id),
@@ -52,7 +81,7 @@ def query_spend(
         cipher = encrypt_for_chenming(plain, public_key)
         payload = _post(spend_url(), cipher)
     except Exception:
-        return _empty(query_failed=True)
+        return None
     return _picked(payload, chats, media_ids)
 
 
@@ -103,9 +132,11 @@ def _clean_ids(tool_call_ids: list[str]) -> list[str]:
             continue
         seen.add(text)
         found.append(text)
-        if len(found) >= _LIMIT:
-            break
     return found
+
+
+def _chunks(items: list[Any], size: int) -> list[list[Any]]:
+    return [items[start : start + size] for start in range(0, len(items), size)]
 
 
 def _empty(*, query_failed: bool) -> dict[str, Any]:

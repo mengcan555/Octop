@@ -190,7 +190,7 @@ def _install_exception_handlers(app: FastAPI) -> None:
     @app.exception_handler(OctopError)
     async def _octop(request: Request, exc: OctopError) -> JSONResponse:
         # Client responses are locale-localized; log the original English message
-        # so INTERNAL_ERROR (and other 5xx) remain diagnosable in ~/.octop/logs.
+        # so INTERNAL_ERROR (and other 5xx) remain diagnosable in ~/.teacherbuddy/logs.
         if exc.status >= 500:
             logger.error(
                 "OctopError %s in %s: %s",
@@ -248,7 +248,7 @@ def build_app(server: OctopServer) -> FastAPI:
 
     from octop.api.middleware.bridge_proxy import install as install_bridge_proxy
 
-    # Bridge proxy must sit inside JWT auth so ``request.state.octop_user`` is set
+    # Bridge proxy must sit inside JWT auth so ``request.state.teacherbuddy_user`` is set
     # (Starlette runs the last-added middleware first).
     install_bridge_proxy(app, server)
     install_jwt_auth(app, server)
@@ -335,6 +335,9 @@ def build_app(server: OctopServer) -> FastAPI:
         subagents,
         tailscale,
         teams,
+        teacherbuddy_experts,
+        teacherbuddy_skills,
+        teacherbuddy_teams,
         terminal,
         text_assist,
         themes,
@@ -421,7 +424,9 @@ def build_app(server: OctopServer) -> FastAPI:
             _RouterMount(filesystem_router, "/api/filesystem", ["filesystem"]),
             _RouterMount(mbti.router, "/api", ["mbti"]),
             _RouterMount(experts.router, "/api", ["experts"]),
+            _RouterMount(teacherbuddy_experts.router, "/api", ["experts"]),
             _RouterMount(teams.router, "/api", ["teams"]),
+            _RouterMount(teacherbuddy_teams.router, "/api", ["teams"]),
             _RouterMount(managed.router, "/api", ["agents"]),
             _RouterMount(text_assist.router, "/api", ["text-assist"]),
             _RouterMount(workspace.router, "/api", ["workspace"]),
@@ -438,6 +443,7 @@ def build_app(server: OctopServer) -> FastAPI:
             _RouterMount(usage.router, "/api", ["usage"]),
             _RouterMount(usage.admin_router, "/api/admin", ["admin"]),
             _RouterMount(skill_packages.router, "/api", ["skill-packages"]),
+            _RouterMount(teacherbuddy_skills.router, "/api", ["skill-packages"]),
             _RouterMount(skills.router, "/api", ["skills"]),
             _RouterMount(subagents.router, "/api", ["subagents"]),
             _RouterMount(terminal.router, "/api", ["terminal"]),

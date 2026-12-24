@@ -266,9 +266,9 @@ class UsageRepo:
                 ),
             )
 
-    def ids_for_thread(self, user_id: int, thread_id: str, *, limit: int = 200) -> list[tuple[int, int]]:
-        """这个用户在这条对话里的 usage_log.id 和写入时间。积分回读用，不改账。"""
-        if user_id <= 0 or not thread_id or limit <= 0:
+    def ids_for_thread(self, user_id: int, thread_id: str) -> list[tuple[int, int]]:
+        """这个用户在这条对话里的全部 usage_log.id 和写入时间。积分回读用，不改账。"""
+        if user_id <= 0 or not thread_id:
             return []
         with self._db.connect() as conn:
             rows = conn.execute(
@@ -276,9 +276,8 @@ class UsageRepo:
                 SELECT id, ts FROM usage_log
                 WHERE user_id = ? AND thread_id = ?
                 ORDER BY ts ASC, id ASC
-                LIMIT ?
                 """,
-                (user_id, thread_id, limit),
+                (user_id, thread_id),
             ).fetchall()
         return [(int(row["id"]), int(row["ts"] or 0)) for row in rows]
 
