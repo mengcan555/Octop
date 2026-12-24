@@ -77,3 +77,5 @@ services:
       - TeacherBuddy_EXPERT_SHARE_DIR=/opt/teacherbuddy-official/catalog-user
       - TeacherBuddy_SKILL_DIR=/opt/teacherbuddy-official/skillslog
       - TeacherBuddy_SKILL_SHARE_DIR=/opt/teacherbuddy-official/skillslog-user
+      - TeacherBuddy_TEAM_DIR=/opt/teacherbuddy-official/teamlog
+      - TeacherBuddy_TEAM_SHARE_DIR=/opt/teacherbuddy-official/teamlog-user
