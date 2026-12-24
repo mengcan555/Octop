@@ -18,14 +18,17 @@ import {
   OctopCardTitleBlock,
 } from "../../components/OctopCard";
 import { PackageIcon } from "./PackageIcon";
+import { TeacherBuddySkillUpdateButton } from "./TeacherBuddySkillUpdateButton";
 import skillStyles from "../Agent/Skills/index.module.less";
 import styles from "./index.module.less";
 
 interface PackageSkillCardProps {
   skill: SkillPackageSkill;
   canMutate: boolean;
+  packageId?: string;
   onClick: () => void;
   onDelete?: () => void;
+  onUpdated?: () => Promise<void> | void;
 }
 
 const DEFAULT_COLOR = "var(--fn-color-brand)";
@@ -33,8 +36,10 @@ const DEFAULT_COLOR = "var(--fn-color-brand)";
 export function PackageSkillCard({
   skill,
   canMutate,
+  packageId,
   onClick,
   onDelete,
+  onUpdated,
 }: PackageSkillCardProps) {
   const { t } = useTranslation();
   const iconUrl = skill.icon_url || undefined;
@@ -96,8 +101,15 @@ export function PackageSkillCard({
             {t("common.viewDetail")}
           </OctopCardChip>
         </OctopCardFooterStart>
-        {canMutate && onDelete ? (
-          <OctopCardFooterRight>
+        <OctopCardFooterRight>
+          {canMutate && packageId ? (
+            <TeacherBuddySkillUpdateButton
+              packageId={packageId}
+              skillId={skill.slug}
+              onUpdated={onUpdated}
+            />
+          ) : null}
+          {canMutate && onDelete ? (
             <Popconfirm
               title={t("skillPackages.deleteSkillConfirm")}
               okText={t("common.delete")}
@@ -112,8 +124,8 @@ export function PackageSkillCard({
                 <Trash size={14} />
               </OctopCardIconBtn>
             </Popconfirm>
-          </OctopCardFooterRight>
-        ) : null}
+          ) : null}
+        </OctopCardFooterRight>
       </OctopCardFooter>
     </OctopCard>
   );

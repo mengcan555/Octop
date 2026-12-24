@@ -21,6 +21,7 @@ from typing import Any, cast
 from octop_harness.backends.workspace import BackendWorkspace
 
 from octop.infra.agents.manager import AgentCreateSpec
+from octop.infra.catalog_cache import lookup_cached
 from octop.infra.agents.workspace.dir import DEFAULT_SYSTEM_FILES_PATH
 from octop.infra.errors import ErrorCode, OctopError
 
@@ -943,7 +944,7 @@ class ExpertCatalog:
         return summaries
 
     def get(self, expert_id: str) -> Expert | None:
-        return self._experts.get(expert_id)
+        return lookup_cached(lambda: self._experts, expert_id, self.refresh)
 
 
 def default_library_root() -> Path:

@@ -98,6 +98,11 @@ import type { ResourceVisibilityMode } from "../../api/modules/userGroups";
 import { PackageSkillCard } from "./PackageSkillCard";
 import PackageSkillsTable from "./PackageSkillsTable";
 import { SkillPackageMarketPanel } from "./SkillPackageMarketPanel";
+import {
+  useKeepVisibleSkillTab,
+  useTeacherBuddySkillTabs,
+  type SkillPageTab,
+} from "./TeacherBuddySkillPanel";
 import TabLabel from "../../components/TabLabel";
 import styles from "./index.module.less";
 
@@ -169,7 +174,7 @@ export default function SkillPackagesPage() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [importModalOpen, setImportModalOpen] = useState(false);
   const [hubOpen, setHubOpen] = useState(false);
-  const [pageTab, setPageTab] = useState<"my" | "market">("my");
+  const [pageTab, setPageTab] = useState<SkillPageTab>("my");
   const [importing, setImporting] = useState(false);
   const [editingPackageId, setEditingPackageId] = useState<string | null>(null);
   const [editingSkill, setEditingSkill] =
@@ -638,10 +643,12 @@ export default function SkillPackagesPage() {
             key={skill.slug}
             skill={skill}
             canMutate={canMutate}
+            packageId={selected?.id}
             onClick={() => void openEditSkill(skill.slug)}
             onDelete={
               canMutate ? () => void deleteSkill(skill.slug) : undefined
             }
+            onUpdated={refreshSelected}
           />
         ))}
       </div>
@@ -1069,6 +1076,17 @@ export default function SkillPackagesPage() {
       </div>
     );
 
+  const adoptOfficialPackage = async (pkg: SkillPackageDetail) => {
+    await loadPackages({ silent: true });
+    setSelected(pkg);
+    setSelectedId(pkg.id);
+    if (isMobile) setMobilePane("detail");
+    setPageTab("my");
+    message.success(t("skillPackages.created"));
+  };
+  useKeepVisibleSkillTab(pageTab, setPageTab);
+  const teacherBuddyTabs = useTeacherBuddySkillTabs(adoptOfficialPackage);
+
   return (
     <PageShell.FillTabs
       title={t("skillPackages.title")}
@@ -1076,7 +1094,7 @@ export default function SkillPackagesPage() {
     >
       <Tabs
         activeKey={pageTab}
-        onChange={(key) => setPageTab(key as "my" | "market")}
+        onChange={(key) => setPageTab(key as SkillPageTab)}
         items={[
           {
             key: "my",
@@ -1107,6 +1125,7 @@ export default function SkillPackagesPage() {
               />
             ),
           },
+          ...teacherBuddyTabs,
         ]}
       />
 
