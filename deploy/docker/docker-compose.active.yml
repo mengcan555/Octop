@@ -43,7 +43,7 @@ services:
       - "8088:8088"
     volumes:
       - ${TeacherBuddy_DATA:-}:/data/.teacherbuddy
-      - ${TeacherBuddy_CODEUP:-/opt/TeacherBuddy/codeup}:/opt/teacherbuddy-official
+      - ${TeacherBuddy_CODEUP:-/opt/teacherbuddy/codeup}:/opt/teacherbuddy-official
     environment:
       - TeacherBuddyEnv=prd
       - HOME=/data
