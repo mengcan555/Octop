@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { Spin } from "antd";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { request } from "../../../api/request";
@@ -95,11 +96,13 @@ export function TeacherBuddySourceButton({
 export default function TeacherBuddyExpertPanel({
   source,
   lang,
+  keyword = "",
   installedExpertIds,
   onCreate,
 }: {
   source: keyof typeof TEACHERBUDDY_PANELS;
   lang: "zh" | "en";
+  keyword?: string;
   installedExpertIds: Set<string>;
   onCreate: (expert: ExpertSummary) => void;
 }) {
@@ -114,6 +117,8 @@ export default function TeacherBuddyExpertPanel({
   useEffect(() => {
     if (hidden) return;
     let cancelled = false;
+    // 2026-12-25 切换来源时先进入加载，避免上一份列表闪一下。
+    setLoading(true);
     request<TeacherBuddyExpertList>(panel.endpoint)
       .then((data) => {
         if (cancelled) return;
@@ -134,22 +139,49 @@ export default function TeacherBuddyExpertPanel({
     };
   }, [hidden, panel.endpoint]);
 
-  if (hidden || loading) {
+  // 2026-12-25 按名称、说明和 id 过滤；没有命中时走「筛选为空」，不再当成目录没配好。
+  const query = keyword.trim().toLowerCase();
+  const visible = useMemo(() => {
+    if (!query) return experts;
+    return experts.filter((expert) =>
+      [
+        expert.id,
+        expert.label?.zh,
+        expert.label?.en,
+        expert.description?.zh,
+        expert.description?.en,
+      ].some((part) => (part ?? "").toLowerCase().includes(query)),
+    );
+  }, [experts, query]);
+
+  if (hidden) {
     return null;
   }
-  if (!configured || experts.length === 0) {
+  // 2026-12-25 列表请求期间显示加载，不再把整块面板藏掉。
+  if (loading) {
+    return (
+      <div className={styles.marketStage}>
+        <Spin />
+      </div>
+    );
+  }
+  if (!configured || experts.length === 0 || visible.length === 0) {
     return (
       <div className={styles.emptyLayout}>
         <OctopEmptyMascot />
         <p>
-          {configured ? t(panel.emptyKey) : t(panel.missingKey)}
+          {visible.length === 0 && experts.length > 0
+            ? t("experts.filterEmpty")
+            : configured
+              ? t(panel.emptyKey)
+              : t(panel.missingKey)}
         </p>
       </div>
     );
   }
   return (
     <div className={styles.cardGrid}>
-      {experts.map((expert) => (
+      {visible.map((expert) => (
         <ExpertCard
           key={expert.id}
           expert={expert}

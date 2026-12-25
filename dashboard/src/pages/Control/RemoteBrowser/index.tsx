@@ -326,6 +326,7 @@ export default function RemoteBrowserPage({
   const [creating, setCreating] = useState(false);
   const [navUrl, setNavUrl] = useState(DEFAULT_START_URL);
   const urlEditingRef = useRef(false);
+  const openedBlankHomeRef = useRef(false);
   // Default to closed; only auto-open when the user explicitly opened it last
   // time (so the choice survives page switches via localStorage).
   const [isAiPanelOpen, setIsAiPanelOpen] = useState(() => {
@@ -515,6 +516,26 @@ export default function RemoteBrowserPage({
     }
     void refreshSessions();
   }, [isVisible, disconnect, startStream, refreshSessions, threadFromUrl]);
+
+  useEffect(() => {
+    if (!isVisible) openedBlankHomeRef.current = false;
+  }, [isVisible]);
+
+  // 2026-12-25 地址栏已有默认网址，但恢复的画面不会自己打开。空白页只自动打开一次。
+  // The address bar already shows the default site. A resumed stream attaches
+  // without navigating, so a blank page stays blank until Enter. Open that
+  // address once when the live tab has no page of its own.
+  useEffect(() => {
+    if (!isVisible || !isStreaming || openedBlankHomeRef.current) return;
+    const timer = window.setTimeout(() => {
+      if (openedBlankHomeRef.current || urlEditingRef.current) return;
+      const live = (session?.url || "").trim();
+      openedBlankHomeRef.current = true;
+      if (live && live !== "about:blank") return;
+      streamNavigate(normalizeUrl(navUrl) || DEFAULT_START_URL);
+    }, 700);
+    return () => window.clearTimeout(timer);
+  }, [isVisible, isStreaming, session?.url, navUrl, streamNavigate]);
 
   // --- install / uninstall ---
 

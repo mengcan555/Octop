@@ -9,6 +9,7 @@ import {
   toAnswerOnlyMessage,
   turnUsedBrowserTool,
 } from "../utils/messageContent";
+import { summarizeTurnFileChanges } from "../utils/turnFileChanges";
 import { layoutAssistantTurnHitl } from "../utils/layoutAssistantTurnHitl";
 import { useAgent } from "../../../context/AgentContext";
 import MessageBubble from "./MessageBubble";
@@ -209,7 +210,15 @@ export default function AssistantTurnView({
   );
 
   const usedBrowser = turnUsedBrowserTool(fullSplit);
-  const showOpenBrowser = usedBrowser && !!onOpenBrowser;
+  // 2026-12-25 这一轮写出了课件 HTML 时不再提供「打开浏览器」，避免和课件预览抢入口。
+  const wroteCourseware = useMemo(
+    () =>
+      summarizeTurnFileChanges(messages, speakerAgentId).files.some((file) =>
+        /\.html?$/i.test(file.displayPath.split(/[/\\]/).pop() || ""),
+      ),
+    [messages, speakerAgentId],
+  );
+  const showOpenBrowser = usedBrowser && !!onOpenBrowser && !wroteCourseware;
   // The change card mounts whenever the dock handler exists — turns whose
   // files were written by a subagent are invisible to the client-side tool
   // scan, and only the server summary knows about them. The card itself
