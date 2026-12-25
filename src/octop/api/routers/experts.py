@@ -24,8 +24,9 @@ from pydantic import BaseModel, Field
 from octop.api.common.agent import apply_agent_audience, require_agent_owner_row, user_owns_agent
 from octop.api.common.agent_runtime import AgentRuntimeFields, persisted_agent_settings
 from octop.api.common.validators import assert_user_backend_root_dirs
-from octop.api.deps import current_user, get_server
+# from octop.api.deps import current_user, get_server
 from octop.infra.agents.conversation_mode import fixed_template_conversation_mode
+from octop.api.deps import SKIP_SLIDING_RENEWAL_ATTR, current_user, get_server
 from octop.infra.agents.experts.avatar import (
     avatar_etag,
     display_published_expert_icon_url,
@@ -618,6 +619,7 @@ async def get_published_expert_avatar(
     server: Any = Depends(get_server),
 ) -> Response:
     """Return the avatar bytes baked into the published snapshot, if any."""
+    setattr(request.state, SKIP_SLIDING_RENEWAL_ATTR, True)
     row = _require_published_expert(server, expert_id)
     found = read_published_avatar(server.services.control_file_repo, row.id)
     if found is None:
@@ -695,6 +697,7 @@ async def publish_agent_expert(
         raise OctopError(ErrorCode.FORBIDDEN, "agent not owned by user")
     assert server.app_runtime is not None
     assert server.services is not None
+    await server.app_runtime.agent_registry.ensure_opensandbox_expert_runtime(agent_id)
     workspace = server.app_runtime.agent_registry.workspace_for_agent(agent_id)
     if workspace is None:
         raise OctopError(ErrorCode.AGENT_NOT_FOUND, f"agent {agent_id!r} not found")
@@ -732,6 +735,7 @@ async def refresh_published_expert(
     source = require_agent_owner_row(row.source_agent_id, user=user, as_user=None, server=server)
     assert server.app_runtime is not None
     assert server.services is not None
+    await server.app_runtime.agent_registry.ensure_opensandbox_expert_runtime(row.source_agent_id)
     workspace = server.app_runtime.agent_registry.workspace_for_agent(row.source_agent_id)
     if workspace is None:
         raise OctopError(ErrorCode.AGENT_NOT_FOUND, f"agent {row.source_agent_id!r} not found")

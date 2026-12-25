@@ -35,7 +35,6 @@ import {
 } from "lucide-react";
 import cx from "classnames";
 import PageShell from "../../layouts/PageShell";
-import BetaBadge from "../../components/BetaBadge";
 import TabLabel from "../../components/TabLabel";
 import StreamSetupGuide from "../../components/StreamSetupGuide/StreamSetupGuide";
 import { useIsMobile } from "../../hooks/useIsMobile";
@@ -499,12 +498,7 @@ export default function ExpertsPage() {
             }
             moreActions={[
               {
-                label: (
-                  <span className={styles.titleWithBeta}>
-                    {t("experts.managed.createTitle")}
-                    <BetaBadge />
-                  </span>
-                ),
+                label: t("experts.managed.createTitle"),
                 onClick: () => setManagedOpen(true),
                 icon: <CableCar size={14} />,
                 type: "default",
@@ -570,10 +564,7 @@ export default function ExpertsPage() {
               onClick={() => setManagedOpen(true)}
             >
               <CableCar size={14} />
-              <span className={styles.titleWithBeta}>
-                {t("experts.managed.createTitle")}
-                <BetaBadge />
-              </span>
+              {t("experts.managed.createTitle")}
             </button>
             <button
               className={styles.toolbarBtn}

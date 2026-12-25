@@ -1,5 +1,6 @@
 import { useTranslation } from "react-i18next";
 import { OCTOP_WELCOME_MASCOT_SRC } from "../../../assets/mascot";
+import { brandMark, useBranding } from "../../../context/branding";
 import { useWelcomeQuickCardsLayout } from "../hooks/useWelcomeQuickCardsLayout";
 import WelcomeQuickCards, { WelcomeQuickCardProbe } from "./WelcomeQuickCards";
 import styles from "../index.module.less";
@@ -32,6 +33,8 @@ export default function WelcomeScreen({
   isTeam = false,
 }: WelcomeScreenProps) {
   const { t } = useTranslation();
+  const customMark = brandMark(useBranding());
+  // const [mascotSrc, setMascotSrc] = useState(MASCOT_PEEK);
   const {
     welcomeRef,
     headingRef,
@@ -50,7 +53,16 @@ export default function WelcomeScreen({
     <div className={styles.welcome} ref={welcomeRef}>
       <div className={styles.welcomeInner}>
         <div className={styles.welcomeHeading} ref={headingRef}>
-          {showMascot && (
+          {showMascot && customMark && (
+            <img
+              className={styles.welcomeMascot}
+              style={{ cursor: "default", marginBottom: 8 }}
+              src={customMark}
+              alt=""
+              draggable={false}
+            />
+          )}
+          {showMascot && !customMark && (
             <img
               className={styles.welcomeMascot}
               src={OCTOP_WELCOME_MASCOT_SRC}

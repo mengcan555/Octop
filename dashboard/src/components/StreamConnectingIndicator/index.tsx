@@ -1,3 +1,4 @@
+import { brandMark, useBranding } from "../../context/branding";
 import type { ReactNode } from "react";
 import cx from "classnames";
 import { OCTOP_WELCOME_MASCOT_SRC } from "../../assets/mascot";
@@ -24,6 +25,7 @@ export default function StreamConnectingIndicator({
   tone = "default",
   size = "md",
 }: StreamConnectingIndicatorProps) {
+  // const customMark = brandMark(useBranding());
   const rootClass = cx(
     styles.root,
     tone === "onDark" && styles.onDark,
@@ -35,6 +37,7 @@ export default function StreamConnectingIndicator({
       <img
         className={styles.mascot}
         src={OCTOP_WELCOME_MASCOT_SRC}
+        // src={customMark ?? MASCOT_TYPE}
         alt=""
         aria-hidden
         draggable={false}

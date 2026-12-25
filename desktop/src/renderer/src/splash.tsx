@@ -4,6 +4,8 @@ import { mount } from "./mount";
 import "./base.less";
 import styles from "./splash.module.less";
 
+const startupLogo = new URLSearchParams(window.location.search).get("logo");
+
 /**
  * Splash of the Early Window (§4). It owns no state: the main process loads the
  * Dashboard into this same window once ``/api/health`` is green, or replaces this
@@ -23,7 +25,22 @@ function Splash() {
     <main className={styles.splash} role="status" aria-live="polite">
       <LinuxWindowControls />
       <div className={styles.stack}>
+<<<<<<< HEAD
         <img className={styles.logo} src={logoUrl} alt="Octop" height={72} />
+=======
+        <img
+          className={`${styles.logo} ${styles.logoLight}`}
+          src={startupLogo || logoDarkUrl}
+          alt="Octop"
+          height={72}
+        />
+        <img
+          className={`${styles.logo} ${styles.logoDark}`}
+          src={startupLogo || logoWhiteUrl}
+          alt="Octop"
+          height={72}
+        />
+>>>>>>> v1.0.3
         <p className={styles.status}>
           <span className={styles.spinner} aria-hidden="true">
             <span className={styles.track} />

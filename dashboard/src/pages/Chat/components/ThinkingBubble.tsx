@@ -1,3 +1,4 @@
+// import { brandMark, useBranding } from "../../../context/branding";
 import { useTranslation } from "react-i18next";
 import { OCTOP_WELCOME_MASCOT_SRC } from "../../../assets/mascot";
 import { useElapsedSince } from "../../../hooks/useElapsedSeconds";
@@ -12,6 +13,7 @@ export default function ThinkingBubble({
   onCancel,
   startedAt,
 }: ThinkingBubbleProps) {
+  // const customMark = brandMark(useBranding());
   const { t } = useTranslation();
   const elapsed = useElapsedSince(startedAt);
 

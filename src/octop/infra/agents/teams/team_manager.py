@@ -1016,6 +1016,7 @@ class TeamManager:
             logger.debug("team file target user text skipped", exc_info=True)
         if file_target_opt_out(*texts):
             return
+        await self._agent_manager.ensure_expert_runtime(speaker_id)
         bridged = peer_target_for_thread(room)
         if bridged is not None:
             directory = str(getattr(bridged, "directory", "") or "").strip()
@@ -1044,6 +1045,7 @@ class TeamManager:
                 cfg[BRIEFING_KEY] = note
             return
         try:
+            await self._agent_manager.ensure_expert_runtime(host_id)
             host = self._agent_manager.get_agent(host_id)
         except Exception:
             logger.info("team file target skipped; host %s is not running", host_id)
