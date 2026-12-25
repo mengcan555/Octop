@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   collectWriteTodosFromMessages,
   isWriteTodosToolName,
+  activeTurnTodoPlan,
   latestTodoPlan,
   parsePartialTodoPayload,
   parseWriteTodosToolData,
@@ -172,5 +173,14 @@ describe("latestTodoPlan", () => {
       { role: "user" },
     ]);
     expect(plan?.inLatestTurn).toBe(false);
+    expect(activeTurnTodoPlan([
+      { role: "user" },
+      {
+        role: "assistant",
+        toolData: { name: "write_todos", arguments: todos(["1", "pending"]) },
+      },
+      { role: "user" },
+      { role: "assistant" },
+    ])).toBeNull();
   });
 });

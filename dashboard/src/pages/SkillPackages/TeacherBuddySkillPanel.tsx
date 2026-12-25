@@ -38,16 +38,17 @@ export type SkillPageTab =
   | typeof TEACHERBUDDY_SKILL_SHARE
   | typeof TEACHERBUDDY_SKILL_TEMPLATE;
 
+// 2026-12-25 模板页签排在共享页签前面，页签顺序跟这里的键顺序走。
 const PANELS = {
-  [TEACHERBUDDY_SKILL_SHARE]: {
-    labelKey: "skillPackages.teacherbuddyShareTab",
-    emptyKey: "skillPackages.teacherbuddyShareEmpty",
-    missingKey: "skillPackages.teacherbuddyShareMissing",
-  },
   [TEACHERBUDDY_SKILL_TEMPLATE]: {
     labelKey: "skillPackages.teacherbuddyTab",
     emptyKey: "skillPackages.teacherbuddyEmpty",
     missingKey: "skillPackages.teacherbuddyMissing",
+  },
+  [TEACHERBUDDY_SKILL_SHARE]: {
+    labelKey: "skillPackages.teacherbuddyShareTab",
+    emptyKey: "skillPackages.teacherbuddyShareEmpty",
+    missingKey: "skillPackages.teacherbuddyShareMissing",
   },
 } as const;
 

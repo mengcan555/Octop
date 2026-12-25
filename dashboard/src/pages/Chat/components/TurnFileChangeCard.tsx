@@ -10,6 +10,7 @@ import {
   checkpointLookup,
   checkpointMatchesGroup,
   fileChangeChipLabel,
+  omitCoursewareScratchFiles,
   summarizeTurnFileChanges,
   type TurnFileChange,
 } from "../utils/turnFileChanges";
@@ -329,11 +330,16 @@ export default function TurnFileChangeCard({
     }
     return merged;
   }, [useServer, summary, serverFiles, agentId]);
-  const additions = displayFiles.reduce(
+  // 2026-12-25 计数、展开和空状态都按过滤后的文件，校验脚本不再算进「N 个文件变更」。
+  const shownFiles = useMemo(
+    () => omitCoursewareScratchFiles(displayFiles),
+    [displayFiles],
+  );
+  const additions = shownFiles.reduce(
     (sum, f) => sum + (f.measured ? f.additions : 0),
     0,
   );
-  const deletions = displayFiles.reduce(
+  const deletions = shownFiles.reduce(
     (sum, f) => sum + (f.measured ? f.deletions : 0),
     0,
   );
@@ -425,14 +431,14 @@ export default function TurnFileChangeCard({
     }
   };
 
-  if (displayFiles.length === 0 && fallbackCount === 0) {
+  if (shownFiles.length === 0 && fallbackCount === 0) {
     // Neither source knows about files: render nothing instead of a
     // placeholder with a wrong count. (The pending summary does not hide
     // the fallback button — that would flip the card height twice.)
     return null;
   }
 
-  if (displayFiles.length === 0) {
+  if (shownFiles.length === 0) {
     return (
       <button
         type="button"
@@ -463,10 +469,10 @@ export default function TurnFileChangeCard({
     );
   }
 
-  const visible = visibleFileChanges(displayFiles, showAll);
-  const moreCount = displayFiles.length - visible.length;
+  const visible = visibleFileChanges(shownFiles, showAll);
+  const moreCount = shownFiles.length - visible.length;
   const summaryText = t("git.filesChanged", {
-    count: displayFiles.length,
+    count: shownFiles.length,
     defaultValue: "{{count}} 个文件变更",
   });
 

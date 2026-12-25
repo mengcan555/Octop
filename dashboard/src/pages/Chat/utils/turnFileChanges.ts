@@ -382,6 +382,26 @@ export function summarizeTurnFileChanges(
 
 type CheckpointPath = Pick<TurnSummaryFile, "path" | "workspace_path">;
 
+// 2026-12-25 课件 HTML 旁边的校验脚本不算交付物，有页面时从变更列表里拿掉。
+const COURSEWARE_SCRATCH =
+  /^(?:_?check|_extract|_v)\.(?:py|js|mjs|cjs|ts)$/i;
+
+function fileLeaf(path: string): string {
+  const parts = path.replace(/\\/g, "/").split("/").filter(Boolean);
+  return parts[parts.length - 1] || path;
+}
+
+/** Check scripts written next to a courseware HTML are not a result the user opens. */
+export function omitCoursewareScratchFiles<T extends { displayPath: string }>(
+  files: readonly T[],
+): T[] {
+  const hasPage = files.some((file) => /\.html?$/i.test(fileLeaf(file.displayPath)));
+  if (!hasPage) return [...files];
+  return files.filter(
+    (file) => !COURSEWARE_SCRATCH.test(fileLeaf(file.displayPath)),
+  );
+}
+
 /**
  * Match the full workspace path, never just a filename or arbitrary suffix.
  * A tool can write "/output/a.md" while the checkpoint stores the absolute

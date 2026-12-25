@@ -110,7 +110,7 @@ export default function ExpertMarketTab({
     | typeof SOURCE_PUBLISHED
     | typeof TEACHERBUDDY_SOURCE
     | typeof TEACHERBUDDY_SHARE_SOURCE
-  >(SOURCE_REMOTE);
+  >(TEACHERBUDDY_SOURCE); // 2026-12-25 发现专家默认打开 TeacherBuddy 来源，不再先落到远程市场。
   const [keyword, setKeyword] = useState("");
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -284,9 +284,12 @@ export default function ExpertMarketTab({
 
   return (
     <div className={styles.marketContainer}>
-      {!initialLoading && (
+      {/* 2026-12-25 TeacherBuddy 列表自己有加载态，工具栏不用等市场首屏。 */}
+      {(!initialLoading || isTeacherBuddySource(source)) && (
         <div className={cx(styles.gridToolbar, styles.marketSourceRow)}>
           <div className={styles.marketSourceTabs} role="tablist">
+            {/* 2026-12-25 TeacherBuddy 来源页签放到市场页签前面。 */}
+            <TeacherBuddySourceTabs source={source} onSelect={setSource} />
             <button
               type="button"
               role="tab"
@@ -311,7 +314,6 @@ export default function ExpertMarketTab({
             >
               {t("experts.published.scene")}
             </button>
-            <TeacherBuddySourceTabs source={source} onSelect={setSource} />
           </div>
           <div
             className={cx(styles.gridToolbarRight, styles.marketToolbarRight)}
@@ -354,9 +356,11 @@ export default function ExpertMarketTab({
       ) : null}
 
       {isTeacherBuddySource(source) ? (
+        // 2026-12-25 市场搜索框同时过滤 TeacherBuddy 专家列表。
         <TeacherBuddyExpertPanel
           source={source}
           lang={lang}
+          keyword={queryText}
           installedExpertIds={installedExpertIds}
           onCreate={onCreateTeacherBuddy}
         />

@@ -205,3 +205,15 @@ export function latestTodoPlan(
   const inLatestTurn = !messages.slice(last + 1).some(startsTurn);
   return { items, inLatestTurn };
 }
+
+/**
+ * 2026-12-25 输入框上方的任务进度只跟当前问题。
+ * 后面再提问时先藏起上一问的列表，直到这一轮调用 write_todos。
+ */
+export function activeTurnTodoPlan(
+  messages: readonly TodoPlanMessageSource[],
+): LatestTodoPlan | null {
+  const plan = latestTodoPlan(messages);
+  if (!plan?.inLatestTurn) return null;
+  return plan;
+}
