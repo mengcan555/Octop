@@ -8,7 +8,10 @@ from pathlib import Path
 from typing import Any
 
 from octop.api.common.agent import assert_agent_owner
-from octop.infra.agents.experts.teacherbuddy_catalog import teacherbuddy_share_dir
+from octop.infra.agents.experts.teacherbuddy_catalog import (
+    teacherbuddy_expert_dir,
+    teacherbuddy_share_dir,
+)
 from octop.infra.agents.workspace.dir import system_files_path_from_config
 from octop.infra.errors import ErrorCode, OctopError
 
@@ -69,9 +72,8 @@ def _installed_version(workspace: Path, system_dir: Path) -> str:
     return ""
 
 
-def _share_expert_dir(template_name: str) -> Path | None:
-    root = teacherbuddy_share_dir()
-    if root is None:
+def _expert_folder(root: Path | None, template_name: str) -> Path | None:
+    if root is None or not template_name:
         return None
     folder = root / template_name
     if not (folder / "manifest.json").is_file():
@@ -79,14 +81,24 @@ def _share_expert_dir(template_name: str) -> Path | None:
     return folder
 
 
+def update_source_dir(user: Any, template_name: str) -> Path | None:
+    """管理员先用模板目录。那里没有这个专家，或当前用户不是管理员，再用官方分享。"""
+    name = template_name.strip()
+    if bool(getattr(user, "is_admin", False)):
+        template = _expert_folder(teacherbuddy_expert_dir(), name)
+        if template is not None:
+            return template
+    return _expert_folder(teacherbuddy_share_dir(), name)
+
+
 def pending_updates(server: Any, user: Any) -> list[dict[str, str]]:
     registry = getattr(getattr(server, "app_runtime", None), "agent_registry", None)
-    if registry is None or teacherbuddy_share_dir() is None:
+    if registry is None:
         return []
     updates: list[dict[str, str]] = []
     for row in registry.list_agents(user.id):
         template_name = str(row.template_name or "").strip()
-        share_dir = _share_expert_dir(template_name) if template_name else None
+        share_dir = update_source_dir(user, template_name) if template_name else None
         if share_dir is None:
             continue
         share_version = _read_version(share_dir / "manifest.json")
@@ -142,7 +154,7 @@ def apply_share_update(server: Any, user: Any, agent_id: str) -> dict[str, str]:
         raise OctopError(ErrorCode.NOT_FOUND, "agent not found")
     assert_agent_owner(row, user)
     template_name = str(row.template_name or "").strip()
-    share_dir = _share_expert_dir(template_name) if template_name else None
+    share_dir = update_source_dir(user, template_name) if template_name else None
     if share_dir is None:
         raise OctopError(ErrorCode.NOT_FOUND, "official share expert not found")
     share_version = _read_version(share_dir / "manifest.json")
