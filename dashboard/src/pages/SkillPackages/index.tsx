@@ -99,6 +99,7 @@ import { PackageSkillCard } from "./PackageSkillCard";
 import PackageSkillsTable from "./PackageSkillsTable";
 import { SkillPackageMarketPanel } from "./SkillPackageMarketPanel";
 import {
+  TEACHERBUDDY_SKILL_TEMPLATE,
   useKeepVisibleSkillTab,
   useTeacherBuddySkillTabs,
   type SkillPageTab,
@@ -174,7 +175,8 @@ export default function SkillPackagesPage() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [importModalOpen, setImportModalOpen] = useState(false);
   const [hubOpen, setHubOpen] = useState(false);
-  const [pageTab, setPageTab] = useState<SkillPageTab>("my");
+  // 2026-12-25 技能包页默认打开 TeacherBuddy 模板，不再先落在「我的」。
+  const [pageTab, setPageTab] = useState<SkillPageTab>(TEACHERBUDDY_SKILL_TEMPLATE);
   const [importing, setImporting] = useState(false);
   const [editingPackageId, setEditingPackageId] = useState<string | null>(null);
   const [editingSkill, setEditingSkill] =
@@ -1096,6 +1098,8 @@ export default function SkillPackagesPage() {
         activeKey={pageTab}
         onChange={(key) => setPageTab(key as SkillPageTab)}
         items={[
+          // 2026-12-25 TeacherBuddy 页签放到「我的」和「市场」前面。
+          ...teacherBuddyTabs,
           {
             key: "my",
             label: <TabLabel>{t("skillPackages.myTab")}</TabLabel>,
@@ -1125,7 +1129,6 @@ export default function SkillPackagesPage() {
               />
             ),
           },
-          ...teacherBuddyTabs,
         ]}
       />
 

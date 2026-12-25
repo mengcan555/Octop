@@ -4,6 +4,7 @@ import {
   checkpointMatchesGroup,
   fileChangeChipLabel,
   lineChangeStats,
+  omitCoursewareScratchFiles,
   summarizeTurnFileChanges,
 } from "./turnFileChanges";
 
@@ -268,5 +269,22 @@ describe("checkpointMatchesGroup", () => {
     expect(checkpointMatchesGroup([{ path: "notes.md" }], [], "ag")).toBe(
       false,
     );
+  });
+});
+
+describe("omitCoursewareScratchFiles", () => {
+  it("drops the check script when the turn also wrote the courseware page", () => {
+    const files = [
+      { displayPath: "generated/check.py" },
+      { displayPath: "generated/细胞分裂互动课件.html" },
+    ];
+    expect(omitCoursewareScratchFiles(files).map((file) => file.displayPath)).toEqual([
+      "generated/细胞分裂互动课件.html",
+    ]);
+  });
+
+  it("keeps a check script when it is the only file", () => {
+    const files = [{ displayPath: "generated/check.py" }];
+    expect(omitCoursewareScratchFiles(files)).toEqual(files);
   });
 });

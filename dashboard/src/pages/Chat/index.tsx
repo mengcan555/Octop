@@ -121,7 +121,7 @@ import HistoryMigrationBanner from "./components/HistoryMigrationBanner";
 import { apiErrorMessage } from "../../utils/apiError";
 import PwaInstallPrompt from "../../components/PwaInstallPrompt";
 import { TodoListView } from "../../components/TodoProgressPanel";
-import { latestTodoPlan } from "../../utils/parseWriteTodos";
+import { activeTurnTodoPlan } from "../../utils/parseWriteTodos";
 import { promptNeedsUserInput } from "../../utils/quickInputPrefill";
 import { OPEN_NAV_RECORDS_EVENT } from "../../layouts/chatHistoryRail";
 import {
@@ -449,9 +449,10 @@ function ChatPageInner() {
     [messages],
   );
   const pendingAsk = useMemo(() => findPendingAsk(messages), [messages]);
-  const todoPlan = useMemo(() => latestTodoPlan(messages), [messages]);
+  // 2026-12-25 任务进度改由 activeTurnTodoPlan 决定：不在最新一轮就不再钉在输入框上。
+  const todoPlan = useMemo(() => activeTurnTodoPlan(messages), [messages]);
   const todoPlanLive =
-    Boolean(todoPlan?.inLatestTurn) && (isStreaming || liveSpeakers.length > 0);
+    Boolean(todoPlan) && (isStreaming || liveSpeakers.length > 0);
 
   const refreshBrowserRef = useRef<() => void>(() => {});
 
