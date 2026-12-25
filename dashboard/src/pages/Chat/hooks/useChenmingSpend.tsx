@@ -54,17 +54,31 @@ function messageSeconds(timestamp: number): number {
   return Math.floor(timestamp);
 }
 
-/** 用量行对到带 usage、且不是工具卡片的助手回复。 */
+/** 专家的团队会话 id 是 `{房间id}~{专家id}`。回复上常常没有用量字段。 */
+export function isTeamMemberThread(
+  threadId: string | null | undefined,
+  agentId: string | null | undefined,
+): boolean {
+  const thread = threadId?.trim() ?? "";
+  const agent = agentId?.trim() ?? "";
+  if (!thread || !agent) return false;
+  const suffix = `~${agent}`;
+  return thread.endsWith(suffix) && thread.length > suffix.length;
+}
+
+/** 用量行对到助手回复。普通对话要求回复自带用量。专家的团队会话只要求有时间。 */
 export function assignChatPoints(
   messages: ChatMessage[],
   chats: ChenmingPointSpendChat[],
+  options?: { allowWithoutUsage?: boolean },
 ): Map<string, number> {
+  const allowWithoutUsage = options?.allowWithoutUsage === true;
   const candidates = messages.filter(
     (message) =>
       message.role === "assistant" &&
       !message.toolData &&
-      message.usage &&
-      message.timestamp > 0,
+      message.timestamp > 0 &&
+      (allowWithoutUsage || message.usage),
   );
   const used = new Set<string>();
   const assigned = new Map<string, number>();
@@ -190,9 +204,11 @@ export function useChenmingSpend(opts: {
     const total =
       Number.isInteger(spend.total) && spend.total > 0 ? spend.total : null;
     return {
-      chatPoints: assignChatPoints(messages, spend.chats),
+      chatPoints: assignChatPoints(messages, spend.chats, {
+        allowWithoutUsage: isTeamMemberThread(threadId, agentId),
+      }),
       mediaPoints: positiveMedia(spend),
       total,
     };
-  }, [messages, spend]);
+  }, [agentId, messages, spend, threadId]);
 }
