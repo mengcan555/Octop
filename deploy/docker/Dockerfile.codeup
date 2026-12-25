@@ -1,4 +1,0 @@
-# Git only. TeacherBuddy itself does not pull Codeup.
-FROM alpine:3.20
-RUN apk add --no-cache git ca-certificates
-ENTRYPOINT ["/bin/sh", "/pull-codeup.sh"]

@@ -26,31 +26,6 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
-  # 单独的拉取容器。TeacherBuddy 进程不跑 git。
-  # up -d 会连这个容器一起启动；up -d codeup-sync 只启动它。
-  # codeup-sync:
-  #   build:
-  #     context: .
-  #     dockerfile: Dockerfile.codeup
-  #   image: teacherbuddy-codeup-sync
-  #   container_name: teacherbuddy-codeup
-  #   restart: unless-stopped
-  #   entrypoint: ["/bin/sh", "/pull-codeup.sh"]
-  #   environment:
-  #     # 令牌只从 .env 插进来，不写进这个文件。
-  #     - TeacherBuddy_CODEUP_TOKEN=${TeacherBuddy_CODEUP_TOKEN:-}
-  #     # 容器内克隆目录。下面挂载到宿主机 /opt/teacherbuddy/codeup。
-  #     - TeacherBuddy_CODEUP=/data/codeup
-  #     # 生产环境固定拉 master。不读 .env 里的分支，避免和开发被拉成同一分支。
-  #     - TeacherBuddy_CODEUP_BRANCH=master
-  #     # 成功后 300 秒再拉。失败后 30 秒重试。单次 git 超过 120 秒就停掉这次。
-  #     - TeacherBuddy_CODEUP_INTERVAL=${TeacherBuddy_CODEUP_INTERVAL:-300}
-  #     - TeacherBuddy_CODEUP_RETRY_SECONDS=${TeacherBuddy_CODEUP_RETRY_SECONDS:-30}
-  #     - TeacherBuddy_CODEUP_TIMEOUT=${TeacherBuddy_CODEUP_TIMEOUT:-120}
-  #   volumes:
-  #     # 和 teacherbuddy 挂的是同一份宿主机目录。脚本改动后要重新创建容器才生效。
-  #     - ${TeacherBuddy_CODEUP:-/opt/teacherbuddy/codeup}:/data/codeup
-  #     - ./pull-codeup.sh:/pull-codeup.sh:ro
   teacherbuddy:
     build:
       context: ../..
@@ -64,12 +39,14 @@ services:
         hard: 65535
     # Xvnc needs more than Docker's default 64MB /dev/shm after the user enables the desktop.
     shm_size: "1gb"
+    # 后台按 TeacherBuddy_CODEUP_INTERVAL 拉仓库，分支用下面的 TeacherBuddy_CODEUP_BRANCH。然后启动服务。
+    command: ["sh", "-c", "sh /pull-codeup.sh & exec octop run --host 0.0.0.0 --port $$OCTOP_PORT"]
     ports:
       - "8088:8088"
     volumes:
       - ${TeacherBuddy_DATA:-}:/data/.teacherbuddy
-      # 只读官方目录。写入由 codeup-sync 完成，路径和上面的 /data/codeup 是同一份宿主机目录。
       - ${TeacherBuddy_CODEUP:-/opt/teacherbuddy/codeup}:/opt/teacherbuddy-official
+      - ./pull-codeup.sh:/pull-codeup.sh:ro
     environment:
       - TeacherBuddyEnv=prd
       - HOME=/data
@@ -105,3 +82,8 @@ services:
       - TeacherBuddy_SKILL_SHARE_DIR=/opt/teacherbuddy-official/skillslog-user
       - TeacherBuddy_TEAM_DIR=/opt/teacherbuddy-official/teamlog
       - TeacherBuddy_TEAM_SHARE_DIR=/opt/teacherbuddy-official/teamlog-user
+      - TeacherBuddy_CODEUP_TOKEN=${TeacherBuddy_CODEUP_TOKEN:-}
+      - TeacherBuddy_CODEUP=/opt/teacherbuddy-official
+      - TeacherBuddy_CODEUP_BRANCH=master
+      - TeacherBuddy_CODEUP_INTERVAL=300
+      - TeacherBuddy_CODEUP_TIMEOUT=${TeacherBuddy_CODEUP_TIMEOUT:-120}
