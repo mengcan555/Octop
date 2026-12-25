@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 from octop.api.deps import current_user, get_server
 from octop.infra.chenming_billing.point_query import query_points
 from octop.infra.chenming_billing.point_spend import query_spend
+from octop.infra.chenming_billing.team_member_spend import usage_rows_for_point_spend
 from octop.infra.chenming_billing.thread_media_ids import media_call_ids
 from octop.infra.chenming_billing.usage_scope_points import points_for_usage_scope
 from octop.infra.users.identity import User
@@ -70,7 +71,7 @@ class PointSpendResponse(BaseModel):
     "/chenming/point-spend",
     response_model=PointSpendResponse,
     summary="回读当前对话已经扣掉的积分",
-    description="按这条对话的 usage_log，以及服务端查出的生图生视频调用，向尘明回读。不扣分，不把积分写入 TeacherBuddy。",
+    description="按这条对话的 usage_log，以及服务端查出的生图生视频调用，向尘明回读。专家的团队会话改读房间里这位专家已经扣过的用量。不扣分，不把积分写入 TeacherBuddy。",
 )
 async def chenming_point_spend(
     body: PointSpendRequest,
@@ -78,10 +79,18 @@ async def chenming_point_spend(
     server: Any = Depends(get_server),
 ) -> PointSpendResponse:
     thread_id = body.thread_id.strip()
+    agent_id = body.agent_id.strip()
     row = server.app_runtime.gateway.thread_registry.get_thread(thread_id)
-    if row is None or row.agent_id != body.agent_id.strip() or row.user_id != user.id:
+    if row is None or row.agent_id != agent_id or row.user_id != user.id:
         return PointSpendResponse()
-    usage_rows = server.services.usage_repo.ids_for_thread(int(user.id), thread_id)
+    usage_rows = usage_rows_for_point_spend(
+        server.services.usage_repo,
+        user_id=int(user.id),
+        thread_id=thread_id,
+        agent_id=agent_id,
+        get_thread=server.app_runtime.gateway.thread_registry.get_thread,
+        get_agent=server.services.agent_repo.get,
+    )
     tool_call_ids = media_call_ids(server.services.repos.db, thread_id)
     result = await asyncio.to_thread(
         query_spend,

@@ -266,19 +266,27 @@ class UsageRepo:
                 ),
             )
 
-    def ids_for_thread(self, user_id: int, thread_id: str) -> list[tuple[int, int]]:
-        """这个用户在这条对话里的全部 usage_log.id 和写入时间。积分回读用，不改账。"""
+    def ids_for_thread(
+        self,
+        user_id: int,
+        thread_id: str,
+        agent_id: str | None = None,
+    ) -> list[tuple[int, int]]:
+        """这个用户在这条对话里的 usage_log.id 和写入时间。积分回读用，不改账。
+
+        agent_id 有值时只留这位专家的行。专家的团队会话用它读房间里已经扣过的那一笔。
+        """
         if user_id <= 0 or not thread_id:
             return []
+        sql = "SELECT id, ts FROM usage_log WHERE user_id = ? AND thread_id = ?"
+        params: list[object] = [user_id, thread_id]
+        speaker = (agent_id or "").strip()
+        if speaker:
+            sql += " AND agent_id = ?"
+            params.append(speaker)
+        sql += " ORDER BY ts ASC, id ASC"
         with self._db.connect() as conn:
-            rows = conn.execute(
-                """
-                SELECT id, ts FROM usage_log
-                WHERE user_id = ? AND thread_id = ?
-                ORDER BY ts ASC, id ASC
-                """,
-                (user_id, thread_id),
-            ).fetchall()
+            rows = conn.execute(sql, tuple(params)).fetchall()
         return [(int(row["id"]), int(row["ts"] or 0)) for row in rows]
 
     # --- read / aggregate ------------------------------------------------
