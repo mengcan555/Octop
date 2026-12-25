@@ -42,7 +42,7 @@ import { preferencesApi } from "../api/modules/preferences";
 import { pluginsApi, type PluginAppItem } from "../api/modules/plugins";
 import { PLUGINS_CHANGED_EVENT } from "../pages/Admin/Plugins/pluginsEvents";
 import { publicUrl } from "../utils/publicUrl";
-import { useBranding, wordmark, brandMark } from "../context/branding";
+import { useBranding, brandMark } from "../context/branding";
 import {
   COLLAPSED_WIDTH,
   EXPANDED_WIDTH,

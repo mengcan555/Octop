@@ -58,7 +58,6 @@ import {
 } from "../../api/desktopSession";
 import { isDesktopShell } from "../../utils/desktopBridge";
 import { redirectToChenmingPortalIfKnown } from "../../utils/chenmingPortal";
-import { useTheme } from "@/context/ThemeContext";
 import { publicUrl } from "@/utils/publicUrl";
 
 // Per page load, not per mount: the point is to stop a renew/refuse cycle from

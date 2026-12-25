@@ -288,20 +288,8 @@ export default function ExpertMarketTab({
       {(!initialLoading || isTeacherBuddySource(source)) && (
         <div className={cx(styles.gridToolbar, styles.marketSourceRow)}>
           <div className={styles.marketSourceTabs} role="tablist">
-            {/* 2026-12-25 TeacherBuddy 来源页签放到市场页签前面。 */}
+            {/* 2026-12-25 页签顺序：TeacherBuddy 专家市场、专家分享、用户分享，专家市场放最后。 */}
             <TeacherBuddySourceTabs source={source} onSelect={setSource} />
-            <button
-              type="button"
-              role="tab"
-              aria-selected={source === SOURCE_REMOTE}
-              className={cx(
-                styles.marketSourceTab,
-                source === SOURCE_REMOTE && styles.marketSourceTabActive,
-              )}
-              onClick={() => setSource(SOURCE_REMOTE)}
-            >
-              {t("experts.marketSourceRemote")}
-            </button>
             <button
               type="button"
               role="tab"
@@ -313,6 +301,18 @@ export default function ExpertMarketTab({
               onClick={() => setSource(SOURCE_PUBLISHED)}
             >
               {t("experts.published.scene")}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={source === SOURCE_REMOTE}
+              className={cx(
+                styles.marketSourceTab,
+                source === SOURCE_REMOTE && styles.marketSourceTabActive,
+              )}
+              onClick={() => setSource(SOURCE_REMOTE)}
+            >
+              {t("experts.marketSourceRemote")}
             </button>
           </div>
           <div

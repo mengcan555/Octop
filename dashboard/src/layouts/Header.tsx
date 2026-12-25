@@ -5,6 +5,7 @@ import AppVersionBadge from "../components/AppVersionBadge";
 import CurrentVersionBadge from "../components/CurrentVersionBadge";
 import { typeSize } from "../utils/mobileTypeScale";
 import { useBranding, wordmark } from "../context/branding";
+import { useTheme } from "../context/ThemeContext";
 
 const { Header: AntHeader } = Layout;
 
@@ -20,7 +21,6 @@ interface HeaderProps {
  * Desktop GitHub / theme controls moved into the account popover.
  */
 export default function Header({ onToggle, isMobile }: HeaderProps) {
-  const mobileLogoSrc = publicUrl("logo.svg");
   const { isDark } = useTheme();
   const branding = useBranding();
   const centered = !branding.show_version;
