@@ -1,6 +1,8 @@
 import { useTranslation } from "react-i18next";
 
 import { publicUrl } from "../../utils/publicUrl";
+// import { useTheme } from "../../context/ThemeContext";
+// import { useBranding, wordmark } from "../../context/branding";
 import OctopSpinner from "../OctopSpinner";
 import styles from "./BrandLoading.module.less";
 
@@ -19,6 +21,9 @@ interface BrandLoadingProps {
 export default function BrandLoading({ label, viewport }: BrandLoadingProps) {
   const { t } = useTranslation();
   const logoSrc = publicUrl("logo.svg");
+  // const { mode } = useTheme();
+  // const branding = useBranding();
+  // const logoSrc = wordmark(branding, mode === "dark");
 
   return (
     <div

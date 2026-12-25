@@ -18,7 +18,7 @@ import { authApi } from "../../api/modules/auth";
 import { preferencesApi } from "../../api/modules/preferences";
 import BootOfflinePanel from "../../components/BootOfflinePanel";
 import { isNetworkFetchError } from "../../utils/networkError";
-import { publicUrl } from "../../utils/publicUrl";
+import { useBranding } from "../../context/branding";
 import { isDesktopShell } from "../../utils/desktopBridge";
 import DatabaseStep from "./steps/DatabaseStep";
 import PasswordStep from "./steps/PasswordStep";
@@ -37,11 +37,14 @@ import {
   STEP_FINISH,
 } from "./wizardClient";
 import styles from "./setup.module.less";
+import { publicUrl } from "@/utils/publicUrl";
 
 const { Text } = Typography;
 
 export default function SetupPage() {
   const { t, i18n } = useTranslation();
+  // const { isDark } = useTheme();
+  // const branding = useBranding();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const localAccount =

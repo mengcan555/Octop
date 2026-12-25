@@ -25,7 +25,7 @@ import {
   type OauthProviderStatus,
 } from "../../api/modules/auth";
 import { apiErrorMessage } from "../../utils/apiError";
-import { publicUrl } from "../../utils/publicUrl";
+// import { useBranding } from "../../context/branding";
 import { refreshServerLabels } from "../../i18n";
 import { applyUserLocale, applyGuestLocale } from "../../utils/locale";
 import {
@@ -58,6 +58,8 @@ import {
 } from "../../api/desktopSession";
 import { isDesktopShell } from "../../utils/desktopBridge";
 import { redirectToChenmingPortalIfKnown } from "../../utils/chenmingPortal";
+import { useTheme } from "@/context/ThemeContext";
+import { publicUrl } from "@/utils/publicUrl";
 
 // Per page load, not per mount: the point is to stop a renew/refuse cycle from
 // ping-ponging between /login and /chat.
@@ -123,6 +125,8 @@ function mfaHintKey(methods: MfaMethod[], mode: MfaStepMode): string {
 
 export default function LoginPage() {
   const { t } = useTranslation();
+  // const { isDark } = useTheme();
+  // const branding = useBranding();
   const navigate = useNavigate();
 
   useEffect(() => {

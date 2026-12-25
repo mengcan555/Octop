@@ -28,29 +28,29 @@ services:
       retries: 10
   # 单独的拉取容器。TeacherBuddy 进程不跑 git。
   # up -d 会连这个容器一起启动；up -d codeup-sync 只启动它。
-  codeup-sync:
-    build:
-      context: .
-      dockerfile: Dockerfile.codeup
-    image: teacherbuddy-codeup-sync
-    container_name: teacherbuddy-codeup
-    restart: unless-stopped
-    entrypoint: ["/bin/sh", "/pull-codeup.sh"]
-    environment:
-      # 令牌只从 .env 插进来，不写进这个文件。
-      - TeacherBuddy_CODEUP_TOKEN=${TeacherBuddy_CODEUP_TOKEN:-}
-      # 容器内克隆目录。下面挂载到宿主机 /opt/teacherbuddy/codeup。
-      - TeacherBuddy_CODEUP=/data/codeup
-      # 开发环境固定拉 dev。不读 .env 里的分支，避免和生产被拉成同一分支。
-      - TeacherBuddy_CODEUP_BRANCH=dev
-      # 成功后 300 秒再拉。失败后 30 秒重试。单次 git 超过 120 秒就停掉这次。
-      - TeacherBuddy_CODEUP_INTERVAL=${TeacherBuddy_CODEUP_INTERVAL:-300}
-      - TeacherBuddy_CODEUP_RETRY_SECONDS=${TeacherBuddy_CODEUP_RETRY_SECONDS:-30}
-      - TeacherBuddy_CODEUP_TIMEOUT=${TeacherBuddy_CODEUP_TIMEOUT:-120}
-    volumes:
-      # 和 teacherbuddy 挂的是同一份宿主机目录。脚本改动后要重新创建容器才生效。
-      - ${TeacherBuddy_CODEUP:-/opt/teacherbuddy/codeup}:/data/codeup
-      - ./pull-codeup.sh:/pull-codeup.sh:ro
+  # codeup-sync:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile.codeup
+  #   image: teacherbuddy-codeup-sync
+  #   container_name: teacherbuddy-codeup
+  #   restart: unless-stopped
+  #   entrypoint: ["/bin/sh", "/pull-codeup.sh"]
+  #   environment:
+  #     # 令牌只从 .env 插进来，不写进这个文件。
+  #     - TeacherBuddy_CODEUP_TOKEN=${TeacherBuddy_CODEUP_TOKEN:-}
+  #     # 容器内克隆目录。下面挂载到宿主机 /opt/teacherbuddy/codeup。
+  #     - TeacherBuddy_CODEUP=/data/codeup
+  #     # 开发环境固定拉 dev。不读 .env 里的分支，避免和生产被拉成同一分支。
+  #     - TeacherBuddy_CODEUP_BRANCH=dev
+  #     # 成功后 300 秒再拉。失败后 30 秒重试。单次 git 超过 120 秒就停掉这次。
+  #     - TeacherBuddy_CODEUP_INTERVAL=${TeacherBuddy_CODEUP_INTERVAL:-300}
+  #     - TeacherBuddy_CODEUP_RETRY_SECONDS=${TeacherBuddy_CODEUP_RETRY_SECONDS:-30}
+  #     - TeacherBuddy_CODEUP_TIMEOUT=${TeacherBuddy_CODEUP_TIMEOUT:-120}
+  #   volumes:
+  #     # 和 teacherbuddy 挂的是同一份宿主机目录。脚本改动后要重新创建容器才生效。
+  #     - ${TeacherBuddy_CODEUP:-/opt/teacherbuddy/codeup}:/data/codeup
+  #     - ./pull-codeup.sh:/pull-codeup.sh:ro
   teacherbuddy:
     build:
       context: ../..
