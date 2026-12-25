@@ -18,7 +18,6 @@ import { authApi } from "../../api/modules/auth";
 import { preferencesApi } from "../../api/modules/preferences";
 import BootOfflinePanel from "../../components/BootOfflinePanel";
 import { isNetworkFetchError } from "../../utils/networkError";
-import { useBranding } from "../../context/branding";
 import { isDesktopShell } from "../../utils/desktopBridge";
 import DatabaseStep from "./steps/DatabaseStep";
 import PasswordStep from "./steps/PasswordStep";

@@ -7,7 +7,6 @@ import {
   CircleCheckBig,
   Clipboard,
   CopyPlus,
-  DownloadCloud,
   SquareArrowOutUpRight,
   Plug2,
   PlusCircle,

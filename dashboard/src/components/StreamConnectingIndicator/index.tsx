@@ -1,4 +1,3 @@
-import { brandMark, useBranding } from "../../context/branding";
 import type { ReactNode } from "react";
 import cx from "classnames";
 import { OCTOP_WELCOME_MASCOT_SRC } from "../../assets/mascot";
