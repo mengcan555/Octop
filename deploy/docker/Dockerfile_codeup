@@ -1,0 +1,7 @@
+# syntax=docker/dockerfile:1
+# 只负责定时拉取官方目录。TeacherBuddy 主镜像不装 Git，也不在构建时克隆。
+FROM alpine:3.20
+RUN apk add --no-cache git ca-certificates
+COPY pull-codeup.sh /pull-codeup.sh
+RUN chmod +x /pull-codeup.sh
+ENTRYPOINT ["/bin/sh", "/pull-codeup.sh"]
