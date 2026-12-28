@@ -128,7 +128,7 @@ interface ExpertDetail {
 }
 
 export type CreateFromTemplateSource =
-  | { kind: "builtin"; expert: ExpertSummary }
+  | { kind: "builtin"; expert: ExpertSummary; column?: "market" }
   | { kind: "published"; expert: PublishedExpert }
   | { kind: "market"; expert: MarketExpert };
 
@@ -570,8 +570,10 @@ export default function CreateFromExpertDrawer({
         copy_skill_errors?: string[];
       };
       if (source.kind === "builtin") {
+        const column =
+          source.column === "market" ? "?column=market" : "";
         body = await request<{ agent_id: string; name: string }>(
-          `/agents/from-expert/${encodeURIComponent(source.expert.id)}`,
+          `/agents/from-expert/${encodeURIComponent(source.expert.id)}${column}`,
           {
             method: "POST",
             body: JSON.stringify(payload),

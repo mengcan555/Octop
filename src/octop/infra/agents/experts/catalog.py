@@ -844,6 +844,45 @@ class ExpertCatalog:
     def expert_dir(self, expert_id: str) -> Path:
         return self._expert_dirs.get(expert_id) or (self._root / expert_id)
 
+    def pin_directory(self, directory: Path) -> str:
+        """Use this folder for its manifest id, ahead of another root with the same id."""
+        directory = directory.resolve()
+        manifest_path = directory / MANIFEST_FILENAME
+        data = _read_manifest(manifest_path)
+        if not isinstance(data, dict):
+            raise OctopError(ErrorCode.NOT_FOUND, f"expert manifest missing: {directory}")
+        ex_id = str(data.get("id") or directory.name)
+        prompt_files = [str(item) for item in (data.get("prompt_files") or [])]
+        seed_paths = discover_seed_paths(directory)
+        summary = ExpertSummary(
+            id=ex_id,
+            label_zh=_coerce_label(data.get("label"), "zh"),
+            label_en=_coerce_label(data.get("label"), "en"),
+            description_zh=_coerce_label(data.get("description"), "zh"),
+            description_en=_coerce_label(data.get("description"), "en"),
+            welcome_message_zh=_coerce_label(data.get("welcome_message"), "zh"),
+            welcome_message_en=_coerce_label(data.get("welcome_message"), "en"),
+            icon_name=data.get("icon_name"),
+            icon_url=resolve_expert_icon_url(
+                ex_id,
+                data.get("icon_url"),
+                scene=_manifest_scene(data),
+            ),
+            color=data.get("color"),
+            quick_prompts=_parse_quick_prompts(data),
+            task_examples=normalize_task_examples_for_display(parse_task_examples(data)),
+            scene=_catalog_scene(data),
+            official=data.get("official") is True,
+        )
+        self._experts[ex_id] = Expert(
+            summary=summary,
+            files=seed_paths,
+            prompt_files=prompt_files,
+            quick_prompts=summary.quick_prompts,
+        )
+        self._expert_dirs[ex_id] = directory
+        return ex_id
+
     def is_bundled(self, expert_id: str) -> bool:
         """Return True when *expert_id* comes from the primary library root."""
         return expert_id in self._bundled_ids

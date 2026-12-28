@@ -1092,9 +1092,17 @@ async def create_agent_from_expert(
     body: FromExpertBody,
     user: Any = Depends(current_user),
     server: Any = Depends(get_server),
+    column: Annotated[str | None, Query()] = None,
 ) -> dict[str, Any]:
     """Create an agent with the expert template workspace files."""
     catalog = server.expert_catalog
+    if column == "market":
+        if not bool(getattr(user, "is_admin", False)):
+            raise OctopError(ErrorCode.FORBIDDEN, "只有管理员可以从专家市场创建")
+        if catalog is not None:
+            from octop.infra.agents.experts.teacherbuddy_codeup import pin_market_expert
+
+            pin_market_expert(catalog, expert_id)
     expert = None if catalog is None else catalog.get(expert_id)
     if expert is None:
         raise OctopError(ErrorCode.NOT_FOUND, f"expert {expert_id!r} not found")

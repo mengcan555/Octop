@@ -45,7 +45,8 @@ services:
       - "8088:8088"
     volumes:
       - ${TeacherBuddy_DATA:-}:/data/.teacherbuddy
-      - ${TeacherBuddy_CODEUP:-/opt/teacherbuddy/codeup}:/opt/teacherbuddy-official
+      # 测试环境单独一份克隆。正式环境用 /opt/teacherbuddy/codeup，两套不能重置同一目录。
+      - ${TeacherBuddy_CODEUP_DEV:-/opt/teacherbuddy/codeup-dev}:/opt/teacherbuddy-official
       - ./pull-codeup.sh:/pull-codeup.sh:ro
     environment:
       - TeacherBuddyEnv=dev

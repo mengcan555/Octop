@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
-import { Button, Drawer, Input, Result, Spin, Tag, Tooltip } from "antd";
+import { Button, Drawer, Input, Modal, Result, Spin, Tag, Tooltip } from "antd";
 import { message } from "@/utils/antdMessage";
 
 import {
@@ -33,6 +33,7 @@ import type { ExpertSummary } from "./ExpertCard";
 import { OctopEmptyMascot } from "../../../components/EmptyState";
 import { CardSkeleton } from "../../../components/Skeleton";
 import Markdown from "../../../components/Markdown/LazyMarkdown";
+import { request } from "../../../api/request";
 import { apiErrorMessage } from "../../../utils/apiError";
 import { isCatalogNetworkError } from "../../../utils/networkError";
 import { pickLocale } from "../../../utils/localizedText";
@@ -54,7 +55,7 @@ interface ExpertMarketTabProps {
   publishedLoading: boolean;
   onInstallPublished: (expert: PublishedExpert) => void;
   onPublishedChanged: () => void;
-  onCreateTeacherBuddy: (expert: ExpertSummary) => void;
+  onCreateTeacherBuddy: (expert: ExpertSummary, column?: "market") => void;
 }
 
 const SCENE_ALL = "";
@@ -121,6 +122,77 @@ export default function ExpertMarketTab({
   const reqGen = useRef(0);
   const [selected, setSelected] = useState<MarketExpert | null>(null);
   const [detailLoading, setDetailLoading] = useState(false);
+  const [importOpen, setImportOpen] = useState(false);
+  const [importFolders, setImportFolders] = useState<
+    { id: string; label_zh: string; version: string }[]
+  >([]);
+  const [importLoading, setImportLoading] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [confirming, setConfirming] = useState<{
+    kind: "import" | "publish";
+    id: string;
+    current: { id: string; label_zh: string; version: string };
+    incoming: { id: string; label_zh: string; version: string };
+  } | null>(null);
+
+  const finishCodeup = (status: string) => {
+    if (status === "unchanged") message.info(t("experts.codeupUnchanged"));
+    else message.success(t("experts.importDone"));
+    setImportOpen(false);
+    setConfirming(null);
+    setRefreshKey((key) => key + 1);
+  };
+
+  const runImport = async (id: string, confirm = false) => {
+    setImportLoading(true);
+    try {
+      const data = await request<{
+        status: string;
+        current?: { id: string; label_zh: string; version: string };
+        incoming?: { id: string; label_zh: string; version: string };
+      }>("/teacherbuddy-expert-imports", {
+        method: "POST",
+        body: JSON.stringify({ id, confirm }),
+      });
+      if (data.status === "confirm" && data.current && data.incoming) {
+        setConfirming({ kind: "import", id, current: data.current, incoming: data.incoming });
+        return;
+      }
+      finishCodeup(data.status);
+    } catch (err) {
+      message.error(apiErrorMessage(err, t("experts.importFailed"), t));
+    } finally {
+      setImportLoading(false);
+    }
+  };
+
+  const publishExpert = async (expert: ExpertSummary, confirm = false) => {
+    try {
+      const data = await request<{
+        status: string;
+        current?: { id: string; label_zh: string; version: string };
+        incoming?: { id: string; label_zh: string; version: string };
+      }>(`/teacherbuddy-experts/${encodeURIComponent(expert.id)}/publish`, {
+        method: "POST",
+        body: JSON.stringify({ id: expert.id, confirm }),
+      });
+      if (data.status === "confirm" && data.current && data.incoming) {
+        setConfirming({
+          kind: "publish",
+          id: expert.id,
+          current: data.current,
+          incoming: data.incoming,
+        });
+        return;
+      }
+      if (data.status === "unchanged") message.info(t("experts.codeupUnchanged"));
+      else message.success(t("experts.publishDone"));
+      setConfirming(null);
+      setRefreshKey((key) => key + 1);
+    } catch (err) {
+      message.error(apiErrorMessage(err, t("experts.publishFailed"), t));
+    }
+  };
 
   const fetchMarket = useCallback(
     async (query: string, gen: number, force = false) => {
@@ -326,6 +398,25 @@ export default function ExpertMarketTab({
               placeholder={t("experts.marketSearchPlaceholder")}
               onChange={(e) => setKeyword(e.target.value)}
             />
+            {source === TEACHERBUDDY_SOURCE ? (
+              <Button
+                onClick={() => {
+                  setImportOpen(true);
+                  setImportLoading(true);
+                  request<{ folders: { id: string; label_zh: string; version: string }[] }>(
+                    "/teacherbuddy-expert-imports",
+                  )
+                    .then((data) => setImportFolders(data.folders ?? []))
+                    .catch((err) => {
+                      setImportFolders([]);
+                      message.error(apiErrorMessage(err, t("experts.importFailed"), t));
+                    })
+                    .finally(() => setImportLoading(false));
+                }}
+              >
+                {t("experts.importExpert")}
+              </Button>
+            ) : null}
             <button
               className={styles.toolbarIconBtn}
               disabled={refreshing}
@@ -362,7 +453,18 @@ export default function ExpertMarketTab({
           lang={lang}
           keyword={queryText}
           installedExpertIds={installedExpertIds}
-          onCreate={onCreateTeacherBuddy}
+          refreshKey={refreshKey}
+          onPublish={
+            source === TEACHERBUDDY_SOURCE
+              ? (expert) => void publishExpert(expert)
+              : undefined
+          }
+          onCreate={(expert) =>
+            onCreateTeacherBuddy(
+              expert,
+              source === TEACHERBUDDY_SOURCE ? "market" : undefined,
+            )
+          }
         />
       ) : initialLoading ? (
         <div className={styles.marketStage}>
@@ -706,6 +808,58 @@ export default function ExpertMarketTab({
           </div>
         )}
       </Drawer>
+      <Modal
+        open={importOpen}
+        title={t("experts.importExpert")}
+        confirmLoading={importLoading}
+        footer={null}
+        onCancel={() => setImportOpen(false)}
+      >
+        {importFolders.length === 0 ? (
+          <div>{t("experts.importEmpty")}</div>
+        ) : (
+          importFolders.map((folder) => (
+            <Button
+              key={folder.id}
+              block
+              style={{ marginBottom: 8, textAlign: "left" }}
+              onClick={() => void runImport(folder.id)}
+            >
+              {(folder.label_zh || folder.id) + "  " + folder.version}
+            </Button>
+          ))
+        )}
+      </Modal>
+      <Modal
+        open={confirming !== null}
+        title={t("experts.importConfirmTitle")}
+        okText={t("experts.importConfirmOk")}
+        cancelText={t("common.cancel")}
+        confirmLoading={importLoading}
+        onCancel={() => setConfirming(null)}
+        onOk={() => {
+          if (!confirming) return;
+          if (confirming.kind === "import") void runImport(confirming.id, true);
+          else void publishExpert({ id: confirming.id, label: {}, description: {} }, true);
+        }}
+      >
+        {confirming ? (
+          <div>
+            <div>
+              {t("experts.importConfirmCurrent", {
+                name: confirming.current.label_zh || confirming.current.id,
+                version: confirming.current.version,
+              })}
+            </div>
+            <div>
+              {t("experts.importConfirmIncoming", {
+                name: confirming.incoming.label_zh || confirming.incoming.id,
+                version: confirming.incoming.version,
+              })}
+            </div>
+          </div>
+        ) : null}
+      </Modal>
     </div>
   );
 }

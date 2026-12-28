@@ -99,12 +99,16 @@ export default function TeacherBuddyExpertPanel({
   keyword = "",
   installedExpertIds,
   onCreate,
+  onPublish,
+  refreshKey = 0,
 }: {
   source: keyof typeof TEACHERBUDDY_PANELS;
   lang: "zh" | "en";
   keyword?: string;
   installedExpertIds: Set<string>;
   onCreate: (expert: ExpertSummary) => void;
+  onPublish?: (expert: ExpertSummary) => void;
+  refreshKey?: number;
 }) {
   const panel = TEACHERBUDDY_PANELS[source];
   const { t } = useTranslation();
@@ -137,7 +141,7 @@ export default function TeacherBuddyExpertPanel({
     return () => {
       cancelled = true;
     };
-  }, [hidden, panel.endpoint]);
+  }, [hidden, panel.endpoint, refreshKey]);
 
   // 2026-12-25 按名称、说明和 id 过滤；没有命中时走「筛选为空」，不再当成目录没配好。
   const query = keyword.trim().toLowerCase();
@@ -188,6 +192,7 @@ export default function TeacherBuddyExpertPanel({
           lang={lang}
           isInstalled={installedExpertIds.has(expert.id)}
           onCreate={onCreate}
+          onPublish={onPublish}
         />
       ))}
     </div>

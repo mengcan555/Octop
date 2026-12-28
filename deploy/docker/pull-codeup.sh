@@ -135,9 +135,35 @@ run_git() {
   fi
 }
 
+# 导入、发布写这把锁。超过 600 秒当成残留锁删掉。
+# 锁还在就每 2 秒看一次，最多 120 秒。到点仍在就跳过这一轮，不 fetch，也不切换分支。
+wait_codeup_lock() {
+  lock="$root/.git/teacherbuddy-codeup.lock"
+  if [ ! -f "$lock" ]; then
+    return 0
+  fi
+  now=$(date +%s)
+  mtime=$(stat -c %Y "$lock" 2>/dev/null || echo "$now")
+  if [ $((now - mtime)) -ge 600 ]; then
+    rm -f "$lock"
+    say "removed stale codeup lock"
+    return 0
+  fi
+  waited=0
+  while [ -f "$lock" ]; do
+    if [ "$waited" -ge 120 ]; then
+      say "codeup lock held, skip this pull"
+      return 1
+    fi
+    sleep 2
+    waited=$((waited + 2))
+  done
+  return 0
+}
+
 # 还没有 .git 就 clone，失败或超时删掉半截目录。
-# 已经是仓库就先改远端地址再 fetch。提交号相同不改文件。不同才 reset。
-# fetch 失败不执行 reset，本地目录保持原样。
+# 已经是仓库就先改远端地址再 fetch。然后切到本环境的分支，并把这一支对齐到 origin。
+# 不在当前碰巧检出的分支上 reset。fetch 或切换失败时，本地目录保持原样。
 sync_once() {
   if [ ! -d "$root/.git" ]; then
     mkdir -p "$(dirname "$root")"
@@ -149,6 +175,9 @@ sync_once() {
     say "cloned $branch into $root"
     return 0
   fi
+  if ! wait_codeup_lock; then
+    return 1
+  fi
   git -C "$root" remote set-url origin "$remote"
   if ! run_git git -C "$root" fetch origin "$branch"; then
     say "fetch failed, local checkout unchanged"
@@ -156,12 +185,16 @@ sync_once() {
   fi
   local_commit="$(git -C "$root" rev-parse HEAD)"
   remote_commit="$(git -C "$root" rev-parse "origin/$branch")"
-  if [ "$local_commit" = "$remote_commit" ]; then
+  current_branch="$(git -C "$root" rev-parse --abbrev-ref HEAD)"
+  if [ "$local_commit" = "$remote_commit" ] && [ "$current_branch" = "$branch" ]; then
     say "unchanged $local_commit"
     return 0
   fi
-  git -C "$root" reset --hard "origin/$branch"
-  say "updated $local_commit -> $remote_commit"
+  if ! git -C "$root" checkout -B "$branch" "origin/$branch"; then
+    say "checkout failed, local checkout unchanged"
+    return 1
+  fi
+  say "aligned $current_branch $local_commit -> $branch $remote_commit"
 }
 
 # 间隔大于 0：成功后睡满间隔再拉。失败后 30 秒重试，不等下一个间隔。

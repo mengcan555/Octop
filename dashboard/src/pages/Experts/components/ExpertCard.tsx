@@ -32,6 +32,7 @@ interface ExpertCardProps {
   lang: "zh" | "en";
   isInstalled: boolean;
   onCreate: (expert: ExpertSummary) => void;
+  onPublish?: (expert: ExpertSummary) => void;
 }
 
 export const ExpertCard = memo(function ExpertCard({
@@ -39,6 +40,7 @@ export const ExpertCard = memo(function ExpertCard({
   lang,
   isInstalled,
   onCreate,
+  onPublish,
 }: ExpertCardProps) {
   const { t } = useTranslation();
   const label = pickLocale(expert.label, lang) || expert.id;
@@ -89,6 +91,18 @@ export const ExpertCard = memo(function ExpertCard({
         <div className={styles.expertCardHint}>
           {t("experts.createFromTemplate")}
         </div>
+        {onPublish ? (
+          <button
+            type="button"
+            className={styles.expertCardHint}
+            onClick={(event) => {
+              event.stopPropagation();
+              onPublish(expert);
+            }}
+          >
+            {t("experts.publishToShare")}
+          </button>
+        ) : null}
         {isInstalled ? (
           <div className={styles.expertInstalledLabel}>
             <CircleCheck size={12} />
