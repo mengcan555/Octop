@@ -79,10 +79,10 @@ services:
       - TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY=${TeacherBuddy_CHENMING_USAGE_DEDUCT_PUBLIC_KEY:-}
       - TeacherBuddy_EXPERT_DIR=/opt/teacherbuddy-official/catalog
       - TeacherBuddy_EXPERT_SHARE_DIR=/opt/teacherbuddy-official/catalog-user
-      - TeacherBuddy_SKILL_DIR=/opt/teacherbuddy-official/skillslog
-      - TeacherBuddy_SKILL_SHARE_DIR=/opt/teacherbuddy-official/skillslog-user
-      - TeacherBuddy_TEAM_DIR=/opt/teacherbuddy-official/teamlog
-      - TeacherBuddy_TEAM_SHARE_DIR=/opt/teacherbuddy-official/teamlog-user
+      - TeacherBuddy_SKILL_DIR=/opt/teacherbuddy-official/skills
+      - TeacherBuddy_SKILL_SHARE_DIR=/opt/teacherbuddy-official/skills-user
+      - TeacherBuddy_TEAM_DIR=/opt/teacherbuddy-official/team
+      - TeacherBuddy_TEAM_SHARE_DIR=/opt/teacherbuddy-official/team-user
       - TeacherBuddy_CODEUP_TOKEN=${TeacherBuddy_CODEUP_TOKEN:-}
       - TeacherBuddy_CODEUP=/opt/teacherbuddy-official
       - TeacherBuddy_CODEUP_BRANCH=dev
