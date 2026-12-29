@@ -1,6 +1,8 @@
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import cx from "classnames";
 import { PlusCircle } from "lucide-react";
+import { useCurrentUser } from "../../../hooks/useCurrentUser";
 import { CHAT_NAV_SCOPES, type ChatNavScope } from "../utils/chatNavScope";
 import styles from "../index.module.less";
 
@@ -128,9 +130,17 @@ export default function ChatNavScopeTabs({
   onChange: (scope: ChatNavScope) => void;
 }) {
   const { t } = useTranslation();
+  // 2026-12-28 对话导航的云端页签只给管理员。
+  const isAdmin = useCurrentUser()?.role === "admin";
+  const scopes = isAdmin
+    ? CHAT_NAV_SCOPES
+    : CHAT_NAV_SCOPES.filter((scope) => scope !== "cloud");
+  useEffect(() => {
+    if (!isAdmin && value === "cloud") onChange("experts");
+  }, [isAdmin, onChange, value]);
   return (
     <div className={styles.sessionScopeTabs} role="tablist">
-      {CHAT_NAV_SCOPES.map((scope) => {
+      {scopes.map((scope) => {
         const meta = NAV_SCOPE_LABELS[scope];
         const selected = value === scope;
         return (

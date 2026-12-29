@@ -67,7 +67,6 @@ import {
 } from "../../utils/resourceAudience";
 import { ResourceAudienceFilter } from "../../components/ResourceAudienceFilter";
 import { apiErrorMessage } from "../../utils/apiError";
-import { navAllowed } from "../../utils/permissions";
 import TeacherBuddyTeamPanel from "./components/TeacherBuddyTeamPanel";
 import styles from "./index.module.less";
 
@@ -125,7 +124,8 @@ export default function ExpertsPage() {
   const isMobile = useIsMobile();
   const { agents, refresh: refreshAgents } = useAgent();
   const currentUser = useCurrentUser();
-  const canAddCloudExpert = navAllowed(currentUser, "bridge");
+  // 2026-12-28 我的专家里的「添加云端专家」只给管理员。
+  const canAddCloudExpert = currentUser?.role === "admin";
   const openCloudCollab = useCallback(() => {
     navigate("/bridge?create=1");
   }, [navigate]);

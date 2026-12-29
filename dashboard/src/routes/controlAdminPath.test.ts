@@ -46,8 +46,8 @@ describe("pathPermissionKeys", () => {
     expect(NAV_PERMISSIONS["admin-advanced"]).toEqual(PERM.advancedPage);
     expect(ADVANCED_TAB_PERMISSIONS.captcha).toBe("captcha");
     expect("bridge" in ADVANCED_TAB_PERMISSIONS).toBe(false);
-    expect(pathPermissionKeys("/bridge")).toEqual([...PERM.bridge]);
-    expect(NAV_PERMISSIONS.bridge).toEqual(PERM.bridge);
+    expect(pathPermissionKeys("/bridge")).toBe("admin");
+    expect(NAV_PERMISSIONS.bridge).toBe("admin");
     expect([...PERM.advancedPage]).toContain("captcha");
   });
 
@@ -66,9 +66,15 @@ describe("pathPermissionKeys", () => {
     expect(pathPermissionKeys("/personalization/acp")).toBeNull();
   });
 
-  it("gates cloud collab behind the bridge permission", () => {
-    expect(pathPermissionKeys("/bridge")).toEqual(["bridge"]);
-    expect(pathPermissionKeys("/bridge/settings")).toEqual(["bridge"]);
+  it("gates cloud collab to admins", () => {
+    expect(pathPermissionKeys("/bridge")).toBe("admin");
+    expect(pathPermissionKeys("/bridge/settings")).toBe("admin");
+    expect(canAccessPath({ role: "admin", permissions: [] }, "/bridge")).toBe(
+      true,
+    );
+    expect(
+      canAccessPath({ role: "user", permissions: ["bridge"] }, "/bridge"),
+    ).toBe(false);
   });
 
   it("gates ungrouped pages except chat", () => {

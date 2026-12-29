@@ -34,6 +34,8 @@ import styles from "./index.module.less";
 /** Imperative handle so the parent can paint incoming frames onto the canvas. */
 export interface BrowserViewerHandle {
   paintFrame: (base64Data: string) => void;
+  // 2026-12-29 露出不含标签栏和地址栏的画面区域，供工作台按这块尺寸对齐远程视口。
+  getViewportEl: () => HTMLDivElement | null;
 }
 
 interface BrowserViewerProps {
@@ -113,6 +115,7 @@ export const BrowserViewer = forwardRef<
 ) {
   const { t } = useTranslation();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const viewportRef = useRef<HTMLDivElement | null>(null);
   const [frameReady, setFrameReady] = useState(false);
   const { focusInput, ...keyboard } = useBrowserKeyboard(
     interactive,
@@ -124,7 +127,14 @@ export const BrowserViewer = forwardRef<
     setFrameReady(true);
   }, []);
 
-  useImperativeHandle(ref, () => ({ paintFrame }), [paintFrame]);
+  useImperativeHandle(
+    ref,
+    () => ({
+      paintFrame,
+      getViewportEl: () => viewportRef.current,
+    }),
+    [paintFrame],
+  );
 
   // Notify the parent whenever a frame is painted (parent tracks readiness).
   useEffect(() => {
@@ -285,6 +295,7 @@ export const BrowserViewer = forwardRef<
 
       {/* Viewport (canvas screencast) */}
       <div
+        ref={viewportRef}
         className={cx(
           styles.viewportContainer,
           interactive && styles.viewportInteractive,

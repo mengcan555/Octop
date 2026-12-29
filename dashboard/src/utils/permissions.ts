@@ -117,7 +117,8 @@ export const NAV_PERMISSIONS = {
   connectors: PERM.connectors,
   "skill-packages": PERM.skillPackages,
   "knowledge-bases": PERM.knowledgeBasesPage,
-  bridge: PERM.bridge,
+  // 2026-12-29 云端协同只给管理员。非管理员即使有 bridge 权限也不出现在左侧导航。
+  bridge: "admin",
   workbench: PERM.workbench,
   "remote-desktop": ["desktop", "mobile"],
   "remote-phone": PERM.mobile,
@@ -317,7 +318,8 @@ export function pathPermissionKeys(pathname: string): PermissionKeys | null {
     return PERM.knowledgeBasesPage;
   }
   if (pathname === "/bridge" || pathname.startsWith("/bridge/")) {
-    return PERM.bridge;
+    // 2026-12-29 与导航一致：/bridge 只允许管理员进入。
+    return "admin";
   }
   if (pathname === "/remote-desktop/desktop") {
     return PERM.desktop;

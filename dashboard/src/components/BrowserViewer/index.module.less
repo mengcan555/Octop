@@ -55,9 +55,10 @@
   position: relative;
   flex: 1;
   min-height: 0;
+  min-width: 0;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: stretch;
+  justify-content: stretch;
   overflow: hidden;
   background: #1f1f1f;
 }
@@ -67,12 +68,14 @@
 }
 
 .canvas {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  flex: 1;
   display: block;
-  object-fit: contain;
+  /* 2026-12-29 铺满画面。contain 在截图比例和画面差一点时会在左右留黑边。 */
+  object-fit: fill;
   background: #1f1f1f;
 }
 

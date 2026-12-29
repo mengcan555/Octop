@@ -6,7 +6,14 @@
  *
  * Frames arrive over WebSocket (/browser-stream/ws) instead of screenshot polling.
  */
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { useSearchParams } from "react-router-dom";
 import {
   Alert,
@@ -382,9 +389,15 @@ export default function RemoteBrowserPage({
 
   const refreshTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
   const containerRef = useRef<HTMLDivElement>(null);
+  // 2026-12-29 远程视口按画面区域测量，不再把标签栏和地址栏算进高度，避免截图被压矮后左右留黑边。
+  const viewportMeasureRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const profileIdRef = useRef<string | null>(null);
   const viewerRef = useRef<BrowserViewerHandle>(null);
+  useLayoutEffect(() => {
+    viewportMeasureRef.current =
+      viewerRef.current?.getViewportEl() ?? containerRef.current;
+  });
 
   const {
     status,
@@ -439,7 +452,7 @@ export default function RemoteBrowserPage({
   // The standalone page toggles frame-ready / stream-active flags and attaches
   // the profile around the connect call.
   const { startStream } = useBrowserViewController({
-    containerRef,
+    containerRef: viewportMeasureRef,
     viewerRef,
     connect,
     resolveViewport,
@@ -779,7 +792,7 @@ export default function RemoteBrowserPage({
   // Delegated to the shared hook also used by BrowserWorkspace.
   useAutoViewportResize({
     enabled: !!(session && (isMobile || viewportMode === "auto")),
-    containerRef,
+    containerRef: viewportMeasureRef,
     isStreaming,
     sendEvent,
   });

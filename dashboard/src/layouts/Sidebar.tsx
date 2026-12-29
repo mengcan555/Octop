@@ -568,7 +568,8 @@ export default function Sidebar({
       <img
         src={
           isRailCollapsed
-            ? brandMark(branding) ?? publicUrl("logo_mark.svg")
+            ? // 2026-12-29 收起导航改用 logo.svg。public 里没有 logo_mark.svg，收起后左上角图标是坏的。
+              brandMark(branding) ?? publicUrl("logo.svg")
             : wordmarkSrc
         }
         alt="TeacherBuddy"
